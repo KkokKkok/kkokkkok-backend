@@ -42,11 +42,12 @@ public class AuthService {
     private final Duration accessLifetime;
     private final Duration refreshLifetime;
     private final boolean linkInstallationData;
+    private final LocalSeedService seed;
     private final SecureRandom random = new SecureRandom();
 
     public AuthService(KakaoAuthClient kakao, UserAccountRepository users, SocialAccountRepository socialAccounts,
                        AuthSessionRepository sessions, SensitivePlaceRepository places, ImageAssetRepository assets,
-                       PlatformTransactionManager manager, TermsService terms,
+                       PlatformTransactionManager manager, TermsService terms, LocalSeedService seed,
                        @Value("${auth.access-token-minutes:60}") long accessMinutes,
                        @Value("${auth.refresh-token-days:30}") long refreshDays,
                        @Value("${auth.link-installation-data:false}") boolean linkInstallationData) {
@@ -55,6 +56,7 @@ public class AuthService {
         this.places = places; this.assets = assets; this.transaction = new TransactionTemplate(manager); this.terms = terms;
         this.accessLifetime = Duration.ofMinutes(accessMinutes); this.refreshLifetime = Duration.ofDays(refreshDays);
         this.linkInstallationData = linkInstallationData;
+        this.seed = seed;
     }
 
     public Map<String, Object> loginWithKakao(String providerAccessToken, UUID installationId) {
@@ -66,11 +68,16 @@ public class AuthService {
 
     /** Signs in a member the provider has already verified (Kakao token check or Naver server-side code exchange). */
     public Map<String, Object> loginVerified(SocialUser socialUser, UUID installationId) {
+        Map<String, Object> response;
         try {
-            return transaction.execute(status -> login(socialUser, installationId));
+            response = transaction.execute(status -> login(socialUser, installationId));
         } catch (DataIntegrityViolationException concurrentFirstLogin) {
-            return transaction.execute(status -> login(socialUser, installationId));
+            response = transaction.execute(status -> login(socialUser, installationId));
         }
+        // Local development only (seed.dir): the prepared test photos for an account that has none yet.
+        if (response != null && response.get("user") instanceof Map<?, ?> user && user.get("userId") instanceof UUID userId)
+            seed.seedFor(userId);
+        return response;
     }
 
     private Map<String, Object> login(SocialUser socialUser, UUID installationId) {

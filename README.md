@@ -112,6 +112,12 @@ Service는 외부 HTTP 호출 중 DB 트랜잭션을 유지하지 않습니다. 
 
 Docker로 로컬 배포 환경을 확인하려면 [컨테이너 실행 안내](deploy/README.md)를 참고하세요.
 
+## 로컬 준비 데이터
+
+`SEED_DIR`에 준비 데이터 폴더를 지정하면, 이미 검사를 마친 사진과 테스트 장소를 처음 로그인한 계정에 넣어 사진을 다시 검사하지 않고 누적 분석을 돌려 볼 수 있습니다. 로컬 개발 전용이며 기본값은 꺼짐입니다. 폴더 형식과 분석 기록 복사 방법은 [로컬 준비 데이터](docs/local-seed.md)를 참고하세요. 실제 사진과 좌표가 든 폴더는 커밋하지 않습니다.
+
+누적 분석 점수는 `CUMULATIVE_SCORE_BASE_URL`(loopback 전용)을 설정하면 누적 점수 서비스가 계산하고, 비워 두면 임시 계산을 씁니다. [누적 점수 서비스 연결](docs/inspection-api.md#누적-점수-서비스-연결-선택)을 참고하세요.
+
 ## 카카오 로그인 모드
 
 `AUTH_ENABLED=true`와 `KAKAO_APP_ID`(카카오 콘솔의 숫자 앱 ID)를 설정하면, 앱의 카카오 로그인 토큰을 서버가 검증하고 사용자별로 사진·검사·편집·누적 기록·민감 장소를 분리합니다. 이 모드에서는 공유 앱 키 대신 서비스 access token을 사용하며 `pilot` profile과 함께 켤 수 없습니다. 로그인 전 개발 데이터 중 같은 설치 ID의 장소만 옮기려면 개발 환경에서 `AUTH_LINK_INSTALLATION_DATA=true`를 사용합니다. 네이버 로그인은 `NAVER_CLIENT_ID`·`NAVER_CLIENT_SECRET`을 서버에만 두고 서버가 인가 코드를 교환합니다(콜백 `NAVER_CALLBACK_URL`을 네이버 개발자센터에 등록). 요청·응답과 소유권 규칙은 [로그인 API](docs/inspection-api.md#로그인-api-카카오-로그인-모드)를 참고하세요.
