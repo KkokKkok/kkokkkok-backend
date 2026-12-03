@@ -14,6 +14,7 @@ import com.kkokkkok.backend.repository.InspectionRepository;
 import com.kkokkkok.backend.repository.PlaceAssetLinkRepository;
 import com.kkokkkok.backend.repository.SensitivePlaceRepository;
 import com.kkokkkok.backend.client.AnalysisClient;
+import com.kkokkkok.backend.client.CumulativeScoreClient;
 import java.security.MessageDigest;
 import java.time.Instant;
 import java.time.LocalDate;
@@ -32,6 +33,7 @@ import org.springframework.transaction.annotation.Transactional;
 public class CumulativeAnalysisService {
     public static final String VERSION = "cumulative-score-v1-provisional";
     private static final ObjectMapper JSON = new ObjectMapper();
+    private static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger(CumulativeAnalysisService.class);
 
     private final SensitivePlaceRepository places;
     private final PlaceAssetLinkRepository links;
@@ -41,11 +43,14 @@ public class CumulativeAnalysisService {
     private final ImageAssetService assetService;
     private final AnalysisClient analysisClient;
     private final PilotOwnership ownership;
+    private final CumulativeScoreClient scoreClient;
 
     public CumulativeAnalysisService(SensitivePlaceRepository places, PlaceAssetLinkRepository links,
                                      ImageAssetRepository assets, InspectionRepository inspections,
                                      CumulativeRunRepository runs, ImageAssetService assetService,
-                                     AnalysisClient analysisClient, PilotOwnership ownership) {
+                                     AnalysisClient analysisClient, PilotOwnership ownership,
+                                     CumulativeScoreClient scoreClient) {
+        this.scoreClient = scoreClient;
         this.places = places;
         this.links = links;
         this.assets = assets;
@@ -180,51 +185,136 @@ public class CumulativeAnalysisService {
                     asset.getCaptureLatitude(), asset.getCaptureLongitude()));
         }
 
-        List<GroupEvidence> groups = group(photos, place);
-        CumulativeScoreCalculator.Score calculation = CumulativeScoreCalculator.calculate(groups.stream()
-                .map(group -> new CumulativeScoreCalculator.GroupScore(group.specificity(), group.visitDays(),
-                        group.placeDistanceWeight())).toList());
-        double repeat = calculation.repeatComponent();
-        double combination = calculation.combinationComponent();
-        Integer score = calculation.score();
-        String level = score == null ? "not_assessed" : score >= 70 ? "high" : score >= 40 ? "caution" : "low";
-
         Map<String, Object> snapshot = new LinkedHashMap<>();
         UUID runId = UUID.randomUUID();
         snapshot.put("runId", runId);
         snapshot.put("placeId", placeId);
-        snapshot.put("algorithmVersion", VERSION);
-        snapshot.put("score", score);
-        snapshot.put("scoreMeaning", "relative_score_not_probability");
-        snapshot.put("mock", false);
-        snapshot.put("scoreStatus", score == null ? "not_assessed" : "calculated");
-        snapshot.put("scoreNotice", score == null
-                ? "단독 검사에서 평가된 위치 단서가 없어 점수를 계산하지 않았어요."
-                : "초기 규칙 기반 상대 점수예요. 확률이나 주소 식별 결과가 아니며 규칙을 개선할 수 있어요.");
-        snapshot.put("riskLevel", level);
-        snapshot.put("repeatComponent", round(repeat));
-        snapshot.put("combinationComponent", round(combination));
-        snapshot.put("groups", groups.stream().map(GroupEvidence::toMap).toList());
+        // The cumulative score service when it is configured and answers; otherwise the provisional
+        // calculation below. `algorithmVersion` in the result says which one produced it.
+        Map<String, Object> scored = photos.isEmpty() || !scoreClient.configured() ? null : remoteScore(place, photos, excluded);
+        snapshot.putAll(scored != null ? scored : localScore(place, photos));
         snapshot.put("excluded", excluded);
         snapshot.put("createdAt", Instant.now().toString());
 
-        runs.save(new CumulativeRun(runId, placeId, VERSION, JSON.writeValueAsString(snapshot)));
-        return snapshot;
+        runs.save(new CumulativeRun(runId, placeId, String.valueOf(snapshot.get("algorithmVersion")), JSON.writeValueAsString(snapshot)));
+        return withMap(snapshot, place);
+    }
+
+    private Map<String, Object> localScore(SensitivePlace place, List<PhotoEvidence> photos) {
+        List<GroupEvidence> groups = group(photos, place);
+        CumulativeScoreCalculator.Score calculation = CumulativeScoreCalculator.calculate(groups.stream()
+                .map(group -> new CumulativeScoreCalculator.GroupScore(group.specificity(), group.visitDays(),
+                        group.placeDistanceWeight())).toList());
+        Integer score = calculation.score();
+        Map<String, Object> fields = new LinkedHashMap<>();
+        fields.put("algorithmVersion", VERSION);
+        fields.put("score", score);
+        fields.put("scoreMeaning", "relative_score_not_probability");
+        fields.put("mock", false);
+        fields.put("scoreStatus", score == null ? "not_assessed" : "calculated");
+        fields.put("scoreNotice", score == null
+                ? "단독 검사에서 평가된 위치 단서가 없어 점수를 계산하지 않았어요."
+                : "초기 규칙 기반 상대 점수예요. 확률이나 주소 식별 결과가 아니며 규칙을 개선할 수 있어요.");
+        fields.put("riskLevel", score == null ? "not_assessed" : score >= 70 ? "high" : score >= 40 ? "caution" : "low");
+        fields.put("repeatComponent", round(calculation.repeatComponent()));
+        fields.put("combinationComponent", round(calculation.combinationComponent()));
+        List<Map<String, Object>> views = groups.stream().map(GroupEvidence::toMap).toList();
+        fields.put("groups", views);
+        // The photos to protect first: an edited photo keeps only the cues an edit cannot cover, and
+        // leaves its group when none is left. Groups and their distance to the place stay as they are.
+        CumulativePriority.Result priority = score == null ? null : CumulativePriority.choose(
+                groups.stream().map(GroupEvidence::editablePhotos).toList(),
+                edited -> exact(CumulativeScoreCalculator.calculate(groups.stream().map(group -> group.scoreWith(edited)).toList())));
+        fields.put("protectionPriority", CumulativePriority.view(score, priority, views));
+        return fields;
+    }
+
+    /** The score before rounding; 0 when no cue is left to assess. */
+    private static double exact(CumulativeScoreCalculator.Score score) {
+        return score.score() == null ? 0 : 100.0 * (1.0 - (1.0 - score.repeatComponent()) * (1.0 - score.combinationComponent()));
+    }
+
+    /**
+     * Adds where each group is ({@code groups[].map}) to a run as it goes back. Login mode only, as a
+     * place's own coordinates: an unverified installation header must never be enough to read where
+     * someone lives. Positions are read now from the photos and never stored with the run, so a
+     * photo deleted since is simply not shown.
+     */
+    private Map<String, Object> withMap(Map<String, Object> run, SensitivePlace place) {
+        if (!ownership.loginMode() || !(run.get("groups") instanceof List<?> groups)) return run;
+        List<Object> located = new ArrayList<>();
+        for (Object item : groups) {
+            if (!(item instanceof Map<?, ?> raw)) { located.add(item); continue; }
+            @SuppressWarnings("unchecked") Map<String, Object> group = new LinkedHashMap<>((Map<String, Object>) raw);
+            List<Map<String, Object>> photos = new ArrayList<>();
+            Map<String, Object> centre = null;
+            String centreId = group.get("centerAssetId") == null ? null : String.valueOf(group.get("centerAssetId"));
+            if (group.get("assetIds") instanceof List<?> assetIds) for (Object id : assetIds) {
+                ImageAsset asset;
+                try { asset = assets.findById(UUID.fromString(String.valueOf(id))).orElse(null); }
+                catch (IllegalArgumentException invalid) { continue; }
+                if (asset == null || asset.getCaptureLatitude() == null || asset.getCaptureLongitude() == null) continue;
+                Map<String, Object> photo = new LinkedHashMap<>();
+                photo.put("assetId", asset.getId());
+                photo.put("latitude", asset.getCaptureLatitude());
+                photo.put("longitude", asset.getCaptureLongitude());
+                photos.add(photo);
+                if (asset.getId().toString().equals(centreId))
+                    centre = Map.of("latitude", asset.getCaptureLatitude(), "longitude", asset.getCaptureLongitude());
+            }
+            if (!photos.isEmpty()) {
+                // The group's centre as its score took it: the centre photo when the run names one, else the mean.
+                if (centre == null) centre = Map.of(
+                        "latitude", photos.stream().mapToDouble(photo -> (Double) photo.get("latitude")).average().orElseThrow(),
+                        "longitude", photos.stream().mapToDouble(photo -> (Double) photo.get("longitude")).average().orElseThrow());
+                Map<String, Object> map = new LinkedHashMap<>();
+                map.put("center", centre);
+                map.put("distanceMeters", (int) Math.round(CumulativeSpatialGrouper.distance(
+                        (Double) centre.get("latitude"), (Double) centre.get("longitude"), place.getLatitude(), place.getLongitude())));
+                map.put("photos", photos);
+                group.put("map", map);
+            }
+            located.add(group);
+        }
+        Map<String, Object> out = new LinkedHashMap<>(run);
+        out.put("groups", located);
+        return out;
+    }
+
+    /** Null when the service did not answer usably: the caller then calculates locally. Adds to `excluded`. */
+    private Map<String, Object> remoteScore(SensitivePlace place, List<PhotoEvidence> photos, List<Map<String, Object>> excluded) {
+        List<CumulativeScoreClient.Photo> request = new ArrayList<>();
+        List<CumulativeRemoteMapper.Member> members = new ArrayList<>();
+        for (PhotoEvidence photo : photos) {
+            UUID inspectionId = photo.inspection().getInspectionId();
+            request.add(new CumulativeScoreClient.Photo(inspectionId.toString(), request.size() + 1,
+                    photo.latitude(), photo.longitude(), photo.visitDate().toString()));
+            members.add(new CumulativeRemoteMapper.Member(photo.asset().getId(), inspectionId, photo.contentHash(), cueTitles(photo)));
+        }
+        try {
+            Map<String, Object> answer = scoreClient.score(place.getLatitude(), place.getLongitude(), request);
+            Map<String, Object> fields = CumulativeRemoteMapper.fields(answer, members);
+            excluded.addAll(CumulativeRemoteMapper.exclusions(answer, members));
+            return fields;
+        } catch (CumulativeScoreClient.Unavailable failure) {
+            // Never the request: it holds coordinates.
+            LOG.warn("Cumulative score service unavailable ({}); using the provisional calculation", failure.getMessage());
+            return null;
+        }
     }
 
     @Transactional(readOnly = true)
     public Map<String, Object> getRun(UUID installationId, UUID runId) {
         CumulativeRun run = runs.findById(runId)
                 .orElseThrow(() -> new ApiFailure(404, "CUMULATIVE_RUN_NOT_FOUND", "누적 분석 결과를 찾을 수 없습니다."));
-        requirePlace(installationId, run.getPlaceId());
-        return decode(run.getResultJson());
+        return withMap(decode(run.getResultJson()), requirePlace(installationId, run.getPlaceId()));
     }
 
     @Transactional(readOnly = true)
     public List<Map<String, Object>> listRuns(UUID installationId, UUID placeId) {
-        requirePlace(installationId, placeId);
+        SensitivePlace place = requirePlace(installationId, placeId);
         return runs.findAllByPlaceIdOrderByCreatedAtDesc(placeId).stream()
-                .map(item -> decode(item.getResultJson())).toList();
+                .map(item -> withMap(decode(item.getResultJson()), place)).toList();
     }
 
     private List<GroupEvidence> group(List<PhotoEvidence> input, SensitivePlace place) {
@@ -252,7 +342,7 @@ public class CumulativeAnalysisService {
                 double specificity = specificity(cue);
                 if (specificity <= 0) continue;
                 cues.add(new CueEvidence(photo, String.valueOf(cue.getOrDefault("id", "")),
-                        readableCue(cue), specificity));
+                        readableCue(cue), specificity, editable(cue)));
             }
         }
         double specificity = cues.stream().mapToDouble(CueEvidence::specificity).max().orElse(0);
@@ -267,7 +357,7 @@ public class CumulativeAnalysisService {
         String groupName = strongest == null ? "장소 묶음 · " + members.size() + "장"
                 : strongest.title() + " · " + members.size() + "장";
         return new GroupEvidence(UUID.randomUUID(), groupName, members, uniquePhotos, cues, specificity,
-                (int) visitDays, distanceBand(distanceToPlace), weight, repeatContribution);
+                (int) visitDays, distanceBand(distanceToPlace), weight, repeatContribution, center.asset().getId());
     }
 
     private double specificity(Map<String, Object> cue) {
@@ -281,6 +371,23 @@ public class CumulativeAnalysisService {
             case "low", "낮음", "city", "district" -> 0.2;
             default -> 0.0;
         };
+    }
+
+    /** {@code riskFactors[].id -> title} of the photo's inspection: how the single-photo result names each cue. */
+    private Map<String, String> cueTitles(PhotoEvidence photo) {
+        Map<String, String> titles = new LinkedHashMap<>();
+        if (photo.analysis().get("riskFactors") instanceof List<?> factors) for (Object item : factors) {
+            if (!(item instanceof Map<?, ?> rawCue) || rawCue.get("id") == null) continue;
+            @SuppressWarnings("unchecked") Map<String, Object> cue = (Map<String, Object>) rawCue;
+            titles.put(String.valueOf(cue.get("id")), readableCue(cue));
+        }
+        return titles;
+    }
+
+    /** A cue an edit can cover: it has a place in the photo, or it is the photo's metadata (removed on re-encoding). */
+    private boolean editable(Map<String, Object> cue) {
+        return cue.get("bbox") != null || (cue.get("regions") instanceof List<?> regions && !regions.isEmpty())
+                || "metadata".equals(cue.get("type"));
     }
 
     private String readableCue(Map<String, Object> cue) {
@@ -382,12 +489,31 @@ public class CumulativeAnalysisService {
         }
     }
 
-    private record CueEvidence(PhotoEvidence photo, String id, String title, double specificity) {}
+    private record CueEvidence(PhotoEvidence photo, String id, String title, double specificity, boolean editable) {}
 
     private record GroupEvidence(UUID groupId, String name, List<PhotoEvidence> photos,
                                  List<PhotoEvidence> uniquePhotos, List<CueEvidence> cues,
                                  double specificity, int visitDays, String distanceBand,
-                                 double placeDistanceWeight, double repeatContribution) {
+                                 double placeDistanceWeight, double repeatContribution, UUID centerAssetId) {
+        /** The photos an edit can change: those with a cue it can cover. */
+        private List<UUID> editablePhotos() {
+            return photos.stream().map(photo -> photo.asset().getId())
+                    .filter(id -> cues.stream().anyMatch(cue -> cue.editable() && cue.photo().asset().getId().equals(id))).toList();
+        }
+
+        /** The group's score input once the given photos are edited (see localScore). */
+        private CumulativeScoreCalculator.GroupScore scoreWith(java.util.Set<UUID> edited) {
+            List<CueEvidence> left = cues.stream()
+                    .filter(cue -> !cue.editable() || !edited.contains(cue.photo().asset().getId())).toList();
+            List<PhotoEvidence> staying = photos.stream().filter(photo -> !edited.contains(photo.asset().getId())
+                    || left.stream().anyMatch(cue -> cue.photo() == photo)).toList();
+            long days = staying.stream().collect(java.util.stream.Collectors.toMap(
+                    PhotoEvidence::contentHash, photo -> photo, (first, ignored) -> first, LinkedHashMap::new)).values().stream()
+                    .map(PhotoEvidence::visitDate).distinct().count();
+            return new CumulativeScoreCalculator.GroupScore(
+                    left.stream().mapToDouble(CueEvidence::specificity).max().orElse(0), (int) days, placeDistanceWeight);
+        }
+
         private Map<String, Object> toMap() {
             Map<String, Object> result = new LinkedHashMap<>();
             result.put("groupId", groupId);
@@ -400,6 +526,8 @@ public class CumulativeAnalysisService {
             result.put("locationGroupRadiusMeters", (int) CumulativeSpatialGrouper.RADIUS_METERS);
             result.put("placeDistanceBand", distanceBand);
             result.put("specificity", specificity);
+            result.put("riskLevel", CumulativePriority.riskLevel(specificity));
+            result.put("centerAssetId", centerAssetId);
             result.put("repeatContribution", Math.round(repeatContribution * 10_000.0) / 10_000.0);
             result.put("evidence", cues.stream().map(cue -> Map.of(
                     "assetId", cue.photo().asset().getId(),

@@ -509,7 +509,11 @@ paths:
       description: >-
         사진별 최신 완료 검사 결과를 사용합니다. EXIF가 없는 사진은 별도의 촬영 좌표가 필요합니다.
         중심 후보(medoid)에서 100m 이내인 사진을 묶고 결과 스냅샷을 저장합니다. 점수는
-        cumulative-score-v1-provisional이며 확률이 아닌 임시 상대 점수입니다. 등록 장소와 촬영 좌표는 응답에 포함하지 않습니다.
+        cumulative-score-v1-provisional이며 확률이 아닌 임시 상대 점수입니다. 촬영 좌표와 등록 장소까지의 거리는 로그인 모드에서
+        인증된 소유자에게만 groups[].map으로 주고, 저장되는 결과에는 넣지 않습니다.
+        서버에 누적 점수 서비스(CUMULATIVE_SCORE_BASE_URL, loopback 전용)가 설정되어 있고 응답하면 그 서비스가 계산합니다.
+        이때 algorithmVersion은 exposure-score-v4이고, 모든 사진 쌍이 100m 이내인 사진을 묶으며, reasons·edits·crossWarnings
+        등이 추가됩니다. 서비스가 응답하지 않으면 임시 계산으로 넘어가고 algorithmVersion으로 구분합니다.
       parameters:
         - $ref: '#/components/parameters/InstallationId'
       requestBody:
@@ -1029,9 +1033,83 @@ components:
         riskLevel: { type: string, enum: [low, caution, high, not_assessed] }
         repeatComponent: { type: number }
         combinationComponent: { type: number }
-        groups: { type: array, items: { type: object, additionalProperties: true } }
+        groups:
+          type: array
+          description: >-
+            그룹마다 evidence[]에 사진별 단서가 하나씩 들어갑니다(assetId, inspectionId, cueId, title, specificity).
+            두 계산 모두 같은 형식이며, exposure-score-v4에서는 위치를 좁히는 단서만 들어가고 사진 한 장 안의 조합으로
+            값이 올라간 단서에 combination(조합 유형)이 붙습니다.
+            riskLevel은 그룹의 등급(high, caution, low, not_assessed)입니다.
+            map은 로그인 모드에서 인증된 소유자에게만 포함합니다: center{latitude, longitude},
+            distanceMeters(그룹 중심에서 등록 장소까지), photos[{assetId, latitude, longitude}].
+          items: { type: object, additionalProperties: true }
+        protectionPriority:
+          type: object
+          description: >-
+            먼저 보호 편집할 사진(최대 3장)과 예상 점수. 사진을 편집하면 그 사진의 지울 수 있는 단서가 모두 없어진다고 보고
+            같은 공식으로 다시 계산합니다. scoreReduction은 함께 고쳤을 때 그 사진의 몫(Shapley 값)이며 합은 scoreBefore - scoreAfter입니다.
+          properties:
+            scoreBefore: { type: [integer, 'null'] }
+            scoreAfter: { type: [integer, 'null'] }
+            photos:
+              type: array
+              maxItems: 3
+              items:
+                type: object
+                properties:
+                  assetId: { type: string, format: uuid }
+                  inspectionId: { type: string, format: uuid }
+                  groupId: { type: string, format: uuid }
+                  scoreReduction: { type: integer }
+                  scoreReductionExact: { type: number, description: 정수로 배분하기 전의 몫 }
+                  topCueTitle: { type: [string, 'null'] }
+                  cueCount: { type: integer }
+                  riskLevel: { type: string, enum: [high, caution, low, not_assessed] }
         excluded: { type: array, items: { type: object, additionalProperties: true } }
         createdAt: { type: string, format: date-time }
+        photoOrder:
+          type: array
+          items: { type: string, format: uuid }
+          description: exposure-score-v4만. 문장 속 "사진 1·2"의 번호 순서대로 나열한 assetId (1번이 첫 항목).
+        reasons:
+          type: array
+          items: { type: string }
+          description: exposure-score-v4만. 점수의 근거 문장.
+        edits:
+          type: array
+          description: exposure-score-v4만. 점수가 가장 많이 내려가는 순서의 보호 편집 단계.
+          items:
+            type: object
+            properties:
+              step: { type: integer }
+              groupId: { type: string, format: uuid }
+              groupName: { type: string }
+              label: { type: string, description: 지울 단서 }
+              photoCount: { type: integer }
+              scoreBefore: { type: integer }
+              scoreAfter: { type: integer }
+              scoreAfterReadTogether: { type: integer, description: 사진 간 조합까지 넣은 점수 }
+              riskLevelAfter: { type: string, enum: [low, caution, high] }
+              text: { type: string }
+              warning: { type: string, description: 지운 뒤에도 사진을 함께 보면 좁혀질 때만 }
+              targets:
+                type: array
+                description: 지울 대상. 단서 하나({assetId, cueId}) 또는 그 글자가 읽힌 모든 사진({text}).
+                items: { type: object, additionalProperties: true }
+        scoreAfterEdits: { type: [integer, 'null'], description: exposure-score-v4만. 사진 한 장씩 보고 편집한 뒤의 점수 }
+        scoreAfterEditsReadTogether: { type: [integer, 'null'], description: exposure-score-v4만. 그 뒤 사진을 함께 봤을 때의 점수 }
+        crossWarnings:
+          type: array
+          description: exposure-score-v4만. 한 장씩 편집해도 사진을 함께 보면 다시 좁혀지는 그룹. 이미 누적 구역 분석이 된 사진 묶음에서만 나옵니다.
+          items:
+            type: object
+            properties:
+              groupId: { type: string, format: uuid }
+              groupName: { type: string }
+              unitAfterEdits: { type: string }
+              unitReadTogether: { type: string }
+              combinations: { type: array, items: { type: object, additionalProperties: true } }
+              text: { type: string }
     InspectionRequest:
       type: object
       description: 저장된 사진 자산 한 개를 분석합니다. 사진 태그는 이 요청에 포함하지 않습니다. EXIF GPS가 없을 때 locationFallback으로 촬영 위치를 보완할 수 있습니다.
