@@ -79,8 +79,10 @@ final class EditCueShapes {
      * The areas to edit for one cue's text lines, in pixels of a {@code width}x{@code height} photo. Lines lying within
      * {@value #JOIN_GAP} line heights of each other become one area, their convex hull: OCR often reads only the small
      * lines of a sign (a slogan above, a year below) and not the stylized name between them, and a board whose
-     * lines are all erased one by one keeps fragments of the icons and frames between them. A group whose hull would
-     * be far larger than its lines ({@value #MAX_JOIN_SPREAD}x) stays line by line.
+     * lines are all erased one by one keeps fragments of the icons and frames between them. The gap is measured in the
+     * smaller line's height: measured in a large sign name's, small writing on a door or poster far below it was
+     * joined, and the hull painted over the wall and the door between them. A group whose hull would be far larger
+     * than its lines ({@value #MAX_JOIN_SPREAD}x) stays line by line.
      */
     static List<Path2D.Double> joinNearLines(List<Shape> lines, int width, int height) {
         int count = lines.size();
@@ -105,7 +107,7 @@ final class EditCueShapes {
         int[] parent = new int[count];
         for (int i = 0; i < count; i++) parent[i] = i;
         for (int i = 0; i < count; i++) for (int j = i + 1; j < count; j++)
-            if (gap(bounds[i], bounds[j]) <= JOIN_GAP * Math.max(thickness[i], thickness[j]))
+            if (gap(bounds[i], bounds[j]) <= JOIN_GAP * Math.min(thickness[i], thickness[j]))
                 parent[root(parent, j)] = root(parent, i);
         var groups = new LinkedHashMap<Integer, List<Integer>>();
         for (int i = 0; i < count; i++) groups.computeIfAbsent(root(parent, i), key -> new ArrayList<>()).add(i);

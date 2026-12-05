@@ -220,6 +220,19 @@ class EditImagePreparerTest {
         assertEquals(2,prepared.textParts().size());
     }
 
+    @Test void smallWritingFarBelowALargeSignNameIsNotJoinedToIt() throws Exception {
+        // 400x400 photo: a 60px tall sign name (y 40-100) and 10px writing on a door 120px below it (y 220-230). The gap
+        // is 2 heights of the name but 12 of the writing: they stay apart and the wall between them is not edited.
+        Map<String,Object> cue = Map.of("id","synthetic","type","text","coordinateSpace","analysis-normalized",
+                "bbox",List.of(.1,.1,.9,.25),
+                "regions",List.of(line(.1,.1,.9,.25),line(.2,.55,.3,.575)));
+        BufferedImage mask = mask(400,400,List.of(cue));
+        assertTrue(cleared(mask,200,70));     // the name
+        assertTrue(cleared(mask,100,225));    // the door writing
+        assertFalse(cleared(mask,100,170));   // the wall between them
+        assertFalse(cleared(mask,60,200));
+    }
+
     @Test void tallLettersGetARimForTheirShadowsThatGrowsWithTheLine() throws Exception {
         // 400x400 photo: a 60px tall sign line (y 100-160) and a 10px line (y 300-310). The fixed margin is 3px + 2px fade;
         // the tall line also gets 12px (20% of its height), the short one only 2px.

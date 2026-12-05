@@ -61,7 +61,7 @@ class OpenAiEditClient implements EditClient {
     public EditResult edit(EditSubmission submission) {
         PreparedEditImage prepared = imagePreparer.prepare(submission, framing);
         if (prepared.maskPng() == null) {
-            byte[] sanitized = imagePreparer.sanitizeGeneratedImage(prepared.imagePng());
+            byte[] sanitized = imagePreparer.sanitizeGeneratedImage(prepared.imagePng(), prepared.iccProfile());
             return new EditResult(sanitized, "image/png", false, "metadata-sanitization-v1", null);
         }
         if (apiKey == null || apiKey.isBlank())
@@ -76,7 +76,7 @@ class OpenAiEditClient implements EditClient {
             if (imagePreparer.defect(prepared, retried) < defect) responseImage = retried;
         }
         BufferedImage result = eraseReadableLines(submission, prepared, imagePreparer.blend(prepared, responseImage));
-        var composed = imagePreparer.encodeResult(result);
+        var composed = imagePreparer.encodeResult(result, prepared.iccProfile());
         return new EditResult(composed.bytes(), composed.contentType(), false, model, null);
     }
 

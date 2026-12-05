@@ -44,3 +44,22 @@ tasks.named('test') {
 configurations.testRuntimeClasspath {
     exclude group: 'org.mockito'
 }
+
+// Offline check that a stored edit kept everything outside the edit area (no provider is called):
+// ./gradlew editLeakReport --args="<run folder>..."  (see EditLeakReport)
+tasks.register('editLeakReport', JavaExec) {
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'com.kkokkkok.backend.client.EditLeakReport'
+}
+
+// Real OpenAI edits of run folders (paid; only when asked): EDIT_PARALLEL=4 EDIT_CALL_BUDGET=20 ./gradlew editOnlineRun --args="<run folder>..."
+tasks.register('editOnlineRun', JavaExec) {
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'com.kkokkkok.backend.client.EditOnlineRun'
+}
+
+// Colour/encoding survey of photos through the edit path (no provider call): ./gradlew editPhotoSurvey --args="<list file>"
+tasks.register('editPhotoSurvey', JavaExec) {
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'com.kkokkkok.backend.client.EditPhotoSurvey'
+}
