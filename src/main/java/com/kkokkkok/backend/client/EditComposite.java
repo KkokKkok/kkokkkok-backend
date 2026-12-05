@@ -24,7 +24,7 @@ final class EditComposite {
     /** Width of the fade from edited to original pixels beyond the margin. */
     static int feather(int width, int height) { return (int) Math.floor(Math.min(width, height) * 0.005); }
 
-    private static int ring(int width, int height) { return Math.max(2, (int) Math.floor(Math.min(width, height) * 0.01)); }
+    static int ring(int width, int height) { return Math.max(2, (int) Math.floor(Math.min(width, height) * 0.01)); }
 
     /** Approximate distance (in thirds of a pixel) from each pixel to the nearest clue pixel, capped at {@code cap} pixels. */
     static short[] distances(boolean[] region, int width, int height, int cap) {
@@ -128,27 +128,12 @@ final class EditComposite {
         int[] gen = generated.getRGB(0, 0, gw, gh, null, 0, gw);
         double sx = gw / (double) frame.width, sy = gh / (double) frame.height;
 
-        // Models often shift the whole image's tone a little; match the edit to the original just outside the mask.
-        int inner = (grow + feather) * UNIT, outer = (grow + feather + ring(width, height)) * UNIT;
-        long[] sum = new long[3];
-        long count = 0;
         int[] row = new int[width];
-        for (int y = frame.y; y < frame.y + frame.height; y++) {
-            source.getRGB(0, y, width, 1, row, 0, width);
-            for (int x = frame.x; x < frame.x + frame.width; x++) {
-                int d = distance[y * width + x];
-                if (d <= inner || d > outer) continue;
-                int edit = sample(gen, gw, gh, (x - frame.x + 0.5) * sx - 0.5, (y - frame.y + 0.5) * sy - 0.5);
-                for (int c = 0; c < 3; c++) sum[c] += channel(row[x], c) - channel(edit, c);
-                count++;
-            }
-        }
-        int[] shift = new int[3];
-        if (count > 0) for (int c = 0; c < 3; c++)
-            shift[c] = (int) Math.max(-MAX_COLOR_SHIFT, Math.min(MAX_COLOR_SHIFT, Math.round(sum[c] / (double) count)));
+        ColourCorrection correction = ColourCorrection.of(source, gen, gw, gh, distance, grow, feather, frame);
 
         boolean alpha = source.getColorModel().hasAlpha();
         BufferedImage result = new BufferedImage(width, height, alpha ? BufferedImage.TYPE_INT_ARGB : BufferedImage.TYPE_INT_RGB);
+        double[] shift = new double[3];
         for (int y = 0; y < height; y++) {
             source.getRGB(0, y, width, 1, row, 0, width);
             boolean inFrame = y >= frame.y && y < frame.y + frame.height;
@@ -156,9 +141,11 @@ final class EditComposite {
                 double w = weight(distance[y * width + x], grow, feather);
                 if (w <= 0) continue;
                 int edit = sample(gen, gw, gh, (x - frame.x + 0.5) * sx - 0.5, (y - frame.y + 0.5) * sy - 0.5);
+                correction.at(x, y, shift);
                 int pixel = row[x] & 0xFF000000;
                 for (int c = 0; c < 3; c++) {
-                    int value = (int) Math.round(w * clamp(channel(edit, c) + shift[c]) + (1 - w) * channel(row[x], c));
+                    double corrected = clamp((int) Math.round(channel(edit, c) + shift[c]));
+                    int value = (int) Math.round(w * corrected + (1 - w) * channel(row[x], c));
                     pixel |= clamp(value) << (16 - 8 * c);
                 }
                 row[x] = pixel;
@@ -166,6 +153,156 @@ final class EditComposite {
             result.setRGB(0, y, width, 1, row, 0, width);
         }
         return result;
+    }
+
+    /**
+     * How much to add to the edit, per channel, so it meets the original without a visible step. Models shift the
+     * tone of what they repaint, and not by the same amount everywhere: a caption on a dark screen came back as a
+     * darker patch while a sign elsewhere in the same frame came back lighter, so one shift for the whole frame
+     * fitted neither. The difference between the original and the edit is measured on the ring just outside the
+     * edit area, averaged per cell of a coarse grid, and carried smoothly into the edit area (each unknown cell the
+     * mean of its neighbours, solved by over-relaxation) so every part of the edit matches the original around it.
+     * Ring pixels the model drew very differently (an edge it moved) are left out of the averages.
+     */
+    static final class ColourCorrection {
+        private static final int MAX_RING_DIFFERENCE = 80;
+        private static final int MIN_SAMPLES = 3;
+        private static final int MAX_SWEEPS = 4000;
+        private final Rectangle frame;
+        private final int cell, columns, rows;
+        /** Per cell and channel; only meaningful where {@link #used}. */
+        private final double[][] value;
+        private final boolean[] used;
+        private final double[] fallback;
+
+        private ColourCorrection(Rectangle frame, int cell, int columns, int rows, double[][] value, boolean[] used,
+                                 double[] fallback) {
+            this.frame = frame; this.cell = cell; this.columns = columns; this.rows = rows;
+            this.value = value; this.used = used; this.fallback = fallback;
+        }
+
+        static ColourCorrection of(BufferedImage source, int[] gen, int gw, int gh, short[] distance, int grow,
+                                   int feather, Rectangle frame) {
+            int width = source.getWidth(), height = source.getHeight();
+            double sx = gw / (double) frame.width, sy = gh / (double) frame.height;
+            int inner = (grow + feather) * UNIT, outer = (grow + feather + ring(width, height)) * UNIT;
+            int cell = Math.max(8, 2 * ring(width, height));
+            int columns = (frame.width + cell - 1) / cell, rows = (frame.height + cell - 1) / cell;
+            int cells = columns * rows;
+            double[][] sum = new double[3][cells];
+            int[] samples = new int[cells];
+            boolean[] edited = new boolean[cells];
+            // First the frame-wide mean (the single shift used before): the start for unknown cells, the answer when
+            // nothing is known, and the centre against which ring pixels drawn very differently are left out.
+            int[] row = new int[width];
+            double[] total = new double[3];
+            long count = 0;
+            for (int y = frame.y; y < frame.y + frame.height; y++) {
+                source.getRGB(0, y, width, 1, row, 0, width);
+                for (int x = frame.x; x < frame.x + frame.width; x++) {
+                    int d = distance[y * width + x];
+                    if (d <= inner || d > outer) continue;
+                    int edit = sample(gen, gw, gh, (x - frame.x + 0.5) * sx - 0.5, (y - frame.y + 0.5) * sy - 0.5);
+                    for (int c = 0; c < 3; c++) total[c] += channel(row[x], c) - channel(edit, c);
+                    count++;
+                }
+            }
+            double[] fallback = new double[3];
+            if (count > 0) for (int c = 0; c < 3; c++) fallback[c] = total[c] / count;
+            int[] diff = new int[3];
+            for (int y = frame.y; y < frame.y + frame.height; y++) {
+                source.getRGB(0, y, width, 1, row, 0, width);
+                int cy = (y - frame.y) / cell;
+                for (int x = frame.x; x < frame.x + frame.width; x++) {
+                    int d = distance[y * width + x], index = cy * columns + (x - frame.x) / cell;
+                    if (d <= inner) { edited[index] = true; continue; }
+                    if (d > outer) continue;
+                    int edit = sample(gen, gw, gh, (x - frame.x + 0.5) * sx - 0.5, (y - frame.y + 0.5) * sy - 0.5);
+                    double off = 0;
+                    for (int c = 0; c < 3; c++) {
+                        diff[c] = channel(row[x], c) - channel(edit, c);
+                        off = Math.max(off, Math.abs(diff[c] - fallback[c]));
+                    }
+                    if (off > MAX_RING_DIFFERENCE) continue;
+                    for (int c = 0; c < 3; c++) sum[c][index] += diff[c];
+                    samples[index]++;
+                }
+            }
+            for (int c = 0; c < 3; c++) fallback[c] = limit(fallback[c]);
+            boolean[] known = new boolean[cells], used = new boolean[cells];
+            double[][] value = new double[3][cells];
+            int unknownCount = 0;
+            for (int i = 0; i < cells; i++) {
+                known[i] = samples[i] >= MIN_SAMPLES;
+                used[i] = known[i] || edited[i];
+                if (known[i]) {
+                    // Pooled with the neighbouring cells: one cell's ring pixels are few and textured pixels the model
+                    // drew a little off make single cells noisy.
+                    int cx = i % columns, cy = i / columns;
+                    long pooled = 0;
+                    double[] pool = new double[3];
+                    for (int y = Math.max(0, cy - 1); y <= Math.min(rows - 1, cy + 1); y++)
+                        for (int x = Math.max(0, cx - 1); x <= Math.min(columns - 1, cx + 1); x++) {
+                            int j = y * columns + x;
+                            pooled += samples[j];
+                            for (int c = 0; c < 3; c++) pool[c] += sum[c][j];
+                        }
+                    for (int c = 0; c < 3; c++) value[c][i] = pool[c] / pooled;
+                }
+                else if (used[i]) { for (int c = 0; c < 3; c++) value[c][i] = fallback[c]; unknownCount++; }
+            }
+            if (unknownCount > 0) relax(value, known, used, columns, rows);
+            for (int i = 0; i < cells; i++) if (used[i]) for (int c = 0; c < 3; c++) value[c][i] = limit(value[c][i]);
+            return new ColourCorrection(frame, cell, columns, rows, value, used, fallback);
+        }
+
+        /** Unknown cells become the mean of their used neighbours (a smooth fill between the known ring cells). */
+        private static void relax(double[][] value, boolean[] known, boolean[] used, int columns, int rows) {
+            double omega = 1.9;
+            double[] mean = new double[3];
+            for (int sweep = 0; sweep < MAX_SWEEPS; sweep++) {
+                double change = 0;
+                for (int y = 0; y < rows; y++) for (int x = 0; x < columns; x++) {
+                    int i = y * columns + x;
+                    if (!used[i] || known[i]) continue;
+                    int n = 0;
+                    mean[0] = mean[1] = mean[2] = 0;
+                    if (x > 0 && used[i - 1]) { n++; for (int c = 0; c < 3; c++) mean[c] += value[c][i - 1]; }
+                    if (x < columns - 1 && used[i + 1]) { n++; for (int c = 0; c < 3; c++) mean[c] += value[c][i + 1]; }
+                    if (y > 0 && used[i - columns]) { n++; for (int c = 0; c < 3; c++) mean[c] += value[c][i - columns]; }
+                    if (y < rows - 1 && used[i + columns]) { n++; for (int c = 0; c < 3; c++) mean[c] += value[c][i + columns]; }
+                    if (n == 0) continue;
+                    for (int c = 0; c < 3; c++) {
+                        double step = omega * (mean[c] / n - value[c][i]);
+                        value[c][i] += step;
+                        change = Math.max(change, Math.abs(step));
+                    }
+                }
+                if (change < 0.05) return;
+            }
+        }
+
+        /** The correction at photo pixel ({@code x}, {@code y}), interpolated between cell centres. */
+        void at(int x, int y, double[] out) {
+            double fx = (x - frame.x + 0.5) / cell - 0.5, fy = (y - frame.y + 0.5) / cell - 0.5;
+            int x0 = (int) Math.floor(fx), y0 = (int) Math.floor(fy);
+            double tx = fx - x0, ty = fy - y0, weights = 0;
+            out[0] = out[1] = out[2] = 0;
+            for (int j = 0; j <= 1; j++) for (int i = 0; i <= 1; i++) {
+                int cx = x0 + i, cy = y0 + j;
+                if (cx < 0 || cy < 0 || cx >= columns || cy >= rows) continue;
+                int index = cy * columns + cx;
+                if (!used[index]) continue;
+                double w = (i == 0 ? 1 - tx : tx) * (j == 0 ? 1 - ty : ty);
+                if (w <= 0) continue;
+                weights += w;
+                for (int c = 0; c < 3; c++) out[c] += w * value[c][index];
+            }
+            if (weights <= 0) { System.arraycopy(fallback, 0, out, 0, 3); return; }
+            for (int c = 0; c < 3; c++) out[c] /= weights;
+        }
+
+        private static double limit(double shift) { return Math.max(-MAX_COLOR_SHIFT, Math.min(MAX_COLOR_SHIFT, shift)); }
     }
 
     /**
@@ -306,7 +443,7 @@ final class EditComposite {
     private static int luma(int rgb) { return (299 * channel(rgb, 0) + 587 * channel(rgb, 1) + 114 * channel(rgb, 2)) / 1000; }
 
     /** Bicubic (Catmull-Rom) sample of an RGB pixel array at fractional coordinates, edges clamped. */
-    private static int sample(int[] pixels, int width, int height, double fx, double fy) {
+    static int sample(int[] pixels, int width, int height, double fx, double fy) {
         int x0 = (int) Math.floor(fx), y0 = (int) Math.floor(fy);
         double tx = fx - x0, ty = fy - y0;
         double[] wx = cubic(tx), wy = cubic(ty);

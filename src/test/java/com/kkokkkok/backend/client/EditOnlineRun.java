@@ -10,18 +10,16 @@ import java.util.UUID;
 import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
-import java.util.logging.Handler;
-import java.util.logging.Level;
-import java.util.logging.LogRecord;
-import java.util.logging.Logger;
 import tools.jackson.databind.json.JsonMapper;
 
 /**
  * Runs the real OpenAI edit pipeline ({@link OpenAiEditClient}: crop, edit, defect retry, focus re-edits, blend) on
- * run folders ({@code original.<ext>}, {@code cues.json}) and writes {@code result-new.<ext>} into each. This calls
- * the paid API: only run when asked. The key comes from {@code OPENAI_API_KEY} and is never printed or logged.
+ * run folders ({@code original.<ext>}, {@code cues.json}) and writes {@code <stem>.<ext>} into each ({@code EDIT_RESULT_STEM},
+ * default {@code result-new}), and the provider's raw response to the first request (and to a defect retry) as
+ * {@code <stem>-raw-<n>.png}, so blending can be compared offline on the same output. This calls the paid API: only
+ * run when asked. The key comes from {@code OPENAI_API_KEY} and is never printed or logged.
  *
- * <p>Folders run {@code EDIT_PARALLEL} at a time (default 1). Provider calls are counted in-process; a folder is
+ * <p>Folders run {@code EDIT_PARALLEL} at a time (default 1). Provider calls are counted as they are made; a folder is
  * started only when the calls so far plus the most every running folder and the new one could make
  * ({@value #MAX_CALLS_PER_EDIT} each) stay within {@code EDIT_CALL_BUDGET} (default 20). Folders that already have a
  * result are skipped. Run: {@code ./gradlew editOnlineRun --args="<run folder>..."}.
@@ -30,25 +28,41 @@ public final class EditOnlineRun {
     /** First edit, one retry after a defect, and up to {@link EditImagePreparer#MAX_FOCUS_REQUESTS} focus edits. */
     static final int MAX_CALLS_PER_EDIT = 2 + EditImagePreparer.MAX_FOCUS_REQUESTS;
     private static final AtomicInteger CALLS = new AtomicInteger();
-    /** Held so the configured logger is not collected (JUL keeps loggers weakly). */
-    private static Logger httpLogger;
+    /** The folder an edit runs for, on the thread making its first request (focus requests run on other threads). */
+    private static final ThreadLocal<Path> FOLDER = new ThreadLocal<>();
+    private static final String STEM = System.getenv().getOrDefault("EDIT_RESULT_STEM", "result-new");
 
     public static void main(String[] args) throws Exception {
         String key = System.getenv("OPENAI_API_KEY");
         if (key == null || key.isBlank()) throw new IllegalStateException("OPENAI_API_KEY is not set");
         int parallel = Integer.parseInt(System.getenv().getOrDefault("EDIT_PARALLEL", "1"));
         int budget = Integer.parseInt(System.getenv().getOrDefault("EDIT_CALL_BUDGET", "20"));
-        countProviderCalls();
 
         var pending = new ArrayList<Path>();
         for (String arg : args) {
             Path folder = Path.of(arg);
-            if (Files.exists(folder.resolve("result-new.png")) || Files.exists(folder.resolve("result-new.jpg"))) continue;
+            if (Files.exists(folder.resolve(STEM + ".png")) || Files.exists(folder.resolve(STEM + ".jpg"))) continue;
             if (!Files.exists(folder.resolve("cues.json"))) continue;
             pending.add(folder);
         }
         String model = System.getenv().getOrDefault("OPENAI_IMAGE_MODEL", "gpt-image-2.5-sunburst");
-        var client = new OpenAiEditClient(key, model, "high", 300, "crop", new EditImagePreparer(), new EditPromptBuilder());
+        var client = new OpenAiEditClient(key, model, "high", 300, "crop", new EditImagePreparer(), new EditPromptBuilder()) {
+            @Override byte[] requestEdit(byte[] imagePng, byte[] maskPng, String prompt) {
+                CALLS.incrementAndGet();
+                byte[] response = super.requestEdit(imagePng, maskPng, prompt);
+                Path folder = FOLDER.get();
+                if (folder != null) {
+                    try {
+                        int n = 0;
+                        while (Files.exists(folder.resolve(STEM + "-raw-" + n + ".png"))) n++;
+                        Files.write(folder.resolve(STEM + "-raw-" + n + ".png"), response);
+                    } catch (java.io.IOException failure) {
+                        throw new java.io.UncheckedIOException(failure);
+                    }
+                }
+                return response;
+            }
+        };
         var running = new AtomicInteger();
         var pool = Executors.newFixedThreadPool(Math.max(1, parallel));
         long started = System.nanoTime();
@@ -67,7 +81,9 @@ public final class EditOnlineRun {
                 try {
                     run(client, folder);
                 } catch (Exception failure) {
-                    System.out.println(folder.getFileName() + ": failed " + failure.getClass().getSimpleName());
+                    String detail = failure instanceof com.kkokkkok.backend.apiPayload.exception.ApiFailure api
+                            ? api.status + " " + api.code : failure.getClass().getSimpleName();
+                    System.out.println(folder.getFileName() + ": failed " + detail);
                 } finally {
                     synchronized (EditOnlineRun.class) {
                         running.decrementAndGet();
@@ -93,30 +109,18 @@ public final class EditOnlineRun {
         List<Map<String, Object>> cues = JsonMapper.builder().build().readValue(folder.resolve("cues.json").toFile(), List.class);
         int before = CALLS.get();
         long started = System.nanoTime();
-        EditResult result = client.edit(new EditSubmission(UUID.randomUUID(), original, type, cues, "", 50));
+        EditResult result;
+        FOLDER.set(folder);
+        try {
+            result = client.edit(new EditSubmission(UUID.randomUUID(), original, type, cues, "", 50));
+        } finally {
+            FOLDER.remove();
+        }
         String ext = "image/png".equals(result.contentType()) ? "png" : "jpg";
-        Files.write(folder.resolve("result-new." + ext), result.image());
+        Files.write(folder.resolve(STEM + "." + ext), result.image());
         System.out.printf("%s: %s %d KiB in %ds (calls so far %d, +%d since start, shared when parallel)%n",
                 folder.getFileName(), result.contentType(), result.image().length / 1024,
                 (System.nanoTime() - started) / 1_000_000_000L, CALLS.get(), CALLS.get() - before);
-    }
-
-    /**
-     * Count requests to the provider from HttpURLConnection's debug log, in memory: only the request line is looked
-     * at, nothing is written anywhere, so headers (and the key) never leave the process.
-     */
-    private static void countProviderCalls() {
-        Logger http = httpLogger = Logger.getLogger("sun.net.www.protocol.http.HttpURLConnection");
-        http.setUseParentHandlers(false);
-        http.setLevel(Level.FINE);
-        http.addHandler(new Handler() {
-            @Override public void publish(LogRecord record) {
-                String message = String.valueOf(record.getMessage());
-                if (message.contains("POST /v1/images/")) CALLS.incrementAndGet();
-            }
-            @Override public void flush() {}
-            @Override public void close() {}
-        });
     }
 
     private EditOnlineRun() {}

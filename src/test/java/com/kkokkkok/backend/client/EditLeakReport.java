@@ -39,7 +39,9 @@ public final class EditLeakReport {
     @SuppressWarnings("unchecked")
     private static void report(Path folder, String resultStem) throws Exception {
         // "<folder>@area:<name>": only the edit area, as <name>.png, with no result to compare.
-        boolean areaOnly = resultStem.startsWith("area:");
+        // "<folder>@mask:<name>": the zones as a grey mask <name>.png (shape 255, margin 192, rim 96, outside 0).
+        boolean maskOnly = resultStem.startsWith("mask:");
+        boolean areaOnly = resultStem.startsWith("area:") || maskOnly;
         Path originalFile = find(folder, "original"), resultFile = areaOnly ? null : find(folder, resultStem);
         byte[] original = Files.readAllBytes(originalFile);
         String type = original[0] == (byte) 0x89 ? "image/png" : "image/jpeg";
@@ -54,7 +56,8 @@ public final class EditLeakReport {
             for (short d : prepared.distance())
                 if (EditLeak.area(d, prepared.grow(), prepared.feather()) != EditLeak.Area.OUTSIDE) editArea++;
             System.out.printf(Locale.ROOT, "== %s edit area %.2f%%%n", folder.getFileName(), 100.0 * editArea / ((long) width * height));
-            ImageIO.write(heatmapBase(prepared), "png", folder.resolve(resultStem.substring(5) + ".png").toFile());
+            ImageIO.write(maskOnly ? zoneMask(prepared) : heatmapBase(prepared), "png",
+                    folder.resolve(resultStem.substring(5) + ".png").toFile());
             return;
         }
         BufferedImage result = ImageIO.read(resultFile.toFile());
@@ -113,6 +116,16 @@ public final class EditLeakReport {
         }
         return String.format(Locale.ROOT, "<=4px %d | <=16px %d | <=64px %d | farther %d | beyond map %d",
                 bins[0], bins[1], bins[2], bins[3], bins[4]);
+    }
+
+    private static BufferedImage zoneMask(PreparedEditImage prepared) {
+        int width = prepared.width(), height = prepared.height();
+        BufferedImage mask = new BufferedImage(width, height, BufferedImage.TYPE_BYTE_GRAY);
+        var raster = mask.getRaster();
+        int[] levels = {255, 192, 96, 0};
+        for (int y = 0; y < height; y++) for (int x = 0; x < width; x++)
+            raster.setSample(x, y, 0, levels[EditLeak.area(prepared.distance()[y * width + x], prepared.grow(), prepared.feather()).ordinal()]);
+        return mask;
     }
 
     private static BufferedImage heatmapBase(PreparedEditImage prepared) {

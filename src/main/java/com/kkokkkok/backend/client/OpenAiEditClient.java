@@ -107,7 +107,8 @@ class OpenAiEditClient implements EditClient {
         return thread;
     });
 
-    private byte[] requestEdit(byte[] imagePng, byte[] maskPng, String prompt) {
+    /** One provider call. Package-private so the offline tools can count calls and keep the raw responses. */
+    byte[] requestEdit(byte[] imagePng, byte[] maskPng, String prompt) {
         var parts = new LinkedMultiValueMap<String, Object>();
         parts.add("model", model);
         parts.add("prompt", prompt);

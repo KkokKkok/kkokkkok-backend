@@ -70,9 +70,14 @@ java -jar build/libs/backend-0.0.1-SNAPSHOT.jar
 ```bash
 # AI 호출 없음: 실행 폴더(original.<ext>, cues.json, result.<ext>)의 영역별 픽셀 차이와 leaks-*.png
 ./gradlew editLeakReport --args="<실행 폴더>[@<결과 파일 이름>] ..."
+# AI 호출 없음: 편집 영역만 그레이 마스크(<이름>.png)로 저장
+./gradlew editLeakReport --args="<실행 폴더>@mask:<이름> ..."
+# AI 호출 없음: editOnlineRun이 남긴 모델 원본 응답을 이전·현재 색감 보정으로 각각 합성해 비교
+./gradlew editBlendCompare --args="<실행 폴더>@<결과 파일 이름> ..."
 # AI 호출 없음: 사진 목록(<이름>|<사진>|<raw.png>|<srgb.png>)의 색 프로파일·저장 형식 확인
 ./gradlew editPhotoSurvey --args="<목록 파일>"
-# 유료 OpenAI 편집(지시할 때만): 실행 폴더마다 result-new.<ext> 생성, 호출 수 한도 안에서 병렬 실행
+# 유료 OpenAI 편집(지시할 때만): 실행 폴더마다 <EDIT_RESULT_STEM, 기본 result-new>.<ext>와 모델 원본 응답(-raw-<n>.png) 생성,
+# 호출 수 한도 안에서 병렬 실행
 OPENAI_API_KEY=... EDIT_PARALLEL=4 EDIT_CALL_BUDGET=20 ./gradlew editOnlineRun --args="<실행 폴더> ..."
 ```
 
