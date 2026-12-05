@@ -63,3 +63,10 @@ tasks.register('editPhotoSurvey', JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = 'com.kkokkkok.backend.client.EditPhotoSurvey'
 }
+
+// Same raw edit response blended with the current and the previous colour matching (no provider call):
+// ./gradlew editBlendCompare --args="<run folder>@<stem>..."
+tasks.register('editBlendCompare', JavaExec) {
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'com.kkokkkok.backend.client.EditBlendCompare'
+}

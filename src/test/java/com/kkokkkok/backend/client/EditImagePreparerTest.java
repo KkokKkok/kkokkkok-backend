@@ -338,6 +338,30 @@ class EditImagePreparerTest {
         assertTrue(Math.abs(center.getRed())<=4 && Math.abs(center.getGreen())<=4 && Math.abs(center.getBlue()-200)<=4,center.toString());
     }
 
+    @Test void eachEditAreaIsMatchedToTheOriginalAroundItself() throws Exception {
+        // Two clues far apart; the "model" turns the left half 30 levels brighter and the right half 30 darker, and
+        // paints both clues mid grey. A single shift for the whole photo would leave each about 30 off.
+        int w=600,h=200;
+        BufferedImage source=new BufferedImage(w,h,BufferedImage.TYPE_INT_RGB);
+        for(int y=0;y<h;y++) for(int x=0;x<w;x++) source.setRGB(x,y,new Color(100,110,120).getRGB());
+        var preparer=new EditImagePreparer();
+        var prepared=preparer.prepare(new EditSubmission(UUID.randomUUID(),encode(source,"png"),"image/png",
+                List.of(cue(.05,.3,.2,.7),cue(.8,.3,.95,.7)),"",50));
+        BufferedImage generated=new BufferedImage(w,h,BufferedImage.TYPE_INT_RGB);
+        for(int y=0;y<h;y++) for(int x=0;x<w;x++) {
+            boolean clue=(x>=30&&x<120||x>=480&&x<570)&&y>=60&&y<140;
+            int shift=x<w/2?30:-30;
+            generated.setRGB(x,y,clue?new Color(128+shift,128+shift,128+shift).getRGB()
+                    :new Color(100+shift,110+shift,120+shift).getRGB());
+        }
+        BufferedImage result=EditComposite.blend(prepared.source(),generated,prepared.distance(),prepared.grow(),
+                prepared.feather(),new java.awt.Rectangle(0,0,w,h));
+        for(int x: new int[]{75,525}) {
+            Color c=new Color(result.getRGB(x,100));
+            assertTrue(Math.abs(c.getRed()-128)<=3 && Math.abs(c.getBlue()-128)<=3, x+": "+c);
+        }
+    }
+
     @Test void cropSendsOnlyTheClueAreaWithContextAndBlendsItBackInPlace() throws Exception {
         int size=1000;
         BufferedImage source=new BufferedImage(size,size,BufferedImage.TYPE_INT_RGB);
