@@ -24,6 +24,8 @@ import javax.imageio.ImageIO;
 import javax.imageio.ImageWriteParam;
 import javax.imageio.ImageWriter;
 import javax.imageio.ImageReader;
+import javax.imageio.ImageReadParam;
+import javax.imageio.ImageTypeSpecifier;
 import javax.imageio.stream.ImageInputStream;
 import org.springframework.stereotype.Component;
 
@@ -55,7 +57,10 @@ class EditImagePreparer {
         if ((long) source.getWidth() * source.getHeight() > MAX_PIXELS)
             throw new ApiFailure(413, "EDIT_IMAGE_TOO_LARGE", "보호 편집을 위한 사진 해상도가 너무 큽니다.");
 
-        BufferedImage oriented = applyOrientation(source, readOrientation(submission.image()));
+        // The file's own colour values, not converted to sRGB: the result carries the file's profile again
+        // (iccProfile), so everything outside the edit stays as the photo stored it.
+        byte[] iccProfile = EditColorProfile.read(submission.image());
+        BufferedImage oriented = applyOrientation(EditColorProfile.storedValues(source), readOrientation(submission.image()));
         int width = oriented.getWidth(), height = oriented.getHeight();
         var visualCues = new ArrayList<Map<String, Object>>();
         var textParts = new ArrayList<TextPart>();
@@ -104,14 +109,14 @@ class EditImagePreparer {
             if (imagePng.length > MAX_PROVIDER_IMAGE_BYTES)
                 throw new ApiFailure(413, "EDIT_IMAGE_TOO_LARGE", "편집용 PNG 사진은 50MB 이하여야 합니다.");
             return new PreparedEditImage(imagePng, null, width, height, List.of(), oriented, null, 0, 0,
-                    new Rectangle(0, 0, width, height), List.of());
+                    new Rectangle(0, 0, width, height), List.of(), iccProfile);
         }
 
         Layout layout = layout(shapes, framing == Framing.CROP);
         shapes = null;
         byte[][] model = modelView(oriented, layout, framing == Framing.CROP);
         return new PreparedEditImage(model[0], model[1], width, height, List.copyOf(visualCues), oriented,
-                layout.distance(), layout.grow(), layout.feather(), layout.frame(), List.copyOf(textParts));
+                layout.distance(), layout.grow(), layout.feather(), layout.frame(), List.copyOf(textParts), iccProfile);
     }
 
     private static void addPart(List<TextPart> parts, Map<String, Object> cue, Path2D path, Rectangle photo) {
@@ -226,7 +231,7 @@ class EditImagePreparer {
      * original size. Stored as PNG, or as a high-quality JPEG when a large photo's PNG would exceed the limit.
      */
     EditedImage compose(PreparedEditImage prepared, byte[] generated) {
-        return encodeResult(blend(prepared, generated));
+        return encodeResult(blend(prepared, generated), prepared.iccProfile());
     }
 
     /** The original photo with the editor's output used only inside the (grown, faded) clue areas. */
@@ -243,11 +248,11 @@ class EditImagePreparer {
     }
 
     /** Stored as PNG, or as a high-quality JPEG when a large photo's PNG would exceed the limit. */
-    EditedImage encodeResult(BufferedImage result) {
-        byte[] png = encodePng(result);
+    EditedImage encodeResult(BufferedImage result, byte[] iccProfile) {
+        byte[] png = EditColorProfile.encodePng(result, iccProfile);
         if (png.length <= MAX_STORED_IMAGE_BYTES) return new EditedImage(png, "image/png");
         if (!result.getColorModel().hasAlpha()) for (float quality : new float[]{0.95f, 0.92f, 0.88f}) {
-            byte[] jpeg = encodeJpeg(result, quality);
+            byte[] jpeg = encodeJpeg(result, quality, iccProfile);
             if (jpeg.length <= MAX_STORED_IMAGE_BYTES) return new EditedImage(jpeg, "image/jpeg");
         }
         throw new ApiFailure(413, "EDIT_OUTPUT_TOO_LARGE", "수정 결과 이미지는 10MB 이하여야 합니다.");
@@ -271,11 +276,12 @@ class EditImagePreparer {
         return Math.max(dark, hole);
     }
 
-    byte[] sanitizeGeneratedImage(byte[] bytes) {
+    /** The photo re-encoded as PNG (no EXIF), with the colour profile it was taken with. */
+    byte[] sanitizeGeneratedImage(byte[] bytes, byte[] iccProfile) {
         BufferedImage decoded = decode(bytes);
         if ((long) decoded.getWidth() * decoded.getHeight() > MAX_PIXELS)
             throw new ApiFailure(502, "INVALID_EDIT_OUTPUT", "편집 결과의 해상도가 허용 범위를 벗어났습니다.");
-        byte[] png = encodePng(decoded);
+        byte[] png = EditColorProfile.encodePng(decoded, iccProfile);
         if (png.length > MAX_STORED_IMAGE_BYTES)
             throw new ApiFailure(413, "EDIT_OUTPUT_TOO_LARGE", "수정 결과 이미지는 10MB 이하여야 합니다.");
         return png;
@@ -293,7 +299,12 @@ class EditImagePreparer {
                 int height = reader.getHeight(0);
                 if (width < 1 || height < 1 || (long) width * height > MAX_PIXELS)
                     throw new ApiFailure(413, "EDIT_IMAGE_TOO_LARGE", "보호 편집을 위한 사진 해상도가 너무 큽니다.");
-                BufferedImage image = reader.read(0);
+                ImageReadParam param = reader.getDefaultReadParam();
+                ImageTypeSpecifier own = EditColorProfile.ownColourSpace(reader);
+                // A destination image, not a destination type: the JPEG reader rebuilds its colour space objects
+                // and then refuses its own type as "not matching".
+                if (own != null) param.setDestination(own.createBufferedImage(width, height));
+                BufferedImage image = reader.read(0, param);
                 if (image == null) throw new IOException("unsupported image");
                 return image;
             } finally {
@@ -317,7 +328,7 @@ class EditImagePreparer {
         }
     }
 
-    private byte[] encodeJpeg(BufferedImage image, float quality) {
+    private byte[] encodeJpeg(BufferedImage image, float quality, byte[] iccProfile) {
         var writers = ImageIO.getImageWritersByFormatName("jpeg");
         if (!writers.hasNext()) throw new ApiFailure(502, "EDIT_IMAGE_PREPARATION_FAILED", "편집 결과를 저장하지 못했습니다.");
         ImageWriter writer = writers.next();
@@ -328,7 +339,7 @@ class EditImagePreparer {
             writer.setOutput(stream);
             writer.write(null, new IIOImage(image, null, null), param);
             stream.flush();
-            return output.toByteArray();
+            return EditColorProfile.withProfile(output.toByteArray(), iccProfile);
         } catch (IOException failure) {
             throw new ApiFailure(502, "EDIT_IMAGE_PREPARATION_FAILED", "편집 결과를 저장하지 못했습니다.");
         } finally {

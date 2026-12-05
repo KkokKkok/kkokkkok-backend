@@ -65,6 +65,17 @@ java -jar build/libs/backend-0.0.1-SNAPSHOT.jar
 
 테스트는 모의 HTTP Node 서버와 고정 stub 결과를 사용합니다. 실제 OpenAI나 AWS 분석을 호출하지 않습니다. `stub` 모드는 HTTP Node 서버에 연결하지 않고 작업 결과를 메모리에 보관하므로 서버 재시작 후에는 모의 작업을 조회할 수 없습니다. `node` 모드는 서버 주소 미설정 시 503, 연결 실패 시 504로 응답합니다.
 
+보호 편집이 수정 영역 밖을 원본 그대로 두는지는 `EditPreservationTest`(합성 사진, 테스트에 포함)로 확인합니다. 실제 사진은 아래 도구로 확인합니다. 사진과 결과는 저장소 밖에 두고 커밋하지 않습니다.
+
+```bash
+# AI 호출 없음: 실행 폴더(original.<ext>, cues.json, result.<ext>)의 영역별 픽셀 차이와 leaks-*.png
+./gradlew editLeakReport --args="<실행 폴더>[@<결과 파일 이름>] ..."
+# AI 호출 없음: 사진 목록(<이름>|<사진>|<raw.png>|<srgb.png>)의 색 프로파일·저장 형식 확인
+./gradlew editPhotoSurvey --args="<목록 파일>"
+# 유료 OpenAI 편집(지시할 때만): 실행 폴더마다 result-new.<ext> 생성, 호출 수 한도 안에서 병렬 실행
+OPENAI_API_KEY=... EDIT_PARALLEL=4 EDIT_CALL_BUDGET=20 ./gradlew editOnlineRun --args="<실행 폴더> ..."
+```
+
 기본 개발 모드의 공유 앱 키는 단일 사용자용 접근 제어이며 설치 ID 자체가 인증 수단은 아닙니다. 여러 기기의 비공개 파일럿에는 아래 pilot profile의 초대 등록과 설치별 소유권 검사를 사용합니다. 분석 작업 메타데이터는 Spring의 JPA 저장소에서 관리합니다. 계정 로그인·여러 기기 간 계정 동기화는 아직 제공하지 않습니다. 브라우저의 교차 출처 CORS는 아직 열지 않았으며 실제 프론트 주소 확정 후 허용 목록을 설정합니다.
 
 이미지 자산 API는 `POST /api/assets` 업로드, `GET /api/assets` 목록, `GET /api/assets/{assetId}` 상세, `GET /api/assets/{assetId}/content` 이미지 읽기, 라벨·촬영 위치 변경, `DELETE /api/assets/{assetId}` 삭제를 제공합니다. 파일은 `ASSET_STORAGE_ROOT`(기본 `./private-data/assets`) 아래 로컬에 저장하고 메타데이터·라벨은 H2에 저장합니다. JPEG/PNG/WebP만 허용하며 최대 10MB입니다. EXIF 촬영 시각과 GPS를 추출하지만 응답에는 원시 GPS를 노출하지 않습니다. EXIF 누락·손상은 업로드 실패 사유가 아닙니다.
