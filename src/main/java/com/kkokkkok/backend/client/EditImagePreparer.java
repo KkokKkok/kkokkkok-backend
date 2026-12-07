@@ -71,7 +71,7 @@ class EditImagePreparer {
         try {
             graphics.setColor(java.awt.Color.WHITE);
             for (Map<String, Object> cue : submission.selectedCues()) {
-                if (isMetadataOnly(cue)) continue;
+                if (isMetadataOnly(cue) || isUnplacedHintOverOtherClues(cue, submission.selectedCues())) continue;
                 double[] bbox = readBbox(cue);
                 // The exact area when the analysis gave one (text polygon, object mask); else the box.
                 var cueShapes = EditCueShapes.of(cue, bbox);
@@ -117,6 +117,40 @@ class EditImagePreparer {
         byte[][] model = modelView(oriented, layout, framing == Framing.CROP);
         return new PreparedEditImage(model[0], model[1], width, height, List.copyOf(visualCues), oriented,
                 layout.distance(), layout.grow(), layout.feather(), layout.frame(), List.copyOf(textParts), iccProfile);
+    }
+
+    /**
+     * A clue the analysis placed only by the vision model's hint ({@code regions[].verified} false on every region),
+     * whose box overlaps a region another selected clue has verified by OCR. Such a hint mostly points at the same
+     * sign the verified clue already covers, but as a loose box: it cut across that sign's other lines and the
+     * writing around it, and the editor wiped the sign up to its edge, leaving torn half-lines. It is left out.
+     */
+    static boolean isUnplacedHintOverOtherClues(Map<String, Object> cue, List<Map<String, Object>> selected) {
+        if (!(cue.get("regions") instanceof List<?> regions) || regions.isEmpty()) return false;
+        for (Object region : regions)
+            if (!(region instanceof Map<?, ?> map) || Boolean.TRUE.equals(map.get("verified"))) return false;
+        double[] box = normalizedBox(cue.get("bbox"));
+        if (box == null) return false;
+        for (Map<String, Object> other : selected) {
+            if (other == cue || !(other.get("regions") instanceof List<?> otherRegions)) continue;
+            for (Object region : otherRegions) {
+                if (!(region instanceof Map<?, ?> map) || !Boolean.TRUE.equals(map.get("verified"))) continue;
+                double[] seen = normalizedBox(map.get("bbox"));
+                if (seen != null && Math.min(box[2], seen[2]) > Math.max(box[0], seen[0])
+                        && Math.min(box[3], seen[3]) > Math.max(box[1], seen[1])) return true;
+            }
+        }
+        return false;
+    }
+
+    private static double[] normalizedBox(Object raw) {
+        if (!(raw instanceof List<?> list) || list.size() != 4) return null;
+        double[] box = new double[4];
+        for (int i = 0; i < 4; i++) {
+            if (!(list.get(i) instanceof Number number)) return null;
+            box[i] = number.doubleValue();
+        }
+        return box;
     }
 
     private static void addPart(List<TextPart> parts, Map<String, Object> cue, Path2D path, Rectangle photo) {

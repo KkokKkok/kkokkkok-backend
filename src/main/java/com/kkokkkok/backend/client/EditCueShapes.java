@@ -77,7 +77,7 @@ final class EditCueShapes {
 
     /**
      * The areas to edit for one cue's text lines, in pixels of a {@code width}x{@code height} photo. Lines lying within
-     * {@value #JOIN_GAP} line heights of each other become one area, their convex hull: OCR often reads only the small
+     * {@value #JOIN_GAP} line heights of each other become one area, a rectangle along the writing: OCR often reads only the small
      * lines of a sign (a slogan above, a year below) and not the stylized name between them, and a board whose
      * lines are all erased one by one keeps fragments of the icons and frames between them. The gap is measured in the
      * smaller line's height: measured in a large sign name's, small writing on a door or poster far below it was
@@ -116,13 +116,44 @@ final class EditCueShapes {
             List<double[]> all = new ArrayList<>();
             double lineArea = 0;
             for (int i : group) { all.addAll(List.of(points[i])); lineArea += area[i]; }
-            double[][] hull = hull(all);
+            double[][] hull = alignedBox(all, points[largest(group, area)]);
             double tallest = 0;
             for (int i : group) tallest = Math.max(tallest, thickness[i]);
             if (group.size() > 1 && area(hull) <= MAX_JOIN_SPREAD * lineArea) areas.add(padded(path(hull), tallest));
             else for (int i : group) areas.add(padded(path(points[i]), thickness[i]));
         }
         return areas;
+    }
+
+    private static int largest(List<Integer> group, double[] area) {
+        int best = group.get(0);
+        for (int i : group) if (area[i] > area[best]) best = i;
+        return best;
+    }
+
+    /**
+     * The smallest rectangle around {@code points} whose sides run along the writing direction of {@code line} (its
+     * longest edge). A convex hull of lines of unequal length has slanted sides that cut through the board's other
+     * lines; the editor then wiped the board up to that slant and left a torn wedge of half-erased writing.
+     */
+    private static double[][] alignedBox(List<double[]> points, double[][] line) {
+        double angle = 0, longest = -1;
+        for (int k = 0; k < line.length; k++) {
+            double[] a = line[k], b = line[(k + 1) % line.length];
+            double length = Math.hypot(b[0] - a[0], b[1] - a[1]);
+            if (length > longest) { longest = length; angle = Math.atan2(b[1] - a[1], b[0] - a[0]); }
+        }
+        double cos = Math.cos(angle), sin = Math.sin(angle);
+        double minU = Double.MAX_VALUE, maxU = -Double.MAX_VALUE, minV = Double.MAX_VALUE, maxV = -Double.MAX_VALUE;
+        for (double[] p : points) {
+            double u = p[0] * cos + p[1] * sin, v = -p[0] * sin + p[1] * cos;
+            minU = Math.min(minU, u); maxU = Math.max(maxU, u); minV = Math.min(minV, v); maxV = Math.max(maxV, v);
+        }
+        double[][] uv = {{minU, minV}, {maxU, minV}, {maxU, maxV}, {minU, maxV}};
+        double[][] corners = new double[4][];
+        for (int k = 0; k < 4; k++)
+            corners[k] = new double[]{uv[k][0] * cos - uv[k][1] * sin, uv[k][0] * sin + uv[k][1] * cos};
+        return corners;
     }
 
     private static final double JOIN_GAP = 3;
@@ -160,29 +191,6 @@ final class EditCueShapes {
             twice += a[0] * b[1] - b[0] * a[1];
         }
         return Math.abs(twice) / 2;
-    }
-
-    /** Convex hull (monotone chain), counter-clockwise. */
-    private static double[][] hull(List<double[]> points) {
-        var sorted = new ArrayList<>(points);
-        sorted.sort((a, b) -> a[0] != b[0] ? Double.compare(a[0], b[0]) : Double.compare(a[1], b[1]));
-        int n = sorted.size();
-        if (n < 3) return sorted.toArray(double[][]::new);
-        double[][] chain = new double[2 * n][];
-        int k = 0;
-        for (int i = 0; i < n; i++) {
-            while (k >= 2 && cross(chain[k - 2], chain[k - 1], sorted.get(i)) <= 0) k--;
-            chain[k++] = sorted.get(i);
-        }
-        for (int i = n - 2, lower = k + 1; i >= 0; i--) {
-            while (k >= lower && cross(chain[k - 2], chain[k - 1], sorted.get(i)) <= 0) k--;
-            chain[k++] = sorted.get(i);
-        }
-        return java.util.Arrays.copyOf(chain, Math.max(1, k - 1));
-    }
-
-    private static double cross(double[] o, double[] a, double[] b) {
-        return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
     }
 
     private static Path2D.Double path(double[][] points) {

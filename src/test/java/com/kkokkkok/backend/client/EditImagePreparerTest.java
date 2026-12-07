@@ -57,6 +57,30 @@ class EditImagePreparerTest {
         assertFalse(cleared(mask,70,70));
     }
 
+    @Test void unverifiedHintOverAVerifiedClueIsLeftOutButAHintOnItsOwnStays() throws Exception {
+        Map<String,Object> sign = Map.of("id","sign","type","text","coordinateSpace","analysis-normalized",
+                "bbox",List.of(.1,.1,.5,.2),
+                "regions",List.of(Map.of("kind","text","verified",true,"bbox",List.of(.1,.1,.5,.2))));
+        // A loose vertical strip the vision model hinted at, crossing the verified sign line.
+        Map<String,Object> hint = Map.of("id","hint","type","text","coordinateSpace","analysis-normalized",
+                "bbox",List.of(.4,.05,.45,.6),
+                "regions",List.of(Map.of("kind","text","verified",false,"source","model_hint","bbox",List.of(.4,.05,.45,.6))));
+        BufferedImage both = mask(100,100,List.of(sign,hint));
+        assertTrue(cleared(both,30,15));
+        assertFalse(cleared(both,42,45));
+        assertTrue(cleared(mask(100,100,List.of(hint)),42,45));
+    }
+
+    @Test void linesOfUnequalLengthAreJoinedIntoARectangleNotASlantedHull() throws Exception {
+        // A long line above a short one: a hull would cut diagonally across the lower-right corner.
+        Map<String,Object> board = Map.of("id","board","type","text","coordinateSpace","analysis-normalized",
+                "bbox",List.of(.1,.1,.9,.4),
+                "regions",List.of(
+                        Map.of("kind","text","verified",true,"bbox",List.of(.1,.1,.9,.2)),
+                        Map.of("kind","text","verified",true,"bbox",List.of(.1,.3,.3,.4))));
+        assertTrue(cleared(mask(100,100,List.of(board)),80,36));
+    }
+
     @Test void objectCueClearsItsMaskCellsScaledToThePhoto() throws Exception {
         // 4 columns x 2 rows over an 80x40 photo; set cells: row 0 column 3 and row 1 column 0 (one run
         // across the row end) -> counts 3 unset, 2 set, 3 unset.
