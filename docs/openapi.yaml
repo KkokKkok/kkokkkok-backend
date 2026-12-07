@@ -382,6 +382,27 @@ paths:
               schema: { $ref: '#/components/schemas/Asset' }
         '400': { $ref: '#/components/responses/BadRequest' }
         '404': { $ref: '#/components/responses/NotFound' }
+  /api/assets/{assetId}/captured-date:
+    parameters:
+      - $ref: '#/components/parameters/AssetId'
+    put:
+      tags: [자산]
+      summary: EXIF 촬영 날짜가 없는 사진의 촬영 날짜 저장
+      description: 원본 EXIF를 덮어쓰지 않고 사용자가 직접 입력한 날짜(연·월·일)를 별도로 보관합니다. 응답의 capturedAt은 그 날짜의 00:00:00으로 표시됩니다.
+      operationId: setManualCapturedDate
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CapturedDateRequest' }
+      responses:
+        '200':
+          description: 직접 입력한 촬영 날짜가 capturedAt에 반영된 사진
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Asset' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '404': { $ref: '#/components/responses/NotFound' }
   /api/places:
     get:
       tags: [누적 분석]
@@ -943,7 +964,7 @@ components:
         locationStatus: { type: string, enum: [available, unavailable, manual] }
         capturedAt:
           type: [string, 'null']
-          description: EXIF에 기록된 현지 촬영 시각. 시간대는 포함하지 않습니다.
+          description: 현지 촬영 시각. 시간대는 포함하지 않습니다. 직접 입력한 촬영 날짜(captured-date)가 있으면 그 날짜의 00:00:00, 없으면 EXIF 값입니다.
         labels:
           type: array
           description: 사진에 붙이는 분류 태그. 위치 좌표나 민감 장소를 의미하지 않습니다.
@@ -968,6 +989,11 @@ components:
         latitude: { type: number, minimum: -90, maximum: 90 }
         longitude: { type: number, minimum: -180, maximum: 180 }
         source: { type: string, enum: [manual] }
+    CapturedDateRequest:
+      type: object
+      required: [capturedDate]
+      properties:
+        capturedDate: { type: string, format: date, description: "YYYY-MM-DD. 1900-01-01부터 오늘까지(UTC 기준 하루 여유)." }
     SensitivePlaceRequest:
       type: object
       required: [name, category, latitude, longitude]

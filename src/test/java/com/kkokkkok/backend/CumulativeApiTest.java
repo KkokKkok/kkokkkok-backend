@@ -80,6 +80,19 @@ class CumulativeApiTest {
                 .andExpect(status().isOk()).andExpect(jsonPath("$.locationStatus").value("manual"))
                 .andExpect(jsonPath("$.latitude").doesNotExist());
 
+        mvc.perform(put("/api/assets/{id}/captured-date", assetId)
+                        .header("X-App-Api-Key", "test-key").contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"capturedDate\":\"2026-10-05\"}"))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.capturedAt").value("2026-10-05T00:00:00"));
+        mvc.perform(put("/api/assets/{id}/captured-date", assetId)
+                        .header("X-App-Api-Key", "test-key").contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"capturedDate\":\"" + java.time.LocalDate.now().plusDays(3) + "\"}"))
+                .andExpect(status().isBadRequest()).andExpect(jsonPath("$.error.code").value("INVALID_CAPTURED_DATE"));
+        mvc.perform(put("/api/assets/{id}/captured-date", assetId)
+                        .header("X-App-Api-Key", "test-key").contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"capturedDate\":\"2026/10/05\"}"))
+                .andExpect(status().isBadRequest());
+
         mvc.perform(post("/api/places/{id}/assets", placeId)
                         .header("X-App-Api-Key", "test-key").header("X-Installation-Id", INSTALLATION_ID)
                         .contentType(MediaType.APPLICATION_JSON).content("{\"assetId\":\"" + assetId + "\"}"))
