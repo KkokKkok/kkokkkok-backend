@@ -3,6 +3,7 @@ package com.kkokkkok.backend.web.controller;
 import com.kkokkkok.backend.service.ImageAssetService;
 import com.kkokkkok.backend.web.dto.AssetLabelsRequest;
 import com.kkokkkok.backend.web.dto.CaptureLocationRequest;
+import com.kkokkkok.backend.web.dto.CapturedDateRequest;
 import com.kkokkkok.backend.web.dto.AssetResponse;
 import jakarta.validation.Valid;
 import java.net.URI;
@@ -55,6 +56,11 @@ public class ImageAssetController {
             throw new com.kkokkkok.backend.apiPayload.exception.ApiFailure(
                     400, "INVALID_LOCATION_SOURCE", "직접 입력한 촬영 위치만 저장할 수 있습니다.");
         return service.setManualCaptureLocation(id, request.latitude(), request.longitude());
+    }
+
+    @PutMapping("/{id}/captured-date")
+    public AssetResponse capturedDate(@PathVariable UUID id, @Valid @RequestBody CapturedDateRequest request) {
+        return service.setManualCapturedDate(id, request.capturedDate());
     }
 
     @DeleteMapping("/{id}")

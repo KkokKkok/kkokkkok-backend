@@ -59,7 +59,9 @@ Spring `ANALYSIS_PROVIDER=node`의 단독 요청은 Node의 `/api/inspections`�
 
 누적 실행은 등록 장소와 연결한 저장 사진의 최신 완료 단독 검사를 다시 읽어 계산합니다. 앱은 첫 실행 때 UUID `X-Installation-Id`를 만들어 앱 내부에 저장하고 아래 장소·누적 이력 요청에 함께 보냅니다. 이 식별자는 로그인이나 갤러리 전체의 사용자 소유권 검사를 대신하지 않습니다.
 
-민감 장소 좌표는 로그인 모드(`AUTH_ENABLED=true`)에서만 본인에게 돌려주고, 설치 ID로만 구분하는 모드에서는 응답에 내보내지 않습니다. 사진 촬영 좌표는 원본 EXIF를 우선 사용합니다. EXIF가 없는 사진은 `PUT /api/assets/{assetId}/capture-location`에 사용자가 직접 입력한 위도·경도와 `source: manual`을 보냅니다. 원본 EXIF를 덮어쓰지 않고 직접 입력 위치를 별도 필드로 보관하며, 응답의 `locationStatus`는 `manual`이 됩니다. 민감 장소 좌표를 사진 촬영 좌표 대신 넣지 않습니다.
+민감 장소 좌표는 로그인 모드(`AUTH_ENABLED=true`)에서만 본인에게 돌려주고, 설치 ID로만 구분하는 모드에서는 응답에 내보내지 않습니다. 사진 촬영 좌표는 원본 EXIF를 우선 사용합니다. EXIF가 없는 사진은 `PUT /api/assets/{assetId}/capture-location`에 사용자가 직접 입력한 위도·경도와 `source: manual`을 보냅니다. 원본 EXIF를 덮어쓰지 않고 직접 입력 위치를 별도 필드로 보관하며, 응답의 `locationStatus`는 `manual`이 됩니다. 민감 장소 좌표를 사진 촬영 좌표 대신 넣지 않습니다. 앱은 사용자가 주소를 검색해 고르면 그 주소의 좌표(`/api/geocoding/search` 결과)를 이 API로 보냅니다.
+
+EXIF 촬영 날짜가 없는 사진은 `PUT /api/assets/{assetId}/captured-date`에 `{"capturedDate":"2026-10-05"}`처럼 연·월·일만 보냅니다. 1900-01-01 이전이나 미래 날짜(UTC 기준 하루 여유)는 `400 INVALID_CAPTURED_DATE`입니다. 원본 EXIF를 덮어쓰지 않고 별도 필드로 보관하며, 응답과 누적 분석의 `capturedAt`은 직접 입력한 날짜의 `00:00:00`(예: `"2026-10-05T00:00:00"`)이 됩니다. 누적 분석의 방문 일수는 이 날짜를 사용하고, 날짜가 전혀 없으면 업로드 날짜를 씁니다.
 
 ```http
 POST /api/places

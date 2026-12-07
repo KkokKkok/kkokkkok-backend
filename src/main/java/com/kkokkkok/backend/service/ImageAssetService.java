@@ -89,6 +89,20 @@ public class ImageAssetService {
         return AssetResponse.from(asset);
     }
 
+    /** Earliest accepted manual capture date; anything older is treated as a typo. */
+    private static final java.time.LocalDate MIN_CAPTURED_DATE = java.time.LocalDate.of(1900, 1, 1);
+
+    @Transactional
+    public AssetResponse setManualCapturedDate(UUID id, java.time.LocalDate date) {
+        // Clients are in Korea; a day of slack keeps "today" valid across time zones.
+        java.time.LocalDate latest = java.time.LocalDate.now(java.time.ZoneOffset.UTC).plusDays(1);
+        if (date == null || date.isBefore(MIN_CAPTURED_DATE) || date.isAfter(latest))
+            throw new ApiFailure(400, "INVALID_CAPTURED_DATE", "촬영 날짜를 확인해 주세요.");
+        ImageAsset asset = find(id);
+        asset.setManualCapturedDate(date);
+        return AssetResponse.from(asset);
+    }
+
     @Transactional
     public AssetResponse storeEditedVersion(UUID sourceAssetId, byte[] bytes, String contentType, boolean mock) {
         if (bytes == null || bytes.length == 0) throw new ApiFailure(502, "EDIT_OUTPUT_EMPTY", "수정 결과 이미지가 비어 있습니다.");

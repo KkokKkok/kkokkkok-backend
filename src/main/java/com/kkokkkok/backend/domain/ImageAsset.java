@@ -9,6 +9,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.Table;
 import java.time.Instant;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -45,6 +46,8 @@ public class ImageAsset {
     private Double manualLatitude;
     private Double manualLongitude;
     private LocalDateTime capturedAt;
+    /** Capture date the user entered for a photo without an EXIF date; kept apart from the EXIF value. */
+    private LocalDate manualCapturedDate;
 
     @Column(nullable = false, length = 24)
     private String locationStatus;
@@ -84,6 +87,7 @@ public class ImageAsset {
         this.manualLongitude = longitude;
         this.locationStatus = "manual";
     }
+    public void setManualCapturedDate(LocalDate date) { this.manualCapturedDate = date; }
     public void assignOwner(UUID owner) { this.ownerInstallationId = owner; }
     public UUID getOwnerInstallationId() { return ownerInstallationId; }
     public UUID getId() { return id; }
@@ -98,7 +102,9 @@ public class ImageAsset {
     public Double getCaptureLatitude() { return manualLatitude != null ? manualLatitude : latitude; }
     public Double getCaptureLongitude() { return manualLongitude != null ? manualLongitude : longitude; }
     public String getCaptureLocationSource() { return manualLatitude != null ? "manual" : locationStatus; }
-    public LocalDateTime getCapturedAt() { return capturedAt; }
+    /** The user-entered date (as local midnight) wins over EXIF, like the capture location. */
+    public LocalDateTime getCapturedAt() { return manualCapturedDate != null ? manualCapturedDate.atStartOfDay() : capturedAt; }
+    public LocalDate getManualCapturedDate() { return manualCapturedDate; }
     public String getLocationStatus() { return locationStatus; }
     public Instant getCreatedAt() { return createdAt; }
     public List<String> getLabels() { return List.copyOf(labels); }
