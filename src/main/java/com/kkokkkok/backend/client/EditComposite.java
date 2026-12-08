@@ -56,6 +56,84 @@ final class EditComposite {
         return d;
     }
 
+    /** Luma of every pixel, averaged over its 3x3 neighbourhood so sensor noise and JPEG blocks do not read as edges. */
+    static byte[] smoothLuma(BufferedImage image) {
+        int width = image.getWidth(), height = image.getHeight();
+        byte[] luma = new byte[width * height];
+        int[] row = new int[width];
+        for (int y = 0; y < height; y++) {
+            image.getRGB(0, y, width, 1, row, 0, width);
+            for (int x = 0; x < width; x++) luma[y * width + x] = (byte) luma(row[x]);
+        }
+        byte[] smooth = new byte[luma.length];
+        for (int y = 0; y < height; y++) for (int x = 0; x < width; x++) {
+            int sum = 0, n = 0;
+            for (int j = Math.max(0, y - 1); j <= Math.min(height - 1, y + 1); j++)
+                for (int i = Math.max(0, x - 1); i <= Math.min(width - 1, x + 1); i++) { sum += luma[j * width + i] & 0xFF; n++; }
+            smooth[y * width + x] = (byte) (sum / n);
+        }
+        return smooth;
+    }
+
+    /** Above this change across a pixel (both directions together) the surface is an edge, not flat. */
+    static final int FLAT_STEP = 10;
+
+    static boolean flat(byte[] luma, int width, int height, int x, int y) {
+        if (x < 1 || y < 1 || x >= width - 1 || y >= height - 1) return false;
+        int i = y * width + x;
+        return Math.abs((luma[i + 1] & 0xFF) - (luma[i - 1] & 0xFF))
+                + Math.abs((luma[i + width] & 0xFF) - (luma[i - width] & 0xFF)) <= FLAT_STEP;
+    }
+
+    /**
+     * Pixels reachable from {@code seeds} within {@code reach} pixels by steps through flat pixels only (seeds
+     * excepted): the clue shapes carried over the plain surface around them, stopping at the first edge.
+     */
+    static boolean[] extendOverFlat(boolean[] seeds, byte[] luma, int width, int height, int reach) {
+        boolean[] out = new boolean[seeds.length];
+        if (reach <= 0) return out;
+        int limit = reach * UNIT;
+        short[] d = new short[seeds.length];
+        java.util.Arrays.fill(d, Short.MAX_VALUE);
+        // Bucket queue by chamfer distance: one growable list of pixel indices per distance.
+        int[][] buckets = new int[limit + 1][];
+        int[] sizes = new int[limit + 1];
+        for (int i = 0; i < seeds.length; i++) if (seeds[i]) {
+            d[i] = 0;
+            out[i] = true;
+            int x = i % width, y = i / width;
+            // Only the shape's border starts the search: its inside has nowhere new to go.
+            if ((x > 0 && !seeds[i - 1]) || (x < width - 1 && !seeds[i + 1])
+                    || (y > 0 && !seeds[i - width]) || (y < height - 1 && !seeds[i + width]))
+                push(buckets, sizes, 0, i);
+        }
+        int[] dx = {1, -1, 0, 0, 1, 1, -1, -1}, dy = {0, 0, 1, -1, 1, -1, 1, -1}, cost = {3, 3, 3, 3, 4, 4, 4, 4};
+        for (int dist = 0; dist <= limit; dist++) {
+            for (int k = 0; k < sizes[dist]; k++) {
+                int i = buckets[dist][k];
+                if (d[i] != dist) continue;
+                int x = i % width, y = i / width;
+                for (int n = 0; n < 8; n++) {
+                    int nx = x + dx[n], ny = y + dy[n], next = dist + cost[n];
+                    if (nx < 0 || ny < 0 || nx >= width || ny >= height || next > limit) continue;
+                    int j = ny * width + nx;
+                    if (d[j] <= next || !flat(luma, width, height, nx, ny)) continue;
+                    d[j] = (short) next;
+                    out[j] = true;
+                    push(buckets, sizes, next, j);
+                }
+            }
+            buckets[dist] = null;
+        }
+        return out;
+    }
+
+    private static void push(int[][] buckets, int[] sizes, int dist, int index) {
+        if (buckets[dist] == null) buckets[dist] = new int[64];
+        else if (sizes[dist] == buckets[dist].length) buckets[dist] = java.util.Arrays.copyOf(buckets[dist], sizes[dist] * 2);
+        buckets[dist][sizes[dist]++] = index;
+    }
+
     /** Pixels the model is asked to repaint: the clue shapes plus margin and fade. */
     static boolean inModelMask(int distance, int grow, int feather) { return distance <= (grow + feather) * UNIT; }
 
