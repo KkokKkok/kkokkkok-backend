@@ -314,6 +314,29 @@ class EditImagePreparerTest {
         assertTrue(cleared(stopped,617,500));
     }
 
+    @Test void aShadowThatFadesBelowASignIsCoveredButAnEvenlyDarkWallIsNot() throws Exception {
+        // 1000x1000 light wall, writing at 400..600. Below it, across the writing's width, either a cast shadow (dark
+        // at the letters, lighter further down, ending 36px below) or a darker band that stays as
+        // dark down to the reach (a navy wall, an object's own edge) and is left as it is.
+        int size=1000;
+        for(boolean shadow : new boolean[]{true,false}) {
+            BufferedImage wall=new BufferedImage(size,size,BufferedImage.TYPE_INT_RGB);
+            for(int y=0;y<size;y++) for(int x=0;x<size;x++) {
+                int v=200;
+                if(x>=400 && x<600 && y>=600) {
+                    if(shadow && y<636) v=120+(y-600)*50/36;
+                    else if(!shadow && y<645) v=150;
+                }
+                wall.setRGB(x,y,new Color(v,v,v).getRGB());
+            }
+            BufferedImage mask=ImageIO.read(new ByteArrayInputStream(prepare(encode(wall,"png"),"image/png",
+                    List.of(cue(.4,.4,.6,.6))).maskPng()));
+            assertTrue(cleared(mask,500,610));
+            assertEquals(shadow,cleared(mask,500,640),shadow ? "shadow covered" : "dark wall left");
+            assertFalse(cleared(mask,500,680));
+        }
+    }
+
     @Test void darkHolePaintedOnABrightWallIsDetectedButADarkSurroundingIsNot() throws Exception {
         int size=400;
         var preparer=new EditImagePreparer();

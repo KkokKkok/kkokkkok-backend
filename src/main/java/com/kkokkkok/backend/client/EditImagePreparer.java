@@ -165,6 +165,8 @@ class EditImagePreparer {
 
     /** How many usual margins writing and logos/objects are carried over flat surroundings in all. */
     static final int TEXT_MARGIN_TIMES = 2, OBJECT_MARGIN_TIMES = 3;
+    /** How far past that a shadow the clue casts (darker than the wall, same hue, fading out) is covered, in usual margins. */
+    static final int SHADOW_MARGIN_TIMES = 4;
 
     /** Distance of every pixel to the clue shapes, the margin/fade widths, and the frame sent to the editor. */
     private record Layout(short[] distance, int grow, int feather, Rectangle frame) {}
@@ -197,6 +199,8 @@ class EditImagePreparer {
             boolean[] wider = EditComposite.extendOverFlat(region, smooth, width, height, grow * (TEXT_MARGIN_TIMES - 1));
             boolean[] widest = EditComposite.extendOverFlat(objectRegion, smooth, width, height, grow * (OBJECT_MARGIN_TIMES - 1));
             for (int i = 0; i < region.length; i++) region[i] |= wider[i] || widest[i];
+            boolean[] shade = EditComposite.extendOverShadow(region, photo, grow * SHADOW_MARGIN_TIMES);
+            for (int i = 0; i < region.length; i++) region[i] |= shade[i];
         }
         short[] distance = EditComposite.distances(region, width, height, grow + feather + 64);
         Rectangle frame = crop ? EditComposite.cropAround(distance, width, height, grow, feather)
