@@ -1198,7 +1198,7 @@ components:
         riskSummary: { type: object, additionalProperties: true }
         riskFactors:
           type: array
-          description: 단서 bbox는 [x1,y1,x2,y2] 순서, 0~1 정규화, EXIF 방향 보정 이미지 기준입니다.
+          description: 단서 bbox는 [x1,y1,x2,y2] 순서, 0~1 정규화, EXIF 방향 보정 이미지 기준입니다. display(2026-12-08 추가, 분석 서버가 채움)는 앱의 단서 카드에 띄우는 명사형 문구 {title, reason}이고, 없거나 null이면 앱은 title·description·modelReason을 보여 줍니다.
           items: { type: object, additionalProperties: true }
     InspectionHistoryItem:
       type: object

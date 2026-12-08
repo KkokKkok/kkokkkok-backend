@@ -168,10 +168,12 @@ HTTP 200. 상태는 queued/processing/completed/failed. Spring은 ID·상태를 
   "mockNotice":"모의 예시 결과이며 실제 사진을 분석하지 않았습니다.",
   "image":{"url":"https://example.invalid/images/analysis.jpg","width":1536,"height":2048,"coordinateSpace":"analysis-normalized"},
   "riskSummary":{"score":null,"level":"pending","reason":"평가 규칙 미확정"},
-  "riskFactors":[{"id":"factor-1","type":"sign_text","title":"창밖 간판","description":"문자열 확인","text":"예시 상호","bbox":[0.1,0.2,0.4,0.3],"sources":["ocr","gpt"],"reviewStatus":"unreviewed"}],
+  "riskFactors":[{"id":"factor-1","type":"sign_text","title":"창밖 간판","description":"문자열 확인","display":{"title":"창밖 간판 \"예시 상호\"","reason":"상호 전체 판독 · 체인 표시 없음"},"text":"예시 상호","bbox":[0.1,0.2,0.4,0.3],"sources":["ocr","gpt"],"reviewStatus":"unreviewed"}],
   "repeatedExposure":{"status":"unavailable","message":"게시 이력 없음","matchedImageIds":[],"samePlaceConfirmed":false}
 }
 ```
+
+`riskFactors[].display`(2026-12-08 추가, 분석 서버가 채움)는 앱의 단서 카드에 띄우는 명사형 문구입니다. `title`은 단서가 무엇인지(대상 + 사진에 적힌 글자), `reason`은 위치를 좁히는 이유 한 줄입니다. 앱이 목록에 띄우는 주의·높음 단서에만 있고, 낮음 단서이거나 문구를 만들지 못한 단서는 `null`입니다. 필드가 없는 응답도 있습니다(이전 기록, `stub`, 분석 서버의 `ANALYSIS_DISPLAY=false`). 앱은 이 값이 있으면 `title`·`description`·`modelReason` 대신 보여 주고, 없거나 `null`이면 예전처럼 그 세 값을 보여 줍니다. `title`·`description`·`modelReason`은 그대로 실려 오며 값도 바뀌지 않았습니다. 보호 편집 프롬프트와 누적 분석의 단서 이름은 계속 `title`·`description`을 읽습니다.
 
 이미지 URL은 프론트에서 접근 가능한 URL이어야 한다. Node 내부의 상대경로를 그대로 보내면 Spring 경로로 오인될 수 있다. 만료되는 접근 URL 또는 별도 이미지 게이트웨이는 Node 저장 구조 확정 후 구현한다.
 
