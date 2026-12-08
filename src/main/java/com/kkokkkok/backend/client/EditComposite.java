@@ -128,6 +128,138 @@ final class EditComposite {
         return out;
     }
 
+    /**
+     * Pixels reachable from {@code seeds} within {@code reach} pixels through shadow only: darker than the surface
+     * around (the local mean of the photo away from the seeds) and of the same hue, as a sign's cast shadow or the
+     * grime under its letters is. Such a shadow has crisp edges, so {@link #extendOverFlat} stops at it and it stayed
+     * as the original just past the edit, drawing the removed letters again. Only where the surface around is plain
+     * (a wall, a board): next to railings, plants or people, darker pixels are other things. Each connected piece is
+     * kept only when it fades out and ends within the reach, as a cast shadow does.
+     */
+    static boolean[] extendOverShadow(boolean[] seeds, BufferedImage photo, int reach) {
+        int width = photo.getWidth(), height = photo.getHeight();
+        boolean[] out = new boolean[seeds.length];
+        if (reach <= 0) return out;
+        int left = width, top = height, right = -1, bottom = -1;
+        for (int i = 0; i < seeds.length; i++) if (seeds[i]) {
+            int x = i % width, y = i / width;
+            if (x < left) left = x; if (x > right) right = x; if (y < top) top = y; if (y > bottom) bottom = y;
+        }
+        if (right < 0) return out;
+        int radius = 2 * reach, margin = reach + radius;
+        int x0 = Math.max(0, left - margin), y0 = Math.max(0, top - margin);
+        int x1 = Math.min(width, right + margin + 1), y1 = Math.min(height, bottom + margin + 1);
+        int w = x1 - x0, h = y1 - y0;
+        int[] rgb = photo.getRGB(x0, y0, w, h, null, 0, w);
+        // The surface around: pixels farther than the reach from the seeds, averaged over a box twice the reach.
+        boolean[] local = new boolean[w * h];
+        for (int y = 0; y < h; y++) for (int x = 0; x < w; x++) local[y * w + x] = seeds[(y0 + y) * width + x0 + x];
+        short[] near = distances(local, w, h, reach + 1);
+        double[][] sum = new double[5][(w + 1) * (h + 1)];
+        for (int y = 0; y < h; y++) for (int x = 0; x < w; x++) {
+            int i = y * w + x, j = (y + 1) * (w + 1) + x + 1;
+            boolean surface = near[i] > reach * UNIT;
+            int p = rgb[i], r = (p >> 16) & 0xFF, g = (p >> 8) & 0xFF, b = p & 0xFF;
+            double luma = 0.299 * r + 0.587 * g + 0.114 * b;
+            double[] v = surface ? new double[]{1, r, g, b, luma * luma} : new double[5];
+            for (int k = 0; k < 5; k++) sum[k][j] = v[k] + sum[k][j - 1] + sum[k][j - w - 1] - sum[k][j - w - 2];
+        }
+        int[] dx = {1, -1, 0, 0, 1, 1, -1, -1}, dy = {0, 0, 1, -1, 1, -1, 1, -1}, cost = {3, 3, 3, 3, 4, 4, 4, 4};
+        int limit = reach * UNIT;
+        short[] d = new short[w * h];
+        float[] ratio = new float[w * h];
+        java.util.Arrays.fill(d, Short.MAX_VALUE);
+        int[][] buckets = new int[limit + 1][];
+        int[] sizes = new int[limit + 1];
+        for (int i = 0; i < w * h; i++) if (local[i]) { d[i] = 0; push(buckets, sizes, 0, i); }
+        for (int dist = 0; dist <= limit; dist++) {
+            for (int k = 0; k < sizes[dist]; k++) {
+                int i = buckets[dist][k];
+                if (d[i] != dist) continue;
+                int x = i % w, y = i / w;
+                for (int n = 0; n < 8; n++) {
+                    int nx = x + dx[n], ny = y + dy[n], next = dist + cost[n];
+                    if (nx < 0 || ny < 0 || nx >= w || ny >= h || next > limit) continue;
+                    int j = ny * w + nx;
+                    if (d[j] <= next) continue;
+                    double darkness = shadow(rgb[j], sum, w, h, nx, ny, radius);
+                    if (darkness < 0) continue;
+                    d[j] = (short) next;
+                    ratio[j] = (float) darkness;
+                    push(buckets, sizes, next, j);
+                }
+            }
+            buckets[dist] = null;
+        }
+        // Each connected piece separately: a cast shadow fades out and ends before the reach does, while a darker
+        // material (a navy wall next to a lighter ceiling) or an object's own dark edge stays as dark.
+        int[] label = new int[w * h];
+        int[] stack = new int[w * h];
+        int pieces = 0;
+        for (int start = 0; start < w * h; start++) {
+            if (local[start] || d[start] == Short.MAX_VALUE || label[start] != 0) continue;
+            int sp = 0, count = 0, atReach = 0, nearCount = 0, farCount = 0;
+            double nearSum = 0, farSum = 0;
+            stack[sp++] = start; label[start] = ++pieces;
+            java.util.List<Integer> members = new java.util.ArrayList<>();
+            while (sp > 0) {
+                int i = stack[--sp];
+                members.add(i); count++;
+                if (d[i] > limit * 0.85) atReach++;
+                if (d[i] <= limit / 3) { nearSum += ratio[i]; nearCount++; }
+                else if (d[i] > limit / 2) { farSum += ratio[i]; farCount++; }
+                int x = i % w, y = i / w;
+                for (int n = 0; n < 8; n++) {
+                    int nx = x + dx[n], ny = y + dy[n];
+                    if (nx < 0 || ny < 0 || nx >= w || ny >= h) continue;
+                    int j = ny * w + nx;
+                    if (local[j] || d[j] == Short.MAX_VALUE || label[j] != 0) continue;
+                    label[j] = pieces; stack[sp++] = j;
+                }
+            }
+            double nearMean = nearCount == 0 ? 1 : nearSum / nearCount, farMean = farCount == 0 ? 1 : farSum / farCount;
+            double reached = (double) atReach / count;
+            boolean keep = reached <= SHADOW_ENDS && farMean - nearMean >= SHADOW_FADES;
+            if (keep) for (int i : members) out[(y0 + i / w) * width + x0 + i % w] = true;
+        }
+        return out;
+    }
+
+    /** A piece of shadow is kept when at most this share of it lies at the far end of the reach... */
+    static final double SHADOW_ENDS = 0.3;
+    /** ...and it gets lighter by at least this share of the surface from near the clue to its far part (a piece
+     * with nothing far from the clue counts as fading: it ended early). A dark frame or edge that stays as dark is
+     * the object itself, and covering it lets the editor's version of the edge show. */
+    static final double SHADOW_FADES = 0.05;
+
+    /** Darker than the surface around by at least this share... */
+    static final double SHADOW_DARKER = 0.9;
+    /** ...but not this dark (a black frame or gap is not a shadow on a lighter wall)... */
+    static final double SHADOW_FLOOR = 0.2;
+    /** ...with each channel's share of the colour within this of the surface's. */
+    static final double SHADOW_HUE = 0.035;
+    /** The surface around counts as plain below this spread of brightness (standard deviation). */
+    static final double SHADOW_PLAIN = 32;
+
+    /** The pixel's brightness as a share of the surface around when it looks like shadow there; otherwise -1. */
+    private static double shadow(int pixel, double[][] sum, int w, int h, int x, int y, int radius) {
+        int ax = Math.max(0, x - radius), ay = Math.max(0, y - radius), bx = Math.min(w, x + radius + 1), by = Math.min(h, y + radius + 1);
+        double[] mean = new double[5];
+        for (int k = 0; k < 5; k++)
+            mean[k] = sum[k][by * (w + 1) + bx] - sum[k][ay * (w + 1) + bx] - sum[k][by * (w + 1) + ax] + sum[k][ay * (w + 1) + ax];
+        if (mean[0] < radius) return -1;   // too little surface around to tell
+        double r = mean[1] / mean[0], g = mean[2] / mean[0], b = mean[3] / mean[0];
+        int pr = (pixel >> 16) & 0xFF, pg = (pixel >> 8) & 0xFF, pb = pixel & 0xFF;
+        double surface = 0.299 * r + 0.587 * g + 0.114 * b, value = 0.299 * pr + 0.587 * pg + 0.114 * pb;
+        // Only on a plain surface (a wall, a board): around railings, plants or people "darker" means other things.
+        if (Math.sqrt(Math.max(0, mean[4] / mean[0] - surface * surface)) > SHADOW_PLAIN) return -1;
+        if (value > SHADOW_DARKER * surface || value < SHADOW_FLOOR * surface) return -1;
+        double total = r + g + b + 1, own = pr + pg + pb + 1;
+        boolean hue = Math.abs(pr / own - r / total) <= SHADOW_HUE && Math.abs(pg / own - g / total) <= SHADOW_HUE
+                && Math.abs(pb / own - b / total) <= SHADOW_HUE;
+        return hue ? value / surface : -1;
+    }
+
     private static void push(int[][] buckets, int[] sizes, int dist, int index) {
         if (buckets[dist] == null) buckets[dist] = new int[64];
         else if (sizes[dist] == buckets[dist].length) buckets[dist] = java.util.Arrays.copyOf(buckets[dist], sizes[dist] * 2);
