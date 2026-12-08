@@ -67,9 +67,12 @@ class EditImagePreparer {
         Rectangle photo = new Rectangle(0, 0, width, height);
         // Clue shapes drawn white on black at the original size.
         BufferedImage shapes = new BufferedImage(width, height, BufferedImage.TYPE_BYTE_GRAY);
-        Graphics2D graphics = shapes.createGraphics();
+        // The same for logos and objects only (everything but writing), which get the wider margin.
+        BufferedImage objectShapes = new BufferedImage(width, height, BufferedImage.TYPE_BYTE_GRAY);
+        Graphics2D graphics = shapes.createGraphics(), objects = objectShapes.createGraphics();
         try {
             graphics.setColor(java.awt.Color.WHITE);
+            objects.setColor(java.awt.Color.WHITE);
             for (Map<String, Object> cue : submission.selectedCues()) {
                 if (isMetadataOnly(cue) || isUnplacedHintOverOtherClues(cue, submission.selectedCues())) continue;
                 double[] bbox = readBbox(cue);
@@ -79,7 +82,7 @@ class EditImagePreparer {
                     var lines = new ArrayList<EditCueShapes.Shape>();
                     for (var shape : cueShapes) {
                         if (shape.text()) lines.add(shape);
-                        else shape.fill(graphics, width, height);
+                        else { shape.fill(graphics, width, height); shape.fill(objects, width, height); }
                     }
                     for (Path2D area : EditCueShapes.joinNearLines(lines, width, height)) {
                         graphics.fill(area);
@@ -93,6 +96,7 @@ class EditImagePreparer {
                 int right = clamp((int) Math.ceil(bbox[2] * width), left + 1, width);
                 int bottom = clamp((int) Math.ceil(bbox[3] * height), top + 1, height);
                 graphics.fillRect(left, top, right - left, bottom - top);
+                if (!"text".equals(cue.get("type"))) objects.fillRect(left, top, right - left, bottom - top);
                 if ("text".equals(cue.get("type"))) {
                     Path2D.Double box = new Path2D.Double(new Rectangle(left, top, right - left, bottom - top));
                     addPart(textParts, cue, box, photo);
@@ -101,6 +105,7 @@ class EditImagePreparer {
             }
         } finally {
             graphics.dispose();
+            objects.dispose();
         }
 
         if (visualCues.isEmpty()) {
@@ -112,8 +117,8 @@ class EditImagePreparer {
                     new Rectangle(0, 0, width, height), List.of(), iccProfile);
         }
 
-        Layout layout = layout(shapes, framing == Framing.CROP);
-        shapes = null;
+        Layout layout = layout(shapes, objectShapes, oriented, framing == Framing.CROP);
+        shapes = objectShapes = null;
         byte[][] model = modelView(oriented, layout, framing == Framing.CROP);
         return new PreparedEditImage(model[0], model[1], width, height, List.copyOf(visualCues), oriented,
                 layout.distance(), layout.grow(), layout.feather(), layout.frame(), List.copyOf(textParts), iccProfile);
@@ -158,6 +163,9 @@ class EditImagePreparer {
         if (!bounds.isEmpty()) parts.add(new TextPart(cue, path, bounds));
     }
 
+    /** How many usual margins writing and logos/objects are carried over flat surroundings in all. */
+    static final int TEXT_MARGIN_TIMES = 2, OBJECT_MARGIN_TIMES = 3;
+
     /** Distance of every pixel to the clue shapes, the margin/fade widths, and the frame sent to the editor. */
     private record Layout(short[] distance, int grow, int feather, Rectangle frame) {}
 
@@ -165,12 +173,31 @@ class EditImagePreparer {
      * Grow the exact clue shapes (white on black) so glyph edges and outlines are repainted too, and remember each
      * pixel's distance to them so the edit can be blended back only there.
      */
-    private Layout layout(BufferedImage shapes, boolean crop) {
+    private Layout layout(BufferedImage shapes, boolean crop) { return layout(shapes, null, null, crop); }
+
+    /**
+     * As {@link #layout(BufferedImage, boolean)}, the clue shapes first carried further over the flat surface around
+     * them (see {@link EditComposite#extendOverFlat}): writing by one more margin, logos and objects
+     * ({@code objectShapes}) by two more. A sign's soft shadow or glow on the wall, or the last faint fragments of
+     * its edge, lie just past the usual margin and stayed as the original, drawing the outline of what was removed.
+     * The extension stops at the first edge in {@code photo}: past a neighbouring picture's, sticker's or wheel's
+     * outline the area reaches no further than the usual margin would.
+     */
+    private Layout layout(BufferedImage shapes, BufferedImage objectShapes, BufferedImage photo, boolean crop) {
         int width = shapes.getWidth(), height = shapes.getHeight();
         byte[] raster = ((DataBufferByte) shapes.getRaster().getDataBuffer()).getData();
         boolean[] region = new boolean[raster.length];
         for (int i = 0; i < raster.length; i++) region[i] = raster[i] != 0;
         int grow = EditComposite.grow(width, height), feather = EditComposite.feather(width, height);
+        if (photo != null && grow > 0) {
+            byte[] objectRaster = ((DataBufferByte) objectShapes.getRaster().getDataBuffer()).getData();
+            boolean[] objectRegion = new boolean[objectRaster.length];
+            for (int i = 0; i < objectRaster.length; i++) objectRegion[i] = objectRaster[i] != 0;
+            byte[] smooth = EditComposite.smoothLuma(photo);
+            boolean[] wider = EditComposite.extendOverFlat(region, smooth, width, height, grow * (TEXT_MARGIN_TIMES - 1));
+            boolean[] widest = EditComposite.extendOverFlat(objectRegion, smooth, width, height, grow * (OBJECT_MARGIN_TIMES - 1));
+            for (int i = 0; i < region.length; i++) region[i] |= wider[i] || widest[i];
+        }
         short[] distance = EditComposite.distances(region, width, height, grow + feather + 64);
         Rectangle frame = crop ? EditComposite.cropAround(distance, width, height, grow, feather)
                 : new Rectangle(0, 0, width, height);

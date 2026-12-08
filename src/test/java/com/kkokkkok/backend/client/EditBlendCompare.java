@@ -16,7 +16,7 @@ import tools.jackson.databind.json.JsonMapper;
  * Offline: blends the same raw provider response ({@code <stem>-raw-<n>.png}, kept by {@link EditOnlineRun}) once with
  * the current colour matching and once with the single frame-wide shift used before, so the two can be compared
  * without another call. Writes {@code <stem>-blend-new.png} and {@code <stem>-blend-old.png}; focus re-edits are not
- * part of either. Run: {@code ./gradlew editBlendCompare --args="<run folder>@<stem>..."}.
+ * part of either. Also writes {@code mask-now.png}, the edit area as the current code draws it. Run: {@code ./gradlew editBlendCompare --args="<run folder>@<stem>..."}.
  */
 public final class EditBlendCompare {
     private static final int MAX_COLOR_SHIFT = 48;
@@ -51,6 +51,12 @@ public final class EditBlendCompare {
             BufferedImage before = constantShift(prepared.source(), generated, prepared.distance(), prepared.grow(),
                     prepared.feather(), prepared.frame());
             ImageIO.write(now, "png", folder.resolve(stem + "-blend-new.png").toFile());
+            // The edit area as the current code draws it (white = full edit, grey = fade), to compare with the run's.
+            BufferedImage mask = new BufferedImage(now.getWidth(), now.getHeight(), BufferedImage.TYPE_BYTE_GRAY);
+            for (int y = 0; y < now.getHeight(); y++) for (int x = 0; x < now.getWidth(); x++)
+                mask.getRaster().setSample(x, y, 0, (int) Math.round(255 * EditComposite.weight(
+                        prepared.distance()[y * now.getWidth() + x], prepared.grow(), prepared.feather())));
+            ImageIO.write(mask, "png", folder.resolve("mask-now.png").toFile());
             ImageIO.write(before, "png", folder.resolve(stem + "-blend-old.png").toFile());
             System.out.println(folder.getFileName() + ": written");
         }

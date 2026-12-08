@@ -277,14 +277,41 @@ class EditImagePreparerTest {
     }
 
     @Test void modelMaskGrowsBeyondTheClueShapeOnRealSizedPhotos() throws Exception {
-        // 400x400: margin 3px + fade 2px -> the model repaints up to 5px around the 160..240 box.
-        BufferedImage mask = mask(400,400,List.of(cue(.4,.4,.6,.6)));
+        // 400x400: margin 3px + fade 2px -> the model repaints up to 5px around the 160..240 box. The photo is a fine
+        // checkerboard: no flat surface, so the margin is not carried any further.
+        BufferedImage busy=new BufferedImage(400,400,BufferedImage.TYPE_INT_RGB);
+        for(int y=0;y<400;y++) for(int x=0;x<400;x++) busy.setRGB(x,y,((x/2+y/2)%2==0?Color.WHITE:Color.BLACK).getRGB());
+        BufferedImage mask = ImageIO.read(new ByteArrayInputStream(prepare(encode(busy,"png"),"image/png",
+                List.of(cue(.4,.4,.6,.6))).maskPng()));
         assertTrue(cleared(mask,200,200));
         assertTrue(cleared(mask,156,200));
         assertTrue(cleared(mask,244,200));
         assertFalse(cleared(mask,245,245));   // the corner is rounded, not squared off
         assertFalse(cleared(mask,152,200));
         assertFalse(cleared(mask,100,100));
+    }
+
+    @Test void flatSurroundingsCarryTheMarginFurtherAndAnEdgeStopsIt() throws Exception {
+        // 1000x1000: margin 8px + fade 5px. On a plain wall writing gets one more margin (8px), a logo two more.
+        int size=1000;
+        BufferedImage wall=new BufferedImage(size,size,BufferedImage.TYPE_INT_RGB);
+        for(int y=0;y<size;y++) for(int x=0;x<size;x++) wall.setRGB(x,y,new Color(128,128,128).getRGB());
+        BufferedImage text=ImageIO.read(new ByteArrayInputStream(prepare(encode(wall,"png"),"image/png",
+                List.of(cue(.4,.4,.6,.6))).maskPng()));
+        assertTrue(cleared(text,382,500));    // 400 - 8 - 8 - 5 = 379
+        assertFalse(cleared(text,376,500));
+        BufferedImage logo=ImageIO.read(new ByteArrayInputStream(prepare(encode(wall,"png"),"image/png",
+                List.of(Map.of("id","logo","type","object","bbox",List.of(.4,.4,.6,.6)))).maskPng()));
+        assertTrue(cleared(logo,374,500));    // 400 - 24 - 5 = 371
+        assertFalse(cleared(logo,368,500));
+        // A dark line 5px left of the writing (a neighbouring picture's outline): no further margin past it on that
+        // side, the usual one on the plain right side.
+        for(int y=0;y<size;y++) wall.setRGB(395,y,Color.BLACK.getRGB());
+        BufferedImage stopped=ImageIO.read(new ByteArrayInputStream(prepare(encode(wall,"png"),"image/png",
+                List.of(cue(.4,.4,.6,.6))).maskPng()));
+        assertTrue(cleared(stopped,388,500));
+        assertFalse(cleared(stopped,380,500));
+        assertTrue(cleared(stopped,617,500));
     }
 
     @Test void darkHolePaintedOnABrightWallIsDetectedButADarkSurroundingIsNot() throws Exception {
@@ -352,10 +379,13 @@ class EditImagePreparerTest {
         BufferedImage result=ImageIO.read(new ByteArrayInputStream(edited.bytes()));
         assertEquals(size,result.getWidth());assertEquals(size,result.getHeight());
 
-        int reach=prepared.grow()+prepared.feather();
+        // Every pixel the blend gives no weight is the original; the edit area stays near the clue (at most the widest
+        // margin carried over flat pixels, plus the fade).
+        int reach=prepared.grow()*EditImagePreparer.OBJECT_MARGIN_TIMES+prepared.feather();
         for(int y=0;y<size;y++) for(int x=0;x<size;x++) {
-            boolean outside=x<160-reach-1 || x>=240+reach+1 || y<160-reach-1 || y>=240+reach+1;
-            if(outside) assertEquals(source.getRGB(x,y),result.getRGB(x,y),x+","+y);
+            double weight=EditComposite.weight(prepared.distance()[y*size+x],prepared.grow(),prepared.feather());
+            if(weight==0) assertEquals(source.getRGB(x,y),result.getRGB(x,y),x+","+y);
+            if(x<160-reach-1 || x>=240+reach+1 || y<160-reach-1 || y>=240+reach+1) assertEquals(0,weight,x+","+y);
         }
         // Inside: the edit, with the +20 tone shift taken back out by matching the ring outside the mask.
         Color center=new Color(result.getRGB(200,200));
@@ -409,9 +439,11 @@ class EditImagePreparerTest {
         BufferedImage result=ImageIO.read(new ByteArrayInputStream(preparer.compose(prepared,encode(generated,"png")).bytes()));
         assertEquals(size,result.getWidth());
         assertTrue(new Color(result.getRGB(500,500)).getGreen()>new Color(source.getRGB(500,500)).getGreen());
-        int reach=prepared.grow()+prepared.feather()+1;
-        for(int y=0;y<size;y++) for(int x=0;x<size;x++)
-            if(x<450-reach||x>=550+reach||y<450-reach||y>=550+reach) assertEquals(source.getRGB(x,y),result.getRGB(x,y),x+","+y);
+        int reach=prepared.grow()*EditImagePreparer.OBJECT_MARGIN_TIMES+prepared.feather()+1;
+        for(int y=0;y<size;y++) for(int x=0;x<size;x++) {
+            boolean untouched=EditComposite.weight(prepared.distance()[y*size+x],prepared.grow(),prepared.feather())==0;
+            if(untouched||x<450-reach||x>=550+reach||y<450-reach||y>=550+reach) assertEquals(source.getRGB(x,y),result.getRGB(x,y),x+","+y);
+        }
     }
 
     @Test void largePhotoIsSentToTheEditorAtMostTheModelSize() throws Exception {
