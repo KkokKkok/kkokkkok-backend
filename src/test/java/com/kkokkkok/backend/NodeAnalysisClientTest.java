@@ -43,10 +43,25 @@ class NodeAnalysisClientTest {
             assertFalse(request.get().contains("name=\"address\""));
             assertFalse(request.get().contains("서울 합성 위치"));
             assertTrue(request.get().contains("compareHistory")); assertFalse(request.get().contains("private.jpg"));
+            // No capture position: neither coordinate part is sent.
+            assertFalse(request.get().contains("name=\"latitude\"")); assertFalse(request.get().contains("name=\"longitude\""));
             var gpsInput = new com.kkokkkok.backend.domain.InspectionSubmission(assetId,
                     new byte[]{(byte)255,(byte)216,(byte)255,0},"image/jpeg",37.5,126.9,null,null,"synthetic-gps-fingerprint");
             client.create(gpsInput,UUID.randomUUID());
             assertFalse(request.get().contains("name=\"address\""));
+            // The capture position goes to the analysis server as two plain decimals.
+            assertEquals("37.5",partValue(request.get(),"latitude")); assertEquals("126.9",partValue(request.get(),"longitude"));
+            // A very small value is still written without an exponent.
+            client.create(new com.kkokkkok.backend.domain.InspectionSubmission(assetId,
+                    new byte[]{(byte)255,(byte)216,(byte)255,0},"image/jpeg",0.00001,-0.00002,null,null,"synthetic-small-fingerprint"),UUID.randomUUID());
+            for (String name : new String[]{"latitude","longitude"}) assertTrue(partValue(request.get(),name).matches("-?\\d{1,3}(\\.\\d+)?"),partValue(request.get(),name));
+            assertEquals(0.00001,Double.parseDouble(partValue(request.get(),"latitude"))); assertEquals(-0.00002,Double.parseDouble(partValue(request.get(),"longitude")));
+            // One coordinate alone, or one outside the globe, sends neither.
+            for (Double[] bad : new Double[][]{{37.5,null},{null,126.9},{91.0,126.9},{37.5,181.0},{Double.NaN,126.9}}) {
+                client.create(new com.kkokkkok.backend.domain.InspectionSubmission(assetId,
+                        new byte[]{(byte)255,(byte)216,(byte)255,0},"image/jpeg",bad[0],bad[1],null,null,"synthetic-bad-fingerprint"),UUID.randomUUID());
+                assertFalse(request.get().contains("name=\"latitude\"")); assertFalse(request.get().contains("name=\"longitude\""));
+            }
             var converted = new InspectionConverter().fromNode(client.get(id),id);
             assertEquals("completed",converted.status());
             var riskSummary = (java.util.Map<?,?>)converted.details().get("riskSummary");
@@ -57,6 +72,12 @@ class NodeAnalysisClientTest {
             var unauthenticated = new NodeAnalysisClient(new AnalysisClientConfig().analysisRestClient("http://127.0.0.1:"+server.getAddress().getPort(),"wrong",2),"configured",true);
             assertEquals(502,assertThrows(ApiFailure.class,()->unauthenticated.get(id)).status);
         } finally {server.stop(0);}
+    }
+
+    /** The text of one multipart form field, or null when the request has no such part. */
+    private static String partValue(String request,String name) {
+        var match=java.util.regex.Pattern.compile("name=\""+name+"\"[^\\r\\n]*\\r\\n(?:[^\\r\\n]+\\r\\n)*\\r\\n([^\\r\\n]*)\\r\\n").matcher(request);
+        return match.find()?match.group(1):null;
     }
 
     @Test void rejectsInvalidPhotoAndReportsMissingConfiguration() {

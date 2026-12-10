@@ -34,6 +34,13 @@ public class NodeAnalysisClient implements AnalysisClient {
         // The fallback is retained privately in Spring; the visual-only model must not receive place text.
         parts.add("locationRole","capture");
         parts.add("compareHistory","false");
+        // Where the photo was taken (EXIF GPS, or the place the user set for it). The analysis server
+        // measures how far a map result for a name in the photo lies from here, keeps it in memory
+        // only until then and passes it to no model. It takes both values or neither, as plain decimals.
+        if (isDegrees(input.latitude(),90) && isDegrees(input.longitude(),180)) {
+            parts.add("latitude",decimal(input.latitude()));
+            parts.add("longitude",decimal(input.longitude()));
+        }
         return call(()->client.post().uri("/api/inspections").header("Idempotency-Key",key.toString())
             .header("X-Analysis-Consent","true")
             .contentType(MediaType.MULTIPART_FORM_DATA).body(parts).retrieve().body(BODY));
@@ -46,6 +53,9 @@ public class NodeAnalysisClient implements AnalysisClient {
         try { call(() -> { client.delete().uri("/api/inspections/{id}",id).retrieve().toBodilessEntity(); return Map.of(); }); }
         catch(ApiFailure failure) { if(failure.status != 404) throw failure; }
     }
+    private static boolean isDegrees(Double value,double limit) {return value!=null && Double.isFinite(value) && Math.abs(value)<=limit;}
+    // No exponent: 1.0E-5 is not a decimal the analysis server reads.
+    private static String decimal(double value) {return java.math.BigDecimal.valueOf(value).toPlainString();}
     private Map<String,Object> call(Supplier<Map<String,Object>> action) {
         if(!configured) throw new ApiFailure(503,"ANALYSIS_NOT_CONFIGURED","분석 서버 주소가 설정되지 않았습니다.");
         try {return action.get();}
