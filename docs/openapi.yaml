@@ -1161,7 +1161,13 @@ components:
               groupName: { type: string }
               unitAfterEdits: { type: string }
               unitReadTogether: { type: string }
-              combinations: { type: array, items: { type: object, additionalProperties: true } }
+              combinations:
+                type: array
+                description: >-
+                  그룹을 다시 좁히는 조합. kind(combination 사진 간 조합, places 사진에 보이는 장소 종류를 전부 겹쳐 센 것),
+                  name(구성 단서를 풀어 쓴 이름), detail(이유와 지도에서 센 결과 문장), label(name과 detail을 줄바꿈으로 이은 글),
+                  assetIds. places에는 mapCheck도 있습니다.
+                items: { type: object, additionalProperties: true }
               text: { type: string }
         accumulation:
           type: [object, 'null']

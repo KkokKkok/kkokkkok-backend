@@ -105,6 +105,7 @@ Content-Type: application/json
   - `reasons`: 점수의 근거 문장
   - `edits`: 점수가 가장 많이 내려가는 순서의 보호 편집 단계(지울 단서, 단계 뒤 점수, `targets`)
   - `scoreAfterEdits`, `scoreAfterEditsReadTogether`: 한 장씩 편집한 뒤의 점수와, 그 뒤 사진을 함께 봤을 때의 점수
+  - `crossWarnings[].combinations[]`: 그 그룹을 다시 좁히는 조합입니다. `kind`(`combination` 사진 간 조합, `places` 사진에 보이는 장소 종류를 전부 겹쳐 지도에서 센 것. 서비스가 셌을 때만 마지막 항목으로 옵니다), `name`(구성 단서를 풀어 쓴 이름), `detail`(왜 좁혀지는지와 지도에서 센 결과를 적은 문장들), `label`(`name`과 `detail`을 줄바꿈으로 이은 한 덩어리 글. 글 하나만 보여 주는 클라이언트용), `assetIds`, `places`에는 `mapCheck`도 있습니다.
   - `crossWarnings`: 한 장씩 편집해도 사진을 함께 보면 다시 좁혀지는 그룹. 사진 간 조합이 분석된 묶음(`crossStatus: done`)에서만 나옵니다.
   - `accumulation`: 점수를 "사진 한 장만 있을 때"와 견준 값입니다. 서비스가 주지 않거나 점수를 계산하지 않았으면 `null`입니다.
     - `alone`: 가장 많이 드러나는 사진 한 장만 올렸다고 볼 때의 점수(`score`, `riskLevel`)와 그 사진(`assetId`, `groupId`). 한 장은 한 곳을 한 번 본 것이라 50점을 넘지 않습니다.

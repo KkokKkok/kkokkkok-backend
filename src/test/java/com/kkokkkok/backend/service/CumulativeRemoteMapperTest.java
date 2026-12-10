@@ -40,8 +40,10 @@ class CumulativeRemoteMapperTest {
                            "warning":"다만 사진 1·2을(를) 함께 보면 사진 간 조합 A8(으)로 여전히 지점 하나까지 좁혀져요."}],
                  "priority":{"SBefore":91,"SAfter":60,"photos":[{"id":"%s","reduction":21,"share":20.6},{"id":"%s","reduction":10,"share":10.4}]},
                  "residual":{"steps":1,"S":70,"SCross":80,"reopened":[{"groupId":"P1","name":"합성 간판","L":1,"ownL":0.6,
-                           "by":[{"label":"사진 간 조합 A8","photos":[1,2]}]}],"left":[]},
+                           "by":[{"label":"사진 간 조합 A8","photos":[1,2],"detail":["합성 이유.","지도에서 세어 보니 합성시 안에서 1곳이에요."]}]}],"left":[]},
                  "groups":[{"id":"P1","name":"합성 간판","photoIds":["%s","%s"],"L":1,"unit":"point","unitKo":"지점 하나","k":2,"w":1,"band":"500m",
+                            "places":{"line":"지도에서 세어 보니 합성시 안에서 합성 종류 모두가 200m 안에 함께 있는 곳은 2곳이에요.","photos":[2],
+                                      "map":{"verdict":"kept","decided":true,"count":2,"area":"합성시","areaAssumed":false,"upperBound":false,"steps":[],"note":null}},
                             "photos":[{"id":"%s","clues":[{"clueId":"clue-4","key":"%s|clue-4","label":"시각 단서(gate)","text":null,"s":0.6,"unit":"few","combination":null},
                                                            {"clueId":"clue-1","key":"text|합성간판","label":"'합성 간판' 글자","text":"합성 간판","s":1,"unit":"point","combination":null}]},
                                       {"id":"%s","clues":[{"clueId":"clue-2","key":"text|합성간판","label":"'합성 간판' 글자","text":"합성 간판","s":1,"unit":"point","combination":null},
@@ -130,6 +132,18 @@ class CumulativeRemoteMapperTest {
         assertEquals("지점 하나", warning.get("unitReadTogether"));
         assertEquals(List.of(ASSET_1, ASSET_2), ((Map<?, ?>) ((List<?>) warning.get("combinations")).get(0)).get("assetIds"));
         assertTrue(String.valueOf(warning.get("text")).contains("사진 1·2을(를) 함께 보면"));
+        // A combination by its name, why it narrows and what the map count found; one text for a client that shows one.
+        Map<?, ?> named = (Map<?, ?>) ((List<?>) warning.get("combinations")).get(0);
+        assertEquals("combination", named.get("kind"));
+        assertEquals("사진 간 조합 A8", named.get("name"));
+        assertEquals(List.of("합성 이유.", "지도에서 세어 보니 합성시 안에서 1곳이에요."), named.get("detail"));
+        assertEquals("사진 간 조합 A8\n합성 이유.\n지도에서 세어 보니 합성시 안에서 1곳이에요.", named.get("label"));
+        // Every kind of place the group's photos show, counted together, comes last.
+        Map<?, ?> places = (Map<?, ?>) ((List<?>) warning.get("combinations")).get(1);
+        assertEquals("places", places.get("kind"));
+        assertEquals(List.of(ASSET_2), places.get("assetIds"));
+        assertTrue(String.valueOf(places.get("label")).endsWith("함께 있는 곳은 2곳이에요."));
+        assertEquals(2, ((Map<?, ?>) places.get("mapCheck")).get("count"));
 
         assertEquals(List.of(Map.of("assetId", ASSET_3, "reason", "단서의 규칙 판정이 없는 검사라 점수에 반영하지 않았어요.")),
                 CumulativeRemoteMapper.exclusions(api, MEMBERS));

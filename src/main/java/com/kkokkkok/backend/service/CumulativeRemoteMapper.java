@@ -112,7 +112,7 @@ final class CumulativeRemoteMapper {
         Map<String, Object> residual = map(api.get("residual"));
         fields.put("scoreAfterEdits", residual.get("S"));
         fields.put("scoreAfterEditsReadTogether", residual.get("SCross"));
-        fields.put("crossWarnings", warnings(residual, members, groupIds));
+        fields.put("crossWarnings", warnings(residual, members, groupIds, maps(api.get("groups"))));
         fields.put("accumulation", score == null ? null : accumulation(map(api.get("accumulation")), byInspection, groupIds));
         fields.put("crossAnalysis", crossAnalysis(groups));
         fields.put("protectionPriority", CumulativePriority.view(score, priority(api, byInspection), groups));
@@ -212,15 +212,40 @@ final class CumulativeRemoteMapper {
         return out;
     }
 
-    private static List<Map<String, Object>> warnings(Map<String, Object> residual, List<Member> members, Map<String, UUID> groupIds) {
+    /**
+     * The groups that photos read together narrow again once each photo is edited by itself. A
+     * combination is {@code name} (its members in plain words), {@code detail} (why it narrows, and what a
+     * map count of it found, as sentences) and {@code label}: the name and the sentences, one per line,
+     * for a client that shows one text. When the service counted every kind of place the group's photos
+     * show ({@code groups[].places}), that count is the last item ({@code kind: places}).
+     */
+    private static List<Map<String, Object>> warnings(Map<String, Object> residual, List<Member> members, Map<String, UUID> groupIds,
+                                                      List<Map<String, Object>> serviceGroups) {
         List<Map<String, Object>> out = new ArrayList<>();
         for (Map<String, Object> group : maps(residual.get("reopened"))) {
-            List<Map<String, Object>> combinations = maps(group.get("by")).stream().map(by -> {
+            List<Map<String, Object>> combinations = new ArrayList<>(maps(group.get("by")).stream().map(by -> {
+                List<String> detail = strings(by.get("detail"));
                 Map<String, Object> item = new LinkedHashMap<>();
-                item.put("label", by.get("label"));
+                item.put("kind", "combination");
+                item.put("name", by.get("label"));
+                item.put("detail", detail);
+                item.put("label", detail.isEmpty() ? by.get("label") : by.get("label") + "\n" + String.join("\n", detail));
                 item.put("assetIds", assetsOf(by.get("photos"), members));
                 return item;
-            }).toList();
+            }).toList());
+            Map<String, Object> places = serviceGroups.stream().filter(candidate -> Objects.equals(candidate.get("id"), group.get("groupId")))
+                    .findFirst().map(candidate -> map(candidate.get("places"))).orElse(Map.of());
+            if (places.get("line") instanceof String line && !line.isBlank()) {
+                Map<String, Object> item = new LinkedHashMap<>();
+                item.put("kind", "places");
+                item.put("name", "사진에 보이는 장소 전부");
+                item.put("detail", List.of(line));
+                item.put("label", "사진에 보이는 장소를 모두 겹치면: " + line);
+                item.put("assetIds", assetsOf(places.get("photos"), members));
+                Map<String, Object> check = mapCheck(places.get("map"));
+                if (check != null) item.put("mapCheck", check);
+                combinations.add(item);
+            }
             String alone = unitName(number(group.get("ownL"))), together = unitName(number(group.get("L")));
             String how = maps(group.get("by")).stream()
                     .map(by -> "사진 " + String.join("·", strings(by.get("photos"))) + "을(를) 함께 보면 " + by.get("label"))
