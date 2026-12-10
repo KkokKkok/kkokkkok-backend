@@ -102,6 +102,37 @@ public class EditService {
         }
     }
 
+    /**
+     * Starts the re-inspection of a finished edit again when the last one could not run (the analysis
+     * server failed or was unavailable). An edit whose re-inspection is running or done is returned as it
+     * is, so a second tap does not start another. The new inspection's key follows from the one it
+     * replaces, so a repeated request for the same failed re-inspection starts it only once.
+     */
+    public EditResponse retryVerification(UUID editId) {
+        var run = store.get(editId); assets.get(run.getSourceAssetId());
+        if (!"completed".equals(run.getStatus()) || run.getEditedAssetId() == null)
+            throw new ApiFailure(409, "EDIT_NOT_COMPLETED", "편집이 끝난 뒤에 재검사할 수 있습니다.");
+        UUID previous = run.getVerificationInspectionId();
+        if (previous != null && !verificationNeedsRetry(inspectionService.get(previous).status()))
+            return EditResponse.from(run);
+        try {
+            UUID key = UUID.nameUUIDFromBytes(("edit-reinspection:" + editId + ":" + previous).getBytes(StandardCharsets.UTF_8));
+            var verification = inspectionService.create(new InspectionRequest(run.getEditedAssetId()), key);
+            store.attachVerification(editId, verification.inspectionId(), verification.status());
+        } catch (ApiFailure failure) {
+            throw failure;
+        } catch (RuntimeException unavailable) {
+            store.verificationFailed(editId);
+            throw new ApiFailure(503, "VERIFICATION_UNAVAILABLE", "재검사를 시작하지 못했습니다. 잠시 후 다시 시도해 주세요.");
+        }
+        return EditResponse.from(store.get(editId));
+    }
+
+    /** Whether a re-inspection in this state is over without a result. */
+    static boolean verificationNeedsRetry(String status) {
+        return status == null || "failed".equals(status) || "cancelled".equals(status);
+    }
+
     public EditResponse get(UUID editId) {
         var run = store.get(editId); assets.get(run.getSourceAssetId());
         return EditResponse.from(run);

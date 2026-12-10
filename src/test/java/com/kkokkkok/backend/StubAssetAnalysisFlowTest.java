@@ -219,6 +219,13 @@ class StubAssetAnalysisFlowTest {
                 .andExpect(jsonPath("$.status").value("completed"))
                 .andExpect(jsonPath("$.mock").value(true));
 
+        // A finished re-inspection is not started again.
+        mvc.perform(post("/api/edits/{id}/verification", editId).header("X-App-Api-Key", "stub-test-key"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.verificationInspectionId").value(verificationInspectionId));
+        mvc.perform(post("/api/edits/{id}/verification", UUID.randomUUID()).header("X-App-Api-Key", "stub-test-key"))
+                .andExpect(status().isNotFound());
+
         mvc.perform(get("/api/assets/{id}", sourceAssetId).header("X-App-Api-Key", "stub-test-key"))
                 .andExpect(status().isOk()).andExpect(jsonPath("$.assetRole").value("original"));
         mvc.perform(get("/api/assets/{id}", editedAssetId).header("X-App-Api-Key", "stub-test-key"))
