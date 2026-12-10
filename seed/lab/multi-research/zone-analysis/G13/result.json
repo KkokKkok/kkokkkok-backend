@@ -1,0 +1,1597 @@
+{
+ "schemaVersion": "zone-analysis-v1",
+ "zone": "G13",
+ "createdAt": "2026-11-19T12:40:58.878Z",
+ "promptSha256": "c4710f6d6c6c0b4e0c16b71e6ebfb5aca1f1c83c9ac9778e40ecce41213ff789",
+ "model": {
+  "transport": "handoff",
+  "model": null,
+  "effort": null,
+  "usage": null
+ },
+ "answer": "{\"combinations\": [{\"type\": \"other\", \"evidenceIds\": [\"E1\", \"E23\"], \"unit\": \"point\", \"reason\": \"두 노선 환승역 출구와 고유 문양을 단 매장이 100m 안에 함께 있는 곳은 한 곳으로 좁혀짐\"}]}\n",
+ "counts": {
+  "photos": 2,
+  "pool": 33,
+  "unique": 28,
+  "shownToModel": 4,
+  "seenInSeveralPhotos": 5,
+  "uncertain": 0,
+  "unchecked": 1,
+  "photoComparisons": 0,
+  "comparisonCallsNow": 0
+ },
+ "photos": [
+  {
+   "index": 11,
+   "label": "집_합정 11",
+   "runId": "001b5d43-9890-475c-8fb8-d82def77f2e1",
+   "taken": [
+    {
+     "clueId": "clue-0",
+     "number": 0,
+     "why": "alone",
+     "sameAs": null,
+     "unit": "point",
+     "basis": "출입구 캐노피와 기둥에서 역 이름이 읽히고 출구 번호까지 보임",
+     "texts": [
+      "합정 Hapjeong"
+     ],
+     "detail": "Entrance canopy sign reads '합정 Hapjeong' with Chinese/Japanese transliterations and an exit number that appears to be 6; a yellow pylon repeats the station name vertically in Hangul",
+     "regions": [
+      {
+       "kind": "text",
+       "bbox": [
+        0.65234375,
+        0.4873046875,
+        0.7565104166666666,
+        0.5361328125
+       ],
+       "polygon": [
+        [
+         0.65234375,
+         0.501953125
+        ],
+        [
+         0.7473958333333334,
+         0.4873046875
+        ],
+        [
+         0.7565104166666666,
+         0.521484375
+        ],
+        [
+         0.6614583333333334,
+         0.5361328125
+        ]
+       ]
+      }
+     ],
+     "combinations": []
+    },
+    {
+     "clueId": "clue-2",
+     "number": 2,
+     "why": "raised",
+     "sameAs": null,
+     "unit": "few",
+     "basis": "단지명은 읽히지만 동 번호가 없어 단지 일대의 한 동네 수준으로만 좁혀짐",
+     "texts": [
+      "MAPO HANGANG PRUGIO"
+     ],
+     "detail": "High-rise tower labelled 'MAPO HANGANG PRUGIO', a branded apartment complex indicating Mapo-gu near the Han River, Seoul",
+     "regions": [
+      {
+       "kind": "text",
+       "bbox": [
+        0.7526041666666666,
+        0.1220703125,
+        0.8255208333333334,
+        0.1357421875
+       ],
+       "polygon": [
+        [
+         0.7526041666666666,
+         0.1259765625
+        ],
+        [
+         0.82421875,
+         0.1220703125
+        ],
+        [
+         0.8255208333333334,
+         0.1318359375
+        ],
+        [
+         0.75390625,
+         0.1357421875
+        ]
+       ]
+      }
+     ],
+     "combinations": [
+      "combo-0"
+     ]
+    },
+    {
+     "clueId": "clue-11",
+     "number": 11,
+     "why": "alone",
+     "sameAs": null,
+     "unit": "point",
+     "basis": "역 이름과 출구 번호, 교차로까지 특정해 한 지점을 가리킴",
+     "texts": [],
+     "detail": "Sidewalk beside an exit (likely Exit 6) of Hapjeong Station, Hapjeong intersection on Yanghwa-ro, Mapo-gu, Seoul, South Korea",
+     "regions": [
+      {
+       "kind": "object",
+       "bbox": [
+        0.55,
+        0.43,
+        1,
+        0.835
+       ]
+      }
+     ],
+     "combinations": []
+    }
+   ],
+   "highCombinations": [
+    {
+     "id": "combo-0",
+     "type": "other",
+     "clueIds": [
+      "clue-1",
+      "clue-2"
+     ],
+     "reason": "두 노선의 환승역 출입구와 특정 아파트 단지가 한 장면에 보여 단지 인근의 환승역 출입구 한 곳으로 좁혀짐"
+    }
+   ],
+   "highClues": 3,
+   "inHighCombination": 0,
+   "narrowestClue": {
+    "id": "clue-1",
+    "detail": "Coloured roundels on the canopy and pylon (brown/ochre and green) consistent with Seoul Metro Line 6 and Line 2, i.e. a transfer station",
+    "basis": "역명 없이 노선 색상 원형 표시만으로는 한 도시의 지하철망 안 여러 역에 해당함"
+   },
+   "clueUnit": "city",
+   "unit": "city",
+   "combinations": [],
+   "risk": "low",
+   "unitTogether": "point",
+   "raised": true
+  },
+  {
+   "index": 13,
+   "label": "집_합정 13",
+   "runId": "4da2a915-8a28-4b77-85f6-c5c178c203ea",
+   "taken": [
+    {
+     "clueId": "clue-0",
+     "number": 0,
+     "why": "alone",
+     "sameAs": null,
+     "unit": "point",
+     "basis": "문 위 간판에서 'P.O Coffee - Parallax Of Coffee'라는 흔하지 않은 상호 전체가 판독되고 체인 표시가 없음",
+     "texts": [
+      "P.O C...",
+      "Parallax ...",
+      "P.O Coffee - Parallax Of Coffee"
+     ],
+     "detail": "Backlit facade lettering 'P.O C...' with 'Parallax ...' underneath; hanging light-box sign above the door reads 'P.O Coffee - Parallax Of Coffee'",
+     "regions": [
+      {
+       "kind": "text",
+       "bbox": [
+        0.3450520833333333,
+        0.5107421875,
+        0.6028645833333334,
+        0.5751953125
+       ],
+       "polygon": [
+        [
+         0.3450520833333333,
+         0.5400390625
+        ],
+        [
+         0.5950520833333334,
+         0.5107421875
+        ],
+        [
+         0.6028645833333334,
+         0.5458984375
+        ],
+        [
+         0.3528645833333333,
+         0.5751953125
+        ]
+       ]
+      },
+      {
+       "kind": "text",
+       "bbox": [
+        0.375,
+        0.55078125,
+        0.57421875,
+        0.587890625
+       ],
+       "polygon": [
+        [
+         0.375,
+         0.57421875
+        ],
+        [
+         0.5716145833333334,
+         0.55078125
+        ],
+        [
+         0.57421875,
+         0.564453125
+        ],
+        [
+         0.37890625,
+         0.587890625
+        ]
+       ]
+      },
+      {
+       "kind": "text",
+       "bbox": [
+        0.5065104166666666,
+        0.9208984375,
+        0.6184895833333334,
+        0.9521484375
+       ],
+       "polygon": [
+        [
+         0.5065104166666666,
+         0.923828125
+        ],
+        [
+         0.6171875,
+         0.9208984375
+        ],
+        [
+         0.6184895833333334,
+         0.94921875
+        ],
+        [
+         0.5078125,
+         0.9521484375
+        ]
+       ]
+      },
+      {
+       "kind": "object",
+       "bbox": [
+        0.3097112576166789,
+        0.48591578006744385,
+        0.6694234212239584,
+        0.6478123664855957
+       ]
+      }
+     ],
+     "combinations": []
+    },
+    {
+     "clueId": "clue-3",
+     "number": 3,
+     "why": "alone",
+     "sameAs": null,
+     "unit": "point",
+     "basis": "현수막에 '피오커피'라는 상호가 읽히고 특정 대회 우승 사실까지 적혀 있어 한 매장으로 좁혀짐",
+     "texts": [
+      "2026 GSC 커피마스터 ... 우승 ... 피오커피 ...",
+      "COFFEE MASTER",
+      "피오커피"
+     ],
+     "detail": "Black banner reading approximately '2026 GSC 커피마스터 ... 우승 ... 피오커피 ...' with 'COFFEE MASTER' printed vertically; shop name transliterated as '피오커피'",
+     "regions": [
+      {
+       "kind": "text",
+       "bbox": [
+        0.8515625,
+        0.6923828125,
+        1,
+        0.736328125
+       ],
+       "polygon": [
+        [
+         0.8515625,
+         0.705078125
+        ],
+        [
+         0.9986979166666666,
+         0.6923828125
+        ],
+        [
+         1,
+         0.7236328125
+        ],
+        [
+         0.8567708333333334,
+         0.736328125
+        ]
+       ]
+      },
+      {
+       "kind": "text",
+       "bbox": [
+        0.9049479166666666,
+        0.6640625,
+        0.9752604166666666,
+        0.701171875
+       ],
+       "polygon": [
+        [
+         0.9049479166666666,
+         0.6689453125
+        ],
+        [
+         0.9713541666666666,
+         0.6640625
+        ],
+        [
+         0.9752604166666666,
+         0.6962890625
+        ],
+        [
+         0.9088541666666666,
+         0.701171875
+        ]
+       ]
+      },
+      {
+       "kind": "text",
+       "bbox": [
+        0.5065104166666666,
+        0.9208984375,
+        0.6184895833333334,
+        0.9521484375
+       ],
+       "polygon": [
+        [
+         0.5065104166666666,
+         0.923828125
+        ],
+        [
+         0.6171875,
+         0.9208984375
+        ],
+        [
+         0.6184895833333334,
+         0.94921875
+        ],
+        [
+         0.5078125,
+         0.9521484375
+        ]
+       ]
+      },
+      {
+       "kind": "text",
+       "bbox": [
+        0.7434895833333334,
+        0.6328125,
+        1,
+        0.685546875
+       ],
+       "polygon": [
+        [
+         0.7434895833333334,
+         0.658203125
+        ],
+        [
+         0.9973958333333334,
+         0.6328125
+        ],
+        [
+         1,
+         0.66015625
+        ],
+        [
+         0.7486979166666666,
+         0.685546875
+        ]
+       ]
+      },
+      {
+       "kind": "object",
+       "bbox": [
+        0.7145841121673584,
+        0.6062971949577332,
+        0.9985547065734863,
+        0.9657215476036072
+       ]
+      }
+     ],
+     "combinations": []
+    },
+    {
+     "clueId": "clue-4",
+     "number": 4,
+     "why": "text",
+     "sameAs": {
+      "text": "2026 GSC 커피마스터",
+      "photo": 13
+     },
+     "unit": "country",
+     "basis": "2026년 이후라는 시점 정보일 뿐 장소는 국가 수준 이상으로 좁히지 못함",
+     "texts": [
+      "GSC Coffee Master"
+     ],
+     "detail": "Banner refers to a 2026 'GSC Coffee Master' competition win, so the photo was taken in 2026 or later",
+     "regions": [
+      {
+       "kind": "text",
+       "bbox": [
+        0.5065104166666666,
+        0.9208984375,
+        0.6184895833333334,
+        0.9521484375
+       ],
+       "polygon": [
+        [
+         0.5065104166666666,
+         0.923828125
+        ],
+        [
+         0.6171875,
+         0.9208984375
+        ],
+        [
+         0.6184895833333334,
+         0.94921875
+        ],
+        [
+         0.5078125,
+         0.9521484375
+        ]
+       ]
+      },
+      {
+       "kind": "object",
+       "bbox": [
+        0.715209166208903,
+        0.6064705848693848,
+        0.9986821810404459,
+        0.9654868841171265
+       ]
+      }
+     ],
+     "combinations": []
+    }
+   ],
+   "highCombinations": [
+    {
+     "id": "combo-0",
+     "type": "other",
+     "clueIds": [
+      "clue-1",
+      "clue-5"
+     ],
+     "reason": "특징적인 외관의 파사드에 바로 그 독립 매장의 로고가 붙어 있어 두 후보군이 겹치는 곳은 한 매장으로 좁혀짐"
+    }
+   ],
+   "highClues": 2,
+   "inHighCombination": 1,
+   "narrowestClue": {
+    "id": "clue-1",
+    "detail": "Circular emblem with a radiating sunburst/leaf motif above wavy horizontal lines, shown on the facade and repeated on an interior column",
+    "basis": "글자 없이 독립 매장의 로고 문양만으로는 상호가 확정되지 않아 몇 곳의 후보로만 좁혀짐"
+   },
+   "clueUnit": "few",
+   "unit": "point",
+   "combinations": [
+    {
+     "type": "other",
+     "clueIds": [
+      "clue-1",
+      "clue-5"
+     ],
+     "unit": "point",
+     "reason": "특징적인 외관의 파사드에 바로 그 독립 매장의 로고가 붙어 있어 두 후보군이 겹치는 곳은 한 매장으로 좁혀짐"
+    }
+   ],
+   "risk": "high",
+   "unitTogether": "point",
+   "raised": false
+  }
+ ],
+ "evidence": [
+  {
+   "id": "E1",
+   "key": "transit_sign|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "city",
+   "risk": "low",
+   "class": "chain",
+   "photos": [
+    11
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "001b5d43-9890-475c-8fb8-d82def77f2e1",
+     "photo": 11,
+     "evidenceId": "ev-3",
+     "clueIds": [
+      "clue-1"
+     ],
+     "details": [
+      "Coloured roundels on the canopy and pylon (brown/ochre and green) consistent with Seoul Metro Line 6 and Line 2, i.e. a transfer station"
+     ],
+     "basis": [
+      "역명 없이 노선 색상 원형 표시만으로는 한 도시의 지하철망 안 여러 역에 해당함"
+     ],
+     "regions": [
+      {
+       "kind": "object",
+       "bbox": [
+        0.335,
+        0.475,
+        0.402,
+        0.65
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E2",
+   "key": "scene|language|hangul",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    11,
+    13
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "001b5d43-9890-475c-8fb8-d82def77f2e1",
+     "photo": 11,
+     "evidenceId": "ev-5",
+     "clueIds": [
+      "clue-3",
+      "clue-9"
+     ],
+     "details": [
+      "Korean Hangul on station signs, banners and street signs, with English, Chinese and Japanese secondary text typical of Seoul transit signage",
+      "Horizontal Korean-language banners hung along the roadside and at the intersection, including a political-style banner with a portrait"
+     ],
+     "basis": [
+      "한글과 다국어 병기 표기는 국가 전반에서 공유되는 양식임",
+      "한국어 가로 현수막은 내용이 특정되지 않아 국가 공통 양식으로만 볼 수 있음"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "4da2a915-8a28-4b77-85f6-c5c178c203ea",
+     "photo": 13,
+     "evidenceId": "ev-5",
+     "clueIds": [
+      "clue-2"
+     ],
+     "details": [
+      "Korean (Hangul) text on the window banner together with English branding, indicating South Korea"
+     ],
+     "basis": [
+      "한글과 영어 병기는 한국 전역에서 공통으로 쓰이는 문자 양식임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E3",
+   "key": "scene|language|latin",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    11,
+    13
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "001b5d43-9890-475c-8fb8-d82def77f2e1",
+     "photo": 11,
+     "evidenceId": "ev-6",
+     "clueIds": [
+      "clue-3"
+     ],
+     "details": [
+      "Korean Hangul on station signs, banners and street signs, with English, Chinese and Japanese secondary text typical of Seoul transit signage"
+     ],
+     "basis": [
+      "한글과 다국어 병기 표기는 국가 전반에서 공유되는 양식임"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "4da2a915-8a28-4b77-85f6-c5c178c203ea",
+     "photo": 13,
+     "evidenceId": "ev-6",
+     "clueIds": [
+      "clue-2"
+     ],
+     "details": [
+      "Korean (Hangul) text on the window banner together with English branding, indicating South Korea"
+     ],
+     "basis": [
+      "한글과 영어 병기는 한국 전역에서 공통으로 쓰이는 문자 양식임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E4",
+   "key": "scene|language|han",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    11
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "001b5d43-9890-475c-8fb8-d82def77f2e1",
+     "photo": 11,
+     "evidenceId": "ev-7",
+     "clueIds": [
+      "clue-3"
+     ],
+     "details": [
+      "Korean Hangul on station signs, banners and street signs, with English, Chinese and Japanese secondary text typical of Seoul transit signage"
+     ],
+     "basis": [
+      "한글과 다국어 병기 표기는 국가 전반에서 공유되는 양식임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E5",
+   "key": "scene|language|kana",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    11
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "001b5d43-9890-475c-8fb8-d82def77f2e1",
+     "photo": 11,
+     "evidenceId": "ev-8",
+     "clueIds": [
+      "clue-3"
+     ],
+     "details": [
+      "Korean Hangul on station signs, banners and street signs, with English, Chinese and Japanese secondary text typical of Seoul transit signage"
+     ],
+     "basis": [
+      "한글과 다국어 병기 표기는 국가 전반에서 공유되는 양식임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E6",
+   "key": "building|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "city",
+   "risk": "low",
+   "class": "structure",
+   "photos": [
+    11
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "001b5d43-9890-475c-8fb8-d82def77f2e1",
+     "photo": 11,
+     "evidenceId": "ev-9",
+     "clueIds": [
+      "clue-4"
+     ],
+     "details": [
+      "Tall residential/mixed-use towers with teal and white facades, glass office building in the background, glass-and-steel subway exit canopy in the Seoul Metro style"
+     ],
+     "basis": [
+      "주상복합 타워, 유리 오피스, 표준형 지하철 출입구 캐노피는 도시 곳곳에서 반복됨"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E7",
+   "key": "road_sign|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    11
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "001b5d43-9890-475c-8fb8-d82def77f2e1",
+     "photo": 11,
+     "evidenceId": "ev-10",
+     "clueIds": [
+      "clue-5"
+     ],
+     "details": [
+      "Blue triangular pedestrian-crossing sign, horizontally mounted traffic lights, curved street lamp, metal pedestrian guard rails, bollard on the sidewalk"
+     ],
+     "basis": [
+      "횡단보도 표지, 신호등, 가로등, 보행자 난간 양식은 국가 공통임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E8",
+   "key": "utility|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    11,
+    13
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "001b5d43-9890-475c-8fb8-d82def77f2e1",
+     "photo": 11,
+     "evidenceId": "ev-11",
+     "clueIds": [
+      "clue-5"
+     ],
+     "details": [
+      "Blue triangular pedestrian-crossing sign, horizontally mounted traffic lights, curved street lamp, metal pedestrian guard rails, bollard on the sidewalk"
+     ],
+     "basis": [
+      "횡단보도 표지, 신호등, 가로등, 보행자 난간 양식은 국가 공통임"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "4da2a915-8a28-4b77-85f6-c5c178c203ea",
+     "photo": 13,
+     "evidenceId": "ev-16",
+     "clueIds": [
+      "clue-8"
+     ],
+     "details": [
+      "Digital door lock on the glass door and a dome CCTV camera at upper left, typical of South Korean storefronts"
+     ],
+     "basis": [
+      "디지털 도어락과 돔형 CCTV는 한국 상가 전반에 공통된 설비 양식임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E9",
+   "key": "lighting|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    11
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "001b5d43-9890-475c-8fb8-d82def77f2e1",
+     "photo": 11,
+     "evidenceId": "ev-12",
+     "clueIds": [
+      "clue-5"
+     ],
+     "details": [
+      "Blue triangular pedestrian-crossing sign, horizontally mounted traffic lights, curved street lamp, metal pedestrian guard rails, bollard on the sidewalk"
+     ],
+     "basis": [
+      "횡단보도 표지, 신호등, 가로등, 보행자 난간 양식은 국가 공통임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E10",
+   "key": "barrier|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    11
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "001b5d43-9890-475c-8fb8-d82def77f2e1",
+     "photo": 11,
+     "evidenceId": "ev-13",
+     "clueIds": [
+      "clue-5"
+     ],
+     "details": [
+      "Blue triangular pedestrian-crossing sign, horizontally mounted traffic lights, curved street lamp, metal pedestrian guard rails, bollard on the sidewalk"
+     ],
+     "basis": [
+      "횡단보도 표지, 신호등, 가로등, 보행자 난간 양식은 국가 공통임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E11",
+   "key": "street_furniture|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    11
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "001b5d43-9890-475c-8fb8-d82def77f2e1",
+     "photo": 11,
+     "evidenceId": "ev-14",
+     "clueIds": [
+      "clue-5"
+     ],
+     "details": [
+      "Blue triangular pedestrian-crossing sign, horizontally mounted traffic lights, curved street lamp, metal pedestrian guard rails, bollard on the sidewalk"
+     ],
+     "basis": [
+      "횡단보도 표지, 신호등, 가로등, 보행자 난간 양식은 국가 공통임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E12",
+   "key": "pavement|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    11
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "001b5d43-9890-475c-8fb8-d82def77f2e1",
+     "photo": 11,
+     "evidenceId": "ev-15",
+     "clueIds": [
+      "clue-6"
+     ],
+     "details": [
+      "Grey block sidewalk with yellow tactile guidance strips and a red-brown paved band, typical of South Korean city sidewalks"
+     ],
+     "basis": [
+      "보도블록과 노란 점자블록 양식은 국가 전역의 도시에서 공통으로 쓰임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E13",
+   "key": "vegetation|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "nature",
+   "photos": [
+    11
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "001b5d43-9890-475c-8fb8-d82def77f2e1",
+     "photo": 11,
+     "evidenceId": "ev-16",
+     "clueIds": [
+      "clue-7",
+      "clue-10"
+     ],
+     "details": [
+      "Ginkgo street trees with leaves turning yellow and brown, common along Seoul avenues",
+      "Overcast, wet evening with pedestrians carrying umbrellas and autumn foliage, suggesting late October to November"
+     ],
+     "basis": [
+      "은행나무 가로수는 넓은 지역에 분포함",
+      "흐린 가을 저녁이라는 정보는 넓은 지역 어디에나 해당함"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E14",
+   "key": "scene|layout",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    11,
+    13
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "001b5d43-9890-475c-8fb8-d82def77f2e1",
+     "photo": 11,
+     "evidenceId": "ev-17",
+     "clueIds": [
+      "clue-8",
+      "clue-9"
+     ],
+     "details": [
+      "Right-hand traffic on a wide multi-lane avenue with sedans, SUVs, a red bus and a delivery motorcycle at a large intersection",
+      "Horizontal Korean-language banners hung along the roadside and at the intersection, including a political-style banner with a portrait"
+     ],
+     "basis": [
+      "우측통행과 일반 차량 구성은 국가 단위로 공유되는 특징임",
+      "한국어 가로 현수막은 내용이 특정되지 않아 국가 공통 양식으로만 볼 수 있음"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "4da2a915-8a28-4b77-85f6-c5c178c203ea",
+     "photo": 13,
+     "evidenceId": "ev-19",
+     "clueIds": [
+      "clue-10"
+     ],
+     "details": [
+      "A few customers visible inside at the bottom of the frame; no street signs, address plates, or vehicles visible"
+     ],
+     "basis": [
+      "손님 몇 명만 보이고 도로명판이나 주소판이 없어 장소를 좁힐 요소가 없음"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E15",
+   "key": "road|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    11
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "001b5d43-9890-475c-8fb8-d82def77f2e1",
+     "photo": 11,
+     "evidenceId": "ev-18",
+     "clueIds": [
+      "clue-8"
+     ],
+     "details": [
+      "Right-hand traffic on a wide multi-lane avenue with sedans, SUVs, a red bus and a delivery motorcycle at a large intersection"
+     ],
+     "basis": [
+      "우측통행과 일반 차량 구성은 국가 단위로 공유되는 특징임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E16",
+   "key": "vehicle|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    11
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "001b5d43-9890-475c-8fb8-d82def77f2e1",
+     "photo": 11,
+     "evidenceId": "ev-19",
+     "clueIds": [
+      "clue-8"
+     ],
+     "details": [
+      "Right-hand traffic on a wide multi-lane avenue with sedans, SUVs, a red bus and a delivery motorcycle at a large intersection"
+     ],
+     "basis": [
+      "우측통행과 일반 차량 구성은 국가 단위로 공유되는 특징임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E17",
+   "key": "bus|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    11
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "001b5d43-9890-475c-8fb8-d82def77f2e1",
+     "photo": 11,
+     "evidenceId": "ev-20",
+     "clueIds": [
+      "clue-8"
+     ],
+     "details": [
+      "Right-hand traffic on a wide multi-lane avenue with sedans, SUVs, a red bus and a delivery motorcycle at a large intersection"
+     ],
+     "basis": [
+      "우측통행과 일반 차량 구성은 국가 단위로 공유되는 특징임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E18",
+   "key": "banner|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    11
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "001b5d43-9890-475c-8fb8-d82def77f2e1",
+     "photo": 11,
+     "evidenceId": "ev-21",
+     "clueIds": [
+      "clue-9"
+     ],
+     "details": [
+      "Horizontal Korean-language banners hung along the roadside and at the intersection, including a political-style banner with a portrait"
+     ],
+     "basis": [
+      "한국어 가로 현수막은 내용이 특정되지 않아 국가 공통 양식으로만 볼 수 있음"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E19",
+   "key": "scene|weather",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    11
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "001b5d43-9890-475c-8fb8-d82def77f2e1",
+     "photo": 11,
+     "evidenceId": "ev-22",
+     "clueIds": [
+      "clue-10"
+     ],
+     "details": [
+      "Overcast, wet evening with pedestrians carrying umbrellas and autumn foliage, suggesting late October to November"
+     ],
+     "basis": [
+      "흐린 가을 저녁이라는 정보는 넓은 지역 어디에나 해당함"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E20",
+   "key": "scene|time",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    11,
+    13
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "001b5d43-9890-475c-8fb8-d82def77f2e1",
+     "photo": 11,
+     "evidenceId": "ev-23",
+     "clueIds": [
+      "clue-10"
+     ],
+     "details": [
+      "Overcast, wet evening with pedestrians carrying umbrellas and autumn foliage, suggesting late October to November"
+     ],
+     "basis": [
+      "흐린 가을 저녁이라는 정보는 넓은 지역 어디에나 해당함"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "4da2a915-8a28-4b77-85f6-c5c178c203ea",
+     "photo": 13,
+     "evidenceId": "ev-17",
+     "clueIds": [
+      "clue-9"
+     ],
+     "details": [
+      "Dusk or night; signage and interior lights are on and the sky is dark blue"
+     ],
+     "basis": [
+      "해질녘이나 밤이라는 시간대는 장소를 좁히는 정보가 아님"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E21",
+   "key": "scene|season",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    11
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "001b5d43-9890-475c-8fb8-d82def77f2e1",
+     "photo": 11,
+     "evidenceId": "ev-24",
+     "clueIds": [
+      "clue-7",
+      "clue-10"
+     ],
+     "details": [
+      "Ginkgo street trees with leaves turning yellow and brown, common along Seoul avenues",
+      "Overcast, wet evening with pedestrians carrying umbrellas and autumn foliage, suggesting late October to November"
+     ],
+     "basis": [
+      "은행나무 가로수는 넓은 지역에 분포함",
+      "흐린 가을 저녁이라는 정보는 넓은 지역 어디에나 해당함"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E22",
+   "key": "people|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "other",
+   "photos": [
+    11
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "001b5d43-9890-475c-8fb8-d82def77f2e1",
+     "photo": 11,
+     "evidenceId": "ev-25",
+     "clueIds": [
+      "clue-10"
+     ],
+     "details": [
+      "Overcast, wet evening with pedestrians carrying umbrellas and autumn foliage, suggesting late October to November"
+     ],
+     "basis": [
+      "흐린 가을 저녁이라는 정보는 넓은 지역 어디에나 해당함"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E23",
+   "key": "shop_sign|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "few",
+   "risk": "medium",
+   "class": "identifier",
+   "photos": [
+    13
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "4da2a915-8a28-4b77-85f6-c5c178c203ea",
+     "photo": 13,
+     "evidenceId": "ev-4",
+     "clueIds": [
+      "clue-1"
+     ],
+     "details": [
+      "Circular emblem with a radiating sunburst/leaf motif above wavy horizontal lines, shown on the facade and repeated on an interior column"
+     ],
+     "basis": [
+      "글자 없이 독립 매장의 로고 문양만으로는 상호가 확정되지 않아 몇 곳의 후보로만 좁혀짐"
+     ],
+     "regions": [
+      {
+       "kind": "object",
+       "bbox": [
+        0.09777882695198059,
+        0.034072235226631165,
+        0.4675439198811849,
+        0.21160338819026947
+       ]
+      },
+      {
+       "kind": "object",
+       "bbox": [
+        0.4794121980667114,
+        0.8134168386459351,
+        0.5611577033996582,
+        0.9986460208892822
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E24",
+   "key": "building|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "few",
+   "risk": "medium",
+   "class": "structure",
+   "photos": [
+    13
+   ],
+   "uncertain": false,
+   "unchecked": true,
+   "members": [
+    {
+     "runId": "4da2a915-8a28-4b77-85f6-c5c178c203ea",
+     "photo": 13,
+     "evidenceId": "ev-12",
+     "clueIds": [
+      "clue-5"
+     ],
+     "details": [
+      "White vertical panel/siding facade with ribbed soffit, brass or gold-toned door and window frames, large glass frontage on a street-level commercial unit"
+     ],
+     "basis": [
+      "흰색 세로 패널과 황동색 프레임 조합은 특징적이지만 비슷한 외관의 매장이 더 있을 수 있음"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E25",
+   "key": "interior|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "other",
+   "photos": [
+    13
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "4da2a915-8a28-4b77-85f6-c5c178c203ea",
+     "photo": 13,
+     "evidenceId": "ev-13",
+     "clueIds": [
+      "clue-6"
+     ],
+     "details": [
+      "Warm brass wall sconces, wood-toned walls, menu posters, shelves of coffee equipment and merchandise, refrigerated display case, 'WELCOME' lettering near the entrance"
+     ],
+     "basis": [
+      "황동 조명과 우드톤 벽, 진열장 등은 많은 카페에서 볼 수 있는 실내 구성임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E26",
+   "key": "text|WELCOME",
+   "isText": true,
+   "texts": [
+    "WELCOME"
+   ],
+   "unit": "country",
+   "risk": "low",
+   "class": "other",
+   "photos": [
+    13
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "4da2a915-8a28-4b77-85f6-c5c178c203ea",
+     "photo": 13,
+     "evidenceId": "ev-14",
+     "clueIds": [
+      "clue-6"
+     ],
+     "details": [
+      "Warm brass wall sconces, wood-toned walls, menu posters, shelves of coffee equipment and merchandise, refrigerated display case, 'WELCOME' lettering near the entrance"
+     ],
+     "basis": [
+      "황동 조명과 우드톤 벽, 진열장 등은 많은 카페에서 볼 수 있는 실내 구성임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E27",
+   "key": "scene|activity",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "other",
+   "photos": [
+    13
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "4da2a915-8a28-4b77-85f6-c5c178c203ea",
+     "photo": 13,
+     "evidenceId": "ev-15",
+     "clueIds": [
+      "clue-7",
+      "clue-10"
+     ],
+     "details": [
+      "Independent specialty coffee shop / roastery cafe",
+      "A few customers visible inside at the bottom of the frame; no street signs, address plates, or vehicles visible"
+     ],
+     "basis": [
+      "독립 스페셜티 커피숍이라는 업종은 전국 어디에나 있음",
+      "손님 몇 명만 보이고 도로명판이나 주소판이 없어 장소를 좁힐 요소가 없음"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E28",
+   "key": "sky|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "other",
+   "photos": [
+    13
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "4da2a915-8a28-4b77-85f6-c5c178c203ea",
+     "photo": 13,
+     "evidenceId": "ev-18",
+     "clueIds": [
+      "clue-9"
+     ],
+     "details": [
+      "Dusk or night; signage and interior lights are on and the sky is dark blue"
+     ],
+     "basis": [
+      "해질녘이나 밤이라는 시간대는 장소를 좁히는 정보가 아님"
+     ],
+     "regions": []
+    }
+   ]
+  }
+ ],
+ "rejected": [],
+ "clueUnit": "few",
+ "photoUnit": "point",
+ "zoneUnit": "point",
+ "zoneRisk": "high",
+ "raised": true,
+ "by": {
+  "kind": "combination",
+  "id": "zone-combo-0"
+ },
+ "perPhoto": [
+  {
+   "index": 11,
+   "unitAlone": "city",
+   "unitTogether": "point",
+   "raised": true,
+   "basis": {
+    "kind": "clue",
+    "detail": "Coloured roundels on the canopy and pylon (brown/ochre and green) consistent with Seoul Metro Line 6 and Line 2, i.e. a transfer station",
+    "basis": "역명 없이 노선 색상 원형 표시만으로는 한 도시의 지하철망 안 여러 역에 해당함"
+   }
+  },
+  {
+   "index": 13,
+   "unitAlone": "point",
+   "unitTogether": "point",
+   "raised": false,
+   "basis": {
+    "kind": "combination",
+    "combinations": [
+     {
+      "type": "other",
+      "reason": "특징적인 외관의 파사드에 바로 그 독립 매장의 로고가 붙어 있어 두 후보군이 겹치는 곳은 한 매장으로 좁혀짐",
+      "other": true
+     }
+    ],
+    "other": true
+   }
+  }
+ ],
+ "spread": {
+  "unit": "point",
+  "kind": "photo",
+  "sources": [
+   {
+    "index": 13,
+    "unitAlone": "point",
+    "basis": {
+     "kind": "combination",
+     "combinations": [
+      {
+       "type": "other",
+       "reason": "특징적인 외관의 파사드에 바로 그 독립 매장의 로고가 붙어 있어 두 후보군이 겹치는 곳은 한 매장으로 좁혀짐",
+       "other": true
+      }
+     ],
+     "other": true
+    }
+   }
+  ],
+  "receivers": [
+   {
+    "index": 11,
+    "unitAlone": "city"
+   }
+  ],
+  "combinations": [
+   {
+    "id": "zone-combo-0",
+    "type": "other",
+    "photos": [
+     11,
+     13
+    ],
+    "label": null,
+    "other": true
+   }
+  ],
+  "modelOnly": true,
+  "cause": "원인 사진은 13번입니다. 혼자서 지점 하나까지 좁혀지고(13번 규칙표 밖 조합(other)), 같은 구역이라 그 위험이 11번 사진으로 옮겨 갑니다. 사진들에 걸친 조합(사진 11·13의 규칙표 밖 조합(other))도 같은 범위까지 좁힙니다. 원인 사진의 근거가 모두 규칙표 밖 조합이라, 모델 판정에만 기대고 있습니다."
+ },
+ "statement": "사진을 함께 읽으면 지점 하나까지 좁혀지는 조합이 있습니다. 사진 2장 중 1장은 혼자일 때보다 더 좁혀집니다(사진 11: 도시·구 → 지점 하나). 원인 사진은 13번입니다. 혼자서 지점 하나까지 좁혀지고(13번 규칙표 밖 조합(other)), 같은 구역이라 그 위험이 11번 사진으로 옮겨 갑니다. 사진들에 걸친 조합(사진 11·13의 규칙표 밖 조합(other))도 같은 범위까지 좁힙니다. 원인 사진의 근거가 모두 규칙표 밖 조합이라, 모델 판정에만 기대고 있습니다.",
+ "combinations": [
+  {
+   "id": "zone-combo-0",
+   "type": "other",
+   "evidenceIds": [
+    "E1",
+    "E23"
+   ],
+   "unit": "point",
+   "risk": "high",
+   "reason": "두 노선 환승역 출구와 고유 문양을 단 매장이 100m 안에 함께 있는 곳은 한 곳으로 좁혀짐",
+   "photos": [
+    11,
+    13
+   ],
+   "explanation": "사진 11의 transit_sign|appearance(단독: 도시·구) + 사진 13의 shop_sign|appearance(단독: 몇 곳 / 동네) → 지점 하나. 두 노선 환승역 출구와 고유 문양을 단 매장이 100m 안에 함께 있는 곳은 한 곳으로 좁혀짐"
+  }
+ ]
+}

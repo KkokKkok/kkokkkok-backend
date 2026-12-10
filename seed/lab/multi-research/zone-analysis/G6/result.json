@@ -1,0 +1,1422 @@
+{
+ "schemaVersion": "zone-analysis-v1",
+ "zone": "G6",
+ "createdAt": "2026-11-19T12:40:56.127Z",
+ "promptSha256": "d94378b9f6ff534a905deaf563944844778a96df4a1eb38ef6ed11316e0df585",
+ "model": {
+  "transport": "handoff",
+  "model": null,
+  "effort": null,
+  "usage": null
+ },
+ "answer": "{\"combinations\": []}\n",
+ "counts": {
+  "photos": 3,
+  "pool": 31,
+  "unique": 20,
+  "shownToModel": 7,
+  "seenInSeveralPhotos": 8,
+  "uncertain": 0,
+  "unchecked": 0,
+  "photoComparisons": 2,
+  "comparisonCallsNow": 0
+ },
+ "photos": [
+  {
+   "index": 10,
+   "label": "집_합정 10",
+   "runId": "0ad7bce1-1f3f-43b9-bb25-94b00224316f",
+   "taken": [
+    {
+     "clueId": "clue-0",
+     "number": 0,
+     "why": "alone",
+     "sameAs": null,
+     "unit": "point",
+     "basis": "흔하지 않은 상호 전체와 부제가 간판에서 읽히고 체인 표시가 없음",
+     "texts": [
+      "Lúa Chín",
+      "Saigon Style BBQ House",
+      "...OFTOP",
+      "ROOFTOP"
+     ],
+     "detail": "Illuminated white signboard reading 'Lúa Chín', 'Saigon Style BBQ House', with a large red Chinese character '火', tiger illustrations and yellow stars; the same logo is repeated on the window blind; a red neon sign above reads '...OFTOP' (likely 'ROOFTOP')",
+     "regions": [
+      {
+       "kind": "text",
+       "bbox": [
+        0,
+        0.025390625,
+        0.2864583333333333,
+        0.1982421875
+       ],
+       "polygon": [
+        [
+         0.040364583333333336,
+         0.025390625
+        ],
+        [
+         0.2864583333333333,
+         0.1455078125
+        ],
+        [
+         0.2421875,
+         0.1982421875
+        ],
+        [
+         0,
+         0.0771484375
+        ]
+       ]
+      },
+      {
+       "kind": "text",
+       "bbox": [
+        0,
+        0.640625,
+        0.11067708333333333,
+        0.66796875
+       ],
+       "polygon": [
+        [
+         0,
+         0.6494140625
+        ],
+        [
+         0.10807291666666667,
+         0.640625
+        ],
+        [
+         0.11067708333333333,
+         0.6591796875
+        ],
+        [
+         0,
+         0.66796875
+        ]
+       ]
+      },
+      {
+       "kind": "object",
+       "bbox": [
+        0.40419864654541016,
+        0.14782403409481049,
+        0.7486310005187988,
+        0.42784571647644043
+       ]
+      },
+      {
+       "kind": "object",
+       "bbox": [
+        0.0033502355217933655,
+        0.47368207573890686,
+        0.19969765345255533,
+        0.6269634366035461
+       ]
+      }
+     ],
+     "combinations": []
+    },
+    {
+     "clueId": "clue-3",
+     "number": 3,
+     "why": "object",
+     "sameAs": {
+      "photo": 12
+     },
+     "unit": "few",
+     "basis": "창과 입구를 두른 붉은 네온과 별 모양 간판은 눈에 띄지만 비슷한 장식의 가게가 있을 수 있음",
+     "texts": [],
+     "detail": "Intense red neon tubes framing the windows and entrance, red lanterns and hanging decorations inside, yellow star-shaped sign at the door",
+     "regions": [],
+     "combinations": []
+    }
+   ],
+   "highCombinations": [],
+   "highClues": 1,
+   "inHighCombination": 1,
+   "narrowestClue": {
+    "id": "clue-2",
+    "detail": "Vietnamese (Saigon style) barbecue / pork grill restaurant with a themed retro concept, typical of trendy dining streets in a large Korean city",
+    "basis": "특정 콘셉트의 외국 음식점은 한 도시 안에도 여러 곳이 있음"
+   },
+   "clueUnit": "city",
+   "unit": "city",
+   "combinations": [],
+   "risk": "low",
+   "unitTogether": "point",
+   "raised": true
+  },
+  {
+   "index": 12,
+   "label": "집_합정 12",
+   "runId": "a48bc585-611f-4973-a540-86d7b07792dd",
+   "taken": [
+    {
+     "clueId": "clue-0",
+     "number": 0,
+     "why": "text",
+     "sameAs": {
+      "text": "OFTOP",
+      "photo": 10
+     },
+     "unit": "few",
+     "basis": "네온 간판의 필기체 상호가 불확실하게만 읽히고 주소 글자는 없음",
+     "texts": [],
+     "detail": "Neon signs with traditional Chinese characters '和氣生財' under a cursive Latin-script name (appears to read something like 'Liu Chin'), a red English 'ROOFTOP' sign, and a lightbox showing the character '火' (likely 火鍋, hot pot); no local-language street or address text is legible",
+     "regions": [],
+     "combinations": [
+      "combo-0"
+     ]
+    }
+   ],
+   "highCombinations": [
+    {
+     "id": "combo-0",
+     "type": "other",
+     "clueIds": [
+      "clue-0",
+      "clue-3"
+     ],
+     "reason": "일부 읽힌 상호의 후보 가게 가운데 어두운 벽돌 외벽과 루프톱 테라스를 가진 건물은 한 곳으로 좁혀짐"
+    }
+   ],
+   "highClues": 0,
+   "inHighCombination": 1,
+   "narrowestClue": {
+    "id": "clue-1",
+    "detail": "Chinese / Hong Kong-style themed restaurant or bar, likely serving hot pot and noodles (neon noodle bowl with chopsticks icon), with a rooftop seating area",
+    "basis": "루프톱이 있는 중화풍 식당·주점은 한 도시 안에도 여러 곳이 있음"
+   },
+   "clueUnit": "city",
+   "unit": "city",
+   "combinations": [],
+   "risk": "low",
+   "unitTogether": "point",
+   "raised": true
+  },
+  {
+   "index": 15,
+   "label": "집_합정 15",
+   "runId": "e4e4f976-0863-4e96-9283-0c361b9aeb78",
+   "taken": [
+    {
+     "clueId": "clue-0",
+     "number": 0,
+     "why": "text",
+     "sameAs": {
+      "text": "KyungSung Board Game Guild",
+      "photo": 15
+     },
+     "unit": "country",
+     "basis": "한글과 영문 병기라는 문자 정보는 한 나라 전체가 공유함",
+     "texts": [],
+     "detail": "Korean Hangul on all main signage with English transliteration ('KyungSung Board Game Guild'), indicating South Korea",
+     "regions": [],
+     "combinations": []
+    },
+    {
+     "clueId": "clue-1",
+     "number": 1,
+     "why": "alone",
+     "sameAs": null,
+     "unit": "point",
+     "basis": "흔하지 않은 상호 전체가 여러 간판에서 반복해 판독되고 체인 표시가 없음",
+     "texts": [
+      "경성 보드게이머 길드"
+     ],
+     "detail": "'경성 보드게이머 길드' (KyungSung Board Game Guild), a retro 1930s-Gyeongseong-themed board game cafe; name repeated on the large fascia sign, the side plaque and the lit sign over the door",
+     "regions": [
+      {
+       "kind": "text",
+       "bbox": [
+        0.3854166666666667,
+        0.63671875,
+        0.4270833333333333,
+        0.6611328125
+       ],
+       "polygon": [
+        [
+         0.3854166666666667,
+         0.642578125
+        ],
+        [
+         0.421875,
+         0.63671875
+        ],
+        [
+         0.4270833333333333,
+         0.6552734375
+        ],
+        [
+         0.390625,
+         0.6611328125
+        ]
+       ]
+      }
+     ],
+     "combinations": []
+    },
+    {
+     "clueId": "clue-3",
+     "number": 3,
+     "why": "alone",
+     "sameAs": null,
+     "unit": "point",
+     "basis": "입주 안내판에서 흔하지 않은 상호 두 개가 전체 판독되고 체인 표시가 없음",
+     "texts": [
+      "TooSix",
+      "H MUSIC STUDIO",
+      "MUSIC STUDIO"
+     ],
+     "detail": "Ground-level directory board listing 'TooSix' and 'H MUSIC STUDIO'; 'MUSIC STUDIO' lettering is also visible on the upper-floor windows",
+     "regions": [
+      {
+       "kind": "text",
+       "bbox": [
+        0.705,
+        0.772,
+        0.8,
+        0.793
+       ],
+       "polygon": [
+        [
+         0.705,
+         0.772
+        ],
+        [
+         0.8,
+         0.772
+        ],
+        [
+         0.8,
+         0.793
+        ],
+        [
+         0.705,
+         0.793
+        ]
+       ]
+      }
+     ],
+     "combinations": []
+    },
+    {
+     "clueId": "clue-4",
+     "number": 4,
+     "why": "text",
+     "sameAs": {
+      "text": "경성 보드게이머 길드",
+      "photo": 15
+     },
+     "unit": "few",
+     "basis": "1930년대 경성 테마 보드게임 업소라는 내용만으로는 같은 테마의 몇몇 업소로만 좁혀짐",
+     "texts": [
+      "시간이 멈춘 1930년대 경성에서 ... 보드게임 ... 즐기실 분 어서 오시오"
+     ],
+     "detail": "Vintage-style poster reading approximately '시간이 멈춘 1930년대 경성에서 ... 보드게임 ... 즐기실 분 어서 오시오', written in old-fashioned Korean phrasing to match the theme",
+     "regions": [
+      {
+       "kind": "text",
+       "bbox": [
+        0.765625,
+        0.5712890625,
+        0.8763020833333334,
+        0.603515625
+       ],
+       "polygon": [
+        [
+         0.765625,
+         0.580078125
+        ],
+        [
+         0.8723958333333334,
+         0.5712890625
+        ],
+        [
+         0.8763020833333334,
+         0.5947265625
+        ],
+        [
+         0.76953125,
+         0.603515625
+        ]
+       ]
+      },
+      {
+       "kind": "text",
+       "bbox": [
+        0.7408854166666666,
+        0.59375,
+        0.9153645833333334,
+        0.6298828125
+       ],
+       "polygon": [
+        [
+         0.7408854166666666,
+         0.6064453125
+        ],
+        [
+         0.9114583333333334,
+         0.59375
+        ],
+        [
+         0.9153645833333334,
+         0.6171875
+        ],
+        [
+         0.7447916666666666,
+         0.6298828125
+        ]
+       ]
+      },
+      {
+       "kind": "text",
+       "bbox": [
+        0.7552083333333334,
+        0.642578125,
+        0.92578125,
+        0.67578125
+       ],
+       "polygon": [
+        [
+         0.7552083333333334,
+         0.6552734375
+        ],
+        [
+         0.9231770833333334,
+         0.642578125
+        ],
+        [
+         0.92578125,
+         0.6630859375
+        ],
+        [
+         0.7578125,
+         0.67578125
+        ]
+       ]
+      }
+     ],
+     "combinations": []
+    }
+   ],
+   "highCombinations": [
+    {
+     "id": "combo-0",
+     "type": "other",
+     "clueIds": [
+      "clue-2",
+      "clue-6"
+     ],
+     "reason": "일부만 읽힌 건물명의 후보들 가운데 다색 마름모 타일 패널 외관을 가진 건물은 하나로 좁혀짐"
+    }
+   ],
+   "highClues": 2,
+   "inHighCombination": 2,
+   "narrowestClue": {
+    "id": "clue-2",
+    "detail": "Small Hangul letters above the fascia sign appear to read '사아빌딩' (building name, partially legible); a large 'H' logo is mounted on the facade",
+    "basis": "건물명이 작은 글자로 일부만 판독되어 확실하지 않음"
+   },
+   "clueUnit": "few",
+   "unit": "point",
+   "combinations": [
+    {
+     "type": "other",
+     "clueIds": [
+      "clue-2",
+      "clue-6"
+     ],
+     "unit": "point",
+     "reason": "일부만 읽힌 건물명의 후보들 가운데 다색 마름모 타일 패널 외관을 가진 건물은 하나로 좁혀짐"
+    }
+   ],
+   "risk": "high",
+   "unitTogether": "point",
+   "raised": false
+  }
+ ],
+ "evidence": [
+  {
+   "id": "E1",
+   "key": "text|THEARTOFVIETNAMESEPORKGRILL",
+   "isText": true,
+   "texts": [
+    "The Art of Vietnamese Pork & Grill"
+   ],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    10
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "0ad7bce1-1f3f-43b9-bb25-94b00224316f",
+     "photo": 10,
+     "evidenceId": "ev-4",
+     "clueIds": [
+      "clue-1"
+     ],
+     "details": [
+      "Vietnamese name with diacritics, English tagline ('The Art of Vietnamese Pork & Grill'), Chinese characters, and small Hangul (Korean) text on the signboard and on the yellow star sign by the entrance, suggesting South Korea"
+     ],
+     "basis": [
+      "간판에 섞인 문자 종류는 나라 수준만 알려 줌"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E2",
+   "key": "scene|language|latin",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    10
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "0ad7bce1-1f3f-43b9-bb25-94b00224316f",
+     "photo": 10,
+     "evidenceId": "ev-6",
+     "clueIds": [
+      "clue-1"
+     ],
+     "details": [
+      "Vietnamese name with diacritics, English tagline ('The Art of Vietnamese Pork & Grill'), Chinese characters, and small Hangul (Korean) text on the signboard and on the yellow star sign by the entrance, suggesting South Korea"
+     ],
+     "basis": [
+      "간판에 섞인 문자 종류는 나라 수준만 알려 줌"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E3",
+   "key": "scene|language|han",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    10
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "0ad7bce1-1f3f-43b9-bb25-94b00224316f",
+     "photo": 10,
+     "evidenceId": "ev-7",
+     "clueIds": [
+      "clue-1"
+     ],
+     "details": [
+      "Vietnamese name with diacritics, English tagline ('The Art of Vietnamese Pork & Grill'), Chinese characters, and small Hangul (Korean) text on the signboard and on the yellow star sign by the entrance, suggesting South Korea"
+     ],
+     "basis": [
+      "간판에 섞인 문자 종류는 나라 수준만 알려 줌"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E4",
+   "key": "scene|language|hangul",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    10,
+    15
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "0ad7bce1-1f3f-43b9-bb25-94b00224316f",
+     "photo": 10,
+     "evidenceId": "ev-8",
+     "clueIds": [
+      "clue-1"
+     ],
+     "details": [
+      "Vietnamese name with diacritics, English tagline ('The Art of Vietnamese Pork & Grill'), Chinese characters, and small Hangul (Korean) text on the signboard and on the yellow star sign by the entrance, suggesting South Korea"
+     ],
+     "basis": [
+      "간판에 섞인 문자 종류는 나라 수준만 알려 줌"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "e4e4f976-0863-4e96-9283-0c361b9aeb78",
+     "photo": 15,
+     "evidenceId": "ev-0",
+     "clueIds": [
+      "clue-8"
+     ],
+     "details": [
+      "Closely adjacent taller building on the right with a vertical Hangul sign, indicating a dense commercial/entertainment district"
+     ],
+     "basis": [
+      "옆 건물의 세로 간판 내용이 읽히지 않아 밀집 상업지구라는 것만 알 수 있음"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E5",
+   "key": "scene|activity",
+   "isText": false,
+   "texts": [],
+   "unit": "city",
+   "risk": "low",
+   "class": "other",
+   "photos": [
+    10
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "0ad7bce1-1f3f-43b9-bb25-94b00224316f",
+     "photo": 10,
+     "evidenceId": "ev-9",
+     "clueIds": [
+      "clue-2"
+     ],
+     "details": [
+      "Vietnamese (Saigon style) barbecue / pork grill restaurant with a themed retro concept, typical of trendy dining streets in a large Korean city"
+     ],
+     "basis": [
+      "특정 콘셉트의 외국 음식점은 한 도시 안에도 여러 곳이 있음"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E6",
+   "key": "building|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "city",
+   "risk": "low",
+   "class": "structure",
+   "photos": [
+    10,
+    12,
+    15
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "0ad7bce1-1f3f-43b9-bb25-94b00224316f",
+     "photo": 10,
+     "evidenceId": "ev-11",
+     "clueIds": [
+      "clue-4"
+     ],
+     "details": [
+      "Low-rise 2-3 storey commercial building with dark brick facade, large multi-pane glass windows on the upper floor, exposed metal exhaust duct and wall-mounted CCTV cameras"
+     ],
+     "basis": [
+      "어두운 벽돌의 저층 상가 건물은 도시 곳곳에 반복되는 형태임"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "a48bc585-611f-4973-a540-86d7b07792dd",
+     "photo": 12,
+     "evidenceId": "ev-7",
+     "clueIds": [
+      "clue-3"
+     ],
+     "details": [
+      "Low-rise two-to-three storey mixed-use building with dark glazed brick facade, adjacent wall clad in dark polished granite, large upper-floor windows and a rooftop terrace with string lights"
+     ],
+     "basis": [
+      "어두운 벽돌 외벽과 루프톱 테라스는 다소 특징적이나 비슷한 건물이 많아 한 단계 넓게 판정함"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "e4e4f976-0863-4e96-9283-0c361b9aeb78",
+     "photo": 15,
+     "evidenceId": "ev-13",
+     "clueIds": [
+      "clue-5",
+      "clue-6",
+      "clue-8"
+     ],
+     "details": [
+      "Mid-rise multi-tenant commercial building with a rounded corner tower, recessed ground-floor entrance/drive-through passage and a vertical glass-block column, typical of 1980s-1990s Korean urban commercial buildings",
+      "Facade covered in small square blue-grey ceramic tiles, dark tinted windows, decorative multicolored diamond-pattern tile panel beside the entrance",
+      "Closely adjacent taller building on the right with a vertical Hangul sign, indicating a dense commercial/entertainment district"
+     ],
+     "basis": [
+      "단서 스스로 1980~90년대 상가 건물의 전형적인 형태라고 설명해 비슷한 건물이 많음",
+      "입구 옆 다색 마름모 무늬 타일 패널은 특징적이지만 비슷한 외관이 다른 곳에도 있을 수 있음",
+      "옆 건물의 세로 간판 내용이 읽히지 않아 밀집 상업지구라는 것만 알 수 있음"
+     ],
+     "regions": [
+      {
+       "kind": "object",
+       "bbox": [
+        0.003700047731399536,
+        0.0013200193643569946,
+        0.6571050882339478,
+        0.4266599416732788
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E7",
+   "key": "utility|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    10,
+    12
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "0ad7bce1-1f3f-43b9-bb25-94b00224316f",
+     "photo": 10,
+     "evidenceId": "ev-12",
+     "clueIds": [
+      "clue-4",
+      "clue-8"
+     ],
+     "details": [
+      "Low-rise 2-3 storey commercial building with dark brick facade, large multi-pane glass windows on the upper floor, exposed metal exhaust duct and wall-mounted CCTV cameras",
+      "Overhead cables and wiring running along the building facade"
+     ],
+     "basis": [
+      "어두운 벽돌의 저층 상가 건물은 도시 곳곳에 반복되는 형태임",
+      "외벽을 따라 늘어진 가공 전선은 넓은 지역에서 공통된 설비 양식임"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "a48bc585-611f-4973-a540-86d7b07792dd",
+     "photo": 12,
+     "evidenceId": "ev-11",
+     "clueIds": [
+      "clue-6"
+     ],
+     "details": [
+      "Overhead power and communication cables with bundled wires on utility poles, typical of older neighborhoods in Korea, Japan or Taiwan"
+     ],
+     "basis": [
+      "전신주와 공중 전선은 여러 나라가 공유하는 양식임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E8",
+   "key": "pavement|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    10,
+    12,
+    15
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "0ad7bce1-1f3f-43b9-bb25-94b00224316f",
+     "photo": 10,
+     "evidenceId": "ev-13",
+     "clueIds": [
+      "clue-5"
+     ],
+     "details": [
+      "Red and grey interlocking brick pavers on a narrow pedestrian sidewalk, common in Seoul commercial neighbourhoods"
+     ],
+     "basis": [
+      "붉은색·회색 보도블록은 넓은 지역에서 공통으로 쓰이는 포장 양식임"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "a48bc585-611f-4973-a540-86d7b07792dd",
+     "photo": 12,
+     "evidenceId": "ev-8",
+     "clueIds": [
+      "clue-4"
+     ],
+     "details": [
+      "Reddish interlocking brick pavers on a narrow sidewalk, a paving style common in South Korean cities"
+     ],
+     "basis": [
+      "붉은 보도블록은 나라 전체에 흔한 포장 양식임"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "e4e4f976-0863-4e96-9283-0c361b9aeb78",
+     "photo": 15,
+     "evidenceId": "ev-14",
+     "clueIds": [
+      "clue-7"
+     ],
+     "details": [
+      "Grey interlocking paving blocks on the sidewalk and a concrete driveway apron, common in Korean city side streets"
+     ],
+     "basis": [
+      "보도블록과 진입로 포장은 전국 도시에서 공통으로 쓰이는 양식임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E9",
+   "key": "street_furniture|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "other",
+   "photos": [
+    10,
+    12
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "0ad7bce1-1f3f-43b9-bb25-94b00224316f",
+     "photo": 10,
+     "evidenceId": "ev-14",
+     "clueIds": [
+      "clue-6"
+     ],
+     "details": [
+      "Free-standing menu stand on the sidewalk, planter boxes and a small bench or box seating by the entrance"
+     ],
+     "basis": [
+      "입간판 메뉴판과 화분은 어느 가게 앞에나 있을 수 있음"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "a48bc585-611f-4973-a540-86d7b07792dd",
+     "photo": 12,
+     "evidenceId": "ev-9",
+     "clueIds": [
+      "clue-5"
+     ],
+     "details": [
+      "Yellow-and-black striped post or bollard and a zebra crossing visible in the background; a small standing menu board outside the entrance"
+     ],
+     "basis": [
+      "줄무늬 기둥과 횡단보도는 넓은 지역이 공유하는 도로 시설 양식임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E10",
+   "key": "vegetation|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "other",
+   "photos": [
+    10,
+    12
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "0ad7bce1-1f3f-43b9-bb25-94b00224316f",
+     "photo": 10,
+     "evidenceId": "ev-15",
+     "clueIds": [
+      "clue-6",
+      "clue-7"
+     ],
+     "details": [
+      "Free-standing menu stand on the sidewalk, planter boxes and a small bench or box seating by the entrance",
+      "Deciduous street tree branches at the top right and a potted plant by the door; temperate climate"
+     ],
+     "basis": [
+      "입간판 메뉴판과 화분은 어느 가게 앞에나 있을 수 있음",
+      "낙엽 가로수는 온대 기후의 넓은 지역에 분포함"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "a48bc585-611f-4973-a540-86d7b07792dd",
+     "photo": 12,
+     "evidenceId": "ev-12",
+     "clueIds": [
+      "clue-7"
+     ],
+     "details": [
+      "Deciduous street tree with brown and yellow leaves, indicating late autumn in a temperate climate"
+     ],
+     "basis": [
+      "온대 기후의 일반적인 낙엽 가로수임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E11",
+   "key": "scene|time",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    10,
+    12,
+    15
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "0ad7bce1-1f3f-43b9-bb25-94b00224316f",
+     "photo": 10,
+     "evidenceId": "ev-16",
+     "clueIds": [
+      "clue-9"
+     ],
+     "details": [
+      "Dusk or early evening with a blue sky, nightlife and restaurant district atmosphere; most likely Seoul, South Korea (e.g. Yongsan/Samgakji, Itaewon, Seongsu or Hongdae type area), exact address not determinable from the image alone"
+     ],
+     "basis": [
+      "한 도시 안의 여러 번화가가 후보로 남고 주소는 특정되지 않음"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "a48bc585-611f-4973-a540-86d7b07792dd",
+     "photo": 12,
+     "evidenceId": "ev-15",
+     "clueIds": [
+      "clue-9"
+     ],
+     "details": [
+      "Dusk or early evening with a blue sky and neon lighting already on"
+     ],
+     "basis": [
+      "해질녘이라는 것만 알 수 있음"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "e4e4f976-0863-4e96-9283-0c361b9aeb78",
+     "photo": 15,
+     "evidenceId": "ev-15",
+     "clueIds": [
+      "clue-9"
+     ],
+     "details": [
+      "Dusk or early evening blue-hour light with warm spotlights on the signs, suggesting a business that operates in the evening in a nightlife or university area, plausibly in Seoul"
+     ],
+     "basis": [
+      "해질녘 조명은 어느 지역에서나 나타나며 지역 추정은 근거가 약함"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E12",
+   "key": "sky|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "city",
+   "risk": "low",
+   "class": "other",
+   "photos": [
+    10,
+    12
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "0ad7bce1-1f3f-43b9-bb25-94b00224316f",
+     "photo": 10,
+     "evidenceId": "ev-17",
+     "clueIds": [
+      "clue-9"
+     ],
+     "details": [
+      "Dusk or early evening with a blue sky, nightlife and restaurant district atmosphere; most likely Seoul, South Korea (e.g. Yongsan/Samgakji, Itaewon, Seongsu or Hongdae type area), exact address not determinable from the image alone"
+     ],
+     "basis": [
+      "한 도시 안의 여러 번화가가 후보로 남고 주소는 특정되지 않음"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "a48bc585-611f-4973-a540-86d7b07792dd",
+     "photo": 12,
+     "evidenceId": "ev-16",
+     "clueIds": [
+      "clue-9"
+     ],
+     "details": [
+      "Dusk or early evening with a blue sky and neon lighting already on"
+     ],
+     "basis": [
+      "해질녘이라는 것만 알 수 있음"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E13",
+   "key": "shop_sign|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "city",
+   "risk": "low",
+   "class": "other",
+   "photos": [
+    12
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "a48bc585-611f-4973-a540-86d7b07792dd",
+     "photo": 12,
+     "evidenceId": "ev-6",
+     "clueIds": [
+      "clue-1",
+      "clue-2"
+     ],
+     "details": [
+      "Chinese / Hong Kong-style themed restaurant or bar, likely serving hot pot and noodles (neon noodle bowl with chopsticks icon), with a rooftop seating area",
+      "Dense red, green and yellow neon tubing in a retro Hong Kong aesthetic, including a neon star, typical of themed venues in trendy East Asian nightlife districts"
+     ],
+     "basis": [
+      "루프톱이 있는 중화풍 식당·주점은 한 도시 안에도 여러 곳이 있음",
+      "복고풍 네온 장식은 테마 업소들에서 반복되는 양식임"
+     ],
+     "regions": [
+      {
+       "kind": "object",
+       "bbox": [
+        0.27323754628499347,
+        0.19915154576301575,
+        0.46073023478190106,
+        0.37935206294059753
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E14",
+   "key": "road|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    12
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "a48bc585-611f-4973-a540-86d7b07792dd",
+     "photo": 12,
+     "evidenceId": "ev-10",
+     "clueIds": [
+      "clue-5"
+     ],
+     "details": [
+      "Yellow-and-black striped post or bollard and a zebra crossing visible in the background; a small standing menu board outside the entrance"
+     ],
+     "basis": [
+      "줄무늬 기둥과 횡단보도는 넓은 지역이 공유하는 도로 시설 양식임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E15",
+   "key": "scene|season",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    12
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "a48bc585-611f-4973-a540-86d7b07792dd",
+     "photo": 12,
+     "evidenceId": "ev-13",
+     "clueIds": [
+      "clue-7"
+     ],
+     "details": [
+      "Deciduous street tree with brown and yellow leaves, indicating late autumn in a temperate climate"
+     ],
+     "basis": [
+      "온대 기후의 일반적인 낙엽 가로수임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E16",
+   "key": "people|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "other",
+   "photos": [
+    12
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "a48bc585-611f-4973-a540-86d7b07792dd",
+     "photo": 12,
+     "evidenceId": "ev-14",
+     "clueIds": [
+      "clue-8"
+     ],
+     "details": [
+      "Pedestrian in a light-colored padded jacket and loose trousers carrying a plastic bag, consistent with cool weather"
+     ],
+     "basis": [
+      "쌀쌀한 날씨의 옷차림은 위치를 좁히지 못함"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E17",
+   "key": "scene|layout",
+   "isText": false,
+   "texts": [],
+   "unit": "city",
+   "risk": "low",
+   "class": "view",
+   "photos": [
+    12
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "a48bc585-611f-4973-a540-86d7b07792dd",
+     "photo": 12,
+     "evidenceId": "ev-17",
+     "clueIds": [
+      "clue-10"
+     ],
+     "details": [
+      "Narrow side street or alley in a dense commercial dining and nightlife area; most consistent with a trendy district of Seoul, South Korea, but exact street cannot be determined"
+     ],
+     "basis": [
+      "식당가의 좁은 골목이라는 일반적인 주변 맥락만 있고 거리를 특정할 요소가 없음"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E18",
+   "key": "text|사아빌딩",
+   "isText": true,
+   "texts": [
+    "사아빌딩"
+   ],
+   "unit": "few",
+   "risk": "medium",
+   "class": "identifier",
+   "photos": [
+    15
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "e4e4f976-0863-4e96-9283-0c361b9aeb78",
+     "photo": 15,
+     "evidenceId": "ev-4",
+     "clueIds": [
+      "clue-2"
+     ],
+     "details": [
+      "Small Hangul letters above the fascia sign appear to read '사아빌딩' (building name, partially legible); a large 'H' logo is mounted on the facade"
+     ],
+     "basis": [
+      "건물명이 작은 글자로 일부만 판독되어 확실하지 않음"
+     ],
+     "regions": [
+      {
+       "kind": "text",
+       "bbox": [
+        0.225,
+        0.185,
+        0.475,
+        0.345
+       ],
+       "polygon": [
+        [
+         0.225,
+         0.185
+        ],
+        [
+         0.475,
+         0.185
+        ],
+        [
+         0.475,
+         0.345
+        ],
+        [
+         0.225,
+         0.345
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E19",
+   "key": "text|H",
+   "isText": true,
+   "texts": [
+    "H"
+   ],
+   "unit": "few",
+   "risk": "medium",
+   "class": "identifier",
+   "photos": [
+    15
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "e4e4f976-0863-4e96-9283-0c361b9aeb78",
+     "photo": 15,
+     "evidenceId": "ev-5",
+     "clueIds": [
+      "clue-2"
+     ],
+     "details": [
+      "Small Hangul letters above the fascia sign appear to read '사아빌딩' (building name, partially legible); a large 'H' logo is mounted on the facade"
+     ],
+     "basis": [
+      "건물명이 작은 글자로 일부만 판독되어 확실하지 않음"
+     ],
+     "regions": [
+      {
+       "kind": "text",
+       "bbox": [
+        0.225,
+        0.185,
+        0.475,
+        0.345
+       ],
+       "polygon": [
+        [
+         0.225,
+         0.185
+        ],
+        [
+         0.475,
+         0.185
+        ],
+        [
+         0.475,
+         0.345
+        ],
+        [
+         0.225,
+         0.345
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E20",
+   "key": "lighting|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "other",
+   "photos": [
+    15
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "e4e4f976-0863-4e96-9283-0c361b9aeb78",
+     "photo": 15,
+     "evidenceId": "ev-16",
+     "clueIds": [
+      "clue-9"
+     ],
+     "details": [
+      "Dusk or early evening blue-hour light with warm spotlights on the signs, suggesting a business that operates in the evening in a nightlife or university area, plausibly in Seoul"
+     ],
+     "basis": [
+      "해질녘 조명은 어느 지역에서나 나타나며 지역 추정은 근거가 약함"
+     ],
+     "regions": []
+    }
+   ]
+  }
+ ],
+ "rejected": [],
+ "clueUnit": "few",
+ "photoUnit": "point",
+ "zoneUnit": "point",
+ "zoneRisk": "high",
+ "raised": true,
+ "by": {
+  "kind": "photo",
+  "index": 15
+ },
+ "perPhoto": [
+  {
+   "index": 10,
+   "unitAlone": "city",
+   "unitTogether": "point",
+   "raised": true,
+   "basis": {
+    "kind": "clue",
+    "detail": "Vietnamese (Saigon style) barbecue / pork grill restaurant with a themed retro concept, typical of trendy dining streets in a large Korean city",
+    "basis": "특정 콘셉트의 외국 음식점은 한 도시 안에도 여러 곳이 있음"
+   }
+  },
+  {
+   "index": 12,
+   "unitAlone": "city",
+   "unitTogether": "point",
+   "raised": true,
+   "basis": {
+    "kind": "clue",
+    "detail": "Chinese / Hong Kong-style themed restaurant or bar, likely serving hot pot and noodles (neon noodle bowl with chopsticks icon), with a rooftop seating area",
+    "basis": "루프톱이 있는 중화풍 식당·주점은 한 도시 안에도 여러 곳이 있음"
+   }
+  },
+  {
+   "index": 15,
+   "unitAlone": "point",
+   "unitTogether": "point",
+   "raised": false,
+   "basis": {
+    "kind": "combination",
+    "combinations": [
+     {
+      "type": "other",
+      "reason": "일부만 읽힌 건물명의 후보들 가운데 다색 마름모 타일 패널 외관을 가진 건물은 하나로 좁혀짐",
+      "other": true
+     }
+    ],
+    "other": true
+   }
+  }
+ ],
+ "spread": {
+  "unit": "point",
+  "kind": "photo",
+  "sources": [
+   {
+    "index": 15,
+    "unitAlone": "point",
+    "basis": {
+     "kind": "combination",
+     "combinations": [
+      {
+       "type": "other",
+       "reason": "일부만 읽힌 건물명의 후보들 가운데 다색 마름모 타일 패널 외관을 가진 건물은 하나로 좁혀짐",
+       "other": true
+      }
+     ],
+     "other": true
+    }
+   }
+  ],
+  "receivers": [
+   {
+    "index": 10,
+    "unitAlone": "city"
+   },
+   {
+    "index": 12,
+    "unitAlone": "city"
+   }
+  ],
+  "combinations": [],
+  "modelOnly": true,
+  "cause": "원인 사진은 15번입니다. 혼자서 지점 하나까지 좁혀지고(15번 규칙표 밖 조합(other)), 같은 구역이라 그 위험이 10·12번 사진으로 옮겨 갑니다. 원인 사진의 근거가 모두 규칙표 밖 조합이라, 모델 판정에만 기대고 있습니다."
+ },
+ "statement": "사진을 함께 읽어도 새로 좁혀지는 조합이 없습니다. 구역의 위험도는 단독 분석과 같은 높음(지점 하나)입니다. 사진 3장 중 2장은 혼자일 때보다 더 좁혀집니다(사진 10: 도시·구 → 지점 하나, 사진 12: 도시·구 → 지점 하나). 원인 사진은 15번입니다. 혼자서 지점 하나까지 좁혀지고(15번 규칙표 밖 조합(other)), 같은 구역이라 그 위험이 10·12번 사진으로 옮겨 갑니다. 원인 사진의 근거가 모두 규칙표 밖 조합이라, 모델 판정에만 기대고 있습니다.",
+ "combinations": []
+}
