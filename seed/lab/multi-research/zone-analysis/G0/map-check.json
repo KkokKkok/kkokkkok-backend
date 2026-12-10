@@ -1,0 +1,787 @@
+{
+ "schemaVersion": "zone-map-check-v4",
+ "zone": "G0",
+ "createdAt": "2026-11-19T12:42:32.754Z",
+ "source": "Kakao Local API",
+ "kakaoCalls": 913,
+ "toleranceM": 200,
+ "fewMax": 5,
+ "pointSpreadM": 1000,
+ "specModel": "handoff",
+ "conditions": {
+  "asks": 3,
+  "clues": 65,
+  "searched": 10,
+  "readings": 3,
+  "readSearched": 1,
+  "readHandled": 0,
+  "joined": [],
+  "unanimous": 9,
+  "disagreed": 1
+ },
+ "perPhoto": [
+  {
+   "index": 4,
+   "ruleUnit": "city",
+   "clueUnit": "city",
+   "regrade": "none",
+   "count": 70,
+   "spreadM": 30120,
+   "verdict": "counted",
+   "area": {
+    "asked": "서울",
+    "name": "서울",
+    "assumed": true
+   },
+   "labels": [
+    "대학교"
+   ],
+   "used": [
+    "대학교"
+   ],
+   "steps": [
+    {
+     "evidenceId": "E3",
+     "label": "대학교",
+     "skipped": false,
+     "count": 70
+    }
+   ],
+   "note": "서울(가정) 안에서 대학교이(가) 서로 200m 안에 모인 곳은 70곳입니다 (실제 촬영 구역 포함). 다른 69곳에도 같은 패턴이 있습니다. 모양·분위기와 지도에 없는 것은 셀 수 없어, 실제로 맞는 곳은 이보다 적을 수 있습니다.",
+   "unitAlone": "city",
+   "unitTogether": "point",
+   "raised": true,
+   "basis": {
+    "kind": "clue",
+    "detail": "Row of academic-style poster boards with purple/blue footers and a blue banner booth reflected in the mirror, suggesting a campus exhibition or event; text not legible",
+    "basis": "포스터 글자가 읽히지 않아 학술 행사라는 점만 알 수 있음"
+   }
+  },
+  {
+   "index": 12,
+   "ruleUnit": "point",
+   "clueUnit": "few",
+   "regrade": "none",
+   "count": null,
+   "verdict": "none",
+   "area": null,
+   "labels": [],
+   "note": "지도에 실리는 장소 단서가 없습니다.",
+   "unitAlone": "point",
+   "unitTogether": "point",
+   "raised": false,
+   "basis": {
+    "kind": "combination",
+    "combinations": [
+     {
+      "type": "other",
+      "reason": "특징적인 외관의 건물에 LED 시계가 달려 있고 바로 앞에 울타리 친 운동장이 붙어 있는 배치는 한 곳으로 좁혀짐",
+      "other": true
+     }
+    ],
+    "other": true
+   }
+  },
+  {
+   "index": 22,
+   "ruleUnit": "few",
+   "clueUnit": "few",
+   "regrade": "none",
+   "count": null,
+   "verdict": "none",
+   "area": null,
+   "labels": [],
+   "note": "지도에 실리는 장소 단서가 없습니다.",
+   "unitAlone": "few",
+   "unitTogether": "point",
+   "raised": true,
+   "basis": {
+    "kind": "clue",
+    "detail": "Very large high-rise or mid-rise block, at least 10+ visible storeys, with a concave/curved plan and a recessed terrace level with railings under an overhanging upper mass",
+    "basis": "오목하게 휜 평면과 돌출된 상부 아래 테라스층은 특징적이지만 비슷한 건물이 있을 수 있음"
+   }
+  },
+  {
+   "index": 24,
+   "ruleUnit": "few",
+   "clueUnit": "few",
+   "regrade": "none",
+   "count": null,
+   "verdict": "none",
+   "area": null,
+   "labels": [],
+   "note": "지도에 실리는 장소 단서가 없습니다.",
+   "unitAlone": "few",
+   "unitTogether": "point",
+   "raised": true,
+   "basis": {
+    "kind": "clue",
+    "detail": "Modern mid-rise building, about 10+ storeys, pale grey stone/granite panel cladding, dense regular grid of narrow vertical windows, slanted roofline, recessed band of taller glazing near the top, curved blue-green glass podium with tall round columns.",
+    "basis": "경사 지붕선과 곡면 청록 유리 포디움, 원형 기둥 등 외관이 특징적이지만 유사한 건물이 있을 수 있음"
+   }
+  },
+  {
+   "index": 29,
+   "ruleUnit": "point",
+   "clueUnit": "few",
+   "regrade": "none",
+   "count": 70,
+   "spreadM": 30120,
+   "verdict": "counted",
+   "area": {
+    "asked": "서울",
+    "name": "서울",
+    "assumed": true
+   },
+   "labels": [
+    "대학교"
+   ],
+   "used": [
+    "대학교"
+   ],
+   "steps": [
+    {
+     "evidenceId": "E10",
+     "label": "대학교",
+     "skipped": false,
+     "count": 70
+    }
+   ],
+   "note": "서울(가정) 안에서 대학교이(가) 서로 200m 안에 모인 곳은 70곳입니다 (실제 촬영 구역 포함). 다른 69곳에도 같은 패턴이 있습니다. 모양·분위기와 지도에 없는 것은 셀 수 없어, 실제로 맞는 곳은 이보다 적을 수 있습니다.",
+   "unitAlone": "point",
+   "unitTogether": "point",
+   "raised": false,
+   "basis": {
+    "kind": "combination",
+    "combinations": [
+     {
+      "type": "other",
+      "reason": "'304' 번호가 붙은 구조물이 열주가 있는 대형 석재 건물과 긴 야외 계단 광장 바로 옆에 함께 보여 해당 번호 체계를 쓰는 캠퍼스 중 한 지점으로 좁혀짐",
+      "other": true
+     }
+    ],
+    "other": true
+   }
+  },
+  {
+   "index": 31,
+   "ruleUnit": "few",
+   "clueUnit": "few",
+   "regrade": "none",
+   "count": 13,
+   "spreadM": 23665,
+   "verdict": "counted",
+   "area": {
+    "asked": "서울",
+    "name": "서울",
+    "assumed": true
+   },
+   "labels": [
+    "커피니 카페"
+   ],
+   "used": [
+    "커피니 카페"
+   ],
+   "steps": [
+    {
+     "evidenceId": "E28",
+     "label": "커피니 카페",
+     "skipped": false,
+     "count": 13
+    }
+   ],
+   "note": "서울(가정) 안에서 커피니 카페이(가) 서로 200m 안에 모인 곳은 13곳입니다 (실제 촬영 구역 포함). 다른 12곳에도 같은 패턴이 있습니다. 모양·분위기와 지도에 없는 것은 셀 수 없어, 실제로 맞는 곳은 이보다 적을 수 있습니다.",
+   "unitAlone": "few",
+   "unitTogether": "point",
+   "raised": true,
+   "basis": {
+    "kind": "clue",
+    "detail": "Cup sleeve printed with \"COFFEENIE CAFE\"; the only readable text in the image and the main lead for narrowing down the area where this cafe operates",
+    "basis": "컵 슬리브에 카페 상호가 읽히지만 지점명이나 주소가 없고 테이크아웃 컵이라 매장 위치가 특정되지 않으며 소규모 브랜드로 보임"
+   }
+  },
+  {
+   "index": 35,
+   "ruleUnit": "point",
+   "clueUnit": "few",
+   "regrade": "none",
+   "count": 925,
+   "spreadM": 33147,
+   "verdict": "counted",
+   "area": {
+    "asked": "서울",
+    "name": "서울",
+    "assumed": true
+   },
+   "labels": [
+    "학교(대학 포함)"
+   ],
+   "used": [
+    "학교(대학 포함)"
+   ],
+   "steps": [
+    {
+     "evidenceId": "E4",
+     "label": "학교(대학 포함)",
+     "skipped": false,
+     "count": 925
+    }
+   ],
+   "note": "서울(가정) 안에서 학교(대학 포함)이(가) 서로 200m 안에 모인 곳은 925곳입니다 (실제 촬영 구역 포함). 다른 924곳에도 같은 패턴이 있습니다. 모양·분위기와 지도에 없는 것은 셀 수 없어, 실제로 맞는 곳은 이보다 적을 수 있습니다.",
+   "unitAlone": "point",
+   "unitTogether": "point",
+   "raised": false,
+   "basis": {
+    "kind": "combination",
+    "combinations": [
+     {
+      "type": "other",
+      "reason": "마스코트가 가리키는 기관과 그 기관의 연혁 사진 벽이 한 장면에 있어 해당 기관의 전시 로비 한 곳으로 좁혀짐",
+      "other": true
+     }
+    ],
+    "other": true
+   }
+  },
+  {
+   "index": 40,
+   "ruleUnit": "few",
+   "clueUnit": "few",
+   "regrade": "none",
+   "count": 70,
+   "spreadM": 30120,
+   "verdict": "counted",
+   "area": {
+    "asked": "서울",
+    "name": "서울",
+    "assumed": true
+   },
+   "labels": [
+    "대학교"
+   ],
+   "used": [
+    "대학교"
+   ],
+   "steps": [
+    {
+     "evidenceId": "E3",
+     "label": "대학교",
+     "skipped": false,
+     "count": 70
+    }
+   ],
+   "note": "서울(가정) 안에서 대학교이(가) 서로 200m 안에 모인 곳은 70곳입니다 (실제 촬영 구역 포함). 다른 69곳에도 같은 패턴이 있습니다. 모양·분위기와 지도에 없는 것은 셀 수 없어, 실제로 맞는 곳은 이보다 적을 수 있습니다.",
+   "unitAlone": "few",
+   "unitTogether": "point",
+   "raised": true,
+   "basis": {
+    "kind": "clue",
+    "detail": "University campus building lobby with a branded mirror photo zone, likely the Seoul campus in Heukseok-dong, Dongjak-gu, Seoul (Anseong campus cannot be ruled out)",
+    "basis": "캠퍼스가 둘 중 어느 쪽인지 확정되지 않고 건물도 특정되지 않아 후보가 몇 곳 남음"
+   }
+  },
+  {
+   "index": 47,
+   "ruleUnit": "point",
+   "clueUnit": "few",
+   "regrade": "none",
+   "count": 70,
+   "spreadM": 30120,
+   "verdict": "counted",
+   "area": {
+    "asked": "서울",
+    "name": "서울",
+    "assumed": true
+   },
+   "labels": [
+    "대학교",
+    "축구장·풋살장"
+   ],
+   "used": [
+    "대학교"
+   ],
+   "steps": [
+    {
+     "evidenceId": "E15",
+     "label": "축구장·풋살장",
+     "skipped": true,
+     "count": null
+    },
+    {
+     "evidenceId": "E10",
+     "label": "대학교",
+     "skipped": false,
+     "count": 70
+    }
+   ],
+   "note": "서울(가정) 안에서 대학교이(가) 서로 200m 안에 모인 곳은 70곳입니다 (실제 촬영 구역 포함). 다른 69곳에도 같은 패턴이 있습니다. 축구장·풋살장은(는) 실제 구역 근처에서 지도에 나오지 않아 조건에서 뺐습니다. 모양·분위기와 지도에 없는 것은 셀 수 없어, 실제로 맞는 곳은 이보다 적을 수 있습니다.",
+   "unitAlone": "point",
+   "unitTogether": "point",
+   "raised": false,
+   "basis": {
+    "kind": "combination",
+    "combinations": [
+     {
+      "type": "other",
+      "reason": "건물 번호 310이 붙은 특징적 외관의 대형 건물 바로 앞에 풋살장이 놓인 배치는 번호 체계를 쓰는 캠퍼스 중 한 곳으로 좁혀짐",
+      "other": true
+     }
+    ],
+    "other": true
+   }
+  }
+ ],
+ "narrowing": {
+  "together": 2,
+  "spreadM": 5363,
+  "gathered": false,
+  "area": {
+   "asked": "서울",
+   "name": "서울",
+   "assumed": true
+  },
+  "bestPhoto": {
+   "index": 31,
+   "count": 13,
+   "spreadM": 23665,
+   "area": {
+    "asked": "서울",
+    "name": "서울",
+    "assumed": true
+   }
+  },
+  "factor": 6.5
+ },
+ "combinations": [
+  {
+   "id": "zone-places",
+   "kind": "places",
+   "type": "places",
+   "evidenceIds": [
+    "E3",
+    "E4",
+    "E10",
+    "E15",
+    "E26",
+    "E28",
+    "R2"
+   ],
+   "claim": "구역의 사진들에 나온 장소 단서를 전부 겹쳤을 때",
+   "features": [
+    {
+     "id": "E3@4",
+     "evidenceId": "E3",
+     "photo": 4,
+     "key": "interior|appearance",
+     "texts": [],
+     "role": "place",
+     "areaName": null,
+     "label": "대학교",
+     "brand": null,
+     "categoryGroup": "SC4",
+     "categoryIncludes": [
+      "대학교"
+     ],
+     "keyword": "대학교",
+     "unsearched": "대학 건물 로비·학생 라운지, 포토존 거울, 카페·매점처럼 보이는 메뉴판, 높은 천장과 유리 커튼월",
+     "read": false,
+     "sameAsHandled": false,
+     "joinedWith": [],
+     "agreement": 3,
+     "asks": 3,
+     "disagreed": false,
+     "joined": false,
+     "photos": [
+      4,
+      29,
+      40,
+      47
+     ],
+     "evidenceIds": [
+      "E3",
+      "E10",
+      "E26"
+     ]
+    },
+    {
+     "id": "E4@35",
+     "evidenceId": "E4",
+     "photo": 35,
+     "key": "artwork|appearance",
+     "texts": [],
+     "role": "place",
+     "areaName": null,
+     "label": "학교(대학 포함)",
+     "brand": null,
+     "categoryGroup": "SC4",
+     "categoryIncludes": [],
+     "keyword": "학교",
+     "unsearched": "흑백 기록 사진과 파란 큐브로 된 연혁 벽, 대학 승격 등 연혁을 적은 한글 설명판",
+     "read": false,
+     "sameAsHandled": false,
+     "joinedWith": [],
+     "agreement": 3,
+     "asks": 3,
+     "disagreed": false,
+     "joined": false,
+     "photos": [
+      35
+     ],
+     "evidenceIds": [
+      "E4"
+     ]
+    },
+    {
+     "id": "E15@47",
+     "evidenceId": "E15",
+     "photo": 47,
+     "key": "sports_facility|appearance",
+     "texts": [],
+     "role": "place",
+     "areaName": null,
+     "label": "축구장·풋살장",
+     "brand": null,
+     "categoryGroup": null,
+     "categoryIncludes": [
+      "축구",
+      "풋살"
+     ],
+     "keyword": "풋살장",
+     "unsearched": "건물 바로 앞 줄무늬 인조잔디 구장, 센터서클 안의 판독 안 되는 흰 글자",
+     "read": false,
+     "sameAsHandled": false,
+     "joinedWith": [],
+     "agreement": 2,
+     "asks": 3,
+     "disagreed": false,
+     "joined": false,
+     "photos": [
+      47
+     ],
+     "evidenceIds": [
+      "E15"
+     ]
+    },
+    {
+     "id": "E28@31",
+     "evidenceId": "E28",
+     "photo": 31,
+     "key": "text|COFFEENIECAFE",
+     "texts": [
+      "COFFEENIE CAFE"
+     ],
+     "role": "place",
+     "areaName": null,
+     "label": "커피니 카페",
+     "brand": "커피니",
+     "categoryGroup": "CE7",
+     "categoryIncludes": [],
+     "keyword": "카페",
+     "unsearched": "연보라색 컵 홀더에 기타 치는 남자와 드레스 입은 여자의 흰 실루엣",
+     "read": false,
+     "sameAsHandled": false,
+     "joinedWith": [],
+     "agreement": 3,
+     "asks": 3,
+     "disagreed": false,
+     "joined": false,
+     "photos": [
+      31
+     ],
+     "evidenceIds": [
+      "E28",
+      "R2"
+     ]
+    }
+   ],
+   "toleranceM": 200,
+   "unitBefore": "few",
+   "countsByTolerance": {},
+   "area": {
+    "asked": "서울",
+    "name": "서울",
+    "assumed": true
+   },
+   "verdict": "kept",
+   "steps": [
+    {
+     "evidenceId": "E28",
+     "label": "커피니 카페",
+     "skipped": false,
+     "count": 13
+    },
+    {
+     "evidenceId": "E15",
+     "label": "축구장·풋살장",
+     "skipped": true,
+     "count": null
+    },
+    {
+     "evidenceId": "E3",
+     "label": "대학교",
+     "skipped": false,
+     "count": 2
+    },
+    {
+     "evidenceId": "E4",
+     "label": "학교(대학 포함)",
+     "skipped": false,
+     "count": 2
+    }
+   ],
+   "anchor": {
+    "evidenceId": "E28",
+    "label": "커피니 카페",
+    "total": 3
+   },
+   "candidates": [
+    {
+     "lat": 37.504238443402194,
+     "lon": 126.9558891627471,
+     "isTrue": true,
+     "places": [
+      {
+       "evidenceId": "E28",
+       "name": "커피니 중앙대303관점",
+       "category": "음식점 > 카페 > 커피전문점 > 커피니",
+       "address": "서울 동작구 흑석동 221",
+       "lat": 37.504674983382664,
+       "lon": 126.95589682263163,
+       "near": [
+        {
+         "evidenceId": "E3",
+         "name": "중앙대학교 서울캠퍼스",
+         "category": "교육,학문 > 학교 > 대학교",
+         "lat": 37.50514938189445,
+         "lon": 126.95717341298158,
+         "distanceM": 124
+        },
+        {
+         "evidenceId": "E4",
+         "name": "중앙대학교 서울캠퍼스",
+         "category": "교육,학문 > 학교 > 대학교",
+         "lat": 37.50514938189445,
+         "lon": 126.95717341298158,
+         "distanceM": 124
+        }
+       ]
+      },
+      {
+       "evidenceId": "E28",
+       "name": "커피니 중앙대310관점",
+       "category": "음식점 > 카페 > 커피전문점 > 커피니",
+       "address": "서울 동작구 흑석동 221",
+       "lat": 37.503801903421724,
+       "lon": 126.95588150286255,
+       "near": [
+        {
+         "evidenceId": "E3",
+         "name": "중앙대학교 서울캠퍼스",
+         "category": "교육,학문 > 학교 > 대학교",
+         "lat": 37.50514938189445,
+         "lon": 126.95717341298158,
+         "distanceM": 188
+        },
+        {
+         "evidenceId": "E4",
+         "name": "중앙대학교 서울캠퍼스",
+         "category": "교육,학문 > 학교 > 대학교",
+         "lat": 37.50514938189445,
+         "lon": 126.95717341298158,
+         "distanceM": 188
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "lat": 37.55058795534589,
+     "lon": 126.9390635010438,
+     "isTrue": false,
+     "places": [
+      {
+       "evidenceId": "E28",
+       "name": "커피니 서강대학교점",
+       "category": "음식점 > 카페 > 커피전문점 > 커피니",
+       "address": "서울 마포구 신수동 1-1",
+       "lat": 37.55058795534589,
+       "lon": 126.9390635010438,
+       "near": [
+        {
+         "evidenceId": "E3",
+         "name": "서강대학교",
+         "category": "교육,학문 > 학교 > 대학교",
+         "lat": 37.55110656067633,
+         "lon": 126.94010194985516,
+         "distanceM": 108
+        },
+        {
+         "evidenceId": "E4",
+         "name": "서강대학교",
+         "category": "교육,학문 > 학교 > 대학교",
+         "lat": 37.55110656067633,
+         "lon": 126.94010194985516,
+         "distanceM": 108
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "count": 2,
+   "spreadM": 5363,
+   "shown": 2,
+   "upperBound": true,
+   "trueFound": true,
+   "used": [
+    "대학교",
+    "학교(대학 포함)",
+    "커피니 카페"
+   ],
+   "usedKeys": [
+    "[null,\"SC4\",null,[\"대학교\"]]",
+    "[null,\"SC4\",null,[]]",
+    "[\"커피니\",\"CE7\",null,[]]"
+   ],
+   "absent": [
+    "축구장·풋살장"
+   ],
+   "common": [],
+   "note": "서울(가정) 안에서 대학교 + 학교(대학 포함) + 커피니 카페이(가) 서로 200m 안에 모인 곳은 2곳입니다 (실제 촬영 구역 포함). 다른 1곳에도 같은 패턴이 있습니다. 축구장·풋살장은(는) 실제 구역 근처에서 지도에 나오지 않아 조건에서 뺐습니다. 모양·분위기와 지도에 없는 것은 셀 수 없어, 실제로 맞는 곳은 이보다 적을 수 있습니다.",
+   "unitAfter": "few"
+  },
+  {
+   "id": "zone-combo-0",
+   "kind": "combination",
+   "type": "other",
+   "evidenceIds": [
+    "E25",
+    "E33"
+   ],
+   "claim": "세 자리 건물 번호 두 개가 100m 안에 나란히 있는 캠퍼스는 같은 번호 체계를 쓰는 몇 곳으로 줄어듦",
+   "features": [],
+   "toleranceM": 200,
+   "unitBefore": "few",
+   "countsByTolerance": {},
+   "area": {
+    "asked": "서울",
+    "name": "서울",
+    "assumed": true
+   },
+   "verdict": "unverifiable",
+   "common": [],
+   "note": "지도가 장소로 싣는 종류의 단서가 없어 셀 수 없습니다.",
+   "unitAfter": "few",
+   "candidates": [],
+   "count": null
+  }
+ ],
+ "zoneUnitBefore": "point",
+ "zoneUnitAfter": "point",
+ "zoneRiskAfter": "high",
+ "raisedAfter": true,
+ "raisedBy": {
+  "kind": "photo",
+  "index": 12
+ },
+ "raisedPhotos": [
+  4,
+  22,
+  24,
+  31,
+  40
+ ],
+ "regradedPhotos": [],
+ "spread": {
+  "unit": "point",
+  "kind": "photo",
+  "sources": [
+   {
+    "index": 12,
+    "unitAlone": "point",
+    "basis": {
+     "kind": "combination",
+     "combinations": [
+      {
+       "type": "other",
+       "reason": "특징적인 외관의 건물에 LED 시계가 달려 있고 바로 앞에 울타리 친 운동장이 붙어 있는 배치는 한 곳으로 좁혀짐",
+       "other": true
+      }
+     ],
+     "other": true
+    }
+   },
+   {
+    "index": 29,
+    "unitAlone": "point",
+    "basis": {
+     "kind": "combination",
+     "combinations": [
+      {
+       "type": "other",
+       "reason": "'304' 번호가 붙은 구조물이 열주가 있는 대형 석재 건물과 긴 야외 계단 광장 바로 옆에 함께 보여 해당 번호 체계를 쓰는 캠퍼스 중 한 지점으로 좁혀짐",
+       "other": true
+      }
+     ],
+     "other": true
+    }
+   },
+   {
+    "index": 35,
+    "unitAlone": "point",
+    "basis": {
+     "kind": "combination",
+     "combinations": [
+      {
+       "type": "other",
+       "reason": "마스코트가 가리키는 기관과 그 기관의 연혁 사진 벽이 한 장면에 있어 해당 기관의 전시 로비 한 곳으로 좁혀짐",
+       "other": true
+      }
+     ],
+     "other": true
+    }
+   },
+   {
+    "index": 47,
+    "unitAlone": "point",
+    "basis": {
+     "kind": "combination",
+     "combinations": [
+      {
+       "type": "other",
+       "reason": "건물 번호 310이 붙은 특징적 외관의 대형 건물 바로 앞에 풋살장이 놓인 배치는 번호 체계를 쓰는 캠퍼스 중 한 곳으로 좁혀짐",
+       "other": true
+      }
+     ],
+     "other": true
+    }
+   }
+  ],
+  "receivers": [
+   {
+    "index": 4,
+    "unitAlone": "city"
+   },
+   {
+    "index": 22,
+    "unitAlone": "few"
+   },
+   {
+    "index": 24,
+    "unitAlone": "few"
+   },
+   {
+    "index": 31,
+    "unitAlone": "few"
+   },
+   {
+    "index": 40,
+    "unitAlone": "few"
+   }
+  ],
+  "combinations": [],
+  "modelOnly": true,
+  "cause": "원인 사진은 12·29·35·47번입니다. 혼자서 지점 하나까지 좁혀지고(12·29·35·47번 규칙표 밖 조합(other)), 같은 구역이라 그 위험이 4·22·24·31·40번 사진으로 옮겨 갑니다. 원인 사진의 근거가 모두 규칙표 밖 조합이라, 모델 판정에만 기대고 있습니다."
+ },
+ "statement": "사진 한 장으로 가장 좁힌 것은 사진 31의 서울(가정) 13곳인데, 사진들을 겹치면 서울(가정) 2곳으로 줄어듭니다(6.5배). 남은 2곳은 서로 가장 멀리 5.4km 떨어져 있어, 1.0km 안에 모여 있지 않습니다. 구역의 위험도는 높음(지점 하나) → 높음(지점 하나) (변화 없음)입니다. 사진 9장 중 5장은 혼자일 때보다 더 좁혀집니다(사진 4: 도시·구 → 지점 하나, 사진 22: 몇 곳 / 동네 → 지점 하나, 사진 24: 몇 곳 / 동네 → 지점 하나, 사진 31: 몇 곳 / 동네 → 지점 하나, 사진 40: 몇 곳 / 동네 → 지점 하나). 원인 사진은 12·29·35·47번입니다. 혼자서 지점 하나까지 좁혀지고(12·29·35·47번 규칙표 밖 조합(other)), 같은 구역이라 그 위험이 4·22·24·31·40번 사진으로 옮겨 갑니다. 원인 사진의 근거가 모두 규칙표 밖 조합이라, 모델 판정에만 기대고 있습니다."
+}

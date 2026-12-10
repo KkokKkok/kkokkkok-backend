@@ -1,0 +1,921 @@
+{
+ "schemaVersion": "zone-analysis-v1",
+ "zone": "G11",
+ "createdAt": "2026-11-19T12:40:58.111Z",
+ "promptSha256": "0e97d04cfbc904dfbcd1d5b0088ddd0ed192728e7edcc3421fbcf2c15ad48a82",
+ "model": {
+  "transport": "handoff",
+  "model": null,
+  "effort": null,
+  "usage": null
+ },
+ "answer": "{\"combinations\": []}\n",
+ "counts": {
+  "photos": 2,
+  "pool": 23,
+  "unique": 14,
+  "shownToModel": 5,
+  "seenInSeveralPhotos": 9,
+  "uncertain": 0,
+  "unchecked": 0,
+  "photoComparisons": 1,
+  "comparisonCallsNow": 0
+ },
+ "photos": [
+  {
+   "index": 15,
+   "label": "집_당산 15",
+   "runId": "cfa28137-de02-4451-9d58-231d47d08368",
+   "taken": [
+    {
+     "clueId": "clue-0",
+     "number": 0,
+     "why": "object",
+     "sameAs": {
+      "photo": 17
+     },
+     "unit": "few",
+     "basis": "녹색 돔과 열주가 있는 랜드마크가 강 건너편에 크게 보여 촬영 위치가 맞은편 강변 일부로 좁혀짐",
+     "texts": [],
+     "detail": "Large low flood-lit building with a wide green dome and a colonnaded facade on the far bank; consistent with the National Assembly building on Yeouido, Seoul",
+     "regions": [
+      {
+       "kind": "object",
+       "bbox": [
+        0.48244474283854166,
+        0.531531005859375,
+        0.5486110432942708,
+        0.5535043334960937
+       ]
+      }
+     ],
+     "combinations": [
+      "combo-0"
+     ]
+    }
+   ],
+   "highCombinations": [
+    {
+     "id": "combo-0",
+     "type": "B1",
+     "clueIds": [
+      "clue-0",
+      "clue-1"
+     ],
+     "reason": "돔 건물 바로 뒤에 두 타워가 겹쳐 보이는 정렬 각도와 거리가 강 건너편 촬영 지점을 한 곳으로 좁힘"
+    }
+   ],
+   "highClues": 0,
+   "inHighCombination": 1,
+   "narrowestClue": {
+    "id": "clue-1",
+    "detail": "Two tall skyscrapers outlined in red lights directly behind the domed building, consistent with the Parc1 towers in Yeouido; additional lit office towers nearby and smaller high-rises in the distance",
+    "basis": "붉은 조명 윤곽의 고층 타워 두 동은 넓은 지역에서 보이는 원경 대상임"
+   },
+   "clueUnit": "city",
+   "unit": "city",
+   "combinations": [],
+   "risk": "low",
+   "unitTogether": "city",
+   "raised": false
+  },
+  {
+   "index": 17,
+   "label": "집_당산 17",
+   "runId": "963ac461-a309-4659-b33f-62825599624c",
+   "taken": [
+    {
+     "clueId": "clue-0",
+     "number": 0,
+     "why": "alone",
+     "sameAs": null,
+     "unit": "point",
+     "basis": "열주와 낮은 녹색 돔을 가진 대형 홀이 형태만으로 특정 건물로 식별됨",
+     "texts": [],
+     "detail": "Large illuminated rectangular hall with a colonnade of tall pillars and a low green dome on a flat roof, matching the National Assembly Proceeding Hall on Yeouido, Seoul, South Korea",
+     "regions": [
+      {
+       "kind": "object",
+       "bbox": [
+        0.46559354654947915,
+        0.555796875,
+        0.718189208984375,
+        0.64424560546875
+       ]
+      }
+     ],
+     "combinations": []
+    },
+    {
+     "clueId": "clue-1",
+     "number": 1,
+     "why": "object",
+     "sameAs": {
+      "photo": 15
+     },
+     "unit": "few",
+     "basis": "열주와 얕은 돔을 가진 기념비적 관공서 양식은 특징적이지만 양식 설명만으로는 유사한 건물이 있을 수 있음",
+     "texts": [],
+     "detail": "Modernist monumental government building with surrounding columns and a shallow dome, lit with warm floodlights at night",
+     "regions": [
+      {
+       "kind": "object",
+       "bbox": [
+        0.4653004557291667,
+        0.557544921875,
+        0.7182001953125,
+        0.6444678344726562
+       ]
+      }
+     ],
+     "combinations": []
+    },
+    {
+     "clueId": "clue-4",
+     "number": 4,
+     "why": "raised",
+     "sameAs": null,
+     "unit": "few",
+     "basis": "정박한 보트와 수상 건물이 있는 마리나 시설은 드물지만 강변에 몇 군데 있을 수 있음",
+     "texts": [],
+     "detail": "Moored boats and a floating building or marina facility on the far bank to the left, consistent with the marina next to the National Assembly",
+     "regions": [
+      {
+       "kind": "object",
+       "bbox": [
+        0.46158732096354166,
+        0.5456127319335937,
+        0.719711669921875,
+        0.6486350708007812
+       ]
+      },
+      {
+       "kind": "object",
+       "bbox": [
+        0.1630982157389323,
+        0.6176699829101563,
+        0.2446371053059896,
+        0.6757373046875
+       ]
+      }
+     ],
+     "combinations": [
+      "combo-0"
+     ]
+    }
+   ],
+   "highCombinations": [
+    {
+     "id": "combo-0",
+     "type": "B2",
+     "clueIds": [
+      "clue-2",
+      "clue-4"
+     ],
+     "reason": "멀리 보이는 붉은 조명 타워와 왼쪽 건너편 강가의 마리나 시설이 한 화면에 놓인 상대 위치로 촬영 지점의 강변 구간과 방향이 좁혀짐"
+    }
+   ],
+   "highClues": 2,
+   "inHighCombination": 1,
+   "narrowestClue": {
+    "id": "clue-2",
+    "detail": "Cluster of modern skyscrapers behind the domed building, including a tower outlined with red vertical lights consistent with Parc1 in the Yeouido financial district; further glass towers to the right",
+    "basis": "붉은 세로 조명 윤곽의 고층 타워가 뒤쪽 스카이라인에 멀리 보여 넓은 지역에서 관찰 가능함"
+   },
+   "clueUnit": "city",
+   "unit": "city",
+   "combinations": [],
+   "risk": "low",
+   "unitTogether": "city",
+   "raised": false
+  }
+ ],
+ "evidence": [
+  {
+   "id": "E1",
+   "key": "skyline|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "city",
+   "risk": "low",
+   "class": "view",
+   "photos": [
+    15,
+    17
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "cfa28137-de02-4451-9d58-231d47d08368",
+     "photo": 15,
+     "evidenceId": "ev-1",
+     "clueIds": [
+      "clue-1",
+      "clue-7"
+     ],
+     "details": [
+      "Two tall skyscrapers outlined in red lights directly behind the domed building, consistent with the Parc1 towers in Yeouido; additional lit office towers nearby and smaller high-rises in the distance",
+      "Lit windows of a building on a raised embankment at the right edge; clusters of distant apartment-style towers on the horizon"
+     ],
+     "basis": [
+      "붉은 조명 윤곽의 고층 타워 두 동은 넓은 지역에서 보이는 원경 대상임",
+      "불 켜진 건물과 멀리 보이는 아파트형 타워 무리는 구별할 요소가 없는 스카이라인임"
+     ],
+     "regions": [
+      {
+       "kind": "object",
+       "bbox": [
+        0.3721142578125,
+        0.4835212707519531,
+        0.4530051676432292,
+        0.5840513305664062
+       ]
+      },
+      {
+       "kind": "object",
+       "bbox": [
+        0.41580074055989585,
+        0.48655047607421875,
+        0.44816682942708336,
+        0.5561051025390625
+       ]
+      }
+     ]
+    },
+    {
+     "runId": "963ac461-a309-4659-b33f-62825599624c",
+     "photo": 17,
+     "evidenceId": "ev-1",
+     "clueIds": [
+      "clue-2"
+     ],
+     "details": [
+      "Cluster of modern skyscrapers behind the domed building, including a tower outlined with red vertical lights consistent with Parc1 in the Yeouido financial district; further glass towers to the right"
+     ],
+     "basis": [
+      "붉은 세로 조명 윤곽의 고층 타워가 뒤쪽 스카이라인에 멀리 보여 넓은 지역에서 관찰 가능함"
+     ],
+     "regions": [
+      {
+       "kind": "object",
+       "bbox": [
+        0.9421759440104167,
+        0.5564813232421875,
+        0.993987060546875,
+        0.614849853515625
+       ]
+      },
+      {
+       "kind": "object",
+       "bbox": [
+        0.5055259602864584,
+        0.5377944946289063,
+        0.54399072265625,
+        0.6058529663085938
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E2",
+   "key": "water|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "nature",
+   "photos": [
+    15,
+    17
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "cfa28137-de02-4451-9d58-231d47d08368",
+     "photo": 15,
+     "evidenceId": "ev-2",
+     "clueIds": [
+      "clue-2"
+     ],
+     "details": [
+      "Wide, calm river or river inlet reflecting city lights; consistent with the Han River beside Yeouido"
+     ],
+     "basis": [
+      "넓고 잔잔한 강이라는 것만으로는 특이한 형태가 없어 넓은 지역에 해당함"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "963ac461-a309-4659-b33f-62825599624c",
+     "photo": 17,
+     "evidenceId": "ev-3",
+     "clueIds": [
+      "clue-3"
+     ],
+     "details": [
+      "Wide calm river or river inlet on the left with partial ice cover and reflections of city lights, consistent with the Han River around Yeouido"
+     ],
+     "basis": [
+      "부분적으로 언 넓은 강이라는 일반적인 지형만 보이고 윤곽이 독특하지 않음"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E3",
+   "key": "pavement|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "city",
+   "risk": "low",
+   "class": "structure",
+   "photos": [
+    15,
+    17
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "cfa28137-de02-4451-9d58-231d47d08368",
+     "photo": 15,
+     "evidenceId": "ev-3",
+     "clueIds": [
+      "clue-3"
+     ],
+     "details": [
+      "Paved pedestrian/cycling path along a grassy bank with railings and a few people walking; typical of a Hangang riverside park"
+     ],
+     "basis": [
+      "난간이 있는 강변 산책로·자전거길은 강변 공원 곳곳에 반복되는 표준 형태임"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "963ac461-a309-4659-b33f-62825599624c",
+     "photo": 17,
+     "evidenceId": "ev-5",
+     "clueIds": [
+      "clue-5"
+     ],
+     "details": [
+      "Narrow cracked concrete footpath running along the riverbank toward the landmark, typical of a Han River park walking trail"
+     ],
+     "basis": [
+      "강변 공원의 좁은 콘크리트 산책로는 넓은 지역이 공유하는 일반적 양식임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E4",
+   "key": "barrier|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "city",
+   "risk": "low",
+   "class": "structure",
+   "photos": [
+    15,
+    17
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "cfa28137-de02-4451-9d58-231d47d08368",
+     "photo": 15,
+     "evidenceId": "ev-4",
+     "clueIds": [
+      "clue-3"
+     ],
+     "details": [
+      "Paved pedestrian/cycling path along a grassy bank with railings and a few people walking; typical of a Hangang riverside park"
+     ],
+     "basis": [
+      "난간이 있는 강변 산책로·자전거길은 강변 공원 곳곳에 반복되는 표준 형태임"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "963ac461-a309-4659-b33f-62825599624c",
+     "photo": 17,
+     "evidenceId": "ev-8",
+     "clueIds": [
+      "clue-8"
+     ],
+     "details": [
+      "White metal guard railing along a raised path or cycle road on the right side, typical of Korean riverside park infrastructure"
+     ],
+     "basis": [
+      "흰색 금속 난간은 국가 단위로 공유되는 강변 공원 시설 양식임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E5",
+   "key": "scene|activity",
+   "isText": false,
+   "texts": [],
+   "unit": "city",
+   "risk": "low",
+   "class": "structure",
+   "photos": [
+    15
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "cfa28137-de02-4451-9d58-231d47d08368",
+     "photo": 15,
+     "evidenceId": "ev-5",
+     "clueIds": [
+      "clue-3"
+     ],
+     "details": [
+      "Paved pedestrian/cycling path along a grassy bank with railings and a few people walking; typical of a Hangang riverside park"
+     ],
+     "basis": [
+      "난간이 있는 강변 산책로·자전거길은 강변 공원 곳곳에 반복되는 표준 형태임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E6",
+   "key": "vegetation|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "nature",
+   "photos": [
+    15,
+    17
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "cfa28137-de02-4451-9d58-231d47d08368",
+     "photo": 15,
+     "evidenceId": "ev-6",
+     "clueIds": [
+      "clue-3",
+      "clue-4",
+      "clue-5"
+     ],
+     "details": [
+      "Paved pedestrian/cycling path along a grassy bank with railings and a few people walking; typical of a Hangang riverside park",
+      "Bare deciduous trees and shrubs along the bank, dry yellowish grass",
+      "Leafless trees and dormant grass suggest late autumn to early spring in a temperate climate"
+     ],
+     "basis": [
+      "난간이 있는 강변 산책로·자전거길은 강변 공원 곳곳에 반복되는 표준 형태임",
+      "잎이 진 낙엽수와 마른 풀은 넓은 지역에 분포하는 일반 식생임",
+      "온대 기후의 늦가을~초봄이라는 계절 정보는 넓은 지역에 공통됨"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "963ac461-a309-4659-b33f-62825599624c",
+     "photo": 17,
+     "evidenceId": "ev-6",
+     "clueIds": [
+      "clue-6",
+      "clue-7"
+     ],
+     "details": [
+      "Leafless deciduous trees and shrubs along the bank, dry brown grass and reeds on both sides of the path",
+      "Winter conditions with bare trees, dormant grass and ice on the water, indicating a temperate climate with cold winters such as Seoul"
+     ],
+     "basis": [
+      "잎이 진 낙엽수와 마른 풀·갈대는 넓은 지역에 분포하는 식생임",
+      "겨울철 결빙과 휴면 식생은 추운 겨울이 있는 온대 기후 전반에 해당함"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E7",
+   "key": "lighting|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "other",
+   "photos": [
+    15,
+    17
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "cfa28137-de02-4451-9d58-231d47d08368",
+     "photo": 15,
+     "evidenceId": "ev-7",
+     "clueIds": [
+      "clue-6"
+     ],
+     "details": [
+      "Warm yellow lamp posts along the path and the embankment on the right"
+     ],
+     "basis": [
+      "따뜻한 노란빛 가로등은 어디에나 있어 위치를 좁히지 못함"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "963ac461-a309-4659-b33f-62825599624c",
+     "photo": 17,
+     "evidenceId": "ev-9",
+     "clueIds": [
+      "clue-9"
+     ],
+     "details": [
+      "Single-arm street lamp with warm yellow light on the right, with further lamps along the far bank"
+     ],
+     "basis": [
+      "외팔형 가로등은 넓은 지역에서 공통으로 쓰이는 표준 시설임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E8",
+   "key": "building|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "city",
+   "risk": "low",
+   "class": "view",
+   "photos": [
+    15
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "cfa28137-de02-4451-9d58-231d47d08368",
+     "photo": 15,
+     "evidenceId": "ev-8",
+     "clueIds": [
+      "clue-7"
+     ],
+     "details": [
+      "Lit windows of a building on a raised embankment at the right edge; clusters of distant apartment-style towers on the horizon"
+     ],
+     "basis": [
+      "불 켜진 건물과 멀리 보이는 아파트형 타워 무리는 구별할 요소가 없는 스카이라인임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E9",
+   "key": "terrain|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "nature",
+   "photos": [
+    15
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "cfa28137-de02-4451-9d58-231d47d08368",
+     "photo": 15,
+     "evidenceId": "ev-9",
+     "clueIds": [
+      "clue-8"
+     ],
+     "details": [
+      "Flat riverbank with a sloped embankment rising to the right, no visible mountains in the hazy background"
+     ],
+     "basis": [
+      "평탄한 강둑과 경사진 제방은 흔한 일반 지형임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E10",
+   "key": "scene|time",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    15,
+    17
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "cfa28137-de02-4451-9d58-231d47d08368",
+     "photo": 15,
+     "evidenceId": "ev-10",
+     "clueIds": [
+      "clue-9"
+     ],
+     "details": [
+      "Night, overcast or hazy sky with urban light glow; image is motion-blurred, no legible signs or text"
+     ],
+     "basis": [
+      "밤, 흐린 하늘, 판독 가능한 글자가 없다는 정보는 위치를 좁히지 못함"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "963ac461-a309-4659-b33f-62825599624c",
+     "photo": 17,
+     "evidenceId": "ev-11",
+     "clueIds": [
+      "clue-10"
+     ],
+     "details": [
+      "Night scene with hazy, cloud-covered sky brightened by strong urban light pollution, indicating a large metropolitan area"
+     ],
+     "basis": [
+      "광공해로 밝은 흐린 밤하늘은 대도시라는 점만 알려 주어 넓은 지역의 여러 도시에 해당함"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E11",
+   "key": "scene|weather",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    15,
+    17
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "cfa28137-de02-4451-9d58-231d47d08368",
+     "photo": 15,
+     "evidenceId": "ev-11",
+     "clueIds": [
+      "clue-9"
+     ],
+     "details": [
+      "Night, overcast or hazy sky with urban light glow; image is motion-blurred, no legible signs or text"
+     ],
+     "basis": [
+      "밤, 흐린 하늘, 판독 가능한 글자가 없다는 정보는 위치를 좁히지 못함"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "963ac461-a309-4659-b33f-62825599624c",
+     "photo": 17,
+     "evidenceId": "ev-12",
+     "clueIds": [
+      "clue-10"
+     ],
+     "details": [
+      "Night scene with hazy, cloud-covered sky brightened by strong urban light pollution, indicating a large metropolitan area"
+     ],
+     "basis": [
+      "광공해로 밝은 흐린 밤하늘은 대도시라는 점만 알려 주어 넓은 지역의 여러 도시에 해당함"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E12",
+   "key": "sky|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "other",
+   "photos": [
+    15,
+    17
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "cfa28137-de02-4451-9d58-231d47d08368",
+     "photo": 15,
+     "evidenceId": "ev-12",
+     "clueIds": [
+      "clue-9"
+     ],
+     "details": [
+      "Night, overcast or hazy sky with urban light glow; image is motion-blurred, no legible signs or text"
+     ],
+     "basis": [
+      "밤, 흐린 하늘, 판독 가능한 글자가 없다는 정보는 위치를 좁히지 못함"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "963ac461-a309-4659-b33f-62825599624c",
+     "photo": 17,
+     "evidenceId": "ev-10",
+     "clueIds": [
+      "clue-10"
+     ],
+     "details": [
+      "Night scene with hazy, cloud-covered sky brightened by strong urban light pollution, indicating a large metropolitan area"
+     ],
+     "basis": [
+      "광공해로 밝은 흐린 밤하늘은 대도시라는 점만 알려 주어 넓은 지역의 여러 도시에 해당함"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E13",
+   "key": "scene|layout",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "nature",
+   "photos": [
+    17
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "963ac461-a309-4659-b33f-62825599624c",
+     "photo": 17,
+     "evidenceId": "ev-2",
+     "clueIds": [
+      "clue-2",
+      "clue-3",
+      "clue-5",
+      "clue-6",
+      "clue-8",
+      "clue-9"
+     ],
+     "details": [
+      "Cluster of modern skyscrapers behind the domed building, including a tower outlined with red vertical lights consistent with Parc1 in the Yeouido financial district; further glass towers to the right",
+      "Wide calm river or river inlet on the left with partial ice cover and reflections of city lights, consistent with the Han River around Yeouido",
+      "Narrow cracked concrete footpath running along the riverbank toward the landmark, typical of a Han River park walking trail",
+      "Leafless deciduous trees and shrubs along the bank, dry brown grass and reeds on both sides of the path",
+      "White metal guard railing along a raised path or cycle road on the right side, typical of Korean riverside park infrastructure",
+      "Single-arm street lamp with warm yellow light on the right, with further lamps along the far bank"
+     ],
+     "basis": [
+      "붉은 세로 조명 윤곽의 고층 타워가 뒤쪽 스카이라인에 멀리 보여 넓은 지역에서 관찰 가능함",
+      "부분적으로 언 넓은 강이라는 일반적인 지형만 보이고 윤곽이 독특하지 않음",
+      "강변 공원의 좁은 콘크리트 산책로는 넓은 지역이 공유하는 일반적 양식임",
+      "잎이 진 낙엽수와 마른 풀·갈대는 넓은 지역에 분포하는 식생임",
+      "흰색 금속 난간은 국가 단위로 공유되는 강변 공원 시설 양식임",
+      "외팔형 가로등은 넓은 지역에서 공통으로 쓰이는 표준 시설임"
+     ],
+     "regions": [
+      {
+       "kind": "object",
+       "bbox": [
+        0.9421759440104167,
+        0.5564813232421875,
+        0.993987060546875,
+        0.614849853515625
+       ]
+      },
+      {
+       "kind": "object",
+       "bbox": [
+        0.5055259602864584,
+        0.5377944946289063,
+        0.54399072265625,
+        0.6058529663085938
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E14",
+   "key": "scene|season",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    17
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "963ac461-a309-4659-b33f-62825599624c",
+     "photo": 17,
+     "evidenceId": "ev-7",
+     "clueIds": [
+      "clue-7"
+     ],
+     "details": [
+      "Winter conditions with bare trees, dormant grass and ice on the water, indicating a temperate climate with cold winters such as Seoul"
+     ],
+     "basis": [
+      "겨울철 결빙과 휴면 식생은 추운 겨울이 있는 온대 기후 전반에 해당함"
+     ],
+     "regions": []
+    }
+   ]
+  }
+ ],
+ "rejected": [],
+ "clueUnit": "city",
+ "photoUnit": "city",
+ "zoneUnit": "city",
+ "zoneRisk": "low",
+ "raised": false,
+ "by": {
+  "kind": "photo",
+  "index": 15
+ },
+ "perPhoto": [
+  {
+   "index": 15,
+   "unitAlone": "city",
+   "unitTogether": "city",
+   "raised": false,
+   "basis": {
+    "kind": "clue",
+    "detail": "Two tall skyscrapers outlined in red lights directly behind the domed building, consistent with the Parc1 towers in Yeouido; additional lit office towers nearby and smaller high-rises in the distance",
+    "basis": "붉은 조명 윤곽의 고층 타워 두 동은 넓은 지역에서 보이는 원경 대상임"
+   }
+  },
+  {
+   "index": 17,
+   "unitAlone": "city",
+   "unitTogether": "city",
+   "raised": false,
+   "basis": {
+    "kind": "clue",
+    "detail": "Cluster of modern skyscrapers behind the domed building, including a tower outlined with red vertical lights consistent with Parc1 in the Yeouido financial district; further glass towers to the right",
+    "basis": "붉은 세로 조명 윤곽의 고층 타워가 뒤쪽 스카이라인에 멀리 보여 넓은 지역에서 관찰 가능함"
+   }
+  }
+ ],
+ "spread": {
+  "unit": "city",
+  "kind": "none",
+  "sources": [
+   {
+    "index": 15,
+    "unitAlone": "city",
+    "basis": {
+     "kind": "clue",
+     "detail": "Two tall skyscrapers outlined in red lights directly behind the domed building, consistent with the Parc1 towers in Yeouido; additional lit office towers nearby and smaller high-rises in the distance",
+     "basis": "붉은 조명 윤곽의 고층 타워 두 동은 넓은 지역에서 보이는 원경 대상임"
+    }
+   },
+   {
+    "index": 17,
+    "unitAlone": "city",
+    "basis": {
+     "kind": "clue",
+     "detail": "Cluster of modern skyscrapers behind the domed building, including a tower outlined with red vertical lights consistent with Parc1 in the Yeouido financial district; further glass towers to the right",
+     "basis": "붉은 세로 조명 윤곽의 고층 타워가 뒤쪽 스카이라인에 멀리 보여 넓은 지역에서 관찰 가능함"
+    }
+   }
+  ],
+  "receivers": [],
+  "combinations": [],
+  "modelOnly": false,
+  "cause": ""
+ },
+ "statement": "사진을 함께 읽어도 새로 좁혀지는 조합이 없습니다. 구역의 위험도는 단독 분석과 같은 낮음(도시·구)입니다. 어느 사진도 혼자일 때보다 더 좁혀지지 않습니다.",
+ "combinations": []
+}

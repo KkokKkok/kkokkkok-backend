@@ -1,0 +1,188 @@
+{
+ "schemaVersion": "zone-map-check-v4",
+ "zone": "G10",
+ "createdAt": "2026-11-19T12:42:34.144Z",
+ "source": "Kakao Local API",
+ "kakaoCalls": 2,
+ "toleranceM": 200,
+ "fewMax": 5,
+ "pointSpreadM": 1000,
+ "specModel": "handoff",
+ "conditions": {
+  "asks": 3,
+  "clues": 10,
+  "searched": 2,
+  "readings": 0,
+  "readSearched": 0,
+  "readHandled": 0,
+  "joined": [],
+  "unanimous": 0,
+  "disagreed": 0
+ },
+ "perPhoto": [
+  {
+   "index": 3,
+   "ruleUnit": "point",
+   "clueUnit": "city",
+   "regrade": "none",
+   "count": null,
+   "spreadM": null,
+   "verdict": "unverifiable",
+   "area": {
+    "asked": "서울",
+    "name": "서울",
+    "assumed": true
+   },
+   "labels": [
+    "강변 공원"
+   ],
+   "used": [],
+   "steps": [],
+   "note": "장소 종류가 서울(가정) 안에 너무 많아 전부 찾지 않았습니다(강변 공원). 이 패턴으로는 세지 못했습니다.",
+   "unitAlone": "point",
+   "unitTogether": "point",
+   "raised": false,
+   "basis": {
+    "kind": "combination",
+    "combinations": [
+     {
+      "type": "B1",
+      "reason": "돔 건물과 붉은 조명의 쌍둥이 타워, 그 앞을 가로지르는 교량의 상대 각도와 겹침을 맞추면 촬영 지점이 사실상 한 곳으로 좁혀짐",
+      "other": false
+     }
+    ],
+    "other": false
+   }
+  },
+  {
+   "index": 16,
+   "ruleUnit": "country",
+   "clueUnit": "country",
+   "regrade": "none",
+   "count": null,
+   "spreadM": null,
+   "verdict": "unverifiable",
+   "area": {
+    "asked": "서울",
+    "name": "서울",
+    "assumed": true
+   },
+   "labels": [
+    "강변 공원"
+   ],
+   "used": [],
+   "steps": [],
+   "note": "장소 종류가 서울(가정) 안에 너무 많아 전부 찾지 않았습니다(강변 공원). 이 패턴으로는 세지 못했습니다.",
+   "unitAlone": "country",
+   "unitTogether": "point",
+   "raised": true,
+   "basis": {
+    "kind": "clue",
+    "detail": "Dark masses of dense trees below the opening along the riverbank, indicating a green riverside park or island and an elevated camera position above the tree canopy.",
+    "basis": "강변의 울창한 나무는 넓은 지역에 흔한 일반 식생임"
+   }
+  }
+ ],
+ "narrowing": null,
+ "combinations": [
+  {
+   "id": "zone-places",
+   "kind": "places",
+   "type": "places",
+   "evidenceIds": [
+    "E6"
+   ],
+   "claim": "구역의 사진들에 나온 장소 단서를 전부 겹쳤을 때",
+   "features": [
+    {
+     "id": "E6@3",
+     "evidenceId": "E6",
+     "photo": 3,
+     "key": "vegetation|appearance",
+     "texts": [],
+     "role": "place",
+     "areaName": null,
+     "label": "강변 공원",
+     "brand": null,
+     "categoryGroup": null,
+     "categoryIncludes": [
+      "공원"
+     ],
+     "keyword": "공원",
+     "unsearched": "앞쪽의 잎이 무성한 활엽수 숲, 강변",
+     "read": false,
+     "sameAsHandled": false,
+     "joinedWith": [],
+     "agreement": 2,
+     "asks": 3,
+     "disagreed": false,
+     "joined": false,
+     "photos": [
+      3,
+      16
+     ],
+     "evidenceIds": [
+      "E6"
+     ]
+    }
+   ],
+   "toleranceM": 200,
+   "unitBefore": "country",
+   "countsByTolerance": {},
+   "area": {
+    "asked": "서울",
+    "name": "서울",
+    "assumed": true
+   },
+   "verdict": "unverifiable",
+   "steps": [],
+   "note": "장소 종류가 서울(가정) 안에 너무 많아 전부 찾지 않았습니다(강변 공원). 이 패턴으로는 세지 못했습니다.",
+   "unitAfter": "country",
+   "candidates": [],
+   "count": null
+  }
+ ],
+ "zoneUnitBefore": "point",
+ "zoneUnitAfter": "point",
+ "zoneRiskAfter": "high",
+ "raisedAfter": true,
+ "raisedBy": {
+  "kind": "photo",
+  "index": 3
+ },
+ "raisedPhotos": [
+  16
+ ],
+ "regradedPhotos": [],
+ "spread": {
+  "unit": "point",
+  "kind": "photo",
+  "sources": [
+   {
+    "index": 3,
+    "unitAlone": "point",
+    "basis": {
+     "kind": "combination",
+     "combinations": [
+      {
+       "type": "B1",
+       "reason": "돔 건물과 붉은 조명의 쌍둥이 타워, 그 앞을 가로지르는 교량의 상대 각도와 겹침을 맞추면 촬영 지점이 사실상 한 곳으로 좁혀짐",
+       "other": false
+      }
+     ],
+     "other": false
+    }
+   }
+  ],
+  "receivers": [
+   {
+    "index": 16,
+    "unitAlone": "country"
+   }
+  ],
+  "combinations": [],
+  "modelOnly": false,
+  "cause": "원인 사진은 3번입니다. 혼자서 지점 하나까지 좁혀지고(3번 조합 B1), 같은 구역이라 그 위험이 16번 사진으로 옮겨 갑니다."
+ },
+ "statement": "지도로 셀 수 있는 장소 단서의 조합이 없습니다. 구역의 위험도는 높음(지점 하나)입니다. 사진 2장 중 1장은 혼자일 때보다 더 좁혀집니다(사진 16: 국가·광역 → 지점 하나). 원인 사진은 3번입니다. 혼자서 지점 하나까지 좁혀지고(3번 조합 B1), 같은 구역이라 그 위험이 16번 사진으로 옮겨 갑니다."
+}

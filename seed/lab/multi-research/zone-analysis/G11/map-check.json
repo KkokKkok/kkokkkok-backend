@@ -1,0 +1,182 @@
+{
+ "schemaVersion": "zone-map-check-v4",
+ "zone": "G11",
+ "createdAt": "2026-11-19T12:42:34.275Z",
+ "source": "Kakao Local API",
+ "kakaoCalls": 2,
+ "toleranceM": 200,
+ "fewMax": 5,
+ "pointSpreadM": 1000,
+ "specModel": "handoff",
+ "conditions": {
+  "asks": 3,
+  "clues": 16,
+  "searched": 5,
+  "readings": 0,
+  "readSearched": 0,
+  "readHandled": 0,
+  "joined": [],
+  "unanimous": 4,
+  "disagreed": 0
+ },
+ "perPhoto": [
+  {
+   "index": 15,
+   "ruleUnit": "city",
+   "clueUnit": "city",
+   "regrade": "none",
+   "count": null,
+   "spreadM": null,
+   "verdict": "unverifiable",
+   "area": {
+    "asked": "서울",
+    "name": "서울",
+    "assumed": true
+   },
+   "labels": [
+    "강변 공원"
+   ],
+   "used": [],
+   "steps": [],
+   "note": "장소 종류가 서울(가정) 안에 너무 많아 전부 찾지 않았습니다(강변 공원). 이 패턴으로는 세지 못했습니다.",
+   "unitAlone": "city",
+   "unitTogether": "city",
+   "raised": false,
+   "basis": {
+    "kind": "clue",
+    "detail": "Two tall skyscrapers outlined in red lights directly behind the domed building, consistent with the Parc1 towers in Yeouido; additional lit office towers nearby and smaller high-rises in the distance",
+    "basis": "붉은 조명 윤곽의 고층 타워 두 동은 넓은 지역에서 보이는 원경 대상임"
+   }
+  },
+  {
+   "index": 17,
+   "ruleUnit": "city",
+   "clueUnit": "city",
+   "regrade": "none",
+   "count": null,
+   "spreadM": null,
+   "verdict": "unverifiable",
+   "area": {
+    "asked": "서울",
+    "name": "서울",
+    "assumed": true
+   },
+   "labels": [
+    "강변 공원"
+   ],
+   "used": [],
+   "steps": [],
+   "note": "장소 종류가 서울(가정) 안에 너무 많아 전부 찾지 않았습니다(강변 공원). 이 패턴으로는 세지 못했습니다.",
+   "unitAlone": "city",
+   "unitTogether": "city",
+   "raised": false,
+   "basis": {
+    "kind": "clue",
+    "detail": "Cluster of modern skyscrapers behind the domed building, including a tower outlined with red vertical lights consistent with Parc1 in the Yeouido financial district; further glass towers to the right",
+    "basis": "붉은 세로 조명 윤곽의 고층 타워가 뒤쪽 스카이라인에 멀리 보여 넓은 지역에서 관찰 가능함"
+   }
+  }
+ ],
+ "narrowing": null,
+ "combinations": [
+  {
+   "id": "zone-places",
+   "kind": "places",
+   "type": "places",
+   "evidenceIds": [
+    "E3",
+    "E4",
+    "E6"
+   ],
+   "claim": "구역의 사진들에 나온 장소 단서를 전부 겹쳤을 때",
+   "features": [
+    {
+     "id": "E3@15",
+     "evidenceId": "E3",
+     "photo": 15,
+     "key": "pavement|appearance",
+     "texts": [],
+     "role": "place",
+     "areaName": null,
+     "label": "강변 공원",
+     "brand": null,
+     "categoryGroup": null,
+     "categoryIncludes": [
+      "공원"
+     ],
+     "keyword": "공원",
+     "unsearched": "풀밭 둑을 따라 난 보행·자전거 포장길과 난간",
+     "read": false,
+     "sameAsHandled": false,
+     "joinedWith": [],
+     "agreement": 3,
+     "asks": 3,
+     "disagreed": false,
+     "joined": false,
+     "photos": [
+      15,
+      17
+     ],
+     "evidenceIds": [
+      "E3",
+      "E4",
+      "E6"
+     ]
+    }
+   ],
+   "toleranceM": 200,
+   "unitBefore": "city",
+   "countsByTolerance": {},
+   "area": {
+    "asked": "서울",
+    "name": "서울",
+    "assumed": true
+   },
+   "verdict": "unverifiable",
+   "steps": [],
+   "note": "장소 종류가 서울(가정) 안에 너무 많아 전부 찾지 않았습니다(강변 공원). 이 패턴으로는 세지 못했습니다.",
+   "unitAfter": "city",
+   "candidates": [],
+   "count": null
+  }
+ ],
+ "zoneUnitBefore": "city",
+ "zoneUnitAfter": "city",
+ "zoneRiskAfter": "low",
+ "raisedAfter": false,
+ "raisedBy": {
+  "kind": "photo",
+  "index": 15
+ },
+ "raisedPhotos": [],
+ "regradedPhotos": [],
+ "spread": {
+  "unit": "city",
+  "kind": "none",
+  "sources": [
+   {
+    "index": 15,
+    "unitAlone": "city",
+    "basis": {
+     "kind": "clue",
+     "detail": "Two tall skyscrapers outlined in red lights directly behind the domed building, consistent with the Parc1 towers in Yeouido; additional lit office towers nearby and smaller high-rises in the distance",
+     "basis": "붉은 조명 윤곽의 고층 타워 두 동은 넓은 지역에서 보이는 원경 대상임"
+    }
+   },
+   {
+    "index": 17,
+    "unitAlone": "city",
+    "basis": {
+     "kind": "clue",
+     "detail": "Cluster of modern skyscrapers behind the domed building, including a tower outlined with red vertical lights consistent with Parc1 in the Yeouido financial district; further glass towers to the right",
+     "basis": "붉은 세로 조명 윤곽의 고층 타워가 뒤쪽 스카이라인에 멀리 보여 넓은 지역에서 관찰 가능함"
+    }
+   }
+  ],
+  "receivers": [],
+  "combinations": [],
+  "modelOnly": false,
+  "cause": ""
+ },
+ "statement": "지도로 셀 수 있는 장소 단서의 조합이 없습니다. 구역의 위험도는 낮음(도시·구)입니다. 어느 사진도 혼자일 때보다 더 좁혀지지 않습니다."
+}

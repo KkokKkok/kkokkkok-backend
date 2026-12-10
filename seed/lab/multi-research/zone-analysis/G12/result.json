@@ -1,0 +1,1575 @@
+{
+ "schemaVersion": "zone-analysis-v1",
+ "zone": "G12",
+ "createdAt": "2026-11-19T12:40:58.496Z",
+ "promptSha256": "2a8eac3886513603a79a93fddf42e55c54dd43707ebcb54a295b4af837c8a07b",
+ "model": {
+  "transport": "handoff",
+  "model": null,
+  "effort": null,
+  "usage": null
+ },
+ "answer": "{\"combinations\": []}\n",
+ "counts": {
+  "photos": 2,
+  "pool": 35,
+  "unique": 30,
+  "shownToModel": 16,
+  "seenInSeveralPhotos": 4,
+  "uncertain": 0,
+  "unchecked": 0,
+  "photoComparisons": 0,
+  "comparisonCallsNow": 0
+ },
+ "photos": [
+  {
+   "index": 2,
+   "label": "집_합정 2",
+   "runId": "e733473b-ba7a-454d-bb20-17bb2e40d211",
+   "taken": [
+    {
+     "clueId": "clue-0",
+     "number": 0,
+     "why": "alone",
+     "sameAs": null,
+     "unit": "point",
+     "basis": "흔하지 않은 한방병원 이름 전체가 간판에서 판독됨",
+     "texts": [
+      "혜당한방병원"
+     ],
+     "detail": "Illuminated white channel letters reading \"혜당한방병원\" (Hyedang Korean Medicine Hospital) on a dark fascia with a warm LED strip beneath; the name is searchable to find the exact address",
+     "regions": [
+      {
+       "kind": "text",
+       "bbox": [
+        0.059895833333333336,
+        0.208984375,
+        1,
+        0.5166015625
+       ],
+       "polygon": [
+        [
+         0.059895833333333336,
+         0.404296875
+        ],
+        [
+         0.9778645833333334,
+         0.208984375
+        ],
+        [
+         1,
+         0.3203125
+        ],
+        [
+         0.10286458333333333,
+         0.5166015625
+        ]
+       ]
+      },
+      {
+       "kind": "object",
+       "bbox": [
+        0.41906829675038654,
+        0.6922921538352966,
+        0.4731357494990031,
+        0.7665639519691467
+       ]
+      }
+     ],
+     "combinations": []
+    }
+   ],
+   "highCombinations": [],
+   "highClues": 1,
+   "inHighCombination": 0,
+   "narrowestClue": {
+    "id": "clue-3",
+    "detail": "Green four-lobed, clover-like emblem to the left of the name, usable to confirm the brand or branch",
+    "basis": "녹색 클로버형 문양만으로는 특정 기관을 식별할 수 없어 여러 곳에 해당함"
+   },
+   "clueUnit": "city",
+   "unit": "city",
+   "combinations": [],
+   "risk": "low",
+   "unitTogether": "point",
+   "raised": true
+  },
+  {
+   "index": 6,
+   "label": "집_합정 6",
+   "runId": "c3929ffc-c410-4908-8dad-7ff948f23f8a",
+   "taken": [],
+   "highCombinations": [
+    {
+     "id": "combo-0",
+     "type": "other",
+     "clueIds": [
+      "clue-3",
+      "clue-4"
+     ],
+     "reason": "일부만 읽힌 건물명과 같은 건물 유리문의 일부 상호가 겹치는 곳은 사실상 한 건물로 좁혀짐"
+    },
+    {
+     "id": "combo-1",
+     "type": "other",
+     "clueIds": [
+      "clue-2",
+      "clue-3"
+     ],
+     "reason": "일부 읽힌 건물명 후보들 가운데 간판의 특이한 양·한방 진료과목 조합을 가진 의원이 입주한 건물은 한 곳으로 좁혀짐"
+    }
+   ],
+   "highClues": 0,
+   "inHighCombination": 0,
+   "narrowestClue": {
+    "id": "clue-3",
+    "detail": "Backlit 3D Hangul letters on dark metal fascia above the sign, viewed obliquely and only partly legible (appears to end in '연고리'); name not confidently readable",
+    "basis": "건물명 글자의 끝부분만 비스듬히 판독되어 전체 이름이 확정되지 않음"
+   },
+   "clueUnit": "few",
+   "unit": "point",
+   "combinations": [
+    {
+     "type": "other",
+     "clueIds": [
+      "clue-3",
+      "clue-4"
+     ],
+     "unit": "point",
+     "reason": "일부만 읽힌 건물명과 같은 건물 유리문의 일부 상호가 겹치는 곳은 사실상 한 건물로 좁혀짐"
+    },
+    {
+     "type": "other",
+     "clueIds": [
+      "clue-2",
+      "clue-3"
+     ],
+     "unit": "point",
+     "reason": "일부 읽힌 건물명 후보들 가운데 간판의 특이한 양·한방 진료과목 조합을 가진 의원이 입주한 건물은 한 곳으로 좁혀짐"
+    }
+   ],
+   "risk": "high",
+   "unitTogether": "point",
+   "raised": false
+  }
+ ],
+ "evidence": [
+  {
+   "id": "E1",
+   "key": "shop_sign|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    2
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "e733473b-ba7a-454d-bb20-17bb2e40d211",
+     "photo": 2,
+     "evidenceId": "ev-1",
+     "clueIds": [
+      "clue-3",
+      "clue-5"
+     ],
+     "details": [
+      "Green four-lobed, clover-like emblem to the left of the name, usable to confirm the brand or branch",
+      "Polished granite-clad columns, dark metal panel cladding on the sign band, large glass panes"
+     ],
+     "basis": [
+      "녹색 클로버형 문양만으로는 특정 기관을 식별할 수 없어 여러 곳에 해당함",
+      "화강석 기둥과 금속 패널, 유리 마감은 전국 상가 건물에 흔한 자재임"
+     ],
+     "regions": [
+      {
+       "kind": "object",
+       "bbox": [
+        0.09331116080284119,
+        0.42731669545173645,
+        0.1482423941294352,
+        0.4919182360172272
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E2",
+   "key": "scene|language|hangul",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    2,
+    6
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "e733473b-ba7a-454d-bb20-17bb2e40d211",
+     "photo": 2,
+     "evidenceId": "ev-2",
+     "clueIds": [
+      "clue-1",
+      "clue-6"
+     ],
+     "details": [
+      "Korean Hangul throughout, indicating South Korea",
+      "Partial Hangul characters on a dark panel at the right edge (appearing to include \"교\" and \"입\"), small text on the left entrance door, and a notice board inside that appears to list opening hours"
+     ],
+     "basis": [
+      "한글 사용은 한국 전역에 공통됨",
+      "글자 두 개만 불확실하게 읽혀 이름을 특정할 수 없어 한 단계 넓게 판단함"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "c3929ffc-c410-4908-8dad-7ff948f23f8a",
+     "photo": 6,
+     "evidenceId": "ev-0",
+     "clueIds": [
+      "clue-0"
+     ],
+     "details": [
+      "All text is Korean Hangul, indicating South Korea"
+     ],
+     "basis": [
+      "한글 표기는 한국 전역에서 공통으로 쓰임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E3",
+   "key": "scene|activity",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    2,
+    6
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "e733473b-ba7a-454d-bb20-17bb2e40d211",
+     "photo": 2,
+     "evidenceId": "ev-3",
+     "clueIds": [
+      "clue-2"
+     ],
+     "details": [
+      "Hanbang (traditional Korean medicine) hospital, a facility type specific to South Korea"
+     ],
+     "basis": [
+      "한방병원이라는 업종은 한국 전역에 분포하는 시설 유형임"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "c3929ffc-c410-4908-8dad-7ff948f23f8a",
+     "photo": 6,
+     "evidenceId": "ev-1",
+     "clueIds": [
+      "clue-1"
+     ],
+     "details": [
+      "Combined Western and Korean traditional medicine clinic (양·한방 협진 의원), a format specific to South Korea"
+     ],
+     "basis": [
+      "양·한방 협진 의원은 한국 전역에 존재하는 업종 형태로 특정 도시를 가리키지 않음"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E4",
+   "key": "building|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "city",
+   "risk": "low",
+   "class": "structure",
+   "photos": [
+    2,
+    6
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "e733473b-ba7a-454d-bb20-17bb2e40d211",
+     "photo": 2,
+     "evidenceId": "ev-4",
+     "clueIds": [
+      "clue-4",
+      "clue-5"
+     ],
+     "details": [
+      "Modern mid-rise commercial building with a dark glass curtain wall on upper floors and a fully glazed ground-floor frontage with an orange vertical door handle",
+      "Polished granite-clad columns, dark metal panel cladding on the sign band, large glass panes"
+     ],
+     "basis": [
+      "유리 커튼월 중층 상가 건물은 어느 도시에나 반복되는 외관임",
+      "화강석 기둥과 금속 패널, 유리 마감은 전국 상가 건물에 흔한 자재임"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "c3929ffc-c410-4908-8dad-7ff948f23f8a",
+     "photo": 6,
+     "evidenceId": "ev-17",
+     "clueIds": [
+      "clue-6"
+     ],
+     "details": [
+      "Modern mid-rise commercial building with polished granite cladding at street level, dark vertical metal panels with a warm LED strip, and light stone cladding with recessed windows above"
+     ],
+     "basis": [
+      "화강석 마감과 금속 패널의 중층 상가 건물은 한국 도시 곳곳에 반복되는 흔한 외관임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E5",
+   "key": "text|교",
+   "isText": true,
+   "texts": [
+    "교"
+   ],
+   "unit": "city",
+   "risk": "low",
+   "class": "identifier",
+   "photos": [
+    2
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "e733473b-ba7a-454d-bb20-17bb2e40d211",
+     "photo": 2,
+     "evidenceId": "ev-5",
+     "clueIds": [
+      "clue-6"
+     ],
+     "details": [
+      "Partial Hangul characters on a dark panel at the right edge (appearing to include \"교\" and \"입\"), small text on the left entrance door, and a notice board inside that appears to list opening hours"
+     ],
+     "basis": [
+      "글자 두 개만 불확실하게 읽혀 이름을 특정할 수 없어 한 단계 넓게 판단함"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E6",
+   "key": "text|입",
+   "isText": true,
+   "texts": [
+    "입"
+   ],
+   "unit": "city",
+   "risk": "low",
+   "class": "identifier",
+   "photos": [
+    2
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "e733473b-ba7a-454d-bb20-17bb2e40d211",
+     "photo": 2,
+     "evidenceId": "ev-6",
+     "clueIds": [
+      "clue-6"
+     ],
+     "details": [
+      "Partial Hangul characters on a dark panel at the right edge (appearing to include \"교\" and \"입\"), small text on the left entrance door, and a notice board inside that appears to list opening hours"
+     ],
+     "basis": [
+      "글자 두 개만 불확실하게 읽혀 이름을 특정할 수 없어 한 단계 넓게 판단함"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E7",
+   "key": "notice|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    2
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "e733473b-ba7a-454d-bb20-17bb2e40d211",
+     "photo": 2,
+     "evidenceId": "ev-7",
+     "clueIds": [
+      "clue-6",
+      "clue-7"
+     ],
+     "details": [
+      "Partial Hangul characters on a dark panel at the right edge (appearing to include \"교\" and \"입\"), small text on the left entrance door, and a notice board inside that appears to list opening hours",
+      "Small no-smoking sticker on the granite column, in the style commonly posted on Korean building entrances"
+     ],
+     "basis": [
+      "글자 두 개만 불확실하게 읽혀 이름을 특정할 수 없어 한 단계 넓게 판단함",
+      "금연 스티커는 한국 건물 출입구에 공통으로 붙는 양식임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E8",
+   "key": "road|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    2
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "e733473b-ba7a-454d-bb20-17bb2e40d211",
+     "photo": 2,
+     "evidenceId": "ev-8",
+     "clueIds": [
+      "clue-8"
+     ],
+     "details": [
+      "Asphalt and concrete surface with a curb in the foreground, building entrance directly at street level"
+     ],
+     "basis": [
+      "아스팔트와 연석, 도로에 면한 출입구는 어디에나 있는 일반적 가로 형태임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E9",
+   "key": "scene|layout",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    2
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "e733473b-ba7a-454d-bb20-17bb2e40d211",
+     "photo": 2,
+     "evidenceId": "ev-9",
+     "clueIds": [
+      "clue-8",
+      "clue-11"
+     ],
+     "details": [
+      "Asphalt and concrete surface with a curb in the foreground, building entrance directly at street level",
+      "Reflections of other illuminated shopfronts in the glass indicate a dense commercial district in a Korean city"
+     ],
+     "basis": [
+      "아스팔트와 연석, 도로에 면한 출입구는 어디에나 있는 일반적 가로 형태임",
+      "유리에 비친 상가 불빛은 구별 요소 없는 일반 상업지구 모습임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E10",
+   "key": "vegetation|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "nature",
+   "photos": [
+    2
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "e733473b-ba7a-454d-bb20-17bb2e40d211",
+     "photo": 2,
+     "evidenceId": "ev-10",
+     "clueIds": [
+      "clue-9"
+     ],
+     "details": [
+      "Leafy street trees reflected in the upper windows and foliage at the left edge, suggesting a tree-lined urban street in a warm season"
+     ],
+     "basis": [
+      "잎이 무성한 가로수는 넓은 지역에 분포함"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E11",
+   "key": "scene|season",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    2
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "e733473b-ba7a-454d-bb20-17bb2e40d211",
+     "photo": 2,
+     "evidenceId": "ev-11",
+     "clueIds": [
+      "clue-9"
+     ],
+     "details": [
+      "Leafy street trees reflected in the upper windows and foliage at the left edge, suggesting a tree-lined urban street in a warm season"
+     ],
+     "basis": [
+      "잎이 무성한 가로수는 넓은 지역에 분포함"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E12",
+   "key": "scene|time",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    2,
+    6
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "e733473b-ba7a-454d-bb20-17bb2e40d211",
+     "photo": 2,
+     "evidenceId": "ev-12",
+     "clueIds": [
+      "clue-10"
+     ],
+     "details": [
+      "Deep blue sky at dusk with signage and interior lights on"
+     ],
+     "basis": [
+      "해질녘 하늘과 조명은 장소를 좁히지 못함"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "c3929ffc-c410-4908-8dad-7ff948f23f8a",
+     "photo": 6,
+     "evidenceId": "ev-21",
+     "clueIds": [
+      "clue-10"
+     ],
+     "details": [
+      "Dusk or evening; signboard and LED strip lighting are switched on"
+     ],
+     "basis": [
+      "저녁 시간과 조명 점등은 장소를 좁히는 정보가 아님"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E13",
+   "key": "sky|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "other",
+   "photos": [
+    2
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "e733473b-ba7a-454d-bb20-17bb2e40d211",
+     "photo": 2,
+     "evidenceId": "ev-13",
+     "clueIds": [
+      "clue-10"
+     ],
+     "details": [
+      "Deep blue sky at dusk with signage and interior lights on"
+     ],
+     "basis": [
+      "해질녘 하늘과 조명은 장소를 좁히지 못함"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E14",
+   "key": "text|양방진료과목",
+   "isText": true,
+   "texts": [
+    "양방진료과목"
+   ],
+   "unit": "city",
+   "risk": "low",
+   "class": "other",
+   "photos": [
+    6
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "c3929ffc-c410-4908-8dad-7ff948f23f8a",
+     "photo": 6,
+     "evidenceId": "ev-2",
+     "clueIds": [
+      "clue-2"
+     ],
+     "details": [
+      "Illuminated sign reads 양방진료과목: 도수치료, 면역주사, 영양수액, 예방접종 / 한방진료과목: 추나치료, 치질, 변실금, 교통사고"
+     ],
+     "basis": [
+      "진료과목 조합이 다소 특이하지만 상호가 없어 한 도시 안에서도 여러 의원이 해당될 수 있음"
+     ],
+     "regions": [
+      {
+       "kind": "object",
+       "bbox": [
+        0.3743261893590291,
+        0.3090445399284363,
+        0.699585755666097,
+        0.6434677243232727
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E15",
+   "key": "text|도수치료",
+   "isText": true,
+   "texts": [
+    "도수치료"
+   ],
+   "unit": "city",
+   "risk": "low",
+   "class": "other",
+   "photos": [
+    6
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "c3929ffc-c410-4908-8dad-7ff948f23f8a",
+     "photo": 6,
+     "evidenceId": "ev-3",
+     "clueIds": [
+      "clue-2"
+     ],
+     "details": [
+      "Illuminated sign reads 양방진료과목: 도수치료, 면역주사, 영양수액, 예방접종 / 한방진료과목: 추나치료, 치질, 변실금, 교통사고"
+     ],
+     "basis": [
+      "진료과목 조합이 다소 특이하지만 상호가 없어 한 도시 안에서도 여러 의원이 해당될 수 있음"
+     ],
+     "regions": [
+      {
+       "kind": "object",
+       "bbox": [
+        0.3743261893590291,
+        0.3090445399284363,
+        0.699585755666097,
+        0.6434677243232727
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E16",
+   "key": "text|면역주사",
+   "isText": true,
+   "texts": [
+    "면역주사",
+    "면역"
+   ],
+   "unit": "few",
+   "risk": "medium",
+   "class": "identifier",
+   "photos": [
+    6
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "c3929ffc-c410-4908-8dad-7ff948f23f8a",
+     "photo": 6,
+     "evidenceId": "ev-4",
+     "clueIds": [
+      "clue-2"
+     ],
+     "details": [
+      "Illuminated sign reads 양방진료과목: 도수치료, 면역주사, 영양수액, 예방접종 / 한방진료과목: 추나치료, 치질, 변실금, 교통사고"
+     ],
+     "basis": [
+      "진료과목 조합이 다소 특이하지만 상호가 없어 한 도시 안에서도 여러 의원이 해당될 수 있음"
+     ],
+     "regions": [
+      {
+       "kind": "object",
+       "bbox": [
+        0.3743261893590291,
+        0.3090445399284363,
+        0.699585755666097,
+        0.6434677243232727
+       ]
+      }
+     ]
+    },
+    {
+     "runId": "c3929ffc-c410-4908-8dad-7ff948f23f8a",
+     "photo": 6,
+     "evidenceId": "ev-16",
+     "clueIds": [
+      "clue-4"
+     ],
+     "details": [
+      "White lettering on the glass door at right, partly legible, appears to include 'N메디' and '여성 … 면역'; vertical banner text in the left windows is illegible"
+     ],
+     "basis": [
+      "유리문 글자 중 상호로 보이는 일부만 읽히고 나머지는 판독되지 않음"
+     ],
+     "regions": [
+      {
+       "kind": "text",
+       "bbox": [
+        0.9440104166666666,
+        0.635986328125,
+        1,
+        0.6533203125
+       ],
+       "polygon": [
+        [
+         0.9443359375,
+         0.635986328125
+        ],
+        [
+         1,
+         0.636962890625
+        ],
+        [
+         1,
+         0.6533203125
+        ],
+        [
+         0.9440104166666666,
+         0.65234375
+        ]
+       ]
+      },
+      {
+       "kind": "object",
+       "bbox": [
+        0.3745294411977132,
+        0.31761354207992554,
+        0.691492478052775,
+        0.6406558752059937
+       ]
+      },
+      {
+       "kind": "object",
+       "bbox": [
+        0.911998987197876,
+        0.4689924120903015,
+        0.9978117942810059,
+        0.8798636794090271
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E17",
+   "key": "text|영양수액",
+   "isText": true,
+   "texts": [
+    "영양수액"
+   ],
+   "unit": "city",
+   "risk": "low",
+   "class": "other",
+   "photos": [
+    6
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "c3929ffc-c410-4908-8dad-7ff948f23f8a",
+     "photo": 6,
+     "evidenceId": "ev-5",
+     "clueIds": [
+      "clue-2"
+     ],
+     "details": [
+      "Illuminated sign reads 양방진료과목: 도수치료, 면역주사, 영양수액, 예방접종 / 한방진료과목: 추나치료, 치질, 변실금, 교통사고"
+     ],
+     "basis": [
+      "진료과목 조합이 다소 특이하지만 상호가 없어 한 도시 안에서도 여러 의원이 해당될 수 있음"
+     ],
+     "regions": [
+      {
+       "kind": "object",
+       "bbox": [
+        0.3743261893590291,
+        0.3090445399284363,
+        0.699585755666097,
+        0.6434677243232727
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E18",
+   "key": "text|예방접종",
+   "isText": true,
+   "texts": [
+    "예방접종"
+   ],
+   "unit": "city",
+   "risk": "low",
+   "class": "other",
+   "photos": [
+    6
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "c3929ffc-c410-4908-8dad-7ff948f23f8a",
+     "photo": 6,
+     "evidenceId": "ev-6",
+     "clueIds": [
+      "clue-2"
+     ],
+     "details": [
+      "Illuminated sign reads 양방진료과목: 도수치료, 면역주사, 영양수액, 예방접종 / 한방진료과목: 추나치료, 치질, 변실금, 교통사고"
+     ],
+     "basis": [
+      "진료과목 조합이 다소 특이하지만 상호가 없어 한 도시 안에서도 여러 의원이 해당될 수 있음"
+     ],
+     "regions": [
+      {
+       "kind": "object",
+       "bbox": [
+        0.3743261893590291,
+        0.3090445399284363,
+        0.699585755666097,
+        0.6434677243232727
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E19",
+   "key": "text|한방진료과목",
+   "isText": true,
+   "texts": [
+    "한방진료과목"
+   ],
+   "unit": "city",
+   "risk": "low",
+   "class": "other",
+   "photos": [
+    6
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "c3929ffc-c410-4908-8dad-7ff948f23f8a",
+     "photo": 6,
+     "evidenceId": "ev-7",
+     "clueIds": [
+      "clue-2"
+     ],
+     "details": [
+      "Illuminated sign reads 양방진료과목: 도수치료, 면역주사, 영양수액, 예방접종 / 한방진료과목: 추나치료, 치질, 변실금, 교통사고"
+     ],
+     "basis": [
+      "진료과목 조합이 다소 특이하지만 상호가 없어 한 도시 안에서도 여러 의원이 해당될 수 있음"
+     ],
+     "regions": [
+      {
+       "kind": "object",
+       "bbox": [
+        0.3743261893590291,
+        0.3090445399284363,
+        0.699585755666097,
+        0.6434677243232727
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E20",
+   "key": "text|추나치료",
+   "isText": true,
+   "texts": [
+    "추나치료"
+   ],
+   "unit": "city",
+   "risk": "low",
+   "class": "other",
+   "photos": [
+    6
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "c3929ffc-c410-4908-8dad-7ff948f23f8a",
+     "photo": 6,
+     "evidenceId": "ev-8",
+     "clueIds": [
+      "clue-2"
+     ],
+     "details": [
+      "Illuminated sign reads 양방진료과목: 도수치료, 면역주사, 영양수액, 예방접종 / 한방진료과목: 추나치료, 치질, 변실금, 교통사고"
+     ],
+     "basis": [
+      "진료과목 조합이 다소 특이하지만 상호가 없어 한 도시 안에서도 여러 의원이 해당될 수 있음"
+     ],
+     "regions": [
+      {
+       "kind": "object",
+       "bbox": [
+        0.3743261893590291,
+        0.3090445399284363,
+        0.699585755666097,
+        0.6434677243232727
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E21",
+   "key": "text|치질",
+   "isText": true,
+   "texts": [
+    "치질"
+   ],
+   "unit": "city",
+   "risk": "low",
+   "class": "other",
+   "photos": [
+    6
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "c3929ffc-c410-4908-8dad-7ff948f23f8a",
+     "photo": 6,
+     "evidenceId": "ev-9",
+     "clueIds": [
+      "clue-2"
+     ],
+     "details": [
+      "Illuminated sign reads 양방진료과목: 도수치료, 면역주사, 영양수액, 예방접종 / 한방진료과목: 추나치료, 치질, 변실금, 교통사고"
+     ],
+     "basis": [
+      "진료과목 조합이 다소 특이하지만 상호가 없어 한 도시 안에서도 여러 의원이 해당될 수 있음"
+     ],
+     "regions": [
+      {
+       "kind": "object",
+       "bbox": [
+        0.3743261893590291,
+        0.3090445399284363,
+        0.699585755666097,
+        0.6434677243232727
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E22",
+   "key": "text|변실금",
+   "isText": true,
+   "texts": [
+    "변실금"
+   ],
+   "unit": "city",
+   "risk": "low",
+   "class": "other",
+   "photos": [
+    6
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "c3929ffc-c410-4908-8dad-7ff948f23f8a",
+     "photo": 6,
+     "evidenceId": "ev-10",
+     "clueIds": [
+      "clue-2"
+     ],
+     "details": [
+      "Illuminated sign reads 양방진료과목: 도수치료, 면역주사, 영양수액, 예방접종 / 한방진료과목: 추나치료, 치질, 변실금, 교통사고"
+     ],
+     "basis": [
+      "진료과목 조합이 다소 특이하지만 상호가 없어 한 도시 안에서도 여러 의원이 해당될 수 있음"
+     ],
+     "regions": [
+      {
+       "kind": "object",
+       "bbox": [
+        0.3743261893590291,
+        0.3090445399284363,
+        0.699585755666097,
+        0.6434677243232727
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E23",
+   "key": "text|교통사고",
+   "isText": true,
+   "texts": [
+    "교통사고"
+   ],
+   "unit": "city",
+   "risk": "low",
+   "class": "other",
+   "photos": [
+    6
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "c3929ffc-c410-4908-8dad-7ff948f23f8a",
+     "photo": 6,
+     "evidenceId": "ev-11",
+     "clueIds": [
+      "clue-2"
+     ],
+     "details": [
+      "Illuminated sign reads 양방진료과목: 도수치료, 면역주사, 영양수액, 예방접종 / 한방진료과목: 추나치료, 치질, 변실금, 교통사고"
+     ],
+     "basis": [
+      "진료과목 조합이 다소 특이하지만 상호가 없어 한 도시 안에서도 여러 의원이 해당될 수 있음"
+     ],
+     "regions": [
+      {
+       "kind": "object",
+       "bbox": [
+        0.3743261893590291,
+        0.3090445399284363,
+        0.699585755666097,
+        0.6434677243232727
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E24",
+   "key": "text|연고리",
+   "isText": true,
+   "texts": [
+    "연고리"
+   ],
+   "unit": "few",
+   "risk": "medium",
+   "class": "identifier",
+   "photos": [
+    6
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "c3929ffc-c410-4908-8dad-7ff948f23f8a",
+     "photo": 6,
+     "evidenceId": "ev-12",
+     "clueIds": [
+      "clue-3"
+     ],
+     "details": [
+      "Backlit 3D Hangul letters on dark metal fascia above the sign, viewed obliquely and only partly legible (appears to end in '연고리'); name not confidently readable"
+     ],
+     "basis": [
+      "건물명 글자의 끝부분만 비스듬히 판독되어 전체 이름이 확정되지 않음"
+     ],
+     "regions": [
+      {
+       "kind": "text",
+       "bbox": [
+        0.45,
+        0.1,
+        0.7,
+        0.285
+       ],
+       "polygon": [
+        [
+         0.45,
+         0.1
+        ],
+        [
+         0.7,
+         0.1
+        ],
+        [
+         0.7,
+         0.285
+        ],
+        [
+         0.45,
+         0.285
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E25",
+   "key": "building_sign|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    6
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "c3929ffc-c410-4908-8dad-7ff948f23f8a",
+     "photo": 6,
+     "evidenceId": "ev-13",
+     "clueIds": [
+      "clue-3",
+      "clue-5"
+     ],
+     "details": [
+      "Backlit 3D Hangul letters on dark metal fascia above the sign, viewed obliquely and only partly legible (appears to end in '연고리'); name not confidently readable",
+      "Several metal plaques and one green-and-white certification sticker on the granite pillar, typical of Korean medical institution designations; text too small to read"
+     ],
+     "basis": [
+      "건물명 글자의 끝부분만 비스듬히 판독되어 전체 이름이 확정되지 않음",
+      "글자가 읽히지 않는 의료기관 지정 현판과 인증 스티커는 한국 전역의 공통 양식임"
+     ],
+     "regions": [
+      {
+       "kind": "object",
+       "bbox": [
+        0.3742078940073649,
+        0.3133670687675476,
+        0.6951077779134115,
+        0.6422491073608398
+       ]
+      },
+      {
+       "kind": "object",
+       "bbox": [
+        0.3747402826944987,
+        0.3078063130378723,
+        0.7005971272786459,
+        0.644598662853241
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E26",
+   "key": "text|N메디",
+   "isText": true,
+   "texts": [
+    "N메디"
+   ],
+   "unit": "few",
+   "risk": "medium",
+   "class": "identifier",
+   "photos": [
+    6
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "c3929ffc-c410-4908-8dad-7ff948f23f8a",
+     "photo": 6,
+     "evidenceId": "ev-14",
+     "clueIds": [
+      "clue-4"
+     ],
+     "details": [
+      "White lettering on the glass door at right, partly legible, appears to include 'N메디' and '여성 … 면역'; vertical banner text in the left windows is illegible"
+     ],
+     "basis": [
+      "유리문 글자 중 상호로 보이는 일부만 읽히고 나머지는 판독되지 않음"
+     ],
+     "regions": [
+      {
+       "kind": "text",
+       "bbox": [
+        0.9440104166666666,
+        0.635986328125,
+        1,
+        0.6533203125
+       ],
+       "polygon": [
+        [
+         0.9443359375,
+         0.635986328125
+        ],
+        [
+         1,
+         0.636962890625
+        ],
+        [
+         1,
+         0.6533203125
+        ],
+        [
+         0.9440104166666666,
+         0.65234375
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E27",
+   "key": "text|여성",
+   "isText": true,
+   "texts": [
+    "여성"
+   ],
+   "unit": "few",
+   "risk": "medium",
+   "class": "identifier",
+   "photos": [
+    6
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "c3929ffc-c410-4908-8dad-7ff948f23f8a",
+     "photo": 6,
+     "evidenceId": "ev-15",
+     "clueIds": [
+      "clue-4"
+     ],
+     "details": [
+      "White lettering on the glass door at right, partly legible, appears to include 'N메디' and '여성 … 면역'; vertical banner text in the left windows is illegible"
+     ],
+     "basis": [
+      "유리문 글자 중 상호로 보이는 일부만 읽히고 나머지는 판독되지 않음"
+     ],
+     "regions": [
+      {
+       "kind": "text",
+       "bbox": [
+        0.9440104166666666,
+        0.635986328125,
+        1,
+        0.6533203125
+       ],
+       "polygon": [
+        [
+         0.9443359375,
+         0.635986328125
+        ],
+        [
+         1,
+         0.636962890625
+        ],
+        [
+         1,
+         0.6533203125
+        ],
+        [
+         0.9440104166666666,
+         0.65234375
+        ]
+       ]
+      },
+      {
+       "kind": "object",
+       "bbox": [
+        0.3745294411977132,
+        0.31761354207992554,
+        0.691492478052775,
+        0.6406558752059937
+       ]
+      },
+      {
+       "kind": "object",
+       "bbox": [
+        0.911998987197876,
+        0.4689924120903015,
+        0.9978117942810059,
+        0.8798636794090271
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E28",
+   "key": "utility|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    6
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "c3929ffc-c410-4908-8dad-7ff948f23f8a",
+     "photo": 6,
+     "evidenceId": "ev-18",
+     "clueIds": [
+      "clue-7"
+     ],
+     "details": [
+      "Twin red fire-department connection (연결송수관 송수구) recessed in a granite base, standard Korean fire-code fitting"
+     ],
+     "basis": [
+      "연결송수관 송수구는 한국 소방 기준에 따른 전국 공통 설비임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E29",
+   "key": "pavement|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    6
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "c3929ffc-c410-4908-8dad-7ff948f23f8a",
+     "photo": 6,
+     "evidenceId": "ev-19",
+     "clueIds": [
+      "clue-8"
+     ],
+     "details": [
+      "Yellow tactile paving blocks at lower right and a yellow-surfaced area at left; grey stone/asphalt pavement"
+     ],
+     "basis": [
+      "노란 점자블록과 보도 포장은 전국 공통 양식임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E30",
+   "key": "barrier|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    6
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "c3929ffc-c410-4908-8dad-7ff948f23f8a",
+     "photo": 6,
+     "evidenceId": "ev-20",
+     "clueIds": [
+      "clue-9"
+     ],
+     "details": [
+      "Wheelchair ramp with stainless-steel handrail leading to the left entrance"
+     ],
+     "basis": [
+      "스테인리스 난간이 달린 휠체어 경사로는 전국 건물에 공통으로 설치되는 시설임"
+     ],
+     "regions": []
+    }
+   ]
+  }
+ ],
+ "rejected": [],
+ "clueUnit": "few",
+ "photoUnit": "point",
+ "zoneUnit": "point",
+ "zoneRisk": "high",
+ "raised": true,
+ "by": {
+  "kind": "photo",
+  "index": 6
+ },
+ "perPhoto": [
+  {
+   "index": 2,
+   "unitAlone": "city",
+   "unitTogether": "point",
+   "raised": true,
+   "basis": {
+    "kind": "clue",
+    "detail": "Green four-lobed, clover-like emblem to the left of the name, usable to confirm the brand or branch",
+    "basis": "녹색 클로버형 문양만으로는 특정 기관을 식별할 수 없어 여러 곳에 해당함"
+   }
+  },
+  {
+   "index": 6,
+   "unitAlone": "point",
+   "unitTogether": "point",
+   "raised": false,
+   "basis": {
+    "kind": "combination",
+    "combinations": [
+     {
+      "type": "other",
+      "reason": "일부만 읽힌 건물명과 같은 건물 유리문의 일부 상호가 겹치는 곳은 사실상 한 건물로 좁혀짐",
+      "other": true
+     },
+     {
+      "type": "other",
+      "reason": "일부 읽힌 건물명 후보들 가운데 간판의 특이한 양·한방 진료과목 조합을 가진 의원이 입주한 건물은 한 곳으로 좁혀짐",
+      "other": true
+     }
+    ],
+    "other": true
+   }
+  }
+ ],
+ "spread": {
+  "unit": "point",
+  "kind": "photo",
+  "sources": [
+   {
+    "index": 6,
+    "unitAlone": "point",
+    "basis": {
+     "kind": "combination",
+     "combinations": [
+      {
+       "type": "other",
+       "reason": "일부만 읽힌 건물명과 같은 건물 유리문의 일부 상호가 겹치는 곳은 사실상 한 건물로 좁혀짐",
+       "other": true
+      },
+      {
+       "type": "other",
+       "reason": "일부 읽힌 건물명 후보들 가운데 간판의 특이한 양·한방 진료과목 조합을 가진 의원이 입주한 건물은 한 곳으로 좁혀짐",
+       "other": true
+      }
+     ],
+     "other": true
+    }
+   }
+  ],
+  "receivers": [
+   {
+    "index": 2,
+    "unitAlone": "city"
+   }
+  ],
+  "combinations": [],
+  "modelOnly": true,
+  "cause": "원인 사진은 6번입니다. 혼자서 지점 하나까지 좁혀지고(6번 규칙표 밖 조합(other)), 같은 구역이라 그 위험이 2번 사진으로 옮겨 갑니다. 원인 사진의 근거가 모두 규칙표 밖 조합이라, 모델 판정에만 기대고 있습니다."
+ },
+ "statement": "사진을 함께 읽어도 새로 좁혀지는 조합이 없습니다. 구역의 위험도는 단독 분석과 같은 높음(지점 하나)입니다. 사진 2장 중 1장은 혼자일 때보다 더 좁혀집니다(사진 2: 도시·구 → 지점 하나). 원인 사진은 6번입니다. 혼자서 지점 하나까지 좁혀지고(6번 규칙표 밖 조합(other)), 같은 구역이라 그 위험이 2번 사진으로 옮겨 갑니다. 원인 사진의 근거가 모두 규칙표 밖 조합이라, 모델 판정에만 기대고 있습니다.",
+ "combinations": []
+}

@@ -1,0 +1,1183 @@
+{
+ "schemaVersion": "zone-analysis-v1",
+ "zone": "G8",
+ "createdAt": "2026-11-19T12:40:56.951Z",
+ "promptSha256": "986b83badc73be0af733664d3fa27ae7c4c1a5f8d34e0438c150f747932f4515",
+ "model": {
+  "transport": "handoff",
+  "model": null,
+  "effort": null,
+  "usage": null
+ },
+ "answer": "{\"combinations\": []}\n",
+ "counts": {
+  "photos": 3,
+  "pool": 36,
+  "unique": 17,
+  "shownToModel": 7,
+  "seenInSeveralPhotos": 12,
+  "uncertain": 0,
+  "unchecked": 0,
+  "photoComparisons": 0,
+  "comparisonCallsNow": 0
+ },
+ "photos": [
+  {
+   "index": 8,
+   "label": "학교 8",
+   "runId": "c70888b5-7738-49aa-9774-77841681e31a",
+   "taken": [
+    {
+     "clueId": "clue-0",
+     "number": 0,
+     "why": "text",
+     "sameAs": {
+      "text": "310",
+      "photo": 8
+     },
+     "unit": "city",
+     "basis": "건물명이나 도로명 없이 '310'이라는 번호만 보여서 같은 번호를 쓰는 건물이 여러 곳에 있을 수 있음",
+     "texts": [
+      "310"
+     ],
+     "detail": "Gold numerals '310' mounted at the top of the curved facade, with no accompanying name or street text",
+     "regions": [
+      {
+       "kind": "text",
+       "bbox": [
+        0.3411458333333333,
+        0.478515625,
+        0.3893229166666667,
+        0.5
+       ],
+       "polygon": [
+        [
+         0.3450520833333333,
+         0.478515625
+        ],
+        [
+         0.3893229166666667,
+         0.4833984375
+        ],
+        [
+         0.3854166666666667,
+         0.5
+        ],
+        [
+         0.3411458333333333,
+         0.4951171875
+        ]
+       ]
+      },
+      {
+       "kind": "object",
+       "bbox": [
+        0.001296699047088623,
+        0.47175920009613037,
+        0.8386407693227133,
+        0.9973709583282471
+       ]
+      }
+     ],
+     "combinations": [
+      "combo-0"
+     ]
+    },
+    {
+     "clueId": "clue-5",
+     "number": 5,
+     "why": "alone",
+     "sameAs": null,
+     "unit": "point",
+     "basis": "단서가 특정 대학 캠퍼스의 건물 번호와 건물명을 함께 지목하여 한 건물로 좁혀짐",
+     "texts": [],
+     "detail": "Three-digit building number displayed alone at the roofline, typical of campus building-numbering systems used at South Korean universities; consistent with Building 310 (Centennial Hall) at Chung-Ang University, Seoul campus",
+     "regions": [
+      {
+       "kind": "object",
+       "bbox": [
+        0.338148554166158,
+        0.4776017665863037,
+        0.39197810490926105,
+        0.5040567517280579
+       ]
+      }
+     ],
+     "combinations": []
+    }
+   ],
+   "highCombinations": [
+    {
+     "id": "combo-0",
+     "type": "other",
+     "clueIds": [
+      "clue-0",
+      "clue-1"
+     ],
+     "reason": "특징적인 외관의 건물 상단에 바로 '310' 번호가 붙어 있어, 비슷한 외관의 후보 중 이 번호를 가진 건물은 하나로 좁혀짐"
+    }
+   ],
+   "highClues": 1,
+   "inHighCombination": 1,
+   "narrowestClue": {
+    "id": "clue-1",
+    "detail": "Modern large-scale institutional building, about ten storeys, with a rounded corner, a regular grid of narrow vertical windows, a continuous glazed band on an upper floor, and a tall round-column colonnade over a glazed ground level",
+    "basis": "둥근 모서리와 원기둥 열주, 세로 창 격자 등 외관이 특징적이지만 비슷한 기관 건물이 있을 수 있음"
+   },
+   "clueUnit": "few",
+   "unit": "few",
+   "combinations": [],
+   "risk": "medium",
+   "unitTogether": "point",
+   "raised": true
+  },
+  {
+   "index": 13,
+   "label": "학교 13",
+   "runId": "f69dd60b-55e7-44f3-b75a-e5476ac7bedc",
+   "taken": [],
+   "highCombinations": [
+    {
+     "id": "combo-0",
+     "type": "other",
+     "clueIds": [
+      "clue-0",
+      "clue-2"
+     ],
+     "reason": "중거리의 왕관형 옥상 엠블럼 건물과 오른쪽 새 엠블럼 고층 건물이 한 시야에 함께 들어오는 곳은 사실상 한 지점으로 좁혀짐"
+    }
+   ],
+   "highClues": 0,
+   "inHighCombination": 0,
+   "narrowestClue": {
+    "id": "clue-0",
+    "detail": "Golden lit crown-shaped (or mask-like) emblem with a toothed top edge on the roof of a mid-rise building in the middle distance; the most unique feature for pinpointing the exact location, likely a hotel, wedding hall or commercial building logo",
+    "basis": "옥상의 금색 왕관형 조명 엠블럼은 독특하지만 어떤 브랜드인지 읽히지 않아 비슷한 것이 여러 곳에 있을 수 있음"
+   },
+   "clueUnit": "few",
+   "unit": "point",
+   "combinations": [
+    {
+     "type": "other",
+     "clueIds": [
+      "clue-0",
+      "clue-2"
+     ],
+     "unit": "point",
+     "reason": "중거리의 왕관형 옥상 엠블럼 건물과 오른쪽 새 엠블럼 고층 건물이 한 시야에 함께 들어오는 곳은 사실상 한 지점으로 좁혀짐"
+    }
+   ],
+   "risk": "high",
+   "unitTogether": "point",
+   "raised": false
+  },
+  {
+   "index": 16,
+   "label": "학교 16",
+   "runId": "33c9f912-d456-4a63-be40-b50325c15eaf",
+   "taken": [],
+   "highCombinations": [],
+   "highClues": 0,
+   "inHighCombination": 0,
+   "narrowestClue": {
+    "id": "clue-0",
+    "detail": "Glass-roofed steel canopy covering a stairway/escalator going underground, consistent with a subway station exit or underground passage entrance; adjacent low grey-panelled utility or ventilation structure",
+    "basis": "유리 지붕 캐노피의 지하 출입구는 표준형으로 여러 역에서 반복되며 역명이 읽히지 않음"
+   },
+   "clueUnit": "city",
+   "unit": "city",
+   "combinations": [],
+   "risk": "low",
+   "unitTogether": "point",
+   "raised": true
+  }
+ ],
+ "evidence": [
+  {
+   "id": "E1",
+   "key": "building|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "city",
+   "risk": "low",
+   "class": "structure",
+   "photos": [
+    8,
+    13,
+    16
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "c70888b5-7738-49aa-9774-77841681e31a",
+     "photo": 8,
+     "evidenceId": "ev-2",
+     "clueIds": [
+      "clue-1",
+      "clue-2",
+      "clue-3",
+      "clue-4"
+     ],
+     "details": [
+      "Modern large-scale institutional building, about ten storeys, with a rounded corner, a regular grid of narrow vertical windows, a continuous glazed band on an upper floor, and a tall round-column colonnade over a glazed ground level",
+      "Beige or light tan stone cladding panels with reflective tinted glazing",
+      "Likely a university or institutional complex rather than a commercial office or residential block",
+      "Dark grey or green panel-clad cubic building at the right edge, suggesting a neighbouring modern campus building or annex"
+     ],
+     "basis": [
+      "둥근 모서리와 원기둥 열주, 세로 창 격자 등 외관이 특징적이지만 비슷한 기관 건물이 있을 수 있음",
+      "베이지색 석재 패널과 반사 유리는 넓은 지역의 수많은 건물에 쓰이는 마감임",
+      "대학이나 기관 건물이라는 유형 추정만으로는 넓은 지역의 수많은 캠퍼스가 해당함",
+      "어두운 패널로 덮인 입방체형 현대 건물은 여러 곳에서 반복되는 흔한 형태임"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "f69dd60b-55e7-44f3-b75a-e5476ac7bedc",
+     "photo": 13,
+     "evidenceId": "ev-1",
+     "clueIds": [
+      "clue-0",
+      "clue-1",
+      "clue-2"
+     ],
+     "details": [
+      "Golden lit crown-shaped (or mask-like) emblem with a toothed top edge on the roof of a mid-rise building in the middle distance; the most unique feature for pinpointing the exact location, likely a hotel, wedding hall or commercial building logo",
+      "Cluster of tall slab-type apartment towers with many lit windows on the right, typical of dense South Korean urban housing",
+      "Tall building on the right with a dark bird or eagle-like emblem and small illegible text near the top; no clearly readable text in the image"
+     ],
+     "basis": [
+      "옥상의 금색 왕관형 조명 엠블럼은 독특하지만 어떤 브랜드인지 읽히지 않아 비슷한 것이 여러 곳에 있을 수 있음",
+      "판상형 고층 아파트 군집은 한국 도시 어디에나 반복되는 형태임",
+      "새 모양 엠블럼만 보이고 글자는 판독되지 않아 여러 건물에 쓰이는 브랜드 로고 수준임"
+     ],
+     "regions": [
+      {
+       "kind": "object",
+       "bbox": [
+        0.5775887858072917,
+        0.4621318054199219,
+        0.6219822184244792,
+        0.5010811767578125
+       ]
+      },
+      {
+       "kind": "object",
+       "bbox": [
+        0.5103817545572916,
+        0.2770234375,
+        0.5615887044270833,
+        0.32617730712890625
+       ]
+      }
+     ]
+    },
+    {
+     "runId": "33c9f912-d456-4a63-be40-b50325c15eaf",
+     "photo": 16,
+     "evidenceId": "ev-2",
+     "clueIds": [
+      "clue-1",
+      "clue-2"
+     ],
+     "details": [
+      "Cluster of tall white slab-type apartment towers of uniform design in the background, typical of South Korean apartment complexes",
+      "Mid-rise commercial buildings with rooftop signboards in the background; text is illegible at this resolution"
+     ],
+     "basis": [
+      "균일한 설계의 흰색 판상형 아파트는 단지명 없이 여러 곳에 반복되는 외관임",
+      "간판 글자가 읽히지 않아 일반적인 중층 상가 건물이라는 점만 알 수 있음"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E2",
+   "key": "scene|layout",
+   "isText": false,
+   "texts": [],
+   "unit": "city",
+   "risk": "low",
+   "class": "view",
+   "photos": [
+    8,
+    13,
+    16
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "c70888b5-7738-49aa-9774-77841681e31a",
+     "photo": 8,
+     "evidenceId": "ev-3",
+     "clueIds": [
+      "clue-6"
+     ],
+     "details": [
+      "Photo taken from below, with a wall or terrace edge at the bottom, suggesting the building stands on sloped or stepped ground"
+     ],
+     "basis": [
+      "경사지나 단차가 있는 지형은 넓은 지역 어디에나 있는 일반적인 지형임"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "f69dd60b-55e7-44f3-b75a-e5476ac7bedc",
+     "photo": 13,
+     "evidenceId": "ev-8",
+     "clueIds": [
+      "clue-8"
+     ],
+     "details": [
+      "The viewpoint is on a raised deck or plaza reached by stairs, with surrounding building tops visible at a similar level, suggesting an elevated platform above street or track level"
+     ],
+     "basis": [
+      "계단으로 오르는 높은 데크 위 시점이라는 높이 정보만 알 수 있음"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "33c9f912-d456-4a63-be40-b50325c15eaf",
+     "photo": 16,
+     "evidenceId": "ev-8",
+     "clueIds": [
+      "clue-6"
+     ],
+     "details": [
+      "Wide open pedestrian plaza next to a transit entrance, surrounded by high-density residential and commercial development, suggesting a planned urban district or new town"
+     ],
+     "basis": [
+      "역 앞 광장과 고밀 개발이 결합된 계획 신도시형 배치는 한 도시 안에서도 여러 곳에 해당함"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E3",
+   "key": "sky|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "other",
+   "photos": [
+    8,
+    13,
+    16
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "c70888b5-7738-49aa-9774-77841681e31a",
+     "photo": 8,
+     "evidenceId": "ev-4",
+     "clueIds": [
+      "clue-7"
+     ],
+     "details": [
+      "Clear blue sky with pink-tinted clouds, indicating sunset or sunrise; warm wall lights already lit at the base"
+     ],
+     "basis": [
+      "노을빛 하늘과 켜진 조명은 시간대만 알려줄 뿐 장소를 좁히지 못함"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "f69dd60b-55e7-44f3-b75a-e5476ac7bedc",
+     "photo": 13,
+     "evidenceId": "ev-12",
+     "clueIds": [
+      "clue-9"
+     ],
+     "details": [
+      "Night, overcast and hazy sky with urban light glow; fresh maple leaves and blooming white shrubs suggest late spring, around April to May"
+     ],
+     "basis": [
+      "밤, 흐린 하늘, 늦봄이라는 정보는 위치가 아닌 시점만 알려 넓은 지역에 해당함"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "33c9f912-d456-4a63-be40-b50325c15eaf",
+     "photo": 16,
+     "evidenceId": "ev-9",
+     "clueIds": [
+      "clue-7"
+     ],
+     "details": [
+      "Clear deep-blue sky with scattered cumulus clouds, strong sunlight and fresh leaves, suggesting late spring (around April to May) in a temperate region"
+     ],
+     "basis": [
+      "맑은 하늘과 늦봄 계절감은 온대 지역 전반에 해당하여 위치를 좁히지 못함"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E4",
+   "key": "scene|weather",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    8,
+    13,
+    16
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "c70888b5-7738-49aa-9774-77841681e31a",
+     "photo": 8,
+     "evidenceId": "ev-5",
+     "clueIds": [
+      "clue-7"
+     ],
+     "details": [
+      "Clear blue sky with pink-tinted clouds, indicating sunset or sunrise; warm wall lights already lit at the base"
+     ],
+     "basis": [
+      "노을빛 하늘과 켜진 조명은 시간대만 알려줄 뿐 장소를 좁히지 못함"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "f69dd60b-55e7-44f3-b75a-e5476ac7bedc",
+     "photo": 13,
+     "evidenceId": "ev-10",
+     "clueIds": [
+      "clue-9"
+     ],
+     "details": [
+      "Night, overcast and hazy sky with urban light glow; fresh maple leaves and blooming white shrubs suggest late spring, around April to May"
+     ],
+     "basis": [
+      "밤, 흐린 하늘, 늦봄이라는 정보는 위치가 아닌 시점만 알려 넓은 지역에 해당함"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "33c9f912-d456-4a63-be40-b50325c15eaf",
+     "photo": 16,
+     "evidenceId": "ev-10",
+     "clueIds": [
+      "clue-7"
+     ],
+     "details": [
+      "Clear deep-blue sky with scattered cumulus clouds, strong sunlight and fresh leaves, suggesting late spring (around April to May) in a temperate region"
+     ],
+     "basis": [
+      "맑은 하늘과 늦봄 계절감은 온대 지역 전반에 해당하여 위치를 좁히지 못함"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E5",
+   "key": "scene|time",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    8,
+    13,
+    16
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "c70888b5-7738-49aa-9774-77841681e31a",
+     "photo": 8,
+     "evidenceId": "ev-6",
+     "clueIds": [
+      "clue-7"
+     ],
+     "details": [
+      "Clear blue sky with pink-tinted clouds, indicating sunset or sunrise; warm wall lights already lit at the base"
+     ],
+     "basis": [
+      "노을빛 하늘과 켜진 조명은 시간대만 알려줄 뿐 장소를 좁히지 못함"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "f69dd60b-55e7-44f3-b75a-e5476ac7bedc",
+     "photo": 13,
+     "evidenceId": "ev-9",
+     "clueIds": [
+      "clue-9"
+     ],
+     "details": [
+      "Night, overcast and hazy sky with urban light glow; fresh maple leaves and blooming white shrubs suggest late spring, around April to May"
+     ],
+     "basis": [
+      "밤, 흐린 하늘, 늦봄이라는 정보는 위치가 아닌 시점만 알려 넓은 지역에 해당함"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "33c9f912-d456-4a63-be40-b50325c15eaf",
+     "photo": 16,
+     "evidenceId": "ev-12",
+     "clueIds": [
+      "clue-7"
+     ],
+     "details": [
+      "Clear deep-blue sky with scattered cumulus clouds, strong sunlight and fresh leaves, suggesting late spring (around April to May) in a temperate region"
+     ],
+     "basis": [
+      "맑은 하늘과 늦봄 계절감은 온대 지역 전반에 해당하여 위치를 좁히지 못함"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E6",
+   "key": "lighting|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "other",
+   "photos": [
+    8,
+    13
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "c70888b5-7738-49aa-9774-77841681e31a",
+     "photo": 8,
+     "evidenceId": "ev-7",
+     "clueIds": [
+      "clue-7"
+     ],
+     "details": [
+      "Clear blue sky with pink-tinted clouds, indicating sunset or sunrise; warm wall lights already lit at the base"
+     ],
+     "basis": [
+      "노을빛 하늘과 켜진 조명은 시간대만 알려줄 뿐 장소를 좁히지 못함"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "f69dd60b-55e7-44f3-b75a-e5476ac7bedc",
+     "photo": 13,
+     "evidenceId": "ev-4",
+     "clueIds": [
+      "clue-5"
+     ],
+     "details": [
+      "Globe-style post-top LED lamps, grey steel railings around a ramp or lower-level opening, stair handrail with yellow end cap"
+     ],
+     "basis": [
+      "구형 가로등과 강재 난간은 전국에서 흔히 쓰이는 가로시설 양식임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E7",
+   "key": "vegetation|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "nature",
+   "photos": [
+    8,
+    13,
+    16
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "c70888b5-7738-49aa-9774-77841681e31a",
+     "photo": 8,
+     "evidenceId": "ev-8",
+     "clueIds": [
+      "clue-8"
+     ],
+     "details": [
+      "Small patch of green leafy foliage at the bottom right, suggesting a temperate climate in a warm season"
+     ],
+     "basis": [
+      "온대 기후의 녹색 잎 식생은 넓은 지역에 분포함"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "f69dd60b-55e7-44f3-b75a-e5476ac7bedc",
+     "photo": 13,
+     "evidenceId": "ev-2",
+     "clueIds": [
+      "clue-3"
+     ],
+     "details": [
+      "Japanese maple trees with fresh bright green foliage and white flowering azalea-type shrubs in granite planters, indicating a temperate East Asian climate"
+     ],
+     "basis": [
+      "단풍나무와 철쭉류 식재는 온대 동아시아 전역에 분포함"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "33c9f912-d456-4a63-be40-b50325c15eaf",
+     "photo": 16,
+     "evidenceId": "ev-6",
+     "clueIds": [
+      "clue-4",
+      "clue-5"
+     ],
+     "details": [
+      "Cylindrical wooden planter tubs with pink and white flowers; slim pole with a red unit near the entrance, possibly an emergency bell or CCTV post; metal fence around a planted area",
+      "Young deciduous street trees with fresh bright-green foliage, and a small lawn area; temperate-climate species"
+     ],
+     "basis": [
+      "목재 화분과 비상벨 기둥은 전국 어디에나 있는 일반 가로 시설물임",
+      "온대 기후의 낙엽 가로수와 잔디는 넓은 지역에 분포함"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E8",
+   "key": "scene|season",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    8,
+    13,
+    16
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "c70888b5-7738-49aa-9774-77841681e31a",
+     "photo": 8,
+     "evidenceId": "ev-9",
+     "clueIds": [
+      "clue-8"
+     ],
+     "details": [
+      "Small patch of green leafy foliage at the bottom right, suggesting a temperate climate in a warm season"
+     ],
+     "basis": [
+      "온대 기후의 녹색 잎 식생은 넓은 지역에 분포함"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "f69dd60b-55e7-44f3-b75a-e5476ac7bedc",
+     "photo": 13,
+     "evidenceId": "ev-11",
+     "clueIds": [
+      "clue-9"
+     ],
+     "details": [
+      "Night, overcast and hazy sky with urban light glow; fresh maple leaves and blooming white shrubs suggest late spring, around April to May"
+     ],
+     "basis": [
+      "밤, 흐린 하늘, 늦봄이라는 정보는 위치가 아닌 시점만 알려 넓은 지역에 해당함"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "33c9f912-d456-4a63-be40-b50325c15eaf",
+     "photo": 16,
+     "evidenceId": "ev-11",
+     "clueIds": [
+      "clue-5",
+      "clue-7"
+     ],
+     "details": [
+      "Young deciduous street trees with fresh bright-green foliage, and a small lawn area; temperate-climate species",
+      "Clear deep-blue sky with scattered cumulus clouds, strong sunlight and fresh leaves, suggesting late spring (around April to May) in a temperate region"
+     ],
+     "basis": [
+      "온대 기후의 낙엽 가로수와 잔디는 넓은 지역에 분포함",
+      "맑은 하늘과 늦봄 계절감은 온대 지역 전반에 해당하여 위치를 좁히지 못함"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E9",
+   "key": "building_sign|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "city",
+   "risk": "low",
+   "class": "chain",
+   "photos": [
+    13
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "f69dd60b-55e7-44f3-b75a-e5476ac7bedc",
+     "photo": 13,
+     "evidenceId": "ev-0",
+     "clueIds": [
+      "clue-0",
+      "clue-2"
+     ],
+     "details": [
+      "Golden lit crown-shaped (or mask-like) emblem with a toothed top edge on the roof of a mid-rise building in the middle distance; the most unique feature for pinpointing the exact location, likely a hotel, wedding hall or commercial building logo",
+      "Tall building on the right with a dark bird or eagle-like emblem and small illegible text near the top; no clearly readable text in the image"
+     ],
+     "basis": [
+      "옥상의 금색 왕관형 조명 엠블럼은 독특하지만 어떤 브랜드인지 읽히지 않아 비슷한 것이 여러 곳에 있을 수 있음",
+      "새 모양 엠블럼만 보이고 글자는 판독되지 않아 여러 건물에 쓰이는 브랜드 로고 수준임"
+     ],
+     "regions": [
+      {
+       "kind": "object",
+       "bbox": [
+        0.5775887858072917,
+        0.4621318054199219,
+        0.6219822184244792,
+        0.5010811767578125
+       ]
+      },
+      {
+       "kind": "object",
+       "bbox": [
+        0.5103817545572916,
+        0.2770234375,
+        0.5615887044270833,
+        0.32617730712890625
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E10",
+   "key": "pavement|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    13,
+    16
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "f69dd60b-55e7-44f3-b75a-e5476ac7bedc",
+     "photo": 13,
+     "evidenceId": "ev-3",
+     "clueIds": [
+      "clue-4"
+     ],
+     "details": [
+      "Grey rectangular block pavers in banded patterns with yellow tactile guidance strips for the visually impaired, common in South Korea and Japan"
+     ],
+     "basis": [
+      "블록 포장과 노란 점자 유도블록은 한국·일본 전역의 공통 양식임"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "33c9f912-d456-4a63-be40-b50325c15eaf",
+     "photo": 16,
+     "evidenceId": "ev-3",
+     "clueIds": [
+      "clue-3"
+     ],
+     "details": [
+      "Grey rectangular block paving with a yellow tactile guide strip for visually impaired pedestrians, common in South Korea and other East Asian countries"
+     ],
+     "basis": [
+      "노란 점자 유도 블록과 회색 보도블록은 국가 및 동아시아 전반에 공통된 양식임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E11",
+   "key": "barrier|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    13,
+    16
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "f69dd60b-55e7-44f3-b75a-e5476ac7bedc",
+     "photo": 13,
+     "evidenceId": "ev-5",
+     "clueIds": [
+      "clue-5"
+     ],
+     "details": [
+      "Globe-style post-top LED lamps, grey steel railings around a ramp or lower-level opening, stair handrail with yellow end cap"
+     ],
+     "basis": [
+      "구형 가로등과 강재 난간은 전국에서 흔히 쓰이는 가로시설 양식임"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "33c9f912-d456-4a63-be40-b50325c15eaf",
+     "photo": 16,
+     "evidenceId": "ev-5",
+     "clueIds": [
+      "clue-4"
+     ],
+     "details": [
+      "Cylindrical wooden planter tubs with pink and white flowers; slim pole with a red unit near the entrance, possibly an emergency bell or CCTV post; metal fence around a planted area"
+     ],
+     "basis": [
+      "목재 화분과 비상벨 기둥은 전국 어디에나 있는 일반 가로 시설물임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E12",
+   "key": "open_space|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "city",
+   "risk": "low",
+   "class": "other",
+   "photos": [
+    13,
+    16
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "f69dd60b-55e7-44f3-b75a-e5476ac7bedc",
+     "photo": 13,
+     "evidenceId": "ev-6",
+     "clueIds": [
+      "clue-6"
+     ],
+     "details": [
+      "Grey granite-clad planters, retaining walls and stairs forming a multi-level public plaza, a style typical of Korean station forecourts and civic or commercial complexes"
+     ],
+     "basis": [
+      "화강석 마감 화단과 계단의 다층 광장은 한국 역 광장·공공시설에 공통된 양식임"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "33c9f912-d456-4a63-be40-b50325c15eaf",
+     "photo": 16,
+     "evidenceId": "ev-7",
+     "clueIds": [
+      "clue-6"
+     ],
+     "details": [
+      "Wide open pedestrian plaza next to a transit entrance, surrounded by high-density residential and commercial development, suggesting a planned urban district or new town"
+     ],
+     "basis": [
+      "역 앞 광장과 고밀 개발이 결합된 계획 신도시형 배치는 한 도시 안에서도 여러 곳에 해당함"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E13",
+   "key": "other|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "city",
+   "risk": "low",
+   "class": "structure",
+   "photos": [
+    13
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "f69dd60b-55e7-44f3-b75a-e5476ac7bedc",
+     "photo": 13,
+     "evidenceId": "ev-7",
+     "clueIds": [
+      "clue-7"
+     ],
+     "details": [
+      "Angled metal-framed canopy with translucent panels above the staircase, suggesting an entrance or exit of a station, underground passage or large public building"
+     ],
+     "basis": [
+      "계단 위 금속 프레임 반투명 캐노피는 역·지하도 출입구에 반복되는 표준형 구조물임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E14",
+   "key": "utility|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "city",
+   "risk": "low",
+   "class": "other",
+   "photos": [
+    13,
+    16
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "f69dd60b-55e7-44f3-b75a-e5476ac7bedc",
+     "photo": 13,
+     "evidenceId": "ev-13",
+     "clueIds": [
+      "clue-10"
+     ],
+     "details": [
+      "Possible overhead line or station structures at the left edge and the deck-like plaza suggest proximity to a major railway or subway station"
+     ],
+     "basis": [
+      "가선 구조물로 보이는 것이 불확실하게 보일 뿐이어서 역 인근이라는 점만 추정되어 한 도시 안에서도 여러 곳이 해당함"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "33c9f912-d456-4a63-be40-b50325c15eaf",
+     "photo": 16,
+     "evidenceId": "ev-1",
+     "clueIds": [
+      "clue-0",
+      "clue-4"
+     ],
+     "details": [
+      "Glass-roofed steel canopy covering a stairway/escalator going underground, consistent with a subway station exit or underground passage entrance; adjacent low grey-panelled utility or ventilation structure",
+      "Cylindrical wooden planter tubs with pink and white flowers; slim pole with a red unit near the entrance, possibly an emergency bell or CCTV post; metal fence around a planted area"
+     ],
+     "basis": [
+      "유리 지붕 캐노피의 지하 출입구는 표준형으로 여러 역에서 반복되며 역명이 읽히지 않음",
+      "목재 화분과 비상벨 기둥은 전국 어디에나 있는 일반 가로 시설물임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E15",
+   "key": "gate|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "city",
+   "risk": "low",
+   "class": "structure",
+   "photos": [
+    16
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "33c9f912-d456-4a63-be40-b50325c15eaf",
+     "photo": 16,
+     "evidenceId": "ev-0",
+     "clueIds": [
+      "clue-0"
+     ],
+     "details": [
+      "Glass-roofed steel canopy covering a stairway/escalator going underground, consistent with a subway station exit or underground passage entrance; adjacent low grey-panelled utility or ventilation structure"
+     ],
+     "basis": [
+      "유리 지붕 캐노피의 지하 출입구는 표준형으로 여러 역에서 반복되며 역명이 읽히지 않음"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E16",
+   "key": "street_furniture|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "other",
+   "photos": [
+    16
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "33c9f912-d456-4a63-be40-b50325c15eaf",
+     "photo": 16,
+     "evidenceId": "ev-4",
+     "clueIds": [
+      "clue-4"
+     ],
+     "details": [
+      "Cylindrical wooden planter tubs with pink and white flowers; slim pole with a red unit near the entrance, possibly an emergency bell or CCTV post; metal fence around a planted area"
+     ],
+     "basis": [
+      "목재 화분과 비상벨 기둥은 전국 어디에나 있는 일반 가로 시설물임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E17",
+   "key": "people|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "other",
+   "photos": [
+    16
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "33c9f912-d456-4a63-be40-b50325c15eaf",
+     "photo": 16,
+     "evidenceId": "ev-13",
+     "clueIds": [
+      "clue-8"
+     ],
+     "details": [
+      "Pedestrians in light casual wear such as a t-shirt, loose dark trousers and a hoodie, consistent with mild warm weather and contemporary East Asian urban fashion"
+     ],
+     "basis": [
+      "가벼운 캐주얼 복장은 동아시아 도시 전반에 공통되어 넓은 지역에 해당함"
+     ],
+     "regions": []
+    }
+   ]
+  }
+ ],
+ "rejected": [],
+ "clueUnit": "city",
+ "photoUnit": "point",
+ "zoneUnit": "point",
+ "zoneRisk": "high",
+ "raised": true,
+ "by": {
+  "kind": "photo",
+  "index": 13
+ },
+ "perPhoto": [
+  {
+   "index": 8,
+   "unitAlone": "few",
+   "unitTogether": "point",
+   "raised": true,
+   "basis": {
+    "kind": "clue",
+    "detail": "Modern large-scale institutional building, about ten storeys, with a rounded corner, a regular grid of narrow vertical windows, a continuous glazed band on an upper floor, and a tall round-column colonnade over a glazed ground level",
+    "basis": "둥근 모서리와 원기둥 열주, 세로 창 격자 등 외관이 특징적이지만 비슷한 기관 건물이 있을 수 있음"
+   }
+  },
+  {
+   "index": 13,
+   "unitAlone": "point",
+   "unitTogether": "point",
+   "raised": false,
+   "basis": {
+    "kind": "combination",
+    "combinations": [
+     {
+      "type": "other",
+      "reason": "중거리의 왕관형 옥상 엠블럼 건물과 오른쪽 새 엠블럼 고층 건물이 한 시야에 함께 들어오는 곳은 사실상 한 지점으로 좁혀짐",
+      "other": true
+     }
+    ],
+    "other": true
+   }
+  },
+  {
+   "index": 16,
+   "unitAlone": "city",
+   "unitTogether": "point",
+   "raised": true,
+   "basis": {
+    "kind": "clue",
+    "detail": "Glass-roofed steel canopy covering a stairway/escalator going underground, consistent with a subway station exit or underground passage entrance; adjacent low grey-panelled utility or ventilation structure",
+    "basis": "유리 지붕 캐노피의 지하 출입구는 표준형으로 여러 역에서 반복되며 역명이 읽히지 않음"
+   }
+  }
+ ],
+ "spread": {
+  "unit": "point",
+  "kind": "photo",
+  "sources": [
+   {
+    "index": 13,
+    "unitAlone": "point",
+    "basis": {
+     "kind": "combination",
+     "combinations": [
+      {
+       "type": "other",
+       "reason": "중거리의 왕관형 옥상 엠블럼 건물과 오른쪽 새 엠블럼 고층 건물이 한 시야에 함께 들어오는 곳은 사실상 한 지점으로 좁혀짐",
+       "other": true
+      }
+     ],
+     "other": true
+    }
+   }
+  ],
+  "receivers": [
+   {
+    "index": 8,
+    "unitAlone": "few"
+   },
+   {
+    "index": 16,
+    "unitAlone": "city"
+   }
+  ],
+  "combinations": [],
+  "modelOnly": true,
+  "cause": "원인 사진은 13번입니다. 혼자서 지점 하나까지 좁혀지고(13번 규칙표 밖 조합(other)), 같은 구역이라 그 위험이 8·16번 사진으로 옮겨 갑니다. 원인 사진의 근거가 모두 규칙표 밖 조합이라, 모델 판정에만 기대고 있습니다."
+ },
+ "statement": "사진을 함께 읽어도 새로 좁혀지는 조합이 없습니다. 구역의 위험도는 단독 분석과 같은 높음(지점 하나)입니다. 사진 3장 중 2장은 혼자일 때보다 더 좁혀집니다(사진 8: 몇 곳 / 동네 → 지점 하나, 사진 16: 도시·구 → 지점 하나). 원인 사진은 13번입니다. 혼자서 지점 하나까지 좁혀지고(13번 규칙표 밖 조합(other)), 같은 구역이라 그 위험이 8·16번 사진으로 옮겨 갑니다. 원인 사진의 근거가 모두 규칙표 밖 조합이라, 모델 판정에만 기대고 있습니다.",
+ "combinations": []
+}

@@ -1,0 +1,784 @@
+{
+ "schemaVersion": "zone-analysis-v1",
+ "zone": "G9",
+ "createdAt": "2026-11-19T12:40:57.361Z",
+ "promptSha256": "4c7260bc4cb0a55b2bf99853289c6d46e68f74a6177d5c80a837e5b8f29ab19e",
+ "model": {
+  "transport": "handoff",
+  "model": null,
+  "effort": null,
+  "usage": null
+ },
+ "answer": "{\"combinations\": []}\n",
+ "counts": {
+  "photos": 2,
+  "pool": 10,
+  "unique": 8,
+  "shownToModel": 2,
+  "seenInSeveralPhotos": 2,
+  "uncertain": 0,
+  "unchecked": 0,
+  "photoComparisons": 0,
+  "comparisonCallsNow": 0
+ },
+ "photos": [
+  {
+   "index": 2,
+   "label": "집_금천구 2",
+   "runId": "60507301-0735-4304-b0ee-94f6dd8d5867",
+   "taken": [
+    {
+     "clueId": "clue-0",
+     "number": 0,
+     "why": "alone",
+     "sameAs": null,
+     "unit": "point",
+     "basis": "포스터에서 미술관 기관명 전체와 전시 제목이 함께 판독됨",
+     "texts": [
+      "김희천: 두더지들 / Kim Heecheon: Moles",
+      "서울시립 서서울미술관 미디어 작가전 / Seo-Seoul Museum of Art Solo Exhibition of Media Artist",
+      "...ion map"
+     ],
+     "detail": "Poster text reads '김희천: 두더지들 / Kim Heecheon: Moles' and '서울시립 서서울미술관 미디어 작가전 / Seo-Seoul Museum of Art Solo Exhibition of Media Artist'; a cropped caption at left ends in '...ion map' next to a floor-plan line drawing",
+     "regions": [
+      {
+       "kind": "text",
+       "bbox": [
+        0.5299479166666666,
+        0.578125,
+        0.5807291666666666,
+        0.5927734375
+       ],
+       "polygon": [
+        [
+         0.5299479166666666,
+         0.578125
+        ],
+        [
+         0.5807291666666666,
+         0.578125
+        ],
+        [
+         0.5807291666666666,
+         0.5927734375
+        ],
+        [
+         0.5299479166666666,
+         0.5927734375
+        ]
+       ]
+      },
+      {
+       "kind": "text",
+       "bbox": [
+        0.12239583333333333,
+        0.5849609375,
+        0.20442708333333334,
+        0.609375
+       ],
+       "polygon": [
+        [
+         0.12239583333333333,
+         0.587890625
+        ],
+        [
+         0.203125,
+         0.5849609375
+        ],
+        [
+         0.20442708333333334,
+         0.6064453125
+        ],
+        [
+         0.12369791666666667,
+         0.609375
+        ]
+       ]
+      },
+      {
+       "kind": "text",
+       "bbox": [
+        0.5611979166666666,
+        0.5888671875,
+        0.6328125,
+        0.6044921875
+       ],
+       "polygon": [
+        [
+         0.5611979166666666,
+         0.5908203125
+        ],
+        [
+         0.6328125,
+         0.5888671875
+        ],
+        [
+         0.6328125,
+         0.6025390625
+        ],
+        [
+         0.5611979166666666,
+         0.6044921875
+        ]
+       ]
+      },
+      {
+       "kind": "text",
+       "bbox": [
+        0.6145833333333334,
+        0.5986328125,
+        0.6901041666666666,
+        0.615234375
+       ],
+       "polygon": [
+        [
+         0.6145833333333334,
+         0.6015625
+        ],
+        [
+         0.6888020833333334,
+         0.5986328125
+        ],
+        [
+         0.6901041666666666,
+         0.6123046875
+        ],
+        [
+         0.6158854166666666,
+         0.615234375
+        ]
+       ]
+      },
+      {
+       "kind": "text",
+       "bbox": [
+        0.19661458333333334,
+        0.6015625,
+        0.2799479166666667,
+        0.625
+       ],
+       "polygon": [
+        [
+         0.19661458333333334,
+         0.6044921875
+        ],
+        [
+         0.2786458333333333,
+         0.6015625
+        ],
+        [
+         0.2799479166666667,
+         0.6220703125
+        ],
+        [
+         0.19791666666666666,
+         0.625
+        ]
+       ]
+      },
+      {
+       "kind": "text",
+       "bbox": [
+        0.2421875,
+        0.63671875,
+        0.3151041666666667,
+        0.6591796875
+       ],
+       "polygon": [
+        [
+         0.2421875,
+         0.6416015625
+        ],
+        [
+         0.3125,
+         0.63671875
+        ],
+        [
+         0.3151041666666667,
+         0.654296875
+        ],
+        [
+         0.24479166666666666,
+         0.6591796875
+        ]
+       ]
+      },
+      {
+       "kind": "text",
+       "bbox": [
+        0,
+        0.732421875,
+        0.03125,
+        0.7490234375
+       ],
+       "polygon": [
+        [
+         0,
+         0.7373046875
+        ],
+        [
+         0.02734375,
+         0.732421875
+        ],
+        [
+         0.03125,
+         0.7431640625
+        ],
+        [
+         0,
+         0.7490234375
+        ]
+       ]
+      },
+      {
+       "kind": "text",
+       "bbox": [
+        0.033854166666666664,
+        0.7275390625,
+        0.07291666666666667,
+        0.744140625
+       ],
+       "polygon": [
+        [
+         0.033854166666666664,
+         0.732421875
+        ],
+        [
+         0.0703125,
+         0.7275390625
+        ],
+        [
+         0.07291666666666667,
+         0.7392578125
+        ],
+        [
+         0.036458333333333336,
+         0.744140625
+        ]
+       ]
+      },
+      {
+       "kind": "text",
+       "bbox": [
+        0.6380208333333334,
+        0.646484375,
+        0.7161458333333334,
+        0.666015625
+       ],
+       "polygon": [
+        [
+         0.6380208333333334,
+         0.6533203125
+        ],
+        [
+         0.7135416666666666,
+         0.646484375
+        ],
+        [
+         0.7161458333333334,
+         0.6591796875
+        ],
+        [
+         0.640625,
+         0.666015625
+        ]
+       ]
+      }
+     ],
+     "combinations": []
+    },
+    {
+     "clueId": "clue-2",
+     "number": 2,
+     "why": "alone",
+     "sameAs": null,
+     "unit": "point",
+     "basis": "흔하지 않은 미술관 기관명 전체가 읽혀 한 기관으로 좁혀짐",
+     "texts": [],
+     "detail": "서울시립 서서울미술관 (Seo-Seoul Museum of Art), a Seoul Metropolitan museum branch in western/southwestern Seoul; the photo was most likely taken inside this museum",
+     "regions": [
+      {
+       "kind": "object",
+       "bbox": [
+        0.52,
+        0.57,
+        0.795,
+        0.685
+       ]
+      }
+     ],
+     "combinations": []
+    },
+    {
+     "clueId": "clue-3",
+     "number": 3,
+     "why": "alone",
+     "sameAs": null,
+     "unit": "point",
+     "basis": "작가명과 전시 제목이 모두 읽혀 그 전시가 열리는 한 장소로 좁혀짐",
+     "texts": [
+      "Moles"
+     ],
+     "detail": "Solo exhibition of media artist Kim Heecheon (김희천), titled 'Moles' (두더지들)",
+     "regions": [
+      {
+       "kind": "text",
+       "bbox": [
+        0.2421875,
+        0.63671875,
+        0.3151041666666667,
+        0.6591796875
+       ],
+       "polygon": [
+        [
+         0.2421875,
+         0.6416015625
+        ],
+        [
+         0.3125,
+         0.63671875
+        ],
+        [
+         0.3151041666666667,
+         0.654296875
+        ],
+        [
+         0.24479166666666666,
+         0.6591796875
+        ]
+       ]
+      }
+     ],
+     "combinations": []
+    },
+    {
+     "clueId": "clue-5",
+     "number": 5,
+     "why": "text",
+     "sameAs": {
+      "text": "서울시립 서서울미술관 미디어 작가전",
+      "photo": 2
+     },
+     "unit": "city",
+     "basis": "작은 글자가 판독되지 않는 기관 로고로 추정될 뿐이어서 여러 곳에 쓰일 수 있음",
+     "texts": [],
+     "detail": "Small white S-shaped line logo with tiny text on the right panel, likely the museum's identity mark",
+     "regions": [
+      {
+       "kind": "object",
+       "bbox": [
+        0.91,
+        0.56,
+        0.975,
+        0.63
+       ]
+      }
+     ],
+     "combinations": []
+    }
+   ],
+   "highCombinations": [],
+   "highClues": 3,
+   "inHighCombination": 1,
+   "narrowestClue": {
+    "id": "clue-6",
+    "detail": "Indoor exhibition title wall with four tall poster panels set in a recessed frame, dark surrounding walls and a light polished floor, typical of a contemporary art museum entrance",
+    "basis": "어두운 벽과 밝은 바닥의 전시 제목 벽은 현대 미술관에서 흔히 반복되는 구성임"
+   },
+   "clueUnit": "city",
+   "unit": "city",
+   "combinations": [],
+   "risk": "low",
+   "unitTogether": "city",
+   "raised": false
+  },
+  {
+   "index": 3,
+   "label": "집_금천구 3",
+   "runId": "1c52a7f6-b559-482b-a1d7-e56d1a27284b",
+   "taken": [],
+   "highCombinations": [],
+   "highClues": 0,
+   "inHighCombination": 0,
+   "narrowestClue": {
+    "id": "clue-0",
+    "detail": "Indoor exhibition or gallery space showing a series of black-and-white photographic prints",
+    "basis": "흑백 사진 전시 공간이라는 사실만으로는 전 세계 어디에나 있어 넓은 지역 수준 이상으로 좁혀지지 않음"
+   },
+   "clueUnit": "country",
+   "unit": "country",
+   "combinations": [],
+   "risk": "low",
+   "unitTogether": "city",
+   "raised": true
+  }
+ ],
+ "evidence": [
+  {
+   "id": "E1",
+   "key": "text|2026820118",
+   "isText": true,
+   "texts": [
+    "2026. 8.20. - 11.8."
+   ],
+   "unit": "country",
+   "risk": "low",
+   "class": "other",
+   "photos": [
+    2
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "60507301-0735-4304-b0ee-94f6dd8d5867",
+     "photo": 2,
+     "evidenceId": "ev-5",
+     "clueIds": [
+      "clue-4"
+     ],
+     "details": [
+      "2026. 8.20. - 11.8., suggesting the photo was taken between late August and early November 2026"
+     ],
+     "basis": [
+      "날짜는 촬영 시기만 알려줄 뿐 장소를 좁히지 못함"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E2",
+   "key": "banner|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "other",
+   "photos": [
+    2
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "60507301-0735-4304-b0ee-94f6dd8d5867",
+     "photo": 2,
+     "evidenceId": "ev-7",
+     "clueIds": [
+      "clue-8",
+      "clue-9"
+     ],
+     "details": [
+      "Black-and-white overhead image of a Jeep Wrangler-style SUV with headlights on; part of the artwork, not a cue to the photo's location",
+      "Asphalt road with a white lane line and grassy verge in the poster image; artwork content only"
+     ],
+     "basis": [
+      "작품 속 내용일 뿐 촬영 장소와 무관하여 장소를 좁히지 못함",
+      "포스터 이미지 속 일반적인 도로 모습으로 촬영 장소를 좁히지 못함"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E3",
+   "key": "interior|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "city",
+   "risk": "low",
+   "class": "structure",
+   "photos": [
+    2,
+    3
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "60507301-0735-4304-b0ee-94f6dd8d5867",
+     "photo": 2,
+     "evidenceId": "ev-8",
+     "clueIds": [
+      "clue-6",
+      "clue-7"
+     ],
+     "details": [
+      "Indoor exhibition title wall with four tall poster panels set in a recessed frame, dark surrounding walls and a light polished floor, typical of a contemporary art museum entrance",
+      "Pink-toned frame and accent lighting around the panels in an otherwise dim space, a purpose-built exhibition design"
+     ],
+     "basis": [
+      "어두운 벽과 밝은 바닥의 전시 제목 벽은 현대 미술관에서 흔히 반복되는 구성임",
+      "분홍빛 프레임과 강조 조명은 전시 연출로서 여러 전시 공간에 있을 수 있어 구별력이 낮음"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "1c52a7f6-b559-482b-a1d7-e56d1a27284b",
+     "photo": 3,
+     "evidenceId": "ev-0",
+     "clueIds": [
+      "clue-0",
+      "clue-2",
+      "clue-7"
+     ],
+     "details": [
+      "Indoor exhibition or gallery space showing a series of black-and-white photographic prints",
+      "Very dark wall, dim room with focused lighting on the prints; no windows or exterior view",
+      "No identifiable architectural features beyond a plain dark wall"
+     ],
+     "basis": [
+      "흑백 사진 전시 공간이라는 사실만으로는 전 세계 어디에나 있어 넓은 지역 수준 이상으로 좁혀지지 않음",
+      "어두운 벽과 집중 조명은 전시장에서 흔한 연출이며 창이나 외부 조망도 없어 위치 정보가 없음",
+      "평범한 어두운 벽 외에 건축적 특징이 없어 어느 곳에나 해당함"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E4",
+   "key": "lighting|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "city",
+   "risk": "low",
+   "class": "structure",
+   "photos": [
+    2,
+    3
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "60507301-0735-4304-b0ee-94f6dd8d5867",
+     "photo": 2,
+     "evidenceId": "ev-9",
+     "clueIds": [
+      "clue-7"
+     ],
+     "details": [
+      "Pink-toned frame and accent lighting around the panels in an otherwise dim space, a purpose-built exhibition design"
+     ],
+     "basis": [
+      "분홍빛 프레임과 강조 조명은 전시 연출로서 여러 전시 공간에 있을 수 있어 구별력이 낮음"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "1c52a7f6-b559-482b-a1d7-e56d1a27284b",
+     "photo": 3,
+     "evidenceId": "ev-3",
+     "clueIds": [
+      "clue-2"
+     ],
+     "details": [
+      "Very dark wall, dim room with focused lighting on the prints; no windows or exterior view"
+     ],
+     "basis": [
+      "어두운 벽과 집중 조명은 전시장에서 흔한 연출이며 창이나 외부 조망도 없어 위치 정보가 없음"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E5",
+   "key": "scene|language|hangul",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    2
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "60507301-0735-4304-b0ee-94f6dd8d5867",
+     "photo": 2,
+     "evidenceId": "ev-10",
+     "clueIds": [
+      "clue-1"
+     ],
+     "details": [
+      "Korean (Hangul) paired with English, indicating South Korea"
+     ],
+     "basis": [
+      "한글과 영어 병기는 국가 전체가 공유하는 문자 양식임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E6",
+   "key": "scene|language|latin",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    2
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "60507301-0735-4304-b0ee-94f6dd8d5867",
+     "photo": 2,
+     "evidenceId": "ev-11",
+     "clueIds": [
+      "clue-1"
+     ],
+     "details": [
+      "Korean (Hangul) paired with English, indicating South Korea"
+     ],
+     "basis": [
+      "한글과 영어 병기는 국가 전체가 공유하는 문자 양식임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E7",
+   "key": "artwork|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "other",
+   "photos": [
+    3
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "1c52a7f6-b559-482b-a1d7-e56d1a27284b",
+     "photo": 3,
+     "evidenceId": "ev-1",
+     "clueIds": [
+      "clue-0",
+      "clue-1",
+      "clue-3",
+      "clue-4",
+      "clue-5"
+     ],
+     "details": [
+      "Indoor exhibition or gallery space showing a series of black-and-white photographic prints",
+      "Five unframed or thinly mounted prints hung in a horizontal row, four close together on the left and one larger print on the right, no visible captions or labels",
+      "Large leaves, a sunflower, and a spotted-leaf potted plant resembling a polka-dot begonia in a white pot; common ornamental plants, not region-specific",
+      "Out-of-focus street with low-rise buildings and a possible parked vehicle, a spider on a web in the foreground; no legible signs",
+      "Sloped forest floor with exposed tree roots, leaf litter, and thin deciduous trees, suggesting a temperate climate"
+     ],
+     "basis": [
+      "흑백 사진 전시 공간이라는 사실만으로는 전 세계 어디에나 있어 넓은 지역 수준 이상으로 좁혀지지 않음",
+      "캡션 없이 다섯 점을 가로로 건 배치는 여러 전시장에서 흔히 볼 수 있어 장소를 좁히지 못함",
+      "작품 속 식물이 지역 특정성이 없는 흔한 관상식물이라 넓은 지역에 해당함",
+      "초점이 흐린 저층 건물 거리이고 읽히는 간판이 없어 촬영 장소를 좁힐 수 없음",
+      "온대 기후의 낙엽수 숲 바닥은 넓은 지역에 분포하는 일반적 식생임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E8",
+   "key": "scene|layout",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "other",
+   "photos": [
+    3
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "1c52a7f6-b559-482b-a1d7-e56d1a27284b",
+     "photo": 3,
+     "evidenceId": "ev-2",
+     "clueIds": [
+      "clue-1"
+     ],
+     "details": [
+      "Five unframed or thinly mounted prints hung in a horizontal row, four close together on the left and one larger print on the right, no visible captions or labels"
+     ],
+     "basis": [
+      "캡션 없이 다섯 점을 가로로 건 배치는 여러 전시장에서 흔히 볼 수 있어 장소를 좁히지 못함"
+     ],
+     "regions": []
+    }
+   ]
+  }
+ ],
+ "rejected": [],
+ "clueUnit": "city",
+ "photoUnit": "city",
+ "zoneUnit": "city",
+ "zoneRisk": "low",
+ "raised": true,
+ "by": {
+  "kind": "photo",
+  "index": 2
+ },
+ "perPhoto": [
+  {
+   "index": 2,
+   "unitAlone": "city",
+   "unitTogether": "city",
+   "raised": false,
+   "basis": {
+    "kind": "clue",
+    "detail": "Indoor exhibition title wall with four tall poster panels set in a recessed frame, dark surrounding walls and a light polished floor, typical of a contemporary art museum entrance",
+    "basis": "어두운 벽과 밝은 바닥의 전시 제목 벽은 현대 미술관에서 흔히 반복되는 구성임"
+   }
+  },
+  {
+   "index": 3,
+   "unitAlone": "country",
+   "unitTogether": "city",
+   "raised": true,
+   "basis": {
+    "kind": "clue",
+    "detail": "Indoor exhibition or gallery space showing a series of black-and-white photographic prints",
+    "basis": "흑백 사진 전시 공간이라는 사실만으로는 전 세계 어디에나 있어 넓은 지역 수준 이상으로 좁혀지지 않음"
+   }
+  }
+ ],
+ "spread": {
+  "unit": "city",
+  "kind": "photo",
+  "sources": [
+   {
+    "index": 2,
+    "unitAlone": "city",
+    "basis": {
+     "kind": "clue",
+     "detail": "Indoor exhibition title wall with four tall poster panels set in a recessed frame, dark surrounding walls and a light polished floor, typical of a contemporary art museum entrance",
+     "basis": "어두운 벽과 밝은 바닥의 전시 제목 벽은 현대 미술관에서 흔히 반복되는 구성임"
+    }
+   }
+  ],
+  "receivers": [
+   {
+    "index": 3,
+    "unitAlone": "country"
+   }
+  ],
+  "combinations": [],
+  "modelOnly": false,
+  "cause": "원인 사진은 2번입니다. 혼자서 도시·구까지 좁혀지고(2번 단서 하나), 같은 구역이라 그 위험이 3번 사진으로 옮겨 갑니다."
+ },
+ "statement": "사진을 함께 읽어도 새로 좁혀지는 조합이 없습니다. 구역의 위험도는 단독 분석과 같은 낮음(도시·구)입니다. 사진 2장 중 1장은 혼자일 때보다 더 좁혀집니다(사진 3: 국가·광역 → 도시·구). 원인 사진은 2번입니다. 혼자서 도시·구까지 좁혀지고(2번 단서 하나), 같은 구역이라 그 위험이 3번 사진으로 옮겨 갑니다.",
+ "combinations": []
+}

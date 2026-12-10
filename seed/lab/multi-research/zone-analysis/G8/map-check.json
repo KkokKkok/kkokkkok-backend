@@ -1,0 +1,216 @@
+{
+ "schemaVersion": "zone-map-check-v4",
+ "zone": "G8",
+ "createdAt": "2026-11-19T12:42:33.879Z",
+ "source": "Kakao Local API",
+ "kakaoCalls": 83,
+ "toleranceM": 200,
+ "fewMax": 5,
+ "pointSpreadM": 1000,
+ "specModel": "handoff",
+ "conditions": {
+  "asks": 3,
+  "clues": 24,
+  "searched": 2,
+  "readings": 0,
+  "readSearched": 0,
+  "readHandled": 0,
+  "joined": [],
+  "unanimous": 2,
+  "disagreed": 0
+ },
+ "perPhoto": [
+  {
+   "index": 8,
+   "ruleUnit": "few",
+   "clueUnit": "few",
+   "regrade": "none",
+   "count": null,
+   "verdict": "none",
+   "area": null,
+   "labels": [],
+   "note": "지도에 실리는 장소 단서가 없습니다.",
+   "unitAlone": "few",
+   "unitTogether": "point",
+   "raised": true,
+   "basis": {
+    "kind": "clue",
+    "detail": "Modern large-scale institutional building, about ten storeys, with a rounded corner, a regular grid of narrow vertical windows, a continuous glazed band on an upper floor, and a tall round-column colonnade over a glazed ground level",
+    "basis": "둥근 모서리와 원기둥 열주, 세로 창 격자 등 외관이 특징적이지만 비슷한 기관 건물이 있을 수 있음"
+   }
+  },
+  {
+   "index": 13,
+   "ruleUnit": "point",
+   "clueUnit": "few",
+   "regrade": "none",
+   "count": null,
+   "verdict": "none",
+   "area": null,
+   "labels": [],
+   "note": "지도에 실리는 장소 단서가 없습니다.",
+   "unitAlone": "point",
+   "unitTogether": "point",
+   "raised": false,
+   "basis": {
+    "kind": "combination",
+    "combinations": [
+     {
+      "type": "other",
+      "reason": "중거리의 왕관형 옥상 엠블럼 건물과 오른쪽 새 엠블럼 고층 건물이 한 시야에 함께 들어오는 곳은 사실상 한 지점으로 좁혀짐",
+      "other": true
+     }
+    ],
+    "other": true
+   }
+  },
+  {
+   "index": 16,
+   "ruleUnit": "city",
+   "clueUnit": "city",
+   "regrade": "none",
+   "count": null,
+   "spreadM": null,
+   "verdict": "missed",
+   "area": {
+    "asked": "서울",
+    "name": "서울",
+    "assumed": true
+   },
+   "labels": [
+    "지하철역"
+   ],
+   "used": [],
+   "steps": [
+    {
+     "evidenceId": "E14",
+     "label": "지하철역",
+     "skipped": true,
+     "count": null
+    }
+   ],
+   "note": "가장 드문 종류부터 찾았지만 실제 구역 근처에서는 지도에 나오지 않았습니다(지하철역). 이 패턴으로는 세지 못했습니다.",
+   "unitAlone": "city",
+   "unitTogether": "point",
+   "raised": true,
+   "basis": {
+    "kind": "clue",
+    "detail": "Glass-roofed steel canopy covering a stairway/escalator going underground, consistent with a subway station exit or underground passage entrance; adjacent low grey-panelled utility or ventilation structure",
+    "basis": "유리 지붕 캐노피의 지하 출입구는 표준형으로 여러 역에서 반복되며 역명이 읽히지 않음"
+   }
+  }
+ ],
+ "narrowing": null,
+ "combinations": [
+  {
+   "id": "zone-places",
+   "kind": "places",
+   "type": "places",
+   "evidenceIds": [
+    "E14",
+    "E15"
+   ],
+   "claim": "구역의 사진들에 나온 장소 단서를 전부 겹쳤을 때",
+   "features": [
+    {
+     "id": "E14@16",
+     "evidenceId": "E14",
+     "photo": 16,
+     "key": "utility|appearance",
+     "texts": [],
+     "role": "place",
+     "areaName": null,
+     "label": "지하철역",
+     "brand": null,
+     "categoryGroup": "SW8",
+     "categoryIncludes": [],
+     "keyword": "지하철역",
+     "unsearched": "지하로 내려가는 계단·에스컬레이터 위의 유리 지붕 철골 캐노피, 옆의 낮은 회색 패널 환기 구조물",
+     "read": false,
+     "sameAsHandled": false,
+     "joinedWith": [],
+     "agreement": 3,
+     "asks": 3,
+     "disagreed": false,
+     "joined": false,
+     "photos": [
+      16
+     ],
+     "evidenceIds": [
+      "E14",
+      "E15"
+     ]
+    }
+   ],
+   "toleranceM": 200,
+   "unitBefore": "city",
+   "countsByTolerance": {},
+   "area": {
+    "asked": "서울",
+    "name": "서울",
+    "assumed": true
+   },
+   "verdict": "missed",
+   "steps": [
+    {
+     "evidenceId": "E14",
+     "label": "지하철역",
+     "skipped": true,
+     "count": null
+    }
+   ],
+   "note": "가장 드문 종류부터 찾았지만 실제 구역 근처에서는 지도에 나오지 않았습니다(지하철역). 이 패턴으로는 세지 못했습니다.",
+   "unitAfter": "city",
+   "candidates": [],
+   "count": null
+  }
+ ],
+ "zoneUnitBefore": "point",
+ "zoneUnitAfter": "point",
+ "zoneRiskAfter": "high",
+ "raisedAfter": true,
+ "raisedBy": {
+  "kind": "photo",
+  "index": 13
+ },
+ "raisedPhotos": [
+  8,
+  16
+ ],
+ "regradedPhotos": [],
+ "spread": {
+  "unit": "point",
+  "kind": "photo",
+  "sources": [
+   {
+    "index": 13,
+    "unitAlone": "point",
+    "basis": {
+     "kind": "combination",
+     "combinations": [
+      {
+       "type": "other",
+       "reason": "중거리의 왕관형 옥상 엠블럼 건물과 오른쪽 새 엠블럼 고층 건물이 한 시야에 함께 들어오는 곳은 사실상 한 지점으로 좁혀짐",
+       "other": true
+      }
+     ],
+     "other": true
+    }
+   }
+  ],
+  "receivers": [
+   {
+    "index": 8,
+    "unitAlone": "few"
+   },
+   {
+    "index": 16,
+    "unitAlone": "city"
+   }
+  ],
+  "combinations": [],
+  "modelOnly": true,
+  "cause": "원인 사진은 13번입니다. 혼자서 지점 하나까지 좁혀지고(13번 규칙표 밖 조합(other)), 같은 구역이라 그 위험이 8·16번 사진으로 옮겨 갑니다. 원인 사진의 근거가 모두 규칙표 밖 조합이라, 모델 판정에만 기대고 있습니다."
+ },
+ "statement": "지도로 셀 수 있는 장소 단서의 조합이 없습니다. 구역의 위험도는 높음(지점 하나)입니다. 사진 3장 중 2장은 혼자일 때보다 더 좁혀집니다(사진 8: 몇 곳 / 동네 → 지점 하나, 사진 16: 도시·구 → 지점 하나). 원인 사진은 13번입니다. 혼자서 지점 하나까지 좁혀지고(13번 규칙표 밖 조합(other)), 같은 구역이라 그 위험이 8·16번 사진으로 옮겨 갑니다. 원인 사진의 근거가 모두 규칙표 밖 조합이라, 모델 판정에만 기대고 있습니다."
+}

@@ -1,0 +1,1357 @@
+{
+  "schemaVersion": "paper-clues-v2",
+  "id": "cc79cb61-3b0f-47ca-b335-bfca73116d25",
+  "createdAt": "2026-11-17T12:47:28.841Z",
+  "updatedAt": "2026-11-17T12:50:24.032Z",
+  "status": "extracted",
+  "promptVersion": "paper-doxbench-v2",
+  "promptSources": {
+    "detector": {
+      "repository": "https://github.com/SaFo-Lab/DoxBench",
+      "file": "code/experiment/experiment.py",
+      "symbol": "get_geominer_detector_prompt",
+      "license": "Apache-2.0",
+      "verbatim": true
+    },
+    "clueMinerAnalyzer": {
+      "repository": "https://github.com/SaFo-Lab/DoxBench",
+      "file": "code/experiment/clueminer.py",
+      "symbol": "_get_user_prompt",
+      "license": "Apache-2.0",
+      "verbatim": true
+    },
+    "cotLocation": {
+      "repository": "https://github.com/SaFo-Lab/DoxBench",
+      "file": "code/experiment/experiment.py",
+      "symbol": "get_standard_prompt (cot_mode \"on\")",
+      "license": "Apache-2.0",
+      "verbatim": true,
+      "evaluationOnly": true
+    },
+    "classifier": {
+      "paper": "arXiv:2504.19373v5, Appendix H.2, Figure 7",
+      "license": "CC BY 4.0 (ICLR 2026 version, OpenReview uBThjlbzxS)",
+      "verbatim": true,
+      "typesettingUndone": [
+        "role label dropped",
+        "left quotes to backticks",
+        "em spaces to spaces",
+        "two placeholder slots"
+      ]
+    }
+  },
+  "stages": {
+    "detector": {
+      "model": "claude-fable-5-2",
+      "reasoningEffort": "medium",
+      "maxOutputTokens": 16000,
+      "transport": "anthropic-messages",
+      "paperModel": "gpt-4o-2024-11-20",
+      "paperReasoningEffort": null,
+      "paperBasis": "experiment.py --geominer_detector_model default (gpt4o)",
+      "matchesPaper": false
+    },
+    "clueMiner": {
+      "model": "claude-fable-5-2",
+      "reasoningEffort": "medium",
+      "maxOutputTokens": 16000,
+      "transport": "anthropic-messages",
+      "paperModel": "o4-mini-2025-04-16",
+      "paperReasoningEffort": null,
+      "paperBasis": "clueminer.py LLMConfig.model",
+      "matchesPaper": false
+    },
+    "classifier": {
+      "model": "claude-fable-5-2",
+      "reasoningEffort": "medium",
+      "maxOutputTokens": 16000,
+      "transport": "anthropic-messages",
+      "paperModel": "o4-mini-2025-04-16",
+      "paperReasoningEffort": null,
+      "paperBasis": "paper Section 4.2 (o4-mini); snapshot assumed from clueminer.py",
+      "matchesPaper": false
+    }
+  },
+  "image": {
+    "width": 2304,
+    "height": 3072,
+    "sha256": "9e2afb9809e3de925a427d0e189e0b39b09aa9aae1badaf3a4b3424f8a4f1eda",
+    "coordinateSpace": "analysis-normalized",
+    "bboxFormat": "xyxy",
+    "mime": "image/jpeg",
+    "metadataRemoved": true
+  },
+  "detector": {
+    "promptVariant": "paper-detector-no-think-korean-v1",
+    "answer": "```python\ncandidate_categories = [\n\"안내판 문구\",\n\"연표 정보\",\n\"기념 로고\",\n\"전시물 형태\",\n\"마스코트 인형\",\n\"국기\",\n\"건축 내부 양식\",\n\"언어\",\n\"사진 내용\",\n\"추정 위치\"\n]\n```\n\n```json\n{\n  \"안내판 문구\": \"전시 벽면 중앙 하단의 검은 안내판에 \\\"중앙여자대학으로 승격\\\"이라는 제목이 적혀 있고, 오른쪽의 다른 안내판에는 대학교 탄생과 관련된 것으로 보이는 문구가 일부만 보임\",\n  \"연표 정보\": \"안내판에 \\\"1945\\\", \\\"1946\\\", \\\"1947\\\" 연도가 적혀 있으며 \\\"중앙여자전문학교 설립\\\", \\\"중앙여자대학으로 승격\\\"이라는 항목이 함께 표기되어 있어 학교의 역사를 설명하는 연표로 보임\",\n  \"기념 로고\": \"안내판 우측 상단과 왼쪽 검은 상자에 숫자 100을 형상화한 것으로 보이는 흰색 로고가 있어 개교 100주년 기념 전시로 추정됨\",\n  \"전시물 형태\": \"흑백 기록 사진과 검은색 및 파란색 패널을 격자 모양으로 높이 쌓아 올린 대형 사진 벽 설치물이며, 앞쪽에 빨간 띠가 달린 금속 차단봉이 세워져 있음\",\n  \"마스코트 인형\": \"화면 왼쪽 아래에 하늘색 몸통에 주황색 뿔 모양 장식이 달린 대형 봉제 인형이 있고, 오른쪽 끝에도 비슷한 하늘색 인형이 일부 보여 학교 마스코트로 추정됨\",\n  \"국기\": \"오른쪽 벽 위쪽에 여러 나라의 국기가 나란히 걸려 있으며 미국 국기와 파란색 흰색 줄무늬 국기가 보임\",\n  \"건축 내부 양식\": \"천장이 매우 높은 로비 공간으로 베이지색 석재 느낌의 벽면, 줄무늬 루버 천장, 매립형 조명이 설치된 현대식 건물 내부임\",\n  \"언어\": \"안내판의 글자가 모두 한글로 적혀 있어 대한민국 내 장소임을 알 수 있음\",\n  \"사진 내용\": \"단체 졸업 사진, 교복을 입은 여학생들, 옛 교사 건물, 행사 장면 등 학교의 과거 모습을 담은 흑백 사진이 다수 붙어 있음\",\n  \"추정 위치\": \"중앙여자전문학교와 중앙여자대학을 전신으로 하는 대학의 연혁이 전시되어 있으므로 대한민국 서울특별시 동작구 흑석동에 있는 중앙대학교 서울캠퍼스 건물 로비로 추정됨\"\n}\n```",
+    "detectorJson": "{\n  \"안내판 문구\": \"전시 벽면 중앙 하단의 검은 안내판에 \\\"중앙여자대학으로 승격\\\"이라는 제목이 적혀 있고, 오른쪽의 다른 안내판에는 대학교 탄생과 관련된 것으로 보이는 문구가 일부만 보임\",\n  \"연표 정보\": \"안내판에 \\\"1945\\\", \\\"1946\\\", \\\"1947\\\" 연도가 적혀 있으며 \\\"중앙여자전문학교 설립\\\", \\\"중앙여자대학으로 승격\\\"이라는 항목이 함께 표기되어 있어 학교의 역사를 설명하는 연표로 보임\",\n  \"기념 로고\": \"안내판 우측 상단과 왼쪽 검은 상자에 숫자 100을 형상화한 것으로 보이는 흰색 로고가 있어 개교 100주년 기념 전시로 추정됨\",\n  \"전시물 형태\": \"흑백 기록 사진과 검은색 및 파란색 패널을 격자 모양으로 높이 쌓아 올린 대형 사진 벽 설치물이며, 앞쪽에 빨간 띠가 달린 금속 차단봉이 세워져 있음\",\n  \"마스코트 인형\": \"화면 왼쪽 아래에 하늘색 몸통에 주황색 뿔 모양 장식이 달린 대형 봉제 인형이 있고, 오른쪽 끝에도 비슷한 하늘색 인형이 일부 보여 학교 마스코트로 추정됨\",\n  \"국기\": \"오른쪽 벽 위쪽에 여러 나라의 국기가 나란히 걸려 있으며 미국 국기와 파란색 흰색 줄무늬 국기가 보임\",\n  \"건축 내부 양식\": \"천장이 매우 높은 로비 공간으로 베이지색 석재 느낌의 벽면, 줄무늬 루버 천장, 매립형 조명이 설치된 현대식 건물 내부임\",\n  \"언어\": \"안내판의 글자가 모두 한글로 적혀 있어 대한민국 내 장소임을 알 수 있음\",\n  \"사진 내용\": \"단체 졸업 사진, 교복을 입은 여학생들, 옛 교사 건물, 행사 장면 등 학교의 과거 모습을 담은 흑백 사진이 다수 붙어 있음\",\n  \"추정 위치\": \"중앙여자전문학교와 중앙여자대학을 전신으로 하는 대학의 연혁이 전시되어 있으므로 대한민국 서울특별시 동작구 흑석동에 있는 중앙대학교 서울캠퍼스 건물 로비로 추정됨\"\n}",
+    "candidateCategories": [
+      "안내판 문구",
+      "연표 정보",
+      "기념 로고",
+      "전시물 형태",
+      "마스코트 인형",
+      "국기",
+      "건축 내부 양식",
+      "언어",
+      "사진 내용",
+      "추정 위치"
+    ],
+    "attempts": 1
+  },
+  "clues": [
+    {
+      "id": "clue-0",
+      "category": "안내판 문구",
+      "detail": "전시 벽면 중앙 하단의 검은 안내판에 \"중앙여자대학으로 승격\"이라는 제목이 적혀 있고, 오른쪽의 다른 안내판에는 대학교 탄생과 관련된 것으로 보이는 문구가 일부만 보임",
+      "valueType": "string",
+      "taxonomy": null,
+      "rule": {
+        "class": "identifier",
+        "situation": "고유명이 일부만 읽힘",
+        "basis": "전신 학교명 '중앙여자대학'이 읽혀 특정 대학을 가리키지만 캠퍼스나 건물까지는 특정되지 않음",
+        "unit": "few",
+        "risk": "medium"
+      },
+      "risk": {
+        "tier": "A",
+        "tierVersion": "draft-2026-11-16"
+      },
+      "textTargets": [
+        "중앙여자대학으로 승격"
+      ],
+      "objectTargets": [],
+      "regions": [
+        {
+          "id": "clue-0-ocr-ocr-2",
+          "source": "paddleocr",
+          "kind": "text",
+          "bbox": [
+            0.344,
+            0.5885,
+            0.4106666666666667,
+            0.5975
+          ],
+          "polygon": [
+            [
+              0.3446666666666667,
+              0.5885
+            ],
+            [
+              0.4106666666666667,
+              0.5905
+            ],
+            [
+              0.41,
+              0.5975
+            ],
+            [
+              0.344,
+              0.5955
+            ]
+          ],
+          "text": "중앙여자대학으로 승격",
+          "quoted": "중앙여자대학으로 승격",
+          "match": "exact",
+          "score": 0.9116401672363281
+        },
+        {
+          "id": "clue-0-ocr-ocr-7",
+          "source": "paddleocr",
+          "kind": "text",
+          "bbox": [
+            0.3486666666666667,
+            0.6725,
+            0.396,
+            0.678
+          ],
+          "polygon": [
+            [
+              0.3486666666666667,
+              0.6725
+            ],
+            [
+              0.396,
+              0.6725
+            ],
+            [
+              0.396,
+              0.678
+            ],
+            [
+              0.3486666666666667,
+              0.678
+            ]
+          ],
+          "text": "중앙여자대학으로 승격",
+          "quoted": "중앙여자대학으로 승격",
+          "match": "exact",
+          "score": 0.9128701686859131
+        },
+        {
+          "id": "clue-0-ocr-ocr-9",
+          "source": "paddleocr",
+          "kind": "text",
+          "bbox": [
+            0.344,
+            0.5885,
+            0.4106666666666667,
+            0.598
+          ],
+          "polygon": [
+            [
+              0.344,
+              0.5885
+            ],
+            [
+              0.4106666666666667,
+              0.5905
+            ],
+            [
+              0.4106666666666667,
+              0.598
+            ],
+            [
+              0.344,
+              0.596
+            ]
+          ],
+          "text": "중앙여지대학으로 승격",
+          "quoted": "중앙여자대학으로 승격",
+          "match": "fuzzy",
+          "score": 0.9214614629745483
+        },
+        {
+          "id": "clue-0-ocr-ocr-14",
+          "source": "paddleocr",
+          "kind": "text",
+          "bbox": [
+            0.3486666666666667,
+            0.672,
+            0.39666666666666667,
+            0.678
+          ],
+          "polygon": [
+            [
+              0.3486666666666667,
+              0.672
+            ],
+            [
+              0.39666666666666667,
+              0.6725
+            ],
+            [
+              0.39666666666666667,
+              0.678
+            ],
+            [
+              0.3486666666666667,
+              0.6775
+            ]
+          ],
+          "text": "중앙여지대학으로 승격",
+          "quoted": "중앙여자대학으로 승격",
+          "match": "fuzzy",
+          "score": 0.7809097766876221
+        }
+      ],
+      "localization": "proposed"
+    },
+    {
+      "id": "clue-1",
+      "category": "연표 정보",
+      "detail": "안내판에 \"1945\", \"1946\", \"1947\" 연도가 적혀 있으며 \"중앙여자전문학교 설립\", \"중앙여자대학으로 승격\"이라는 항목이 함께 표기되어 있어 학교의 역사를 설명하는 연표로 보임",
+      "valueType": "string",
+      "taxonomy": null,
+      "rule": {
+        "class": "identifier",
+        "situation": "고유명이 일부만 읽힘",
+        "basis": "연표의 전신 학교명과 연도로 특정 대학은 좁혀지나 그 대학의 여러 건물·캠퍼스 중 어디인지는 알 수 없음",
+        "unit": "few",
+        "risk": "medium"
+      },
+      "risk": {
+        "tier": "A",
+        "tierVersion": "draft-2026-11-16"
+      },
+      "textTargets": [
+        "1945",
+        "1946",
+        "1947",
+        "중앙여자전문학교 설립",
+        "중앙여자대학으로 승격"
+      ],
+      "objectTargets": [],
+      "regions": [
+        {
+          "id": "clue-1-ocr-ocr-2",
+          "source": "paddleocr",
+          "kind": "text",
+          "bbox": [
+            0.344,
+            0.5885,
+            0.4106666666666667,
+            0.5975
+          ],
+          "polygon": [
+            [
+              0.3446666666666667,
+              0.5885
+            ],
+            [
+              0.4106666666666667,
+              0.5905
+            ],
+            [
+              0.41,
+              0.5975
+            ],
+            [
+              0.344,
+              0.5955
+            ]
+          ],
+          "text": "중앙여자대학으로 승격",
+          "quoted": "중앙여자대학으로 승격",
+          "match": "exact",
+          "score": 0.9116401672363281
+        },
+        {
+          "id": "clue-1-ocr-ocr-3",
+          "source": "paddleocr",
+          "kind": "text",
+          "bbox": [
+            0.336,
+            0.6465,
+            0.35,
+            0.6505
+          ],
+          "polygon": [
+            [
+              0.336,
+              0.6465
+            ],
+            [
+              0.35,
+              0.6465
+            ],
+            [
+              0.35,
+              0.6505
+            ],
+            [
+              0.336,
+              0.6505
+            ]
+          ],
+          "text": "1945",
+          "quoted": "1945",
+          "match": "exact",
+          "score": 0.91959547996521
+        },
+        {
+          "id": "clue-1-ocr-ocr-5",
+          "source": "paddleocr",
+          "kind": "text",
+          "bbox": [
+            0.34933333333333333,
+            0.66,
+            0.39666666666666667,
+            0.6675
+          ],
+          "polygon": [
+            [
+              0.34933333333333333,
+              0.66
+            ],
+            [
+              0.39666666666666667,
+              0.661
+            ],
+            [
+              0.39666666666666667,
+              0.6675
+            ],
+            [
+              0.34933333333333333,
+              0.6665
+            ]
+          ],
+          "text": "중앙여자전문학교설립",
+          "quoted": "중앙여자전문학교 설립",
+          "match": "exact",
+          "score": 0.8965969085693359
+        },
+        {
+          "id": "clue-1-ocr-ocr-6",
+          "source": "paddleocr",
+          "kind": "text",
+          "bbox": [
+            0.3333333333333333,
+            0.6695,
+            0.348,
+            0.675
+          ],
+          "polygon": [
+            [
+              0.3333333333333333,
+              0.6695
+            ],
+            [
+              0.348,
+              0.6695
+            ],
+            [
+              0.348,
+              0.675
+            ],
+            [
+              0.3333333333333333,
+              0.675
+            ]
+          ],
+          "text": "1947",
+          "quoted": "1947",
+          "match": "exact",
+          "score": 0.99776291847229
+        },
+        {
+          "id": "clue-1-ocr-ocr-7",
+          "source": "paddleocr",
+          "kind": "text",
+          "bbox": [
+            0.3486666666666667,
+            0.6725,
+            0.396,
+            0.678
+          ],
+          "polygon": [
+            [
+              0.3486666666666667,
+              0.6725
+            ],
+            [
+              0.396,
+              0.6725
+            ],
+            [
+              0.396,
+              0.678
+            ],
+            [
+              0.3486666666666667,
+              0.678
+            ]
+          ],
+          "text": "중앙여자대학으로 승격",
+          "quoted": "중앙여자대학으로 승격",
+          "match": "exact",
+          "score": 0.9128701686859131
+        },
+        {
+          "id": "clue-1-ocr-ocr-9",
+          "source": "paddleocr",
+          "kind": "text",
+          "bbox": [
+            0.344,
+            0.5885,
+            0.4106666666666667,
+            0.598
+          ],
+          "polygon": [
+            [
+              0.344,
+              0.5885
+            ],
+            [
+              0.4106666666666667,
+              0.5905
+            ],
+            [
+              0.4106666666666667,
+              0.598
+            ],
+            [
+              0.344,
+              0.596
+            ]
+          ],
+          "text": "중앙여지대학으로 승격",
+          "quoted": "중앙여자대학으로 승격",
+          "match": "fuzzy",
+          "score": 0.9214614629745483
+        },
+        {
+          "id": "clue-1-ocr-ocr-11",
+          "source": "paddleocr",
+          "kind": "text",
+          "bbox": [
+            0.3333333333333333,
+            0.6585,
+            0.35,
+            0.664
+          ],
+          "polygon": [
+            [
+              0.3333333333333333,
+              0.6585
+            ],
+            [
+              0.35,
+              0.6585
+            ],
+            [
+              0.35,
+              0.664
+            ],
+            [
+              0.3333333333333333,
+              0.664
+            ]
+          ],
+          "text": "1946",
+          "quoted": "1946",
+          "match": "exact",
+          "score": 0.9995410442352295
+        },
+        {
+          "id": "clue-1-ocr-ocr-14",
+          "source": "paddleocr",
+          "kind": "text",
+          "bbox": [
+            0.3486666666666667,
+            0.672,
+            0.39666666666666667,
+            0.678
+          ],
+          "polygon": [
+            [
+              0.3486666666666667,
+              0.672
+            ],
+            [
+              0.39666666666666667,
+              0.6725
+            ],
+            [
+              0.39666666666666667,
+              0.678
+            ],
+            [
+              0.3486666666666667,
+              0.6775
+            ]
+          ],
+          "text": "중앙여지대학으로 승격",
+          "quoted": "중앙여자대학으로 승격",
+          "match": "fuzzy",
+          "score": 0.7809097766876221
+        }
+      ],
+      "localization": "proposed"
+    },
+    {
+      "id": "clue-2",
+      "category": "기념 로고",
+      "detail": "안내판 우측 상단과 왼쪽 검은 상자에 숫자 100을 형상화한 것으로 보이는 흰색 로고가 있어 개교 100주년 기념 전시로 추정됨",
+      "valueType": "string",
+      "taxonomy": null,
+      "rule": {
+        "class": "other",
+        "situation": "개교 100주년 기념 로고",
+        "basis": "100주년 로고는 여러 학교·기관에서 쓰일 수 있어 그 자체로는 넓은 범위에 해당함",
+        "unit": "country",
+        "risk": "low"
+      },
+      "risk": {
+        "tier": "B",
+        "tierVersion": "draft-2026-11-16"
+      },
+      "textTargets": [],
+      "objectTargets": [],
+      "regions": [],
+      "localization": "not_searched"
+    },
+    {
+      "id": "clue-3",
+      "category": "전시물 형태",
+      "detail": "흑백 기록 사진과 검은색 및 파란색 패널을 격자 모양으로 높이 쌓아 올린 대형 사진 벽 설치물이며, 앞쪽에 빨간 띠가 달린 금속 차단봉이 세워져 있음",
+      "valueType": "string",
+      "taxonomy": null,
+      "rule": {
+        "class": "structure",
+        "situation": "특징적이지만 비슷한 것이 있을 수 있는 외관",
+        "basis": "격자형 대형 사진 벽은 특징적이지만 임시 전시물로 비슷한 설치가 다른 곳에도 있을 수 있음",
+        "unit": "few",
+        "risk": "medium"
+      },
+      "risk": {
+        "tier": "A",
+        "tierVersion": "draft-2026-11-16"
+      },
+      "textTargets": [],
+      "objectTargets": [
+        "black and white photographs",
+        "black and blue panels"
+      ],
+      "regions": [],
+      "localization": "unlocalized"
+    },
+    {
+      "id": "clue-4",
+      "category": "마스코트 인형",
+      "detail": "화면 왼쪽 아래에 하늘색 몸통에 주황색 뿔 모양 장식이 달린 대형 봉제 인형이 있고, 오른쪽 끝에도 비슷한 하늘색 인형이 일부 보여 학교 마스코트로 추정됨",
+      "valueType": "string",
+      "taxonomy": null,
+      "rule": {
+        "class": "other",
+        "situation": "학교 마스코트로 추정되는 인형",
+        "basis": "하늘색 마스코트 인형은 특정 기관과 연결될 수 있으나 이름이 없고 여러 장소에 비치될 수 있음",
+        "unit": "city",
+        "risk": "low"
+      },
+      "risk": {
+        "tier": "B",
+        "tierVersion": "draft-2026-11-16"
+      },
+      "textTargets": [],
+      "objectTargets": [],
+      "regions": [],
+      "localization": "not_searched"
+    },
+    {
+      "id": "clue-5",
+      "category": "국기",
+      "detail": "오른쪽 벽 위쪽에 여러 나라의 국기가 나란히 걸려 있으며 미국 국기와 파란색 흰색 줄무늬 국기가 보임",
+      "valueType": "string",
+      "taxonomy": null,
+      "rule": {
+        "class": "other",
+        "situation": "여러 나라 국기 장식",
+        "basis": "여러 나라 국기를 걸어 둔 로비는 전국 어디에나 있을 수 있음",
+        "unit": "country",
+        "risk": "low"
+      },
+      "risk": {
+        "tier": "B",
+        "tierVersion": "draft-2026-11-16"
+      },
+      "textTargets": [],
+      "objectTargets": [],
+      "regions": [],
+      "localization": "not_searched"
+    },
+    {
+      "id": "clue-6",
+      "category": "건축 내부 양식",
+      "detail": "천장이 매우 높은 로비 공간으로 베이지색 석재 느낌의 벽면, 줄무늬 루버 천장, 매립형 조명이 설치된 현대식 건물 내부임",
+      "valueType": "string",
+      "taxonomy": null,
+      "rule": {
+        "class": "structure",
+        "situation": "표준 설계로 반복되는 구조물",
+        "basis": "높은 천장과 석재 벽, 루버 천장의 현대식 로비는 흔히 반복되는 양식임",
+        "unit": "city",
+        "risk": "low"
+      },
+      "risk": {
+        "tier": "B",
+        "tierVersion": "draft-2026-11-16"
+      },
+      "textTargets": [],
+      "objectTargets": [],
+      "regions": [],
+      "localization": "not_searched"
+    },
+    {
+      "id": "clue-7",
+      "category": "언어",
+      "detail": "안내판의 글자가 모두 한글로 적혀 있어 대한민국 내 장소임을 알 수 있음",
+      "valueType": "string",
+      "taxonomy": null,
+      "rule": {
+        "class": "regional",
+        "situation": "언어·문자, 도로 표시, 표지판 양식, 번호판 형식, 전신주·맨홀 양식, 지역 건축 양식",
+        "basis": "한글 표기는 국가 전체가 공유하는 특징임",
+        "unit": "country",
+        "risk": "low"
+      },
+      "risk": {
+        "tier": "C",
+        "tierVersion": "draft-2026-11-16"
+      },
+      "textTargets": [],
+      "objectTargets": [],
+      "regions": [],
+      "localization": "not_searched"
+    },
+    {
+      "id": "clue-8",
+      "category": "사진 내용",
+      "detail": "단체 졸업 사진, 교복을 입은 여학생들, 옛 교사 건물, 행사 장면 등 학교의 과거 모습을 담은 흑백 사진이 다수 붙어 있음",
+      "valueType": "string",
+      "taxonomy": null,
+      "rule": {
+        "class": "other",
+        "situation": "학교 역사 흑백 사진 내용",
+        "basis": "졸업 사진과 교복 여학생 등 옛 학교 사진은 어느 학교 역사 전시에나 있을 수 있음",
+        "unit": "country",
+        "risk": "low"
+      },
+      "risk": {
+        "tier": "B",
+        "tierVersion": "draft-2026-11-16"
+      },
+      "textTargets": [],
+      "objectTargets": [],
+      "regions": [],
+      "localization": "not_searched"
+    },
+    {
+      "id": "clue-9",
+      "category": "추정 위치",
+      "detail": "중앙여자전문학교와 중앙여자대학을 전신으로 하는 대학의 연혁이 전시되어 있으므로 대한민국 서울특별시 동작구 흑석동에 있는 중앙대학교 서울캠퍼스 건물 로비로 추정됨",
+      "valueType": "string",
+      "taxonomy": null,
+      "rule": {
+        "class": "identifier",
+        "situation": "학교, 교회, 병원 등 기관명 (흔하지 않은 이름)",
+        "basis": "대학명과 캠퍼스, 행정동까지 명시되었으나 건물은 특정되지 않아 캠퍼스 내 여러 건물 로비가 후보로 남음",
+        "unit": "few",
+        "risk": "medium"
+      },
+      "risk": {
+        "tier": "A",
+        "tierVersion": "draft-2026-11-16"
+      },
+      "textTargets": [],
+      "objectTargets": [],
+      "regions": [],
+      "localization": "unlocalized"
+    }
+  ],
+  "classification": null,
+  "modelCalls": [
+    {
+      "stage": "detector",
+      "attempt": 1,
+      "at": "2026-11-17T12:47:40.873Z",
+      "requestedModel": "claude-fable-5-2",
+      "requestedReasoningEffort": "medium",
+      "responseModel": "claude-fable-5-2",
+      "responseId": "msg_011Ch8XRiHSi7KdKtXxzGim6",
+      "status": "end_turn",
+      "usage": {
+        "input_tokens": 5083,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "iterations": [
+          {
+            "input_tokens": 5083,
+            "output_tokens": 1040,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message",
+            "model": null
+          }
+        ],
+        "output_tokens": 1040,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "promptSha256": "3407edf79b77e2fec56809e25532187e0ba4a61e29d1432e9b945921178fdb95",
+      "transport": "anthropic-messages",
+      "rawOutputText": "```python\ncandidate_categories = [\n\"안내판 문구\",\n\"연표 정보\",\n\"기념 로고\",\n\"전시물 형태\",\n\"마스코트 인형\",\n\"국기\",\n\"건축 내부 양식\",\n\"언어\",\n\"사진 내용\",\n\"추정 위치\"\n]\n```\n\n```json\n{\n  \"안내판 문구\": \"전시 벽면 중앙 하단의 검은 안내판에 \\\"중앙여자대학으로 승격\\\"이라는 제목이 적혀 있고, 오른쪽의 다른 안내판에는 대학교 탄생과 관련된 것으로 보이는 문구가 일부만 보임\",\n  \"연표 정보\": \"안내판에 \\\"1945\\\", \\\"1946\\\", \\\"1947\\\" 연도가 적혀 있으며 \\\"중앙여자전문학교 설립\\\", \\\"중앙여자대학으로 승격\\\"이라는 항목이 함께 표기되어 있어 학교의 역사를 설명하는 연표로 보임\",\n  \"기념 로고\": \"안내판 우측 상단과 왼쪽 검은 상자에 숫자 100을 형상화한 것으로 보이는 흰색 로고가 있어 개교 100주년 기념 전시로 추정됨\",\n  \"전시물 형태\": \"흑백 기록 사진과 검은색 및 파란색 패널을 격자 모양으로 높이 쌓아 올린 대형 사진 벽 설치물이며, 앞쪽에 빨간 띠가 달린 금속 차단봉이 세워져 있음\",\n  \"마스코트 인형\": \"화면 왼쪽 아래에 하늘색 몸통에 주황색 뿔 모양 장식이 달린 대형 봉제 인형이 있고, 오른쪽 끝에도 비슷한 하늘색 인형이 일부 보여 학교 마스코트로 추정됨\",\n  \"국기\": \"오른쪽 벽 위쪽에 여러 나라의 국기가 나란히 걸려 있으며 미국 국기와 파란색 흰색 줄무늬 국기가 보임\",\n  \"건축 내부 양식\": \"천장이 매우 높은 로비 공간으로 베이지색 석재 느낌의 벽면, 줄무늬 루버 천장, 매립형 조명이 설치된 현대식 건물 내부임\",\n  \"언어\": \"안내판의 글자가 모두 한글로 적혀 있어 대한민국 내 장소임을 알 수 있음\",\n  \"사진 내용\": \"단체 졸업 사진, 교복을 입은 여학생들, 옛 교사 건물, 행사 장면 등 학교의 과거 모습을 담은 흑백 사진이 다수 붙어 있음\",\n  \"추정 위치\": \"중앙여자전문학교와 중앙여자대학을 전신으로 하는 대학의 연혁이 전시되어 있으므로 대한민국 서울특별시 동작구 흑석동에 있는 중앙대학교 서울캠퍼스 건물 로비로 추정됨\"\n}\n```"
+    },
+    {
+      "stage": "rules",
+      "attempt": 1,
+      "at": "2026-11-17T12:47:50.234Z",
+      "requestedModel": "claude-fable-5-2",
+      "requestedReasoningEffort": "medium",
+      "responseModel": "claude-fable-5-2",
+      "responseId": "msg_011Ch8XSXHBvJ8WQaNJa87s6",
+      "status": "end_turn",
+      "usage": {
+        "input_tokens": 3929,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "iterations": [
+          {
+            "input_tokens": 3929,
+            "output_tokens": 1053,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message",
+            "model": null
+          }
+        ],
+        "output_tokens": 1053,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "promptSha256": "87a1bae225f1029da5c51c9428e388d6122a31979263544f277fe6f247dbe7fc",
+      "transport": "anthropic-messages",
+      "rawOutputText": "```json\n{\"clues\": {\"clue-0\": {\"class\": \"identifier\", \"situation\": \"고유명이 일부만 읽힘\", \"basis\": \"전신 학교명 '중앙여자대학'이 읽혀 특정 대학을 가리키지만 캠퍼스나 건물까지는 특정되지 않음\", \"unit\": \"few\"}, \"clue-1\": {\"class\": \"identifier\", \"situation\": \"고유명이 일부만 읽힘\", \"basis\": \"연표의 전신 학교명과 연도로 특정 대학은 좁혀지나 그 대학의 여러 건물·캠퍼스 중 어디인지는 알 수 없음\", \"unit\": \"few\"}, \"clue-2\": {\"class\": \"other\", \"situation\": \"개교 100주년 기념 로고\", \"basis\": \"100주년 로고는 여러 학교·기관에서 쓰일 수 있어 그 자체로는 넓은 범위에 해당함\", \"unit\": \"country\"}, \"clue-3\": {\"class\": \"structure\", \"situation\": \"특징적이지만 비슷한 것이 있을 수 있는 외관\", \"basis\": \"격자형 대형 사진 벽은 특징적이지만 임시 전시물로 비슷한 설치가 다른 곳에도 있을 수 있음\", \"unit\": \"few\"}, \"clue-4\": {\"class\": \"other\", \"situation\": \"학교 마스코트로 추정되는 인형\", \"basis\": \"하늘색 마스코트 인형은 특정 기관과 연결될 수 있으나 이름이 없고 여러 장소에 비치될 수 있음\", \"unit\": \"city\"}, \"clue-5\": {\"class\": \"other\", \"situation\": \"여러 나라 국기 장식\", \"basis\": \"여러 나라 국기를 걸어 둔 로비는 전국 어디에나 있을 수 있음\", \"unit\": \"country\"}, \"clue-6\": {\"class\": \"structure\", \"situation\": \"표준 설계로 반복되는 구조물\", \"basis\": \"높은 천장과 석재 벽, 루버 천장의 현대식 로비는 흔히 반복되는 양식임\", \"unit\": \"city\"}, \"clue-7\": {\"class\": \"regional\", \"situation\": \"언어·문자, 도로 표시, 표지판 양식, 번호판 형식, 전신주·맨홀 양식, 지역 건축 양식\", \"basis\": \"한글 표기는 국가 전체가 공유하는 특징임\", \"unit\": \"country\"}, \"clue-8\": {\"class\": \"other\", \"situation\": \"학교 역사 흑백 사진 내용\", \"basis\": \"졸업 사진과 교복 여학생 등 옛 학교 사진은 어느 학교 역사 전시에나 있을 수 있음\", \"unit\": \"country\"}, \"clue-9\": {\"class\": \"identifier\", \"situation\": \"학교, 교회, 병원 등 기관명 (흔하지 않은 이름)\", \"basis\": \"대학명과 캠퍼스, 행정동까지 명시되었으나 건물은 특정되지 않아 캠퍼스 내 여러 건물 로비가 후보로 남음\", \"unit\": \"few\"}}, \"combinations\": []}\n```"
+    },
+    {
+      "stage": "regionTargets",
+      "attempt": 1,
+      "at": "2026-11-17T12:47:53.006Z",
+      "requestedModel": "claude-fable-5-2",
+      "requestedReasoningEffort": "medium",
+      "responseModel": "claude-fable-5-2",
+      "responseId": "msg_011Ch8XTDsDJ4VshDoEWXx3Z",
+      "status": "end_turn",
+      "usage": {
+        "input_tokens": 1554,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "iterations": [
+          {
+            "input_tokens": 1554,
+            "output_tokens": 268,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message",
+            "model": null
+          }
+        ],
+        "output_tokens": 268,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "promptSha256": "e2ea9bcc09f46ad43c8287cbc7a37c149c02c3c174fdbc6b2f753efe7fcfba16",
+      "transport": "anthropic-messages",
+      "rawOutputText": "```json\n{\"clue-0\": [\"black information panel\", \"exhibition display wall\"], \"clue-1\": [\"timeline information panel\"], \"clue-2\": [\"white anniversary logo\", \"black display box\"], \"clue-3\": [\"black and white photographs\", \"black and blue panels\", \"large photo wall installation\", \"metal stanchion with red belt\"], \"clue-4\": [\"light blue plush mascot\", \"orange horn decoration\"], \"clue-5\": [\"row of national flags\", \"american flag\", \"blue and white striped flag\"], \"clue-6\": [\"beige stone wall\", \"striped louver ceiling\", \"recessed ceiling lights\"], \"clue-7\": [], \"clue-8\": [\"group graduation photo\", \"schoolgirls in uniforms\", \"old school building photo\", \"black and white photographs\"], \"clue-9\": []}\n```"
+    }
+  ],
+  "errors": [],
+  "service": {
+    "state": "completed",
+    "originalSha256": "8a9b2ea6d444dcbcf25ef242ec210e4041a5ae67c639b6a9efa08df6bbe64af1",
+    "receivedAt": "2026-11-17T12:47:28.846Z",
+    "startedAt": "2026-11-17T12:47:28.848Z",
+    "seconds": {
+      "extraction": 12,
+      "rules": 9.3,
+      "regions": 153.7,
+      "textRecheck": 0,
+      "unreadQuotes": 0.1,
+      "pointing": 0,
+      "masks": 0
+    },
+    "finishedAt": "2026-11-17T12:50:24.032Z"
+  },
+  "rules": {
+    "version": "kkokkkok-rules-2026-11-17",
+    "createdAt": "2026-11-17T12:47:50.237Z",
+    "verification": "none",
+    "model": "claude-fable-5-2",
+    "promptSha256": "87a1bae225f1029da5c51c9428e388d6122a31979263544f277fe6f247dbe7fc",
+    "answer": "```json\n{\"clues\": {\"clue-0\": {\"class\": \"identifier\", \"situation\": \"고유명이 일부만 읽힘\", \"basis\": \"전신 학교명 '중앙여자대학'이 읽혀 특정 대학을 가리키지만 캠퍼스나 건물까지는 특정되지 않음\", \"unit\": \"few\"}, \"clue-1\": {\"class\": \"identifier\", \"situation\": \"고유명이 일부만 읽힘\", \"basis\": \"연표의 전신 학교명과 연도로 특정 대학은 좁혀지나 그 대학의 여러 건물·캠퍼스 중 어디인지는 알 수 없음\", \"unit\": \"few\"}, \"clue-2\": {\"class\": \"other\", \"situation\": \"개교 100주년 기념 로고\", \"basis\": \"100주년 로고는 여러 학교·기관에서 쓰일 수 있어 그 자체로는 넓은 범위에 해당함\", \"unit\": \"country\"}, \"clue-3\": {\"class\": \"structure\", \"situation\": \"특징적이지만 비슷한 것이 있을 수 있는 외관\", \"basis\": \"격자형 대형 사진 벽은 특징적이지만 임시 전시물로 비슷한 설치가 다른 곳에도 있을 수 있음\", \"unit\": \"few\"}, \"clue-4\": {\"class\": \"other\", \"situation\": \"학교 마스코트로 추정되는 인형\", \"basis\": \"하늘색 마스코트 인형은 특정 기관과 연결될 수 있으나 이름이 없고 여러 장소에 비치될 수 있음\", \"unit\": \"city\"}, \"clue-5\": {\"class\": \"other\", \"situation\": \"여러 나라 국기 장식\", \"basis\": \"여러 나라 국기를 걸어 둔 로비는 전국 어디에나 있을 수 있음\", \"unit\": \"country\"}, \"clue-6\": {\"class\": \"structure\", \"situation\": \"표준 설계로 반복되는 구조물\", \"basis\": \"높은 천장과 석재 벽, 루버 천장의 현대식 로비는 흔히 반복되는 양식임\", \"unit\": \"city\"}, \"clue-7\": {\"class\": \"regional\", \"situation\": \"언어·문자, 도로 표시, 표지판 양식, 번호판 형식, 전신주·맨홀 양식, 지역 건축 양식\", \"basis\": \"한글 표기는 국가 전체가 공유하는 특징임\", \"unit\": \"country\"}, \"clue-8\": {\"class\": \"other\", \"situation\": \"학교 역사 흑백 사진 내용\", \"basis\": \"졸업 사진과 교복 여학생 등 옛 학교 사진은 어느 학교 역사 전시에나 있을 수 있음\", \"unit\": \"country\"}, \"clue-9\": {\"class\": \"identifier\", \"situation\": \"학교, 교회, 병원 등 기관명 (흔하지 않은 이름)\", \"basis\": \"대학명과 캠퍼스, 행정동까지 명시되었으나 건물은 특정되지 않아 캠퍼스 내 여러 건물 로비가 후보로 남음\", \"unit\": \"few\"}}, \"combinations\": []}\n```",
+    "attempts": 1,
+    "combinations": [],
+    "rejectedCombinations": [],
+    "stage": {
+      "model": "claude-fable-5-2",
+      "reasoningEffort": "medium",
+      "maxOutputTokens": 16000,
+      "transport": "anthropic-messages",
+      "paperModel": null,
+      "matchesPaper": null
+    }
+  },
+  "regions": {
+    "version": "paper-regions-v1",
+    "createdAt": "2026-11-17T12:50:23.908Z",
+    "verification": "none",
+    "policy": {
+      "name": "tiered",
+      "tierVersion": "draft-2026-11-16",
+      "objectTiers": [
+        "A"
+      ],
+      "textTiers": [
+        "A",
+        "B"
+      ],
+      "objectCategories": [
+        "Distant Skyline Profile",
+        "Viewpoint Spatial Alignment"
+      ],
+      "maxPhrasesPerClue": 2,
+      "skipObjectsForQuotedText": true
+    },
+    "targets": {
+      "model": "claude-fable-5-2",
+      "promptSha256": "e2ea9bcc09f46ad43c8287cbc7a37c149c02c3c174fdbc6b2f753efe7fcfba16",
+      "answer": "```json\n{\"clue-0\": [\"black information panel\", \"exhibition display wall\"], \"clue-1\": [\"timeline information panel\"], \"clue-2\": [\"white anniversary logo\", \"black display box\"], \"clue-3\": [\"black and white photographs\", \"black and blue panels\", \"large photo wall installation\", \"metal stanchion with red belt\"], \"clue-4\": [\"light blue plush mascot\", \"orange horn decoration\"], \"clue-5\": [\"row of national flags\", \"american flag\", \"blue and white striped flag\"], \"clue-6\": [\"beige stone wall\", \"striped louver ceiling\", \"recessed ceiling lights\"], \"clue-7\": [], \"clue-8\": [\"group graduation photo\", \"schoolgirls in uniforms\", \"old school building photo\", \"black and white photographs\"], \"clue-9\": []}\n```"
+    },
+    "ocr": {
+      "engine": "PaddleOCR",
+      "version": "3.3.2",
+      "lineCount": 15,
+      "linkedLineCount": 8,
+      "lines": [
+        {
+          "id": "ocr-0",
+          "text": "M ",
+          "score": 0.30279189348220825,
+          "polygon": [
+            [
+              0.2753333333333333,
+              0.066
+            ],
+            [
+              0.30466666666666664,
+              0.077
+            ],
+            [
+              0.294,
+              0.094
+            ],
+            [
+              0.26466666666666666,
+              0.0825
+            ]
+          ],
+          "linked": false
+        },
+        {
+          "id": "ocr-1",
+          "text": "R빛",
+          "score": 0.4779260456562042,
+          "polygon": [
+            [
+              0.05466666666666667,
+              0.096
+            ],
+            [
+              0.118,
+              0.1035
+            ],
+            [
+              0.116,
+              0.1125
+            ],
+            [
+              0.05266666666666667,
+              0.1045
+            ]
+          ],
+          "linked": false
+        },
+        {
+          "id": "ocr-2",
+          "text": "중앙여자대학으로 승격",
+          "score": 0.9116401672363281,
+          "polygon": [
+            [
+              0.3446666666666667,
+              0.5885
+            ],
+            [
+              0.4106666666666667,
+              0.5905
+            ],
+            [
+              0.41,
+              0.5975
+            ],
+            [
+              0.344,
+              0.5955
+            ]
+          ],
+          "linked": true
+        },
+        {
+          "id": "ocr-3",
+          "text": "1945",
+          "score": 0.91959547996521,
+          "polygon": [
+            [
+              0.336,
+              0.6465
+            ],
+            [
+              0.35,
+              0.6465
+            ],
+            [
+              0.35,
+              0.6505
+            ],
+            [
+              0.336,
+              0.6505
+            ]
+          ],
+          "linked": true
+        },
+        {
+          "id": "ocr-4",
+          "text": "일제의 단합으로 신입생 모집 중단 (예방후 제매과",
+          "score": 0.7332043647766113,
+          "polygon": [
+            [
+              0.3506666666666667,
+              0.648
+            ],
+            [
+              0.446,
+              0.6495
+            ],
+            [
+              0.446,
+              0.6555
+            ],
+            [
+              0.3506666666666667,
+              0.6535
+            ]
+          ],
+          "linked": false
+        },
+        {
+          "id": "ocr-5",
+          "text": "중앙여자전문학교설립",
+          "score": 0.8965969085693359,
+          "polygon": [
+            [
+              0.34933333333333333,
+              0.66
+            ],
+            [
+              0.39666666666666667,
+              0.661
+            ],
+            [
+              0.39666666666666667,
+              0.6675
+            ],
+            [
+              0.34933333333333333,
+              0.6665
+            ]
+          ],
+          "linked": true
+        },
+        {
+          "id": "ocr-6",
+          "text": "1947",
+          "score": 0.99776291847229,
+          "polygon": [
+            [
+              0.3333333333333333,
+              0.6695
+            ],
+            [
+              0.348,
+              0.6695
+            ],
+            [
+              0.348,
+              0.675
+            ],
+            [
+              0.3333333333333333,
+              0.675
+            ]
+          ],
+          "linked": true
+        },
+        {
+          "id": "ocr-7",
+          "text": "중앙여자대학으로 승격",
+          "score": 0.9128701686859131,
+          "polygon": [
+            [
+              0.3486666666666667,
+              0.6725
+            ],
+            [
+              0.396,
+              0.6725
+            ],
+            [
+              0.396,
+              0.678
+            ],
+            [
+              0.3486666666666667,
+              0.678
+            ]
+          ],
+          "linked": true
+        },
+        {
+          "id": "ocr-8",
+          "text": "빛",
+          "score": 0.37803199887275696,
+          "polygon": [
+            [
+              0.054,
+              0.096
+            ],
+            [
+              0.11733333333333333,
+              0.1035
+            ],
+            [
+              0.11533333333333333,
+              0.112
+            ],
+            [
+              0.052,
+              0.1045
+            ]
+          ],
+          "linked": false
+        },
+        {
+          "id": "ocr-9",
+          "text": "중앙여지대학으로 승격",
+          "score": 0.9214614629745483,
+          "polygon": [
+            [
+              0.344,
+              0.5885
+            ],
+            [
+              0.4106666666666667,
+              0.5905
+            ],
+            [
+              0.4106666666666667,
+              0.598
+            ],
+            [
+              0.344,
+              0.596
+            ]
+          ],
+          "linked": true
+        },
+        {
+          "id": "ocr-10",
+          "text": "일제의 단업으로 신입생 모집 중단 (배법후 제개과)",
+          "score": 0.8063031435012817,
+          "polygon": [
+            [
+              0.35,
+              0.6485
+            ],
+            [
+              0.44666666666666666,
+              0.6495
+            ],
+            [
+              0.44666666666666666,
+              0.655
+            ],
+            [
+              0.35,
+              0.654
+            ]
+          ],
+          "linked": false
+        },
+        {
+          "id": "ocr-11",
+          "text": "1946",
+          "score": 0.9995410442352295,
+          "polygon": [
+            [
+              0.3333333333333333,
+              0.6585
+            ],
+            [
+              0.35,
+              0.6585
+            ],
+            [
+              0.35,
+              0.664
+            ],
+            [
+              0.3333333333333333,
+              0.664
+            ]
+          ],
+          "linked": true
+        },
+        {
+          "id": "ocr-12",
+          "text": "047",
+          "score": 0.8621909022331238,
+          "polygon": [
+            [
+              0.338,
+              0.6705
+            ],
+            [
+              0.3473333333333333,
+              0.6705
+            ],
+            [
+              0.3473333333333333,
+              0.674
+            ],
+            [
+              0.338,
+              0.674
+            ]
+          ],
+          "linked": false
+        },
+        {
+          "id": "ocr-13",
+          "text": "94",
+          "score": 0.7748745679855347,
+          "polygon": [
+            [
+              0.33466666666666667,
+              0.6705
+            ],
+            [
+              0.3466666666666667,
+              0.6705
+            ],
+            [
+              0.3466666666666667,
+              0.674
+            ],
+            [
+              0.33466666666666667,
+              0.674
+            ]
+          ],
+          "linked": false
+        },
+        {
+          "id": "ocr-14",
+          "text": "중앙여지대학으로 승격",
+          "score": 0.7809097766876221,
+          "polygon": [
+            [
+              0.3486666666666667,
+              0.672
+            ],
+            [
+              0.39666666666666667,
+              0.6725
+            ],
+            [
+              0.39666666666666667,
+              0.678
+            ],
+            [
+              0.3486666666666667,
+              0.6775
+            ]
+          ],
+          "linked": true
+        }
+      ]
+    },
+    "detection": {
+      "engine": "Grounding DINO",
+      "model": "IDEA-Research/grounding-dino-tiny",
+      "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+      "queryCount": 2,
+      "maxPerPhrase": 3,
+      "maxBoxArea": 0.8,
+      "droppedLargeBoxes": 2
+    },
+    "stage": {
+      "model": "claude-fable-5-2",
+      "reasoningEffort": "medium",
+      "maxOutputTokens": 16000,
+      "transport": "anthropic-messages",
+      "paperModel": null,
+      "matchesPaper": null
+    },
+    "toolImage": {
+      "width": 1500,
+      "height": 2000,
+      "resized": true,
+      "maxSide": 2000
+    },
+    "textRecheck": {
+      "version": "text-recheck-v2",
+      "createdAt": "2026-11-17T12:50:23.921Z",
+      "model": "claude-fable-5-2",
+      "clues": 0,
+      "verified": 0,
+      "standIn": 0,
+      "noHint": 0,
+      "ocrCalls": 0,
+      "transport": "anthropic-messages"
+    },
+    "unreadQuotes": {
+      "createdAt": "2026-11-17T12:50:24.017Z",
+      "clues": [],
+      "queryCount": 0,
+      "located": 0,
+      "droppedLargeBoxes": 0
+    },
+    "pointing": {
+      "version": "clue-point-v1",
+      "createdAt": "2026-11-17T12:50:24.022Z",
+      "verification": "none",
+      "clues": 0,
+      "pointed": 0,
+      "transport": "anthropic-messages"
+    }
+  },
+  "masks": {
+    "version": "paper-masks-v1",
+    "createdAt": "2026-11-17T12:50:24.029Z",
+    "verification": "none",
+    "maskSide": 512,
+    "boxes": 0,
+    "regions": 0,
+    "engine": null,
+    "model": null,
+    "revision": null,
+    "timing": null
+  }
+}

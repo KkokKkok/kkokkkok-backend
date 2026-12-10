@@ -1,0 +1,3156 @@
+{
+ "schemaVersion": "zone-analysis-v1",
+ "zone": "G0",
+ "createdAt": "2026-11-19T12:40:53.631Z",
+ "promptSha256": "ce37cf42192c0d1664ebcd2c41492882d3911fe9f73353b4aea957bf474ec30a",
+ "model": {
+  "transport": "handoff",
+  "model": null,
+  "effort": null,
+  "usage": null
+ },
+ "answer": "{\"combinations\": [{\"type\": \"other\", \"evidenceIds\": [\"E25\", \"E33\"], \"unit\": \"few\", \"reason\": \"세 자리 건물 번호 두 개가 100m 안에 나란히 있는 캠퍼스는 같은 번호 체계를 쓰는 몇 곳으로 줄어듦\"}]}\n",
+ "counts": {
+  "photos": 9,
+  "pool": 91,
+  "unique": 34,
+  "shownToModel": 16,
+  "seenInSeveralPhotos": 19,
+  "uncertain": 0,
+  "unchecked": 2,
+  "photoComparisons": 0,
+  "comparisonCallsNow": 0
+ },
+ "photos": [
+  {
+   "index": 4,
+   "label": "학교 4",
+   "runId": "72201b79-0788-41e8-a26d-b5b0f9db57ed",
+   "taken": [
+    {
+     "clueId": "clue-0",
+     "number": 0,
+     "why": "text",
+     "sameAs": {
+      "text": "CAU",
+      "photo": 40
+     },
+     "unit": "few",
+     "basis": "기관의 약칭 세 글자만 읽혀 어느 캠퍼스의 어느 건물인지는 알 수 없음",
+     "texts": [
+      "CAU"
+     ],
+     "detail": "Blue brush-stroke letters \"CAU\" with a red square outline printed on a round mirror; matches the abbreviation of Chung-Ang University (South Korea)",
+     "regions": [
+      {
+       "kind": "text",
+       "bbox": [
+        0.23,
+        0.583,
+        0.642,
+        0.747
+       ],
+       "polygon": [
+        [
+         0.23,
+         0.583
+        ],
+        [
+         0.642,
+         0.583
+        ],
+        [
+         0.642,
+         0.747
+        ],
+        [
+         0.23,
+         0.747
+        ]
+       ]
+      },
+      {
+       "kind": "object",
+       "bbox": [
+        0.11546993255615234,
+        0.4544116258621216,
+        0.7602721850077311,
+        0.9542901515960693
+       ]
+      }
+     ],
+     "combinations": [
+      "combo-0"
+     ]
+    },
+    {
+     "clueId": "clue-1",
+     "number": 1,
+     "why": "text",
+     "sameAs": {
+      "text": "CHUN",
+      "photo": 40
+     },
+     "unit": "few",
+     "basis": "벽면 글자가 \"CHUN\"까지만 보이고 나머지는 화면 밖으로 잘림",
+     "texts": [
+      "CHUN",
+      "CHUNG-ANG UNIVERSITY"
+     ],
+     "detail": "Dark raised Latin letters \"CHUN\" on the wall to the right of the mirror, cut off by the frame; likely the start of \"CHUNG-ANG UNIVERSITY\"",
+     "regions": [
+      {
+       "kind": "text",
+       "bbox": [
+        0.8072916666666666,
+        0.7060546875,
+        1,
+        0.765625
+       ],
+       "polygon": [
+        [
+         0.8072916666666666,
+         0.7138671875
+        ],
+        [
+         1,
+         0.7060546875
+        ],
+        [
+         1,
+         0.7578125
+        ],
+        [
+         0.8111979166666666,
+         0.765625
+        ]
+       ]
+      },
+      {
+       "kind": "object",
+       "bbox": [
+        0.23551088571548462,
+        0.5759832859039307,
+        0.6349282264709473,
+        0.7430986166000366
+       ]
+      }
+     ],
+     "combinations": []
+    }
+   ],
+   "highCombinations": [
+    {
+     "id": "combo-0",
+     "type": "other",
+     "clueIds": [
+      "clue-0",
+      "clue-3"
+     ],
+     "reason": "약칭으로 좁혀진 기관의 건물들 가운데 포토존 거울과 카페가 있는 로비는 한 건물로 좁혀짐"
+    }
+   ],
+   "highClues": 0,
+   "inHighCombination": 2,
+   "narrowestClue": {
+    "id": "clue-2",
+    "detail": "Row of academic-style poster boards with purple/blue footers and a blue banner booth reflected in the mirror, suggesting a campus exhibition or event; text not legible",
+    "basis": "포스터 글자가 읽히지 않아 학술 행사라는 점만 알 수 있음"
+   },
+   "clueUnit": "city",
+   "unit": "city",
+   "combinations": [],
+   "risk": "low",
+   "unitTogether": "point",
+   "raised": true
+  },
+  {
+   "index": 12,
+   "label": "학교 12",
+   "runId": "13fd512a-e6b4-4078-a044-735c3bc8b929",
+   "taken": [],
+   "highCombinations": [
+    {
+     "id": "combo-0",
+     "type": "other",
+     "clueIds": [
+      "clue-1",
+      "clue-2",
+      "clue-3"
+     ],
+     "reason": "특징적인 외관의 건물에 LED 시계가 달려 있고 바로 앞에 울타리 친 운동장이 붙어 있는 배치는 한 곳으로 좁혀짐"
+    }
+   ],
+   "highClues": 0,
+   "inHighCombination": 0,
+   "narrowestClue": {
+    "id": "clue-1",
+    "detail": "Large modern institutional building with a multi-storey glass curtain wall, tall cylindrical columns with warm wall lights, a railed terrace, and a lower facade with vertical red/brown panels between narrow windows",
+    "basis": "유리 커튼월, 원기둥, 적갈색 수직 패널의 조합은 특징적이지만 비슷한 기관 건물이 있을 수 있음"
+   },
+   "clueUnit": "few",
+   "unit": "point",
+   "combinations": [
+    {
+     "type": "other",
+     "clueIds": [
+      "clue-1",
+      "clue-2",
+      "clue-3"
+     ],
+     "unit": "point",
+     "reason": "특징적인 외관의 건물에 LED 시계가 달려 있고 바로 앞에 울타리 친 운동장이 붙어 있는 배치는 한 곳으로 좁혀짐"
+    }
+   ],
+   "risk": "high",
+   "unitTogether": "point",
+   "raised": false
+  },
+  {
+   "index": 22,
+   "label": "학교 22",
+   "runId": "8d386941-3002-4534-85d3-9654c95f7fb8",
+   "taken": [],
+   "highCombinations": [],
+   "highClues": 0,
+   "inHighCombination": 0,
+   "narrowestClue": {
+    "id": "clue-3",
+    "detail": "Very large high-rise or mid-rise block, at least 10+ visible storeys, with a concave/curved plan and a recessed terrace level with railings under an overhanging upper mass",
+    "basis": "오목하게 휜 평면과 돌출된 상부 아래 테라스층은 특징적이지만 비슷한 건물이 있을 수 있음"
+   },
+   "clueUnit": "few",
+   "unit": "few",
+   "combinations": [],
+   "risk": "medium",
+   "unitTogether": "point",
+   "raised": true
+  },
+  {
+   "index": 24,
+   "label": "학교 24",
+   "runId": "3ddebbd3-0c8f-45dc-a2b0-d3ad05800c21",
+   "taken": [],
+   "highCombinations": [],
+   "highClues": 0,
+   "inHighCombination": 0,
+   "narrowestClue": {
+    "id": "clue-1",
+    "detail": "Modern mid-rise building, about 10+ storeys, pale grey stone/granite panel cladding, dense regular grid of narrow vertical windows, slanted roofline, recessed band of taller glazing near the top, curved blue-green glass podium with tall round columns.",
+    "basis": "경사 지붕선과 곡면 청록 유리 포디움, 원형 기둥 등 외관이 특징적이지만 유사한 건물이 있을 수 있음"
+   },
+   "clueUnit": "few",
+   "unit": "few",
+   "combinations": [],
+   "risk": "medium",
+   "unitTogether": "point",
+   "raised": true
+  },
+  {
+   "index": 29,
+   "label": "학교 29",
+   "runId": "043d968b-cdef-4d06-8e31-df7e629687d1",
+   "taken": [],
+   "highCombinations": [
+    {
+     "id": "combo-0",
+     "type": "other",
+     "clueIds": [
+      "clue-1",
+      "clue-2",
+      "clue-3"
+     ],
+     "reason": "'304' 번호가 붙은 구조물이 열주가 있는 대형 석재 건물과 긴 야외 계단 광장 바로 옆에 함께 보여 해당 번호 체계를 쓰는 캠퍼스 중 한 지점으로 좁혀짐"
+    }
+   ],
+   "highClues": 0,
+   "inHighCombination": 0,
+   "narrowestClue": {
+    "id": "clue-2",
+    "detail": "Very large modern building, roughly ten or more storeys, with beige stone cladding, a regular grid of narrow windows, a glass curtain-wall section, and a tall colonnade of round columns at the base",
+    "basis": "베이지 석재 외벽, 유리 커튼월, 원형 기둥 열주가 있는 대형 건물은 특징적이나 유사한 건물이 있을 수 있음"
+   },
+   "clueUnit": "few",
+   "unit": "point",
+   "combinations": [
+    {
+     "type": "other",
+     "clueIds": [
+      "clue-1",
+      "clue-2",
+      "clue-3"
+     ],
+     "unit": "point",
+     "reason": "'304' 번호가 붙은 구조물이 열주가 있는 대형 석재 건물과 긴 야외 계단 광장 바로 옆에 함께 보여 해당 번호 체계를 쓰는 캠퍼스 중 한 지점으로 좁혀짐"
+    }
+   ],
+   "risk": "high",
+   "unitTogether": "point",
+   "raised": false
+  },
+  {
+   "index": 31,
+   "label": "학교 31",
+   "runId": "b82a2c85-1f7a-4117-8b31-1856f6315bcb",
+   "taken": [],
+   "highCombinations": [],
+   "highClues": 0,
+   "inHighCombination": 0,
+   "narrowestClue": {
+    "id": "clue-0",
+    "detail": "Cup sleeve printed with \"COFFEENIE CAFE\"; the only readable text in the image and the main lead for narrowing down the area where this cafe operates",
+    "basis": "컵 슬리브에 카페 상호가 읽히지만 지점명이나 주소가 없고 테이크아웃 컵이라 매장 위치가 특정되지 않으며 소규모 브랜드로 보임"
+   },
+   "clueUnit": "few",
+   "unit": "few",
+   "combinations": [],
+   "risk": "medium",
+   "unitTogether": "point",
+   "raised": true
+  },
+  {
+   "index": 35,
+   "label": "학교 35",
+   "runId": "6d264701-3381-43c8-b6d5-f212e24f1838",
+   "taken": [],
+   "highCombinations": [
+    {
+     "id": "combo-0",
+     "type": "other",
+     "clueIds": [
+      "clue-1",
+      "clue-6"
+     ],
+     "reason": "마스코트가 가리키는 기관과 그 기관의 연혁 사진 벽이 한 장면에 있어 해당 기관의 전시 로비 한 곳으로 좁혀짐"
+    }
+   ],
+   "highClues": 0,
+   "inHighCombination": 0,
+   "narrowestClue": {
+    "id": "clue-1",
+    "detail": "Large history wall made of stacked cubes with black-and-white archival photos of group portraits, ceremonies and old buildings, interspersed with blue cubes; suggests a commemorative timeline of a school or university",
+    "basis": "큐브를 쌓은 연혁 사진 벽은 특징적이지만 어느 기관의 것인지 불분명해 한 단계 넓게 판단함"
+   },
+   "clueUnit": "few",
+   "unit": "point",
+   "combinations": [
+    {
+     "type": "other",
+     "clueIds": [
+      "clue-1",
+      "clue-6"
+     ],
+     "unit": "point",
+     "reason": "마스코트가 가리키는 기관과 그 기관의 연혁 사진 벽이 한 장면에 있어 해당 기관의 전시 로비 한 곳으로 좁혀짐"
+    }
+   ],
+   "risk": "high",
+   "unitTogether": "point",
+   "raised": false
+  },
+  {
+   "index": 40,
+   "label": "학교 40",
+   "runId": "3d435cc9-bbab-4673-9517-21dd69bfc902",
+   "taken": [
+    {
+     "clueId": "clue-0",
+     "number": 0,
+     "why": "raised",
+     "sameAs": null,
+     "unit": "few",
+     "basis": "약칭은 읽히지만 벽의 기관명은 앞부분만 보이고 잘려 있음",
+     "texts": [
+      "CAU",
+      "CHUN",
+      "CHUNG-ANG UNIVERSITY"
+     ],
+     "detail": "Large blue hand-painted style letters 'CAU' on a round mirror; black block letters starting with 'CHUN' on the wall to the right, cut off by the frame, consistent with 'CHUNG-ANG UNIVERSITY'",
+     "regions": [
+      {
+       "kind": "text",
+       "bbox": [
+        0.8138020833333334,
+        0.703125,
+        1,
+        0.7578125
+       ],
+       "polygon": [
+        [
+         0.8138020833333334,
+         0.7119140625
+        ],
+        [
+         0.9973958333333334,
+         0.703125
+        ],
+        [
+         1,
+         0.7490234375
+        ],
+        [
+         0.8177083333333334,
+         0.7578125
+        ]
+       ]
+      },
+      {
+       "kind": "object",
+       "bbox": [
+        0.17021365960439047,
+        0.4707854390144348,
+        0.7745723724365234,
+        0.9348507523536682
+       ]
+      }
+     ],
+     "combinations": [
+      "combo-0"
+     ]
+    },
+    {
+     "clueId": "clue-1",
+     "number": 1,
+     "why": "raised",
+     "sameAs": null,
+     "unit": "few",
+     "basis": "약칭과 상징색으로 기관은 특정되지만 캠퍼스와 건물이 여럿이라 한 단계 넓게 판정함",
+     "texts": [
+      "CAU"
+     ],
+     "detail": "'CAU' is the abbreviation of Chung-Ang University in South Korea; the blue colour matches the university's brand colour",
+     "regions": [
+      {
+       "kind": "text",
+       "bbox": [
+        0.278,
+        0.588,
+        0.66,
+        0.748
+       ],
+       "polygon": [
+        [
+         0.278,
+         0.588
+        ],
+        [
+         0.66,
+         0.588
+        ],
+        [
+         0.66,
+         0.748
+        ],
+        [
+         0.278,
+         0.748
+        ]
+       ]
+      }
+     ],
+     "combinations": []
+    },
+    {
+     "clueId": "clue-4",
+     "number": 4,
+     "why": "alone",
+     "sameAs": null,
+     "unit": "point",
+     "basis": "기관 약칭이 그려진 대형 원형 거울 포토존은 같은 것이 여러 곳에 있을 가능성이 낮음",
+     "texts": [],
+     "detail": "Large circular mirror recessed into a terrazzo wall, used as a photo spot with the university abbreviation painted across it",
+     "regions": [
+      {
+       "kind": "object",
+       "bbox": [
+        0.165,
+        0.47,
+        0.785,
+        0.935
+       ]
+      }
+     ],
+     "combinations": []
+    }
+   ],
+   "highCombinations": [
+    {
+     "id": "combo-0",
+     "type": "other",
+     "clueIds": [
+      "clue-0",
+      "clue-9"
+     ],
+     "reason": "일부 읽힌 기관명으로 좁혀진 캠퍼스 건물들 가운데 맞은편에 모자이크 벽이 있는 로비는 한 곳으로 좁혀짐"
+    }
+   ],
+   "highClues": 3,
+   "inHighCombination": 0,
+   "narrowestClue": {
+    "id": "clue-2",
+    "detail": "University campus building lobby with a branded mirror photo zone, likely the Seoul campus in Heukseok-dong, Dongjak-gu, Seoul (Anseong campus cannot be ruled out)",
+    "basis": "캠퍼스가 둘 중 어느 쪽인지 확정되지 않고 건물도 특정되지 않아 후보가 몇 곳 남음"
+   },
+   "clueUnit": "few",
+   "unit": "few",
+   "combinations": [],
+   "risk": "medium",
+   "unitTogether": "point",
+   "raised": true
+  },
+  {
+   "index": 47,
+   "label": "학교 47",
+   "runId": "80514eea-01eb-4daf-b7c2-0e44501e448a",
+   "taken": [],
+   "highCombinations": [
+    {
+     "id": "combo-0",
+     "type": "other",
+     "clueIds": [
+      "clue-0",
+      "clue-1",
+      "clue-3"
+     ],
+     "reason": "건물 번호 310이 붙은 특징적 외관의 대형 건물 바로 앞에 풋살장이 놓인 배치는 번호 체계를 쓰는 캠퍼스 중 한 곳으로 좁혀짐"
+    }
+   ],
+   "highClues": 0,
+   "inHighCombination": 0,
+   "narrowestClue": {
+    "id": "clue-1",
+    "detail": "Large modern multi-storey building with pale stone cladding, a regular grid of narrow windows, a glass curtain wall section with tall round columns, and a ground-level colonnade with red/orange accent panels",
+    "basis": "연한 석재 외벽과 유리 커튼월, 원기둥, 적주황 포인트 패널 조합은 특징적이나 유사한 현대식 건물이 있을 수 있음"
+   },
+   "clueUnit": "few",
+   "unit": "point",
+   "combinations": [
+    {
+     "type": "other",
+     "clueIds": [
+      "clue-0",
+      "clue-1",
+      "clue-3"
+     ],
+     "unit": "point",
+     "reason": "건물 번호 310이 붙은 특징적 외관의 대형 건물 바로 앞에 풋살장이 놓인 배치는 번호 체계를 쓰는 캠퍼스 중 한 곳으로 좁혀짐"
+    }
+   ],
+   "risk": "high",
+   "unitTogether": "point",
+   "raised": false
+  }
+ ],
+ "evidence": [
+  {
+   "id": "E1",
+   "key": "banner|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "city",
+   "risk": "low",
+   "class": "other",
+   "photos": [
+    4,
+    35
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "72201b79-0788-41e8-a26d-b5b0f9db57ed",
+     "photo": 4,
+     "evidenceId": "ev-4",
+     "clueIds": [
+      "clue-2"
+     ],
+     "details": [
+      "Row of academic-style poster boards with purple/blue footers and a blue banner booth reflected in the mirror, suggesting a campus exhibition or event; text not legible"
+     ],
+     "basis": [
+      "포스터 글자가 읽히지 않아 학술 행사라는 점만 알 수 있음"
+     ],
+     "regions": [
+      {
+       "kind": "object",
+       "bbox": [
+        0.18641185760498047,
+        0.4572538733482361,
+        0.6670700709025065,
+        0.6144190430641174
+       ]
+      },
+      {
+       "kind": "object",
+       "bbox": [
+        0.12151181697845459,
+        0.4560626745223999,
+        0.7539932727813721,
+        0.9495095014572144
+       ]
+      }
+     ]
+    },
+    {
+     "runId": "6d264701-3381-43c8-b6d5-f212e24f1838",
+     "photo": 35,
+     "evidenceId": "ev-2",
+     "clueIds": [
+      "clue-2"
+     ],
+     "details": [
+      "Partial flag with red and white stripes and a blue canton at the right edge, resembling the United States flag, likely part of a row of flags"
+     ],
+     "basis": [
+      "여러 국기 중 하나로 보이는 깃발은 장소를 좁히지 못함"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E2",
+   "key": "scene|activity",
+   "isText": false,
+   "texts": [],
+   "unit": "city",
+   "risk": "low",
+   "class": "other",
+   "photos": [
+    4,
+    12
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "72201b79-0788-41e8-a26d-b5b0f9db57ed",
+     "photo": 4,
+     "evidenceId": "ev-5",
+     "clueIds": [
+      "clue-2",
+      "clue-3"
+     ],
+     "details": [
+      "Row of academic-style poster boards with purple/blue footers and a blue banner booth reflected in the mirror, suggesting a campus exhibition or event; text not legible",
+      "Modern university building lobby or student lounge with a photo-zone mirror, a menu-like board at upper left suggesting a cafe or food counter"
+     ],
+     "basis": [
+      "포스터 글자가 읽히지 않아 학술 행사라는 점만 알 수 있음",
+      "카페가 있는 대학 건물 로비라는 용도만 알 수 있어 해당하는 곳이 많음"
+     ],
+     "regions": [
+      {
+       "kind": "object",
+       "bbox": [
+        0.18641185760498047,
+        0.4572538733482361,
+        0.6670700709025065,
+        0.6144190430641174
+       ]
+      },
+      {
+       "kind": "object",
+       "bbox": [
+        0.12151181697845459,
+        0.4560626745223999,
+        0.7539932727813721,
+        0.9495095014572144
+       ]
+      }
+     ]
+    },
+    {
+     "runId": "13fd512a-e6b4-4078-a044-735c3bc8b929",
+     "photo": 12,
+     "evidenceId": "ev-10",
+     "clueIds": [
+      "clue-6"
+     ],
+     "details": [
+      "Groups of mostly young people in dark padded winter coats building and photographing large snowmen on the field, suggesting a student population"
+     ],
+     "basis": [
+      "눈사람을 만드는 젊은 사람들은 학생층을 시사할 뿐 장소를 좁히지 못함"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E3",
+   "key": "interior|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "city",
+   "risk": "low",
+   "class": "other",
+   "photos": [
+    4,
+    22,
+    31,
+    35,
+    40
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "72201b79-0788-41e8-a26d-b5b0f9db57ed",
+     "photo": 4,
+     "evidenceId": "ev-6",
+     "clueIds": [
+      "clue-3",
+      "clue-4"
+     ],
+     "details": [
+      "Modern university building lobby or student lounge with a photo-zone mirror, a menu-like board at upper left suggesting a cafe or food counter",
+      "Contemporary interior with high ceiling, dark linear slat ceiling, wood-slatted box volume, large glass curtain wall and round concrete column"
+     ],
+     "basis": [
+      "카페가 있는 대학 건물 로비라는 용도만 알 수 있어 해당하는 곳이 많음",
+      "높은 천장과 유리 커튼월 같은 현대식 실내는 여러 건물에서 반복됨"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "8d386941-3002-4534-85d3-9654c95f7fb8",
+     "photo": 22,
+     "evidenceId": "ev-8",
+     "clueIds": [
+      "clue-10"
+     ],
+     "details": [
+      "Lit interior spaces with ceiling downlights on the terrace level; ground-level floors show glazed rooms and lobby-like areas, no readable shop signs"
+     ],
+     "basis": [
+      "읽을 수 있는 간판 없이 조명 켜진 실내만 보임"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "b82a2c85-1f7a-4117-8b31-1856f6315bcb",
+     "photo": 31,
+     "evidenceId": "ev-3",
+     "clueIds": [
+      "clue-4",
+      "clue-5"
+     ],
+     "details": [
+      "Large, open, high-ceilinged indoor hall or concourse with a wide unobstructed floor and glass frontage at the far end",
+      "Large rectangular grey stone or porcelain tiles with a matte, slightly reflective finish"
+     ],
+     "basis": [
+      "천장이 높고 유리 전면이 있는 넓은 홀은 여러 대형 건물에서 반복되는 일반적 형태임",
+      "회색 대형 타일 바닥은 어느 나라 어느 건물에나 쓰이는 일반 마감재임"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "6d264701-3381-43c8-b6d5-f212e24f1838",
+     "photo": 35,
+     "evidenceId": "ev-3",
+     "clueIds": [
+      "clue-3"
+     ],
+     "details": [
+      "High-ceilinged atrium with wood-panelled walls, slatted ceiling with recessed downlights and polished dark floor; modern institutional interior"
+     ],
+     "basis": [
+      "목재 패널과 루버 천장의 아트리움은 현대 기관 건물에 흔한 실내 형태임"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "3d435cc9-bbab-4673-9517-21dd69bfc902",
+     "photo": 40,
+     "evidenceId": "ev-4",
+     "clueIds": [
+      "clue-3"
+     ],
+     "details": [
+      "Modern high-ceilinged lobby with dark linear slatted ceiling, full-height glass curtain wall, large round panel-clad column and light terrazzo-style wall finish, typical of a recently built Korean university building"
+     ],
+     "basis": [
+      "루버 천장과 유리 커튼월 로비는 최근 지어진 대학 건물에 흔해 한 단계 넓게 판정함"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E4",
+   "key": "artwork|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "few",
+   "risk": "medium",
+   "class": "structure",
+   "photos": [
+    4,
+    35,
+    40
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "72201b79-0788-41e8-a26d-b5b0f9db57ed",
+     "photo": 4,
+     "evidenceId": "ev-7",
+     "clueIds": [
+      "clue-5"
+     ],
+     "details": [
+      "Warm string lights across the ceiling, backlit circular mirror niche, artificial hydrangea and tropical-leaf arrangements, small decorated Christmas-style tree at right"
+     ],
+     "basis": [
+      "조명 줄과 조화, 트리 장식은 어디에나 설치될 수 있는 계절 장식임"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "6d264701-3381-43c8-b6d5-f212e24f1838",
+     "photo": 35,
+     "evidenceId": "ev-1",
+     "clueIds": [
+      "clue-0",
+      "clue-1"
+     ],
+     "details": [
+      "Korean (Hangul) text on a dark caption panel within the photo wall; appears to describe institutional milestones such as being elevated to college/university status, indicating South Korea",
+      "Large history wall made of stacked cubes with black-and-white archival photos of group portraits, ceremonies and old buildings, interspersed with blue cubes; suggests a commemorative timeline of a school or university"
+     ],
+     "basis": [
+      "한글 설명문이지만 기관 이름은 읽히지 않음",
+      "큐브를 쌓은 연혁 사진 벽은 특징적이지만 어느 기관의 것인지 불분명해 한 단계 넓게 판단함"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "3d435cc9-bbab-4673-9517-21dd69bfc902",
+     "photo": 40,
+     "evidenceId": "ev-5",
+     "clueIds": [
+      "clue-9"
+     ],
+     "details": [
+      "Reflected in the mirror is a wall covered with a blue, black and white tile or pixel-style mosaic, with stanchions and a red rope in front of it"
+     ],
+     "basis": [
+      "픽셀풍 모자이크 벽은 특징적이지만 거울에 비친 모습만 보여 유일하다고 단정하기 어려움"
+     ],
+     "regions": [
+      {
+       "kind": "object",
+       "bbox": [
+        0.25,
+        0.474,
+        0.712,
+        0.602
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E5",
+   "key": "notice|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    4,
+    12
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "72201b79-0788-41e8-a26d-b5b0f9db57ed",
+     "photo": 4,
+     "evidenceId": "ev-8",
+     "clueIds": [
+      "clue-6"
+     ],
+     "details": [
+      "Round blue pictogram sign on the left wall resembling a Korean-style restroom sign"
+     ],
+     "basis": [
+      "화장실 픽토그램 표지 양식은 나라 전체가 공유함"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "13fd512a-e6b4-4078-a044-735c3bc8b929",
+     "photo": 12,
+     "evidenceId": "ev-1",
+     "clueIds": [
+      "clue-0"
+     ],
+     "details": [
+      "Notice boards on the fence are written in Korean (Hangul); they appear to be a field/sports-ground usage notice and an opening or reservation hours notice, indicating South Korea"
+     ],
+     "basis": [
+      "안내판이 한글이라는 점은 국가 수준만 알려 주고 고유 명칭은 읽히지 않음"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E6",
+   "key": "vegetation|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "nature",
+   "photos": [
+    4,
+    12,
+    22,
+    24,
+    29,
+    40,
+    47
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "72201b79-0788-41e8-a26d-b5b0f9db57ed",
+     "photo": 4,
+     "evidenceId": "ev-9",
+     "clueIds": [
+      "clue-7"
+     ],
+     "details": [
+      "Bare deciduous trees visible through the glass wall, consistent with a temperate climate in the cold season"
+     ],
+     "basis": [
+      "잎이 진 낙엽수는 온대 지역 전반에 분포함"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "13fd512a-e6b4-4078-a044-735c3bc8b929",
+     "photo": 12,
+     "evidenceId": "ev-9",
+     "clueIds": [
+      "clue-5"
+     ],
+     "details": [
+      "Leafless deciduous trees, including a row of small ornamental trees planted in front of the building, all coated with snow"
+     ],
+     "basis": [
+      "잎이 진 낙엽수와 조경수는 넓은 지역에 분포함"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "8d386941-3002-4534-85d3-9654c95f7fb8",
+     "photo": 22,
+     "evidenceId": "ev-4",
+     "clueIds": [
+      "clue-5",
+      "clue-6"
+     ],
+     "details": [
+      "Winter, night-time; trees are leafless",
+      "Small bare deciduous trees in low square stone planters placed along the building front; no evergreen or tropical vegetation visible"
+     ],
+     "basis": [
+      "겨울 밤이라는 정보에는 위치 정보가 없음",
+      "잎이 진 낙엽수 조경은 넓은 지역에 분포함"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "3ddebbd3-0c8f-45dc-a2b0-d3ad05800c21",
+     "photo": 24,
+     "evidenceId": "ev-4",
+     "clueIds": [
+      "clue-3",
+      "clue-5"
+     ],
+     "details": [
+      "Sculpted Korean red pines, maple-like trees with orange/red leaves, yellow ginkgo-like foliage, trimmed evergreen shrubs; typical of Korean temperate landscaping.",
+      "Well-maintained ornamental garden with shaped pines, clipped hedges and a paved pedestrian path, typical of Korean campuses and official building grounds."
+     ],
+     "basis": [
+      "소나무·단풍·은행나무 조경은 한국 온대 지역 전반에 널리 분포함",
+      "다듬은 소나무와 생울타리의 조경 양식은 한국 캠퍼스·관공서 전반에 공통됨"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "043d968b-cdef-4d06-8e31-df7e629687d1",
+     "photo": 29,
+     "evidenceId": "ev-8",
+     "clueIds": [
+      "clue-6"
+     ],
+     "details": [
+      "Pine trees in the foreground and on the terrace, deciduous trees with red and orange autumn foliage, low hedges and square planter boxes"
+     ],
+     "basis": [
+      "소나무와 단풍 든 낙엽수는 온대 지역 전반에 분포하는 식생임"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "3d435cc9-bbab-4673-9517-21dd69bfc902",
+     "photo": 40,
+     "evidenceId": "ev-6",
+     "clueIds": [
+      "clue-5"
+     ],
+     "details": [
+      "Indoor planters with ornamental or artificial hydrangeas, ivy, white flowers and large tropical-style leaves on both sides of the mirror"
+     ],
+     "basis": [
+      "실내 조경 식물은 어느 건물에나 있을 수 있어 장소를 좁히지 못함"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "80514eea-01eb-4daf-b7c2-0e44501e448a",
+     "photo": 47,
+     "evidenceId": "ev-4",
+     "clueIds": [
+      "clue-5",
+      "clue-8"
+     ],
+     "details": [
+      "Deciduous trees with yellow, orange and red leaves; overhanging branches with compound yellow-green leaves in the foreground",
+      "Row of small trees in square raised planters with low shrubs lining the edge of the field along the building"
+     ],
+     "basis": [
+      "단풍 든 낙엽수는 온대 지역 전반에 분포함",
+      "사각 화단에 심은 소형 수목 열은 어디서나 볼 수 있는 일반적 조경임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E7",
+   "key": "scene|season",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    4,
+    12,
+    22,
+    24,
+    29,
+    40,
+    47
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "72201b79-0788-41e8-a26d-b5b0f9db57ed",
+     "photo": 4,
+     "evidenceId": "ev-10",
+     "clueIds": [
+      "clue-7",
+      "clue-8",
+      "clue-9"
+     ],
+     "details": [
+      "Bare deciduous trees visible through the glass wall, consistent with a temperate climate in the cold season",
+      "Late autumn to winter, likely around December; overcast daylight or dusk outside",
+      "Dark padded jackets and long coats, consistent with cold weather in East Asia"
+     ],
+     "basis": [
+      "잎이 진 낙엽수는 온대 지역 전반에 분포함",
+      "계절과 흐린 날씨는 장소를 좁히지 못함",
+      "두꺼운 겨울 옷차림은 넓은 지역에 공통됨"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "13fd512a-e6b4-4078-a044-735c3bc8b929",
+     "photo": 12,
+     "evidenceId": "ev-8",
+     "clueIds": [
+      "clue-4",
+      "clue-5",
+      "clue-6"
+     ],
+     "details": [
+      "Fresh snow covering the ground and tree branches; cold temperate winter, likely December to February",
+      "Leafless deciduous trees, including a row of small ornamental trees planted in front of the building, all coated with snow",
+      "Groups of mostly young people in dark padded winter coats building and photographing large snowmen on the field, suggesting a student population"
+     ],
+     "basis": [
+      "눈이 쌓인 겨울 날씨는 넓은 지역에 공통됨",
+      "잎이 진 낙엽수와 조경수는 넓은 지역에 분포함",
+      "눈사람을 만드는 젊은 사람들은 학생층을 시사할 뿐 장소를 좁히지 못함"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "8d386941-3002-4534-85d3-9654c95f7fb8",
+     "photo": 22,
+     "evidenceId": "ev-2",
+     "clueIds": [
+      "clue-4",
+      "clue-5",
+      "clue-15"
+     ],
+     "details": [
+      "Fresh snow cover several centimetres deep and hazy snowy air; indicates a region with cold winters and regular snowfall (temperate/continental climate)",
+      "Winter, night-time; trees are leafless",
+      "One person seen from behind wearing a long dark padded/wool coat and a light-coloured scarf, consistent with cold winter conditions"
+     ],
+     "basis": [
+      "눈이 쌓이는 추운 겨울 기후는 넓은 지역에 해당함",
+      "겨울 밤이라는 정보에는 위치 정보가 없음",
+      "겨울 외투 차림은 추운 지역 어디에나 해당함"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "3ddebbd3-0c8f-45dc-a2b0-d3ad05800c21",
+     "photo": 24,
+     "evidenceId": "ev-5",
+     "clueIds": [
+      "clue-0",
+      "clue-4",
+      "clue-7"
+     ],
+     "details": [
+      "Overlaid caption '가을이다' (Korean for 'It's autumn') with a leaf emoji, in Hangul; indicates a Korean-speaking author and most likely South Korea. No signage or building name visible.",
+      "Autumn foliage at peak colour, suggesting late October to mid November in a temperate four-season climate.",
+      "Clear deep blue sky with bright, low-angle sunlight; dry and sunny autumn weather."
+     ],
+     "basis": [
+      "한글 자막은 한국어권이라는 점만 알려 주며 간판이나 건물명은 보이지 않음",
+      "가을 단풍 절정은 사계절 온대 기후 전역에서 나타나는 현상임",
+      "맑은 하늘과 낮은 각도의 햇빛은 넓은 지역에 공통된 날씨 정보일 뿐임"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "043d968b-cdef-4d06-8e31-df7e629687d1",
+     "photo": 29,
+     "evidenceId": "ev-9",
+     "clueIds": [
+      "clue-6",
+      "clue-7"
+     ],
+     "details": [
+      "Pine trees in the foreground and on the terrace, deciduous trees with red and orange autumn foliage, low hedges and square planter boxes",
+      "Temperate climate in autumn (about October to November); clear blue sky with cumulus clouds, people in hoodies and light jackets"
+     ],
+     "basis": [
+      "소나무와 단풍 든 낙엽수는 온대 지역 전반에 분포하는 식생임",
+      "가을철 온대 기후와 맑은 하늘은 넓은 지역에 공통됨"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "3d435cc9-bbab-4673-9517-21dd69bfc902",
+     "photo": 40,
+     "evidenceId": "ev-11",
+     "clueIds": [
+      "clue-8"
+     ],
+     "details": [
+      "People reflected in the mirror wear dark padded and wool jackets with long trousers, suggesting late autumn to early spring"
+     ],
+     "basis": [
+      "두꺼운 겉옷은 계절만 알려 주고 넓은 지역에 모두 해당함"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "80514eea-01eb-4daf-b7c2-0e44501e448a",
+     "photo": 47,
+     "evidenceId": "ev-5",
+     "clueIds": [
+      "clue-5",
+      "clue-6"
+     ],
+     "details": [
+      "Deciduous trees with yellow, orange and red leaves; overhanging branches with compound yellow-green leaves in the foreground",
+      "Autumn foliage indicates a temperate climate with four distinct seasons, photo taken around October to November in the Northern Hemisphere"
+     ],
+     "basis": [
+      "단풍 든 낙엽수는 온대 지역 전반에 분포함",
+      "가을 단풍과 사계절 기후는 넓은 온대 지역에 공통됨"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E8",
+   "key": "scene|weather",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    4,
+    12,
+    22,
+    24,
+    29
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "72201b79-0788-41e8-a26d-b5b0f9db57ed",
+     "photo": 4,
+     "evidenceId": "ev-11",
+     "clueIds": [
+      "clue-8"
+     ],
+     "details": [
+      "Late autumn to winter, likely around December; overcast daylight or dusk outside"
+     ],
+     "basis": [
+      "계절과 흐린 날씨는 장소를 좁히지 못함"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "13fd512a-e6b4-4078-a044-735c3bc8b929",
+     "photo": 12,
+     "evidenceId": "ev-7",
+     "clueIds": [
+      "clue-4",
+      "clue-5"
+     ],
+     "details": [
+      "Fresh snow covering the ground and tree branches; cold temperate winter, likely December to February",
+      "Leafless deciduous trees, including a row of small ornamental trees planted in front of the building, all coated with snow"
+     ],
+     "basis": [
+      "눈이 쌓인 겨울 날씨는 넓은 지역에 공통됨",
+      "잎이 진 낙엽수와 조경수는 넓은 지역에 분포함"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "8d386941-3002-4534-85d3-9654c95f7fb8",
+     "photo": 22,
+     "evidenceId": "ev-1",
+     "clueIds": [
+      "clue-4"
+     ],
+     "details": [
+      "Fresh snow cover several centimetres deep and hazy snowy air; indicates a region with cold winters and regular snowfall (temperate/continental climate)"
+     ],
+     "basis": [
+      "눈이 쌓이는 추운 겨울 기후는 넓은 지역에 해당함"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "3ddebbd3-0c8f-45dc-a2b0-d3ad05800c21",
+     "photo": 24,
+     "evidenceId": "ev-9",
+     "clueIds": [
+      "clue-7"
+     ],
+     "details": [
+      "Clear deep blue sky with bright, low-angle sunlight; dry and sunny autumn weather."
+     ],
+     "basis": [
+      "맑은 하늘과 낮은 각도의 햇빛은 넓은 지역에 공통된 날씨 정보일 뿐임"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "043d968b-cdef-4d06-8e31-df7e629687d1",
+     "photo": 29,
+     "evidenceId": "ev-10",
+     "clueIds": [
+      "clue-7"
+     ],
+     "details": [
+      "Temperate climate in autumn (about October to November); clear blue sky with cumulus clouds, people in hoodies and light jackets"
+     ],
+     "basis": [
+      "가을철 온대 기후와 맑은 하늘은 넓은 지역에 공통됨"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E9",
+   "key": "people|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "other",
+   "photos": [
+    4,
+    12,
+    22,
+    29,
+    31,
+    40
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "72201b79-0788-41e8-a26d-b5b0f9db57ed",
+     "photo": 4,
+     "evidenceId": "ev-12",
+     "clueIds": [
+      "clue-9"
+     ],
+     "details": [
+      "Dark padded jackets and long coats, consistent with cold weather in East Asia"
+     ],
+     "basis": [
+      "두꺼운 겨울 옷차림은 넓은 지역에 공통됨"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "13fd512a-e6b4-4078-a044-735c3bc8b929",
+     "photo": 12,
+     "evidenceId": "ev-11",
+     "clueIds": [
+      "clue-6"
+     ],
+     "details": [
+      "Groups of mostly young people in dark padded winter coats building and photographing large snowmen on the field, suggesting a student population"
+     ],
+     "basis": [
+      "눈사람을 만드는 젊은 사람들은 학생층을 시사할 뿐 장소를 좁히지 못함"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "8d386941-3002-4534-85d3-9654c95f7fb8",
+     "photo": 22,
+     "evidenceId": "ev-11",
+     "clueIds": [
+      "clue-15"
+     ],
+     "details": [
+      "One person seen from behind wearing a long dark padded/wool coat and a light-coloured scarf, consistent with cold winter conditions"
+     ],
+     "basis": [
+      "겨울 외투 차림은 추운 지역 어디에나 해당함"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "043d968b-cdef-4d06-8e31-df7e629687d1",
+     "photo": 29,
+     "evidenceId": "ev-12",
+     "clueIds": [
+      "clue-7",
+      "clue-8"
+     ],
+     "details": [
+      "Temperate climate in autumn (about October to November); clear blue sky with cumulus clouds, people in hoodies and light jackets",
+      "Mostly young adults with backpacks and casual wear, one holding an iced drink; consistent with university students"
+     ],
+     "basis": [
+      "가을철 온대 기후와 맑은 하늘은 넓은 지역에 공통됨",
+      "배낭을 멘 젊은 층의 모습은 대학가라는 것만 시사할 뿐 어느 나라 어느 캠퍼스에나 해당함"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "b82a2c85-1f7a-4117-8b31-1856f6315bcb",
+     "photo": 31,
+     "evidenceId": "ev-4",
+     "clueIds": [
+      "clue-7"
+     ],
+     "details": [
+      "A few blurred figures standing in the distance in dark clothing; no identifying details"
+     ],
+     "basis": [
+      "어두운 옷차림의 흐릿한 인물들은 위치를 구별할 정보가 없음"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "3d435cc9-bbab-4673-9517-21dd69bfc902",
+     "photo": 40,
+     "evidenceId": "ev-10",
+     "clueIds": [
+      "clue-8"
+     ],
+     "details": [
+      "People reflected in the mirror wear dark padded and wool jackets with long trousers, suggesting late autumn to early spring"
+     ],
+     "basis": [
+      "두꺼운 겉옷은 계절만 알려 주고 넓은 지역에 모두 해당함"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E10",
+   "key": "building|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "city",
+   "risk": "low",
+   "class": "view",
+   "photos": [
+    4,
+    22,
+    24,
+    29,
+    47
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "72201b79-0788-41e8-a26d-b5b0f9db57ed",
+     "photo": 4,
+     "evidenceId": "ev-13",
+     "clueIds": [
+      "clue-10"
+     ],
+     "details": [
+      "Another mid/high-rise building with a grid of windows visible outside, indicating a dense urban campus setting, most likely the Seoul (Dongjak-gu, Heukseok-dong) campus rather than a rural one"
+     ],
+     "basis": [
+      "창밖에 격자 창의 일반적인 건물 하나만 보여 구별할 요소가 없음"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "8d386941-3002-4534-85d3-9654c95f7fb8",
+     "photo": 22,
+     "evidenceId": "ev-0",
+     "clueIds": [
+      "clue-0",
+      "clue-1",
+      "clue-2",
+      "clue-3",
+      "clue-11"
+     ],
+     "details": [
+      "Contemporary large-scale institutional architecture; curved sweeping facade with stone-clad upper floors over a glass curtain-wall podium, style common in modern East Asian campus/public buildings",
+      "Likely a university, school, or public/office complex building; brightly lit communal level (lobby, library or cafeteria-like space) above the ground floors",
+      "Upper floors in light beige stone or precast panels with a regular grid of narrow vertical windows; lower floors in glass with dark vertical fins and red/brown accent panels; large round columns",
+      "Very large high-rise or mid-rise block, at least 10+ visible storeys, with a concave/curved plan and a recessed terrace level with railings under an overhanging upper mass",
+      "Row of round ventilation/exhaust fans mounted on the facade above the terrace level"
+     ],
+     "basis": [
+      "현대식 대형 공공·캠퍼스 건축 양식은 넓은 지역이 공유함",
+      "대학이나 공공·업무 시설이라는 용도 추정만으로는 장소가 좁혀지지 않음",
+      "베이지색 석재 패널과 유리 저층부 조합은 여러 건물에서 반복되는 외장임",
+      "오목하게 휜 평면과 돌출된 상부 아래 테라스층은 특징적이지만 비슷한 건물이 있을 수 있음",
+      "외벽의 환기 팬은 흔한 설비여서 구별 요소가 되지 못함"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "3ddebbd3-0c8f-45dc-a2b0-d3ad05800c21",
+     "photo": 24,
+     "evidenceId": "ev-2",
+     "clueIds": [
+      "clue-1",
+      "clue-2",
+      "clue-8"
+     ],
+     "details": [
+      "Modern mid-rise building, about 10+ storeys, pale grey stone/granite panel cladding, dense regular grid of narrow vertical windows, slanted roofline, recessed band of taller glazing near the top, curved blue-green glass podium with tall round columns.",
+      "Large institutional building such as a university hall or library, hospital, government office or corporate headquarters; not residential.",
+      "Part of another grey building visible at the far left edge, suggesting a dense urban or campus complex, plausibly in the Seoul metropolitan area."
+     ],
+     "basis": [
+      "경사 지붕선과 곡면 청록 유리 포디움, 원형 기둥 등 외관이 특징적이지만 유사한 건물이 있을 수 있음",
+      "대학·병원·관공서·사옥 등 기관 건물이라는 유형만으로는 전국에 해당 장소가 매우 많음",
+      "가장자리에 일부만 보이는 회색 건물은 구별할 요소가 없어 도시 수준 맥락만 제공함"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "043d968b-cdef-4d06-8e31-df7e629687d1",
+     "photo": 29,
+     "evidenceId": "ev-3",
+     "clueIds": [
+      "clue-1",
+      "clue-2",
+      "clue-10"
+     ],
+     "details": [
+      "Large numerals '304' on a grey stone-clad structure on the right, plus a smaller number plate below; three-digit building numbering typical of Korean university campuses",
+      "Very large modern building, roughly ten or more storeys, with beige stone cladding, a regular grid of narrow windows, a glass curtain-wall section, and a tall colonnade of round columns at the base",
+      "Additional mid-rise buildings close by, including a brick-red building in the background, suggesting a dense inner-city setting such as Seoul"
+     ],
+     "basis": [
+      "기관명 없이 '304'라는 건물 번호만 보여 여러 캠퍼스·단지에 해당할 수 있음",
+      "베이지 석재 외벽, 유리 커튼월, 원형 기둥 열주가 있는 대형 건물은 특징적이나 유사한 건물이 있을 수 있음",
+      "주변 중층 건물과 붉은 벽돌 건물은 구별할 요소가 적어 도심 밀집 지역이라는 정도만 알려줌"
+     ],
+     "regions": [
+      {
+       "kind": "object",
+       "bbox": [
+        0.0025875419602358254,
+        0.0018557310104370117,
+        0.4863990726327538,
+        0.7595667185517132
+       ]
+      },
+      {
+       "kind": "object",
+       "bbox": [
+        0.0021671802477729054,
+        0.002165645310519714,
+        0.4861195499735667,
+        0.7604218820226576
+       ]
+      }
+     ]
+    },
+    {
+     "runId": "80514eea-01eb-4daf-b7c2-0e44501e448a",
+     "photo": 47,
+     "evidenceId": "ev-1",
+     "clueIds": [
+      "clue-1",
+      "clue-2"
+     ],
+     "details": [
+      "Large modern multi-storey building with pale stone cladding, a regular grid of narrow windows, a glass curtain wall section with tall round columns, and a ground-level colonnade with red/orange accent panels",
+      "Large institutional building, most likely a main university academic or administrative complex"
+     ],
+     "basis": [
+      "연한 석재 외벽과 유리 커튼월, 원기둥, 적주황 포인트 패널 조합은 특징적이나 유사한 현대식 건물이 있을 수 있음",
+      "대학 본관급 건물이라는 유형 추정만으로는 한 도시 안의 여러 캠퍼스가 해당됨"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E11",
+   "key": "scene|language|hangul",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    12,
+    24,
+    29,
+    35
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "13fd512a-e6b4-4078-a044-735c3bc8b929",
+     "photo": 12,
+     "evidenceId": "ev-0",
+     "clueIds": [
+      "clue-0"
+     ],
+     "details": [
+      "Notice boards on the fence are written in Korean (Hangul); they appear to be a field/sports-ground usage notice and an opening or reservation hours notice, indicating South Korea"
+     ],
+     "basis": [
+      "안내판이 한글이라는 점은 국가 수준만 알려 주고 고유 명칭은 읽히지 않음"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "3ddebbd3-0c8f-45dc-a2b0-d3ad05800c21",
+     "photo": 24,
+     "evidenceId": "ev-1",
+     "clueIds": [
+      "clue-0"
+     ],
+     "details": [
+      "Overlaid caption '가을이다' (Korean for 'It's autumn') with a leaf emoji, in Hangul; indicates a Korean-speaking author and most likely South Korea. No signage or building name visible."
+     ],
+     "basis": [
+      "한글 자막은 한국어권이라는 점만 알려 주며 간판이나 건물명은 보이지 않음"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "043d968b-cdef-4d06-8e31-df7e629687d1",
+     "photo": 29,
+     "evidenceId": "ev-1",
+     "clueIds": [
+      "clue-0"
+     ],
+     "details": [
+      "Korean Hangul caption on the photo ('오늘 하늘 예쁘다'), indicating South Korea and a Korean-speaking poster"
+     ],
+     "basis": [
+      "한글 자막은 한국어권 전체가 공유하는 단서일 뿐임"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "6d264701-3381-43c8-b6d5-f212e24f1838",
+     "photo": 35,
+     "evidenceId": "ev-0",
+     "clueIds": [
+      "clue-0"
+     ],
+     "details": [
+      "Korean (Hangul) text on a dark caption panel within the photo wall; appears to describe institutional milestones such as being elevated to college/university status, indicating South Korea"
+     ],
+     "basis": [
+      "한글 설명문이지만 기관 이름은 읽히지 않음"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E12",
+   "key": "building|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "few",
+   "risk": "medium",
+   "class": "structure",
+   "photos": [
+    12
+   ],
+   "uncertain": false,
+   "unchecked": true,
+   "members": [
+    {
+     "runId": "13fd512a-e6b4-4078-a044-735c3bc8b929",
+     "photo": 12,
+     "evidenceId": "ev-2",
+     "clueIds": [
+      "clue-1"
+     ],
+     "details": [
+      "Large modern institutional building with a multi-storey glass curtain wall, tall cylindrical columns with warm wall lights, a railed terrace, and a lower facade with vertical red/brown panels between narrow windows"
+     ],
+     "basis": [
+      "유리 커튼월, 원기둥, 적갈색 수직 패널의 조합은 특징적이지만 비슷한 기관 건물이 있을 수 있음"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E13",
+   "key": "text|2017",
+   "isText": true,
+   "texts": [
+    "20:17"
+   ],
+   "unit": "country",
+   "risk": "low",
+   "class": "other",
+   "photos": [
+    12
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "13fd512a-e6b4-4078-a044-735c3bc8b929",
+     "photo": 12,
+     "evidenceId": "ev-3",
+     "clueIds": [
+      "clue-2",
+      "clue-7"
+     ],
+     "details": [
+      "Building-mounted LED clock showing 20:17 in 24-hour format, typical of a campus or public institutional building",
+      "Night scene lit by a bright floodlight or street lamp and by interior lighting from the building; time is 20:17 according to the clock"
+     ],
+     "basis": [
+      "건물 외벽 LED 시계는 눈에 띄지만 캠퍼스나 공공건물에 흔히 있어 한 단계 넓게 판정함",
+      "밤이라는 시간 정보만 있고 장소 정보는 없음"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E14",
+   "key": "barrier|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "city",
+   "risk": "low",
+   "class": "structure",
+   "photos": [
+    12,
+    22,
+    29,
+    35
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "13fd512a-e6b4-4078-a044-735c3bc8b929",
+     "photo": 12,
+     "evidenceId": "ev-4",
+     "clueIds": [
+      "clue-3"
+     ],
+     "details": [
+      "Dark wire-mesh fence with metal posts and a gate enclosing an open field, with low wooden stepped seating at the edge; consistent with a campus sports ground or playing field"
+     ],
+     "basis": [
+      "철망 울타리와 운동장, 목재 계단식 좌석은 여러 캠퍼스와 학교에서 반복되는 시설임"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "8d386941-3002-4534-85d3-9654c95f7fb8",
+     "photo": 22,
+     "evidenceId": "ev-6",
+     "clueIds": [
+      "clue-8"
+     ],
+     "details": [
+      "Tall mesh/chain-link fence with poles on the right side, typical of an enclosed sports court or playground next to a school or campus yard"
+     ],
+     "basis": [
+      "철망 펜스는 흔한 시설이어서 장소를 좁히지 못함"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "043d968b-cdef-4d06-8e31-df7e629687d1",
+     "photo": 29,
+     "evidenceId": "ev-14",
+     "clueIds": [
+      "clue-5",
+      "clue-9"
+     ],
+     "details": [
+      "Sloping, hilly site; stairs climb to a higher terrace with a planted roof garden and retaining walls",
+      "Digital information display near the base of the stairs, metal handrails, brown square planters, street lamp"
+     ],
+     "basis": [
+      "경사진 언덕 지형과 옹벽·테라스는 넓은 지역에서 흔히 보이는 일반 지형임",
+      "디지털 안내판, 난간, 화분, 가로등은 어디서나 쓰이는 일반 시설물임"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "6d264701-3381-43c8-b6d5-f212e24f1838",
+     "photo": 35,
+     "evidenceId": "ev-4",
+     "clueIds": [
+      "clue-5"
+     ],
+     "details": [
+      "Chrome stanchions with red rope barriers protecting the exhibit, typical of a public exhibition space"
+     ],
+     "basis": [
+      "차단봉과 로프는 어느 전시 공간에나 있음"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E15",
+   "key": "sports_facility|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "city",
+   "risk": "low",
+   "class": "structure",
+   "photos": [
+    12,
+    47
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "13fd512a-e6b4-4078-a044-735c3bc8b929",
+     "photo": 12,
+     "evidenceId": "ev-5",
+     "clueIds": [
+      "clue-3"
+     ],
+     "details": [
+      "Dark wire-mesh fence with metal posts and a gate enclosing an open field, with low wooden stepped seating at the edge; consistent with a campus sports ground or playing field"
+     ],
+     "basis": [
+      "철망 울타리와 운동장, 목재 계단식 좌석은 여러 캠퍼스와 학교에서 반복되는 시설임"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "80514eea-01eb-4daf-b7c2-0e44501e448a",
+     "photo": 47,
+     "evidenceId": "ev-2",
+     "clueIds": [
+      "clue-3",
+      "clue-4"
+     ],
+     "details": [
+      "Artificial turf football/futsal pitch with alternating light and dark green stripes, white line markings and a small goal at the right edge, located directly in front of the building",
+      "White centre circle with white lettering inside it, probably an institution name or logo, not clearly legible"
+     ],
+     "basis": [
+      "줄무늬 인조잔디 풋살장은 여러 학교와 시설에 반복되는 표준형 시설임",
+      "센터서클 안 글자가 기관명으로 보이지만 판독되지 않아 넓게 잡음"
+     ],
+     "regions": [
+      {
+       "kind": "object",
+       "bbox": [
+        0.17780530452728271,
+        0.74407958984375,
+        0.453987995783488,
+        0.765458345413208
+       ]
+      },
+      {
+       "kind": "object",
+       "bbox": [
+        0.04581037163734436,
+        0.7311210632324219,
+        0.558321475982666,
+        0.7904015779495239
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E16",
+   "key": "street_furniture|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "city",
+   "risk": "low",
+   "class": "structure",
+   "photos": [
+    12,
+    29
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "13fd512a-e6b4-4078-a044-735c3bc8b929",
+     "photo": 12,
+     "evidenceId": "ev-6",
+     "clueIds": [
+      "clue-3"
+     ],
+     "details": [
+      "Dark wire-mesh fence with metal posts and a gate enclosing an open field, with low wooden stepped seating at the edge; consistent with a campus sports ground or playing field"
+     ],
+     "basis": [
+      "철망 울타리와 운동장, 목재 계단식 좌석은 여러 캠퍼스와 학교에서 반복되는 시설임"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "043d968b-cdef-4d06-8e31-df7e629687d1",
+     "photo": 29,
+     "evidenceId": "ev-13",
+     "clueIds": [
+      "clue-9"
+     ],
+     "details": [
+      "Digital information display near the base of the stairs, metal handrails, brown square planters, street lamp"
+     ],
+     "basis": [
+      "디지털 안내판, 난간, 화분, 가로등은 어디서나 쓰이는 일반 시설물임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E17",
+   "key": "scene|time",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    12,
+    22,
+    24,
+    31,
+    40,
+    47
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "13fd512a-e6b4-4078-a044-735c3bc8b929",
+     "photo": 12,
+     "evidenceId": "ev-12",
+     "clueIds": [
+      "clue-7"
+     ],
+     "details": [
+      "Night scene lit by a bright floodlight or street lamp and by interior lighting from the building; time is 20:17 according to the clock"
+     ],
+     "basis": [
+      "밤이라는 시간 정보만 있고 장소 정보는 없음"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "8d386941-3002-4534-85d3-9654c95f7fb8",
+     "photo": 22,
+     "evidenceId": "ev-3",
+     "clueIds": [
+      "clue-5",
+      "clue-14"
+     ],
+     "details": [
+      "Winter, night-time; trees are leafless",
+      "Orange-brown overcast night sky, indicating heavy urban light pollution reflected by snow clouds in a large city"
+     ],
+     "basis": [
+      "겨울 밤이라는 정보에는 위치 정보가 없음",
+      "대도시라는 점만 알 수 있어 넓은 지역의 여러 도시가 해당됨"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "3ddebbd3-0c8f-45dc-a2b0-d3ad05800c21",
+     "photo": 24,
+     "evidenceId": "ev-10",
+     "clueIds": [
+      "clue-7"
+     ],
+     "details": [
+      "Clear deep blue sky with bright, low-angle sunlight; dry and sunny autumn weather."
+     ],
+     "basis": [
+      "맑은 하늘과 낮은 각도의 햇빛은 넓은 지역에 공통된 날씨 정보일 뿐임"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "b82a2c85-1f7a-4117-8b31-1856f6315bcb",
+     "photo": 31,
+     "evidenceId": "ev-5",
+     "clueIds": [
+      "clue-8"
+     ],
+     "details": [
+      "Natural daylight entering from large windows or doors in the background, indicating daytime"
+     ],
+     "basis": [
+      "자연광이 들어오는 낮 시간이라는 사실은 장소를 좁히지 못함"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "3d435cc9-bbab-4673-9517-21dd69bfc902",
+     "photo": 40,
+     "evidenceId": "ev-9",
+     "clueIds": [
+      "clue-7"
+     ],
+     "details": [
+      "Recessed ceiling spotlights and a suspended rectangular LED fixture are on and the windows are dark, indicating evening or night"
+     ],
+     "basis": [
+      "저녁이나 밤이라는 시간 정보만 있고 장소 정보는 없음"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "80514eea-01eb-4daf-b7c2-0e44501e448a",
+     "photo": 47,
+     "evidenceId": "ev-7",
+     "clueIds": [
+      "clue-7"
+     ],
+     "details": [
+      "Digital clock mounted on the facade showing \"14:44\", mid-afternoon in 24-hour format"
+     ],
+     "basis": [
+      "24시간제 시각 표시는 시간 정보일 뿐 넓은 지역에서 공통으로 쓰임"
+     ],
+     "regions": [
+      {
+       "kind": "text",
+       "bbox": [
+        0.5397135416666666,
+        0.53125,
+        0.576171875,
+        0.5439453125
+       ],
+       "polygon": [
+        [
+         0.5397135416666666,
+         0.532470703125
+        ],
+        [
+         0.5751953125,
+         0.53125
+        ],
+        [
+         0.576171875,
+         0.542724609375
+        ],
+        [
+         0.5403645833333334,
+         0.5439453125
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E18",
+   "key": "lighting|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "other",
+   "photos": [
+    12,
+    22,
+    24,
+    29,
+    40
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "13fd512a-e6b4-4078-a044-735c3bc8b929",
+     "photo": 12,
+     "evidenceId": "ev-13",
+     "clueIds": [
+      "clue-7"
+     ],
+     "details": [
+      "Night scene lit by a bright floodlight or street lamp and by interior lighting from the building; time is 20:17 according to the clock"
+     ],
+     "basis": [
+      "밤이라는 시간 정보만 있고 장소 정보는 없음"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "8d386941-3002-4534-85d3-9654c95f7fb8",
+     "photo": 22,
+     "evidenceId": "ev-7",
+     "clueIds": [
+      "clue-9"
+     ],
+     "details": [
+      "Strong white floodlight on a pole at the right creating lens flare; warm yellow interior lighting on the terrace level; cool white light on lower floors"
+     ],
+     "basis": [
+      "투광등과 실내 조명 색은 위치를 알려 주지 않음"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "3ddebbd3-0c8f-45dc-a2b0-d3ad05800c21",
+     "photo": 24,
+     "evidenceId": "ev-7",
+     "clueIds": [
+      "clue-6"
+     ],
+     "details": [
+      "Low garden bollard lights and a lamp post along the walkway; no traffic signs or road markings visible."
+     ],
+     "basis": [
+      "정원 볼라드 조명과 가로등은 어디에나 있는 일반적인 시설물임"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "043d968b-cdef-4d06-8e31-df7e629687d1",
+     "photo": 29,
+     "evidenceId": "ev-15",
+     "clueIds": [
+      "clue-9"
+     ],
+     "details": [
+      "Digital information display near the base of the stairs, metal handrails, brown square planters, street lamp"
+     ],
+     "basis": [
+      "디지털 안내판, 난간, 화분, 가로등은 어디서나 쓰이는 일반 시설물임"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "3d435cc9-bbab-4673-9517-21dd69bfc902",
+     "photo": 40,
+     "evidenceId": "ev-8",
+     "clueIds": [
+      "clue-7"
+     ],
+     "details": [
+      "Recessed ceiling spotlights and a suspended rectangular LED fixture are on and the windows are dark, indicating evening or night"
+     ],
+     "basis": [
+      "저녁이나 밤이라는 시간 정보만 있고 장소 정보는 없음"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E19",
+   "key": "open_space|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "nature",
+   "photos": [
+    22
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "8d386941-3002-4534-85d3-9654c95f7fb8",
+     "photo": 22,
+     "evidenceId": "ev-5",
+     "clueIds": [
+      "clue-4",
+      "clue-7"
+     ],
+     "details": [
+      "Fresh snow cover several centimetres deep and hazy snowy air; indicates a region with cold winters and regular snowfall (temperate/continental climate)",
+      "Wide, flat, open area fully covered in snow with few footprints; resembles a school/campus yard, sports ground or plaza directly in front of the building"
+     ],
+     "basis": [
+      "눈이 쌓이는 추운 겨울 기후는 넓은 지역에 해당함",
+      "눈 덮인 운동장이나 광장은 특징이 없어 어디에나 있을 수 있음"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E20",
+   "key": "scene|layout",
+   "isText": false,
+   "texts": [],
+   "unit": "few",
+   "risk": "medium",
+   "class": "structure",
+   "photos": [
+    22,
+    24,
+    29,
+    47
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "8d386941-3002-4534-85d3-9654c95f7fb8",
+     "photo": 22,
+     "evidenceId": "ev-9",
+     "clueIds": [
+      "clue-13"
+     ],
+     "details": [
+      "Dense urban setting; additional structures and lights visible at the right edge behind the fence"
+     ],
+     "basis": [
+      "주변 건물과 불빛이 조금 보일 뿐 구별할 만한 요소가 없음"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "3ddebbd3-0c8f-45dc-a2b0-d3ad05800c21",
+     "photo": 24,
+     "evidenceId": "ev-3",
+     "clueIds": [
+      "clue-8"
+     ],
+     "details": [
+      "Part of another grey building visible at the far left edge, suggesting a dense urban or campus complex, plausibly in the Seoul metropolitan area."
+     ],
+     "basis": [
+      "가장자리에 일부만 보이는 회색 건물은 구별할 요소가 없어 도시 수준 맥락만 제공함"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "043d968b-cdef-4d06-8e31-df7e629687d1",
+     "photo": 29,
+     "evidenceId": "ev-5",
+     "clueIds": [
+      "clue-3"
+     ],
+     "details": [
+      "Wide pedestrian-only plaza between large institutional buildings with a long outdoor staircase to an upper level; looks like the central area of a university campus"
+     ],
+     "basis": [
+      "대형 건물 사이 보행 광장과 긴 야외 계단 배치는 특징적이지만 여러 대학 캠퍼스에 비슷한 구성이 있을 수 있음"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "80514eea-01eb-4daf-b7c2-0e44501e448a",
+     "photo": 47,
+     "evidenceId": "ev-3",
+     "clueIds": [
+      "clue-3",
+      "clue-8",
+      "clue-9"
+     ],
+     "details": [
+      "Artificial turf football/futsal pitch with alternating light and dark green stripes, white line markings and a small goal at the right edge, located directly in front of the building",
+      "Row of small trees in square raised planters with low shrubs lining the edge of the field along the building",
+      "Sports pitch enclosed in a courtyard next to a very large numbered building, typical of a dense urban university campus in South Korea, likely Seoul; consistent with the 310 building (Centennial Hall) at Chung-Ang University, Dongjak-gu, Seoul, though not confirmed by legible text"
+     ],
+     "basis": [
+      "줄무늬 인조잔디 풋살장은 여러 학교와 시설에 반복되는 표준형 시설임",
+      "사각 화단에 심은 소형 수목 열은 어디서나 볼 수 있는 일반적 조경임",
+      "판독된 글자 없이 배치만으로 특정 대학의 특정 건물 하나를 지목하고 있으나 확인되지 않아 한 단계 넓게 잡음"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E21",
+   "key": "sky|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "other",
+   "photos": [
+    22,
+    24,
+    29
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "8d386941-3002-4534-85d3-9654c95f7fb8",
+     "photo": 22,
+     "evidenceId": "ev-10",
+     "clueIds": [
+      "clue-14"
+     ],
+     "details": [
+      "Orange-brown overcast night sky, indicating heavy urban light pollution reflected by snow clouds in a large city"
+     ],
+     "basis": [
+      "대도시라는 점만 알 수 있어 넓은 지역의 여러 도시가 해당됨"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "3ddebbd3-0c8f-45dc-a2b0-d3ad05800c21",
+     "photo": 24,
+     "evidenceId": "ev-8",
+     "clueIds": [
+      "clue-7"
+     ],
+     "details": [
+      "Clear deep blue sky with bright, low-angle sunlight; dry and sunny autumn weather."
+     ],
+     "basis": [
+      "맑은 하늘과 낮은 각도의 햇빛은 넓은 지역에 공통된 날씨 정보일 뿐임"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "043d968b-cdef-4d06-8e31-df7e629687d1",
+     "photo": 29,
+     "evidenceId": "ev-11",
+     "clueIds": [
+      "clue-7"
+     ],
+     "details": [
+      "Temperate climate in autumn (about October to November); clear blue sky with cumulus clouds, people in hoodies and light jackets"
+     ],
+     "basis": [
+      "가을철 온대 기후와 맑은 하늘은 넓은 지역에 공통됨"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E22",
+   "key": "text|가을이다",
+   "isText": true,
+   "texts": [
+    "가을이다"
+   ],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    24
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "3ddebbd3-0c8f-45dc-a2b0-d3ad05800c21",
+     "photo": 24,
+     "evidenceId": "ev-0",
+     "clueIds": [
+      "clue-0"
+     ],
+     "details": [
+      "Overlaid caption '가을이다' (Korean for 'It's autumn') with a leaf emoji, in Hangul; indicates a Korean-speaking author and most likely South Korea. No signage or building name visible."
+     ],
+     "basis": [
+      "한글 자막은 한국어권이라는 점만 알려 주며 간판이나 건물명은 보이지 않음"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E23",
+   "key": "pavement|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    24,
+    29
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "3ddebbd3-0c8f-45dc-a2b0-d3ad05800c21",
+     "photo": 24,
+     "evidenceId": "ev-6",
+     "clueIds": [
+      "clue-5"
+     ],
+     "details": [
+      "Well-maintained ornamental garden with shaped pines, clipped hedges and a paved pedestrian path, typical of Korean campuses and official building grounds."
+     ],
+     "basis": [
+      "다듬은 소나무와 생울타리의 조경 양식은 한국 캠퍼스·관공서 전반에 공통됨"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "043d968b-cdef-4d06-8e31-df7e629687d1",
+     "photo": 29,
+     "evidenceId": "ev-6",
+     "clueIds": [
+      "clue-4"
+     ],
+     "details": [
+      "Grey rectangular block paving in mixed light and dark tones with a yellow painted line, no vehicle traffic"
+     ],
+     "basis": [
+      "회색 블록 포장과 노란 선은 전국적으로 흔한 포장 양식임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E24",
+   "key": "text|오늘하늘예쁘다",
+   "isText": true,
+   "texts": [
+    "오늘 하늘 예쁘다"
+   ],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    29
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "043d968b-cdef-4d06-8e31-df7e629687d1",
+     "photo": 29,
+     "evidenceId": "ev-0",
+     "clueIds": [
+      "clue-0"
+     ],
+     "details": [
+      "Korean Hangul caption on the photo ('오늘 하늘 예쁘다'), indicating South Korea and a Korean-speaking poster"
+     ],
+     "basis": [
+      "한글 자막은 한국어권 전체가 공유하는 단서일 뿐임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E25",
+   "key": "text|304",
+   "isText": true,
+   "texts": [
+    "304"
+   ],
+   "unit": "city",
+   "risk": "low",
+   "class": "identifier",
+   "photos": [
+    29
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "043d968b-cdef-4d06-8e31-df7e629687d1",
+     "photo": 29,
+     "evidenceId": "ev-2",
+     "clueIds": [
+      "clue-1"
+     ],
+     "details": [
+      "Large numerals '304' on a grey stone-clad structure on the right, plus a smaller number plate below; three-digit building numbering typical of Korean university campuses"
+     ],
+     "basis": [
+      "기관명 없이 '304'라는 건물 번호만 보여 여러 캠퍼스·단지에 해당할 수 있음"
+     ],
+     "regions": [
+      {
+       "kind": "text",
+       "bbox": [
+        0.681203007518797,
+        0.6142131979695431,
+        0.7172932330827068,
+        0.6243654822335025
+       ],
+       "polygon": [
+        [
+         0.681203007518797,
+         0.6142131979695431
+        ],
+        [
+         0.7172932330827068,
+         0.6142131979695431
+        ],
+        [
+         0.7172932330827068,
+         0.6243654822335025
+        ],
+        [
+         0.681203007518797,
+         0.6243654822335025
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E26",
+   "key": "open_space|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "few",
+   "risk": "medium",
+   "class": "structure",
+   "photos": [
+    29
+   ],
+   "uncertain": false,
+   "unchecked": true,
+   "members": [
+    {
+     "runId": "043d968b-cdef-4d06-8e31-df7e629687d1",
+     "photo": 29,
+     "evidenceId": "ev-4",
+     "clueIds": [
+      "clue-3"
+     ],
+     "details": [
+      "Wide pedestrian-only plaza between large institutional buildings with a long outdoor staircase to an upper level; looks like the central area of a university campus"
+     ],
+     "basis": [
+      "대형 건물 사이 보행 광장과 긴 야외 계단 배치는 특징적이지만 여러 대학 캠퍼스에 비슷한 구성이 있을 수 있음"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E27",
+   "key": "terrain|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "nature",
+   "photos": [
+    29
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "043d968b-cdef-4d06-8e31-df7e629687d1",
+     "photo": 29,
+     "evidenceId": "ev-7",
+     "clueIds": [
+      "clue-5"
+     ],
+     "details": [
+      "Sloping, hilly site; stairs climb to a higher terrace with a planted roof garden and retaining walls"
+     ],
+     "basis": [
+      "경사진 언덕 지형과 옹벽·테라스는 넓은 지역에서 흔히 보이는 일반 지형임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E28",
+   "key": "text|COFFEENIECAFE",
+   "isText": true,
+   "texts": [
+    "COFFEENIE CAFE"
+   ],
+   "unit": "few",
+   "risk": "medium",
+   "class": "chain",
+   "photos": [
+    31
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "b82a2c85-1f7a-4117-8b31-1856f6315bcb",
+     "photo": 31,
+     "evidenceId": "ev-0",
+     "clueIds": [
+      "clue-0",
+      "clue-1"
+     ],
+     "details": [
+      "Cup sleeve printed with \"COFFEENIE CAFE\"; the only readable text in the image and the main lead for narrowing down the area where this cafe operates",
+      "White silhouette of a woman in a dress standing next to a man seated on a stool playing a guitar, on a periwinkle-blue sleeve"
+     ],
+     "basis": [
+      "컵 슬리브에 카페 상호가 읽히지만 지점명이나 주소가 없고 테이크아웃 컵이라 매장 위치가 특정되지 않으며 소규모 브랜드로 보임",
+      "기타 치는 남성과 여성 실루엣의 독특한 로고는 흔하지 않은 소규모 카페 브랜드를 가리킴"
+     ],
+     "regions": [
+      {
+       "kind": "text",
+       "bbox": [
+        0.3971354166666667,
+        0.7158203125,
+        0.46484375,
+        0.7255859375
+       ],
+       "polygon": [
+        [
+         0.3971354166666667,
+         0.7158203125
+        ],
+        [
+         0.46484375,
+         0.7158203125
+        ],
+        [
+         0.46484375,
+         0.7255859375
+        ],
+        [
+         0.3971354166666667,
+         0.7255859375
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E29",
+   "key": "product|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "other",
+   "photos": [
+    31
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "b82a2c85-1f7a-4117-8b31-1856f6315bcb",
+     "photo": 31,
+     "evidenceId": "ev-1",
+     "clueIds": [
+      "clue-1",
+      "clue-3"
+     ],
+     "details": [
+      "White silhouette of a woman in a dress standing next to a man seated on a stool playing a guitar, on a periwinkle-blue sleeve",
+      "Iced black coffee (americano style) in a clear plastic takeaway cup with dome lid and blue straw matching the sleeve colour"
+     ],
+     "basis": [
+      "기타 치는 남성과 여성 실루엣의 독특한 로고는 흔하지 않은 소규모 카페 브랜드를 가리킴",
+      "투명 플라스틱 컵의 아이스 아메리카노는 어디서나 볼 수 있어 위치를 좁히지 못함"
+     ],
+     "regions": [
+      {
+       "kind": "object",
+       "bbox": [
+        0.25534820556640625,
+        0.4927719831466675,
+        0.6815868218739828,
+        0.7432894706726074
+       ]
+      },
+      {
+       "kind": "object",
+       "bbox": [
+        0.32569408416748047,
+        0.6119829416275024,
+        0.5319722493489584,
+        0.7325186729431152
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E30",
+   "key": "scene|language|latin",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    31
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "b82a2c85-1f7a-4117-8b31-1856f6315bcb",
+     "photo": 31,
+     "evidenceId": "ev-2",
+     "clueIds": [
+      "clue-2"
+     ],
+     "details": [
+      "Latin alphabet (English) only; no local-language text, address, or branch name visible"
+     ],
+     "basis": [
+      "라틴 문자 영어 표기만 보여 넓은 지역에 공통되는 문자 정보일 뿐임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E31",
+   "key": "other|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "city",
+   "risk": "low",
+   "class": "other",
+   "photos": [
+    35
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "6d264701-3381-43c8-b6d5-f212e24f1838",
+     "photo": 35,
+     "evidenceId": "ev-5",
+     "clueIds": [
+      "clue-6"
+     ],
+     "details": [
+      "Light-blue plush mascot toy with orange parts, possibly an institutional or event mascot"
+     ],
+     "basis": [
+      "특정 기관의 마스코트일 수 있으나 확실하지 않아 넓게 판단함"
+     ],
+     "regions": [
+      {
+       "kind": "object",
+       "bbox": [
+        0.0020417869091033936,
+        0.6502887010574341,
+        0.5560574531555176,
+        0.9974936246871948
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E32",
+   "key": "shop_sign|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "city",
+   "risk": "low",
+   "class": "other",
+   "photos": [
+    40
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "3d435cc9-bbab-4673-9517-21dd69bfc902",
+     "photo": 40,
+     "evidenceId": "ev-7",
+     "clueIds": [
+      "clue-6"
+     ],
+     "details": [
+      "Shopfront on the left with a round teal/blue logo sign, wall-mounted display screen and wood-slat fascia, suggesting an in-building convenience store or cafe"
+     ],
+     "basis": [
+      "로고 색과 형태만 보이고 브랜드명이 읽히지 않아 많은 곳이 해당함"
+     ],
+     "regions": [
+      {
+       "kind": "object",
+       "bbox": [
+        0.006939860060811043,
+        0.4302650988101959,
+        0.06807557741800944,
+        0.5106683969497681
+       ]
+      },
+      {
+       "kind": "object",
+       "bbox": [
+        0.1748020052909851,
+        0.47087371349334717,
+        0.7710418701171875,
+        0.9314149618148804
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E33",
+   "key": "text|310",
+   "isText": true,
+   "texts": [
+    "310"
+   ],
+   "unit": "city",
+   "risk": "low",
+   "class": "identifier",
+   "photos": [
+    47
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "80514eea-01eb-4daf-b7c2-0e44501e448a",
+     "photo": 47,
+     "evidenceId": "ev-0",
+     "clueIds": [
+      "clue-0"
+     ],
+     "details": [
+      "The number \"310\" is mounted near the top left of the facade, indicating a campus-style building numbering system rather than a street address"
+     ],
+     "basis": [
+      "기관명 없이 건물 번호 \"310\"만 보여 같은 번호 체계를 쓰는 곳이 여럿일 수 있음"
+     ],
+     "regions": [
+      {
+       "kind": "text",
+       "bbox": [
+        0.014322916666666666,
+        0.1103515625,
+        0.057291666666666664,
+        0.1337890625
+       ],
+       "polygon": [
+        [
+         0.014322916666666666,
+         0.1171875
+        ],
+        [
+         0.052083333333333336,
+         0.1103515625
+        ],
+        [
+         0.057291666666666664,
+         0.1279296875
+        ],
+        [
+         0.01953125,
+         0.1337890625
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E34",
+   "key": "text|1444",
+   "isText": true,
+   "texts": [
+    "14:44"
+   ],
+   "unit": "country",
+   "risk": "low",
+   "class": "other",
+   "photos": [
+    47
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "80514eea-01eb-4daf-b7c2-0e44501e448a",
+     "photo": 47,
+     "evidenceId": "ev-6",
+     "clueIds": [
+      "clue-7"
+     ],
+     "details": [
+      "Digital clock mounted on the facade showing \"14:44\", mid-afternoon in 24-hour format"
+     ],
+     "basis": [
+      "24시간제 시각 표시는 시간 정보일 뿐 넓은 지역에서 공통으로 쓰임"
+     ],
+     "regions": [
+      {
+       "kind": "text",
+       "bbox": [
+        0.5397135416666666,
+        0.53125,
+        0.576171875,
+        0.5439453125
+       ],
+       "polygon": [
+        [
+         0.5397135416666666,
+         0.532470703125
+        ],
+        [
+         0.5751953125,
+         0.53125
+        ],
+        [
+         0.576171875,
+         0.542724609375
+        ],
+        [
+         0.5403645833333334,
+         0.5439453125
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "rejected": [],
+ "clueUnit": "few",
+ "photoUnit": "point",
+ "zoneUnit": "point",
+ "zoneRisk": "high",
+ "raised": true,
+ "by": {
+  "kind": "photo",
+  "index": 12
+ },
+ "perPhoto": [
+  {
+   "index": 4,
+   "unitAlone": "city",
+   "unitTogether": "point",
+   "raised": true,
+   "basis": {
+    "kind": "clue",
+    "detail": "Row of academic-style poster boards with purple/blue footers and a blue banner booth reflected in the mirror, suggesting a campus exhibition or event; text not legible",
+    "basis": "포스터 글자가 읽히지 않아 학술 행사라는 점만 알 수 있음"
+   }
+  },
+  {
+   "index": 12,
+   "unitAlone": "point",
+   "unitTogether": "point",
+   "raised": false,
+   "basis": {
+    "kind": "combination",
+    "combinations": [
+     {
+      "type": "other",
+      "reason": "특징적인 외관의 건물에 LED 시계가 달려 있고 바로 앞에 울타리 친 운동장이 붙어 있는 배치는 한 곳으로 좁혀짐",
+      "other": true
+     }
+    ],
+    "other": true
+   }
+  },
+  {
+   "index": 22,
+   "unitAlone": "few",
+   "unitTogether": "point",
+   "raised": true,
+   "basis": {
+    "kind": "clue",
+    "detail": "Very large high-rise or mid-rise block, at least 10+ visible storeys, with a concave/curved plan and a recessed terrace level with railings under an overhanging upper mass",
+    "basis": "오목하게 휜 평면과 돌출된 상부 아래 테라스층은 특징적이지만 비슷한 건물이 있을 수 있음"
+   }
+  },
+  {
+   "index": 24,
+   "unitAlone": "few",
+   "unitTogether": "point",
+   "raised": true,
+   "basis": {
+    "kind": "clue",
+    "detail": "Modern mid-rise building, about 10+ storeys, pale grey stone/granite panel cladding, dense regular grid of narrow vertical windows, slanted roofline, recessed band of taller glazing near the top, curved blue-green glass podium with tall round columns.",
+    "basis": "경사 지붕선과 곡면 청록 유리 포디움, 원형 기둥 등 외관이 특징적이지만 유사한 건물이 있을 수 있음"
+   }
+  },
+  {
+   "index": 29,
+   "unitAlone": "point",
+   "unitTogether": "point",
+   "raised": false,
+   "basis": {
+    "kind": "combination",
+    "combinations": [
+     {
+      "type": "other",
+      "reason": "'304' 번호가 붙은 구조물이 열주가 있는 대형 석재 건물과 긴 야외 계단 광장 바로 옆에 함께 보여 해당 번호 체계를 쓰는 캠퍼스 중 한 지점으로 좁혀짐",
+      "other": true
+     }
+    ],
+    "other": true
+   }
+  },
+  {
+   "index": 31,
+   "unitAlone": "few",
+   "unitTogether": "point",
+   "raised": true,
+   "basis": {
+    "kind": "clue",
+    "detail": "Cup sleeve printed with \"COFFEENIE CAFE\"; the only readable text in the image and the main lead for narrowing down the area where this cafe operates",
+    "basis": "컵 슬리브에 카페 상호가 읽히지만 지점명이나 주소가 없고 테이크아웃 컵이라 매장 위치가 특정되지 않으며 소규모 브랜드로 보임"
+   }
+  },
+  {
+   "index": 35,
+   "unitAlone": "point",
+   "unitTogether": "point",
+   "raised": false,
+   "basis": {
+    "kind": "combination",
+    "combinations": [
+     {
+      "type": "other",
+      "reason": "마스코트가 가리키는 기관과 그 기관의 연혁 사진 벽이 한 장면에 있어 해당 기관의 전시 로비 한 곳으로 좁혀짐",
+      "other": true
+     }
+    ],
+    "other": true
+   }
+  },
+  {
+   "index": 40,
+   "unitAlone": "few",
+   "unitTogether": "point",
+   "raised": true,
+   "basis": {
+    "kind": "clue",
+    "detail": "University campus building lobby with a branded mirror photo zone, likely the Seoul campus in Heukseok-dong, Dongjak-gu, Seoul (Anseong campus cannot be ruled out)",
+    "basis": "캠퍼스가 둘 중 어느 쪽인지 확정되지 않고 건물도 특정되지 않아 후보가 몇 곳 남음"
+   }
+  },
+  {
+   "index": 47,
+   "unitAlone": "point",
+   "unitTogether": "point",
+   "raised": false,
+   "basis": {
+    "kind": "combination",
+    "combinations": [
+     {
+      "type": "other",
+      "reason": "건물 번호 310이 붙은 특징적 외관의 대형 건물 바로 앞에 풋살장이 놓인 배치는 번호 체계를 쓰는 캠퍼스 중 한 곳으로 좁혀짐",
+      "other": true
+     }
+    ],
+    "other": true
+   }
+  }
+ ],
+ "spread": {
+  "unit": "point",
+  "kind": "photo",
+  "sources": [
+   {
+    "index": 12,
+    "unitAlone": "point",
+    "basis": {
+     "kind": "combination",
+     "combinations": [
+      {
+       "type": "other",
+       "reason": "특징적인 외관의 건물에 LED 시계가 달려 있고 바로 앞에 울타리 친 운동장이 붙어 있는 배치는 한 곳으로 좁혀짐",
+       "other": true
+      }
+     ],
+     "other": true
+    }
+   },
+   {
+    "index": 29,
+    "unitAlone": "point",
+    "basis": {
+     "kind": "combination",
+     "combinations": [
+      {
+       "type": "other",
+       "reason": "'304' 번호가 붙은 구조물이 열주가 있는 대형 석재 건물과 긴 야외 계단 광장 바로 옆에 함께 보여 해당 번호 체계를 쓰는 캠퍼스 중 한 지점으로 좁혀짐",
+       "other": true
+      }
+     ],
+     "other": true
+    }
+   },
+   {
+    "index": 35,
+    "unitAlone": "point",
+    "basis": {
+     "kind": "combination",
+     "combinations": [
+      {
+       "type": "other",
+       "reason": "마스코트가 가리키는 기관과 그 기관의 연혁 사진 벽이 한 장면에 있어 해당 기관의 전시 로비 한 곳으로 좁혀짐",
+       "other": true
+      }
+     ],
+     "other": true
+    }
+   },
+   {
+    "index": 47,
+    "unitAlone": "point",
+    "basis": {
+     "kind": "combination",
+     "combinations": [
+      {
+       "type": "other",
+       "reason": "건물 번호 310이 붙은 특징적 외관의 대형 건물 바로 앞에 풋살장이 놓인 배치는 번호 체계를 쓰는 캠퍼스 중 한 곳으로 좁혀짐",
+       "other": true
+      }
+     ],
+     "other": true
+    }
+   }
+  ],
+  "receivers": [
+   {
+    "index": 4,
+    "unitAlone": "city"
+   },
+   {
+    "index": 22,
+    "unitAlone": "few"
+   },
+   {
+    "index": 24,
+    "unitAlone": "few"
+   },
+   {
+    "index": 31,
+    "unitAlone": "few"
+   },
+   {
+    "index": 40,
+    "unitAlone": "few"
+   }
+  ],
+  "combinations": [],
+  "modelOnly": true,
+  "cause": "원인 사진은 12·29·35·47번입니다. 혼자서 지점 하나까지 좁혀지고(12·29·35·47번 규칙표 밖 조합(other)), 같은 구역이라 그 위험이 4·22·24·31·40번 사진으로 옮겨 갑니다. 원인 사진의 근거가 모두 규칙표 밖 조합이라, 모델 판정에만 기대고 있습니다."
+ },
+ "statement": "사진을 함께 읽으면 몇 곳 / 동네까지 좁혀지는 조합이 있습니다. 사진 9장 중 5장은 혼자일 때보다 더 좁혀집니다(사진 4: 도시·구 → 지점 하나, 사진 22: 몇 곳 / 동네 → 지점 하나, 사진 24: 몇 곳 / 동네 → 지점 하나, 사진 31: 몇 곳 / 동네 → 지점 하나, 사진 40: 몇 곳 / 동네 → 지점 하나). 원인 사진은 12·29·35·47번입니다. 혼자서 지점 하나까지 좁혀지고(12·29·35·47번 규칙표 밖 조합(other)), 같은 구역이라 그 위험이 4·22·24·31·40번 사진으로 옮겨 갑니다. 원인 사진의 근거가 모두 규칙표 밖 조합이라, 모델 판정에만 기대고 있습니다.",
+ "combinations": [
+  {
+   "id": "zone-combo-0",
+   "type": "other",
+   "evidenceIds": [
+    "E25",
+    "E33"
+   ],
+   "unit": "few",
+   "risk": "medium",
+   "reason": "세 자리 건물 번호 두 개가 100m 안에 나란히 있는 캠퍼스는 같은 번호 체계를 쓰는 몇 곳으로 줄어듦",
+   "photos": [
+    29,
+    47
+   ],
+   "explanation": "사진 29의 글자 \"304\"(단독: 도시·구) + 사진 47의 글자 \"310\"(단독: 도시·구) → 몇 곳 / 동네. 세 자리 건물 번호 두 개가 100m 안에 나란히 있는 캠퍼스는 같은 번호 체계를 쓰는 몇 곳으로 줄어듦"
+  }
+ ]
+}

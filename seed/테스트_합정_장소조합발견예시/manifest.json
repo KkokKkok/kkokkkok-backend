@@ -1,0 +1,90 @@
+{
+ "version": 1,
+ "source": "kkokkkok-multi-research-poc",
+ "zone": "G1",
+ "places": [
+  {
+   "name": "테스트_합정_장소조합발견예시",
+   "category": "other",
+   "latitude": 37.54792175925925,
+   "longitude": 126.91586296296298,
+   "radiusMeters": 100,
+   "inspectionIds": [
+    "7600b0f1-9999-45b6-8f3e-63c221179107",
+    "5d4cbccf-e3e7-4389-b8e6-6dd0b3c0e687",
+    "5371b271-b03e-4b44-bcf2-fa5a34c12c4f",
+    "f6df372a-0384-4de3-9ec8-982469f160e4",
+    "35796298-0895-466d-a7d9-fd99d70675df",
+    "3dfbc4f3-9cb2-4fa0-8510-f17fdaceca11"
+   ]
+  }
+ ],
+ "photos": [
+  {
+   "file": "photos/7600b0f1-9999-45b6-8f3e-63c221179107.jpg",
+   "contentType": "image/jpeg",
+   "latitude": 37.547919444444446,
+   "longitude": 126.91565833333334,
+   "capturedAt": "2026-11-08T12:00:00",
+   "labels": [
+    "테스트_합정_장소조합발견예시"
+   ],
+   "inspectionId": "7600b0f1-9999-45b6-8f3e-63c221179107"
+  },
+  {
+   "file": "photos/5d4cbccf-e3e7-4389-b8e6-6dd0b3c0e687.jpg",
+   "contentType": "image/jpeg",
+   "latitude": 37.54792777777777,
+   "longitude": 126.91565,
+   "capturedAt": "2026-11-08T12:00:00",
+   "labels": [
+    "테스트_합정_장소조합발견예시"
+   ],
+   "inspectionId": "5d4cbccf-e3e7-4389-b8e6-6dd0b3c0e687"
+  },
+  {
+   "file": "photos/5371b271-b03e-4b44-bcf2-fa5a34c12c4f.jpg",
+   "contentType": "image/jpeg",
+   "latitude": 37.54779722222222,
+   "longitude": 126.91620555555556,
+   "capturedAt": "2026-11-08T12:00:00",
+   "labels": [
+    "테스트_합정_장소조합발견예시"
+   ],
+   "inspectionId": "5371b271-b03e-4b44-bcf2-fa5a34c12c4f"
+  },
+  {
+   "file": "photos/f6df372a-0384-4de3-9ec8-982469f160e4.jpg",
+   "contentType": "image/jpeg",
+   "latitude": 37.54804166666666,
+   "longitude": 126.91630555555557,
+   "capturedAt": "2026-11-08T12:00:00",
+   "labels": [
+    "테스트_합정_장소조합발견예시"
+   ],
+   "inspectionId": "f6df372a-0384-4de3-9ec8-982469f160e4"
+  },
+  {
+   "file": "photos/35796298-0895-466d-a7d9-fd99d70675df.jpg",
+   "contentType": "image/jpeg",
+   "latitude": 37.54793055555555,
+   "longitude": 126.91561111111112,
+   "capturedAt": "2026-11-08T12:00:00",
+   "labels": [
+    "테스트_합정_장소조합발견예시"
+   ],
+   "inspectionId": "35796298-0895-466d-a7d9-fd99d70675df"
+  },
+  {
+   "file": "photos/3dfbc4f3-9cb2-4fa0-8510-f17fdaceca11.jpg",
+   "contentType": "image/jpeg",
+   "latitude": 37.547913888888885,
+   "longitude": 126.91574722222222,
+   "capturedAt": "2026-11-08T12:00:00",
+   "labels": [
+    "테스트_합정_장소조합발견예시"
+   ],
+   "inspectionId": "3dfbc4f3-9cb2-4fa0-8510-f17fdaceca11"
+  }
+ ]
+}

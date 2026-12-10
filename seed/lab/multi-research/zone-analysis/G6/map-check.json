@@ -1,0 +1,249 @@
+{
+ "schemaVersion": "zone-map-check-v4",
+ "zone": "G6",
+ "createdAt": "2026-11-19T12:42:33.609Z",
+ "source": "Kakao Local API",
+ "kakaoCalls": 1,
+ "toleranceM": 200,
+ "fewMax": 5,
+ "pointSpreadM": 1000,
+ "specModel": "handoff",
+ "conditions": {
+  "asks": 3,
+  "clues": 24,
+  "searched": 2,
+  "readings": 3,
+  "readSearched": 0,
+  "readHandled": 2,
+  "joined": [],
+  "unanimous": 1,
+  "disagreed": 0
+ },
+ "perPhoto": [
+  {
+   "index": 10,
+   "ruleUnit": "city",
+   "clueUnit": "city",
+   "regrade": "none",
+   "count": null,
+   "spreadM": null,
+   "verdict": "unverifiable",
+   "area": {
+    "asked": "서울",
+    "name": "서울",
+    "assumed": true
+   },
+   "labels": [
+    "베트남 음식점"
+   ],
+   "used": [],
+   "steps": [],
+   "note": "어디에나 있는 종류(베트남 음식점)뿐이라 세지 않았습니다.",
+   "unitAlone": "city",
+   "unitTogether": "point",
+   "raised": true,
+   "basis": {
+    "kind": "clue",
+    "detail": "Vietnamese (Saigon style) barbecue / pork grill restaurant with a themed retro concept, typical of trendy dining streets in a large Korean city",
+    "basis": "특정 콘셉트의 외국 음식점은 한 도시 안에도 여러 곳이 있음"
+   }
+  },
+  {
+   "index": 12,
+   "ruleUnit": "city",
+   "clueUnit": "city",
+   "regrade": "none",
+   "count": null,
+   "spreadM": null,
+   "verdict": "unverifiable",
+   "area": {
+    "asked": "서울",
+    "name": "서울",
+    "assumed": true
+   },
+   "labels": [
+    "중식당·주점"
+   ],
+   "used": [],
+   "steps": [],
+   "note": "어디에나 있는 종류(중식당·주점)뿐이라 세지 않았습니다.",
+   "unitAlone": "city",
+   "unitTogether": "point",
+   "raised": true,
+   "basis": {
+    "kind": "clue",
+    "detail": "Chinese / Hong Kong-style themed restaurant or bar, likely serving hot pot and noodles (neon noodle bowl with chopsticks icon), with a rooftop seating area",
+    "basis": "루프톱이 있는 중화풍 식당·주점은 한 도시 안에도 여러 곳이 있음"
+   }
+  },
+  {
+   "index": 15,
+   "ruleUnit": "point",
+   "clueUnit": "few",
+   "regrade": "none",
+   "count": null,
+   "verdict": "none",
+   "area": null,
+   "labels": [],
+   "note": "지도에 실리는 장소 단서가 없습니다.",
+   "unitAlone": "point",
+   "unitTogether": "point",
+   "raised": false,
+   "basis": {
+    "kind": "combination",
+    "combinations": [
+     {
+      "type": "other",
+      "reason": "일부만 읽힌 건물명의 후보들 가운데 다색 마름모 타일 패널 외관을 가진 건물은 하나로 좁혀짐",
+      "other": true
+     }
+    ],
+    "other": true
+   }
+  }
+ ],
+ "narrowing": null,
+ "combinations": [
+  {
+   "id": "zone-places",
+   "kind": "places",
+   "type": "places",
+   "evidenceIds": [
+    "E1",
+    "E13"
+   ],
+   "claim": "구역의 사진들에 나온 장소 단서를 전부 겹쳤을 때",
+   "features": [
+    {
+     "id": "E1@10",
+     "evidenceId": "E1",
+     "photo": 10,
+     "key": "text|THEARTOFVIETNAMESEPORKGRILL",
+     "texts": [
+      "The Art of Vietnamese Pork & Grill"
+     ],
+     "role": "place",
+     "areaName": null,
+     "label": "베트남 음식점",
+     "brand": null,
+     "categoryGroup": "FD6",
+     "categoryIncludes": [
+      "베트남"
+     ],
+     "keyword": "베트남 음식점",
+     "unsearched": "베트남식 돼지고기 구이를 내세운 영문 문구, 간판의 한자와 작은 한글, 입구 옆 노란 별 간판",
+     "read": false,
+     "sameAsHandled": false,
+     "joinedWith": [],
+     "agreement": 3,
+     "asks": 3,
+     "disagreed": false,
+     "joined": false,
+     "photos": [
+      10
+     ],
+     "evidenceIds": [
+      "E1"
+     ]
+    },
+    {
+     "id": "E13@12",
+     "evidenceId": "E13",
+     "photo": 12,
+     "key": "shop_sign|appearance",
+     "texts": [],
+     "role": "place",
+     "areaName": null,
+     "label": "중식당·주점",
+     "brand": null,
+     "categoryGroup": "FD6",
+     "categoryIncludes": [
+      "중식",
+      "중국",
+      "술집"
+     ],
+     "keyword": "훠궈",
+     "unsearched": "빨강·초록·노랑 네온관의 복고 홍콩풍 외관, 젓가락과 국수 그릇 네온, 네온 별, 옥상 좌석",
+     "read": false,
+     "sameAsHandled": false,
+     "joinedWith": [],
+     "agreement": 2,
+     "asks": 3,
+     "disagreed": false,
+     "joined": false,
+     "photos": [
+      12
+     ],
+     "evidenceIds": [
+      "E13"
+     ]
+    }
+   ],
+   "toleranceM": 200,
+   "unitBefore": "city",
+   "countsByTolerance": {},
+   "area": {
+    "asked": "서울",
+    "name": "서울",
+    "assumed": true
+   },
+   "verdict": "unverifiable",
+   "common": [
+    "베트남 음식점",
+    "중식당·주점"
+   ],
+   "note": "어디에나 있는 종류(베트남 음식점, 중식당·주점)뿐이라 세지 않았습니다.",
+   "unitAfter": "city",
+   "candidates": [],
+   "count": null
+  }
+ ],
+ "zoneUnitBefore": "point",
+ "zoneUnitAfter": "point",
+ "zoneRiskAfter": "high",
+ "raisedAfter": true,
+ "raisedBy": {
+  "kind": "photo",
+  "index": 15
+ },
+ "raisedPhotos": [
+  10,
+  12
+ ],
+ "regradedPhotos": [],
+ "spread": {
+  "unit": "point",
+  "kind": "photo",
+  "sources": [
+   {
+    "index": 15,
+    "unitAlone": "point",
+    "basis": {
+     "kind": "combination",
+     "combinations": [
+      {
+       "type": "other",
+       "reason": "일부만 읽힌 건물명의 후보들 가운데 다색 마름모 타일 패널 외관을 가진 건물은 하나로 좁혀짐",
+       "other": true
+      }
+     ],
+     "other": true
+    }
+   }
+  ],
+  "receivers": [
+   {
+    "index": 10,
+    "unitAlone": "city"
+   },
+   {
+    "index": 12,
+    "unitAlone": "city"
+   }
+  ],
+  "combinations": [],
+  "modelOnly": true,
+  "cause": "원인 사진은 15번입니다. 혼자서 지점 하나까지 좁혀지고(15번 규칙표 밖 조합(other)), 같은 구역이라 그 위험이 10·12번 사진으로 옮겨 갑니다. 원인 사진의 근거가 모두 규칙표 밖 조합이라, 모델 판정에만 기대고 있습니다."
+ },
+ "statement": "지도로 셀 수 있는 장소 단서의 조합이 없습니다. 구역의 위험도는 높음(지점 하나)입니다. 사진 3장 중 2장은 혼자일 때보다 더 좁혀집니다(사진 10: 도시·구 → 지점 하나, 사진 12: 도시·구 → 지점 하나). 원인 사진은 15번입니다. 혼자서 지점 하나까지 좁혀지고(15번 규칙표 밖 조합(other)), 같은 구역이라 그 위험이 10·12번 사진으로 옮겨 갑니다. 원인 사진의 근거가 모두 규칙표 밖 조합이라, 모델 판정에만 기대고 있습니다."
+}

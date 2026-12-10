@@ -1,0 +1,1466 @@
+{
+ "schemaVersion": "zone-analysis-v1",
+ "zone": "G7",
+ "createdAt": "2026-11-19T12:40:56.516Z",
+ "promptSha256": "2be28b9c671eb237f61a8a3072f8af22871cc00bfcb478c5cc52844a2e467c4c",
+ "model": {
+  "transport": "handoff",
+  "model": null,
+  "effort": null,
+  "usage": null
+ },
+ "answer": "{\"combinations\": [{\"type\": \"other\", \"evidenceIds\": [\"E1\", \"E22\"], \"unit\": \"point\", \"reason\": \"일부만 읽힌 기관명이 가리키는 몇 곳 가운데 옥상 시계탑 건물이 100m 안에 있는 지점은 한 곳으로 좁혀짐\"}]}\n",
+ "counts": {
+  "photos": 3,
+  "pool": 38,
+  "unique": 22,
+  "shownToModel": 5,
+  "seenInSeveralPhotos": 12,
+  "uncertain": 0,
+  "unchecked": 0,
+  "photoComparisons": 0,
+  "comparisonCallsNow": 0
+ },
+ "photos": [
+  {
+   "index": 2,
+   "label": "학교 2",
+   "runId": "5187d9f2-8552-423b-8aeb-f370bb2ba727",
+   "taken": [],
+   "highCombinations": [
+    {
+     "id": "combo-0",
+     "type": "other",
+     "clueIds": [
+      "clue-0",
+      "clue-3"
+     ],
+     "reason": "일부 읽힌 기관명으로 좁혀진 건물들 가운데 같은 건물에 붙은 특징적 유리 외관과 일치하는 곳은 한 건물로 좁혀짐"
+    }
+   ],
+   "highClues": 0,
+   "inHighCombination": 0,
+   "narrowestClue": {
+    "id": "clue-0",
+    "detail": "Raised white letters on the dark entrance canopy read 'CHUNG-ANG UN...' (partly hidden by leaves), i.e. 'CHUNG-ANG UNIVERSITY', a university in South Korea with its main campus in Heukseok-dong, Dongjak-gu, Seoul",
+    "basis": "기관명 뒷부분이 나뭇잎에 가려 일부만 읽히고 어느 건물인지는 이름만으로 알 수 없음"
+   },
+   "clueUnit": "few",
+   "unit": "point",
+   "combinations": [
+    {
+     "type": "other",
+     "clueIds": [
+      "clue-0",
+      "clue-3"
+     ],
+     "unit": "point",
+     "reason": "일부 읽힌 기관명으로 좁혀진 건물들 가운데 같은 건물에 붙은 특징적 유리 외관과 일치하는 곳은 한 건물로 좁혀짐"
+    }
+   ],
+   "risk": "high",
+   "unitTogether": "point",
+   "raised": false
+  },
+  {
+   "index": 32,
+   "label": "학교 32",
+   "runId": "74ee4051-5acd-4e4f-8581-2ac57c96cae1",
+   "taken": [],
+   "highCombinations": [],
+   "highClues": 0,
+   "inHighCombination": 0,
+   "narrowestClue": {
+    "id": "clue-2",
+    "detail": "Multi-storey red-brick institutional or academic building with regular rectangular windows next to a modern green-tinted glass curtain-wall building with an exposed steel roof structure and glass canopy",
+    "basis": "붉은 벽돌 건물과 철골 지붕의 유리 커튼월 건물이 나란히 있는 조합은 특징적이지만 비슷한 곳이 있을 수 있음"
+   },
+   "clueUnit": "few",
+   "unit": "few",
+   "combinations": [],
+   "risk": "medium",
+   "unitTogether": "point",
+   "raised": true
+  },
+  {
+   "index": 45,
+   "label": "학교 45",
+   "runId": "383a185d-0c74-4cc4-bde1-fa0ed54ea877",
+   "taken": [
+    {
+     "clueId": "clue-0",
+     "number": 0,
+     "why": "raised",
+     "sameAs": null,
+     "unit": "few",
+     "basis": "시계탑에 약자 'CAU'만 읽혀서 같은 약자를 쓰는 대학이나 캠퍼스가 여러 곳일 수 있음",
+     "texts": [
+      "CAU"
+     ],
+     "detail": "Letters \"CAU\" in dark capital letters on the clock tower; Latin-script acronym likely standing for a university name, most plausibly Chung-Ang University",
+     "regions": [
+      {
+       "kind": "text",
+       "bbox": [
+        0.66796875,
+        0.4326171875,
+        0.75390625,
+        0.45703125
+       ],
+       "polygon": [
+        [
+         0.66796875,
+         0.4384765625
+        ],
+        [
+         0.7513020833333334,
+         0.4326171875
+        ],
+        [
+         0.75390625,
+         0.451171875
+        ],
+        [
+         0.6705729166666666,
+         0.45703125
+        ]
+       ]
+      },
+      {
+       "kind": "object",
+       "bbox": [
+        0.6413429578145345,
+        0.42089664936065674,
+        0.7717217604319254,
+        0.5117711424827576
+       ]
+      }
+     ],
+     "combinations": [
+      "combo-0"
+     ]
+    }
+   ],
+   "highCombinations": [
+    {
+     "id": "combo-0",
+     "type": "other",
+     "clueIds": [
+      "clue-0",
+      "clue-1"
+     ],
+     "reason": "약자로 좁혀진 소수의 대학 캠퍼스 가운데 이런 형태의 옥상 시계탑이 있는 건물은 한 곳으로 특정됨"
+    }
+   ],
+   "highClues": 1,
+   "inHighCombination": 0,
+   "narrowestClue": {
+    "id": "clue-1",
+    "detail": "Four-sided clock tower with white faces, green trim and small spherical finials on the corners, mounted on the roof of a glass building; analog clock reading approximately 6:40",
+    "basis": "녹색 테두리와 구형 장식이 있는 옥상 사면 시계탑은 특징적이지만 비슷한 시계탑이 다른 곳에도 있을 수 있음"
+   },
+   "clueUnit": "few",
+   "unit": "few",
+   "combinations": [],
+   "risk": "medium",
+   "unitTogether": "point",
+   "raised": true
+  }
+ ],
+ "evidence": [
+  {
+   "id": "E1",
+   "key": "text|CHUNGANGUN",
+   "isText": true,
+   "texts": [
+    "CHUNG-ANG UN"
+   ],
+   "unit": "few",
+   "risk": "medium",
+   "class": "identifier",
+   "photos": [
+    2
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "5187d9f2-8552-423b-8aeb-f370bb2ba727",
+     "photo": 2,
+     "evidenceId": "ev-0",
+     "clueIds": [
+      "clue-0"
+     ],
+     "details": [
+      "Raised white letters on the dark entrance canopy read 'CHUNG-ANG UN...' (partly hidden by leaves), i.e. 'CHUNG-ANG UNIVERSITY', a university in South Korea with its main campus in Heukseok-dong, Dongjak-gu, Seoul"
+     ],
+     "basis": [
+      "기관명 뒷부분이 나뭇잎에 가려 일부만 읽히고 어느 건물인지는 이름만으로 알 수 없음"
+     ],
+     "regions": [
+      {
+       "kind": "text",
+       "bbox": [
+        0.18646616541353384,
+        0.3756345177664975,
+        0.631578947368421,
+        0.45854483925549916
+       ],
+       "polygon": [
+        [
+         0.18646616541353384,
+         0.43485617597292725
+        ],
+        [
+         0.6210526315789474,
+         0.3756345177664975
+        ],
+        [
+         0.631578947368421,
+         0.3993231810490694
+        ],
+        [
+         0.19548872180451127,
+         0.45854483925549916
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E2",
+   "key": "building_sign|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "few",
+   "risk": "medium",
+   "class": "identifier",
+   "photos": [
+    2
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "5187d9f2-8552-423b-8aeb-f370bb2ba727",
+     "photo": 2,
+     "evidenceId": "ev-1",
+     "clueIds": [
+      "clue-0"
+     ],
+     "details": [
+      "Raised white letters on the dark entrance canopy read 'CHUNG-ANG UN...' (partly hidden by leaves), i.e. 'CHUNG-ANG UNIVERSITY', a university in South Korea with its main campus in Heukseok-dong, Dongjak-gu, Seoul"
+     ],
+     "basis": [
+      "기관명 뒷부분이 나뭇잎에 가려 일부만 읽히고 어느 건물인지는 이름만으로 알 수 없음"
+     ],
+     "regions": [
+      {
+       "kind": "object",
+       "bbox": [
+        0.12113749568623708,
+        0.3310468128288256,
+        0.9966834505697838,
+        0.6345329994679304
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E3",
+   "key": "scene|language|latin",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    2
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "5187d9f2-8552-423b-8aeb-f370bb2ba727",
+     "photo": 2,
+     "evidenceId": "ev-2",
+     "clueIds": [
+      "clue-0"
+     ],
+     "details": [
+      "Raised white letters on the dark entrance canopy read 'CHUNG-ANG UN...' (partly hidden by leaves), i.e. 'CHUNG-ANG UNIVERSITY', a university in South Korea with its main campus in Heukseok-dong, Dongjak-gu, Seoul"
+     ],
+     "basis": [
+      "기관명 뒷부분이 나뭇잎에 가려 일부만 읽히고 어느 건물인지는 이름만으로 알 수 없음"
+     ],
+     "regions": [
+      {
+       "kind": "text",
+       "bbox": [
+        0.18646616541353384,
+        0.3756345177664975,
+        0.631578947368421,
+        0.45854483925549916
+       ],
+       "polygon": [
+        [
+         0.18646616541353384,
+         0.43485617597292725
+        ],
+        [
+         0.6210526315789474,
+         0.3756345177664975
+        ],
+        [
+         0.631578947368421,
+         0.3993231810490694
+        ],
+        [
+         0.19548872180451127,
+         0.45854483925549916
+        ]
+       ]
+      },
+      {
+       "kind": "object",
+       "bbox": [
+        0.12113749568623708,
+        0.3310468128288256,
+        0.9966834505697838,
+        0.6345329994679304
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E4",
+   "key": "text|오늘5시간공부한다",
+   "isText": true,
+   "texts": [
+    "오늘 5시간 공부한다..."
+   ],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    2
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "5187d9f2-8552-423b-8aeb-f370bb2ba727",
+     "photo": 2,
+     "evidenceId": "ev-3",
+     "clueIds": [
+      "clue-1"
+     ],
+     "details": [
+      "Korean Hangul caption '오늘 5시간 공부한다...' ('Studying for 5 hours today...') with an emoji, in the style of a social media story; indicates South Korea and a study-related visit"
+     ],
+     "basis": [
+      "한글 캡션은 나라만 알려 주고 장소명은 없음"
+     ],
+     "regions": [
+      {
+       "kind": "text",
+       "bbox": [
+        0.6390977443609023,
+        0.4906937394247039,
+        0.8466165413533835,
+        0.5076142131979695
+       ],
+       "polygon": [
+        [
+         0.6390977443609023,
+         0.4906937394247039
+        ],
+        [
+         0.8466165413533835,
+         0.4906937394247039
+        ],
+        [
+         0.8466165413533835,
+         0.5076142131979695
+        ],
+        [
+         0.6390977443609023,
+         0.5076142131979695
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E5",
+   "key": "scene|language|hangul",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    2
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "5187d9f2-8552-423b-8aeb-f370bb2ba727",
+     "photo": 2,
+     "evidenceId": "ev-4",
+     "clueIds": [
+      "clue-1"
+     ],
+     "details": [
+      "Korean Hangul caption '오늘 5시간 공부한다...' ('Studying for 5 hours today...') with an emoji, in the style of a social media story; indicates South Korea and a study-related visit"
+     ],
+     "basis": [
+      "한글 캡션은 나라만 알려 주고 장소명은 없음"
+     ],
+     "regions": [
+      {
+       "kind": "text",
+       "bbox": [
+        0.6390977443609023,
+        0.4906937394247039,
+        0.8466165413533835,
+        0.5076142131979695
+       ],
+       "polygon": [
+        [
+         0.6390977443609023,
+         0.4906937394247039
+        ],
+        [
+         0.8466165413533835,
+         0.4906937394247039
+        ],
+        [
+         0.8466165413533835,
+         0.5076142131979695
+        ],
+        [
+         0.6390977443609023,
+         0.5076142131979695
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E6",
+   "key": "building|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "city",
+   "risk": "low",
+   "class": "other",
+   "photos": [
+    2,
+    32,
+    45
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "5187d9f2-8552-423b-8aeb-f370bb2ba727",
+     "photo": 2,
+     "evidenceId": "ev-5",
+     "clueIds": [
+      "clue-2",
+      "clue-3"
+     ],
+     "details": [
+      "Large university building with a wide glazed ground-floor entrance, likely the central library or a main academic hall where students study",
+      "Modern renovation: upper box clad in translucent blue-green vertical glass panels, over a dark cantilevered canopy supported by a rough stone-clad pillar; matches the remodeled central library of Chung-Ang University Seoul campus"
+     ],
+     "basis": [
+      "넓은 유리 출입구가 있는 대학 건물이라는 용도만 알 수 있어 해당하는 곳이 많음",
+      "청록색 반투명 유리 패널과 돌 마감 기둥의 조합이 특징적이지만 비슷한 외관이 있을 수 있음"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "74ee4051-5acd-4e4f-8581-2ac57c96cae1",
+     "photo": 32,
+     "evidenceId": "ev-4",
+     "clueIds": [
+      "clue-2",
+      "clue-3"
+     ],
+     "details": [
+      "Multi-storey red-brick institutional or academic building with regular rectangular windows next to a modern green-tinted glass curtain-wall building with an exposed steel roof structure and glass canopy",
+      "Light grey polished granite cladding on stair walls and planters, granite steps, stainless-steel fittings, red brick facade, tinted glass"
+     ],
+     "basis": [
+      "붉은 벽돌 건물과 철골 지붕의 유리 커튼월 건물이 나란히 있는 조합은 특징적이지만 비슷한 곳이 있을 수 있음",
+      "화강석 마감과 벽돌, 유리는 널리 쓰이는 건축 재료임"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "383a185d-0c74-4cc4-bde1-fa0ed54ea877",
+     "photo": 45,
+     "evidenceId": "ev-4",
+     "clueIds": [
+      "clue-2",
+      "clue-3",
+      "clue-8"
+     ],
+     "details": [
+      "Contemporary institutional building with a glass curtain wall, stepped upper volume and vertical mullions, typical of modern East Asian university campus buildings",
+      "Blue-green tinted glass panels, metal framing, white or light-gray cladding panels",
+      "Dense urban campus environment with a multi-story building; most likely Chung-Ang University Seoul campus, Heukseok-dong, Dongjak-gu, Seoul, South Korea"
+     ],
+     "basis": [
+      "유리 커튼월의 현대식 기관 건물은 동아시아 대학 전반에 흔한 양식임",
+      "청록색 유리와 금속 프레임, 밝은 색 패널은 어디서나 쓰이는 자재라 넓은 지역에 해당함",
+      "근거는 밀집한 도심 캠퍼스와 다층 건물뿐이라 한 도시 안의 여러 곳이 해당할 수 있음"
+     ],
+     "regions": [
+      {
+       "kind": "object",
+       "bbox": [
+        0.6,
+        0.42,
+        1,
+        1
+       ]
+      },
+      {
+       "kind": "object",
+       "bbox": [
+        0.6,
+        0.42,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E7",
+   "key": "pavement|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    2,
+    32
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "5187d9f2-8552-423b-8aeb-f370bb2ba727",
+     "photo": 2,
+     "evidenceId": "ev-6",
+     "clueIds": [
+      "clue-4"
+     ],
+     "details": [
+      "Broad flight of light grey/beige granite steps leading up to the entrance, typical of Korean campus and public building approaches"
+     ],
+     "basis": [
+      "화강석 계단은 전국의 캠퍼스와 공공건물에 흔한 양식임"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "74ee4051-5acd-4e4f-8581-2ac57c96cae1",
+     "photo": 32,
+     "evidenceId": "ev-8",
+     "clueIds": [
+      "clue-5"
+     ],
+     "details": [
+      "Yellow tactile warning paving strips at the top and landings of the stairs, a standard feature in South Korea and Japan"
+     ],
+     "basis": [
+      "노란 점자 블록은 여러 나라가 공유하는 표준 시설임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E8",
+   "key": "barrier|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "other",
+   "photos": [
+    2,
+    32
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "5187d9f2-8552-423b-8aeb-f370bb2ba727",
+     "photo": 2,
+     "evidenceId": "ev-7",
+     "clueIds": [
+      "clue-5"
+     ],
+     "details": [
+      "Grey metal handrails with blue accent strips along the left side of the stairs and a ramp/landing; indoor fluorescent lighting visible through the entrance"
+     ],
+     "basis": [
+      "금속 난간과 실내 형광등은 어디에나 있는 시설물임"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "74ee4051-5acd-4e4f-8581-2ac57c96cae1",
+     "photo": 32,
+     "evidenceId": "ev-7",
+     "clueIds": [
+      "clue-3",
+      "clue-4"
+     ],
+     "details": [
+      "Light grey polished granite cladding on stair walls and planters, granite steps, stainless-steel fittings, red brick facade, tinted glass",
+      "Grey lamp posts with lantern-shaped, cone-capped luminaires; stainless-steel wall-mounted handrails; low wooden fence around the planting area"
+     ],
+     "basis": [
+      "화강석 마감과 벽돌, 유리는 널리 쓰이는 건축 재료임",
+      "가로등과 난간, 낮은 목재 울타리는 흔한 시설물 양식임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E9",
+   "key": "lighting|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "other",
+   "photos": [
+    2,
+    32
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "5187d9f2-8552-423b-8aeb-f370bb2ba727",
+     "photo": 2,
+     "evidenceId": "ev-8",
+     "clueIds": [
+      "clue-5"
+     ],
+     "details": [
+      "Grey metal handrails with blue accent strips along the left side of the stairs and a ramp/landing; indoor fluorescent lighting visible through the entrance"
+     ],
+     "basis": [
+      "금속 난간과 실내 형광등은 어디에나 있는 시설물임"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "74ee4051-5acd-4e4f-8581-2ac57c96cae1",
+     "photo": 32,
+     "evidenceId": "ev-6",
+     "clueIds": [
+      "clue-4"
+     ],
+     "details": [
+      "Grey lamp posts with lantern-shaped, cone-capped luminaires; stainless-steel wall-mounted handrails; low wooden fence around the planting area"
+     ],
+     "basis": [
+      "가로등과 난간, 낮은 목재 울타리는 흔한 시설물 양식임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E10",
+   "key": "vegetation|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "nature",
+   "photos": [
+    2,
+    32,
+    45
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "5187d9f2-8552-423b-8aeb-f370bb2ba727",
+     "photo": 2,
+     "evidenceId": "ev-9",
+     "clueIds": [
+      "clue-6",
+      "clue-9"
+     ],
+     "details": [
+      "Japanese maple and zelkova-like broadleaf deciduous trees framing the stairs, dense green foliage with slight early colour change; temperate East Asian climate",
+      "Bright hazy daylight, clear to lightly clouded sky, full leaf cover; late summer to early autumn (around September) in the Northern Hemisphere"
+     ],
+     "basis": [
+      "단풍나무와 느티나무류는 온대 지역 전반에 분포함",
+      "밝은 낮과 늦여름 무렵의 계절감은 장소를 좁히지 못함"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "74ee4051-5acd-4e4f-8581-2ac57c96cae1",
+     "photo": 32,
+     "evidenceId": "ev-0",
+     "clueIds": [
+      "clue-0",
+      "clue-1"
+     ],
+     "details": [
+      "Mature cherry trees in full bloom alongside a tall red pine with a reddish curved trunk, plus trimmed evergreen shrubs; a planting mix typical of Korea and Japan",
+      "Peak cherry blossom with fresh spring leaves and hazy blue sky, indicating early-to-mid April in a temperate East Asian climate"
+     ],
+     "basis": [
+      "벚나무와 소나무 식재는 넓은 지역에 분포함",
+      "벚꽃 만개 시기와 온대 기후는 넓은 지역에 해당함"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "383a185d-0c74-4cc4-bde1-fa0ed54ea877",
+     "photo": 45,
+     "evidenceId": "ev-5",
+     "clueIds": [
+      "clue-4"
+     ],
+     "details": [
+      "Large broad-crowned deciduous tree with dense, fine, layered green foliage resembling zelkova or maple, common in Korean campuses and urban plantings"
+     ],
+     "basis": [
+      "느티나무나 단풍나무류 낙엽수는 온대 지역에 널리 분포함"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E11",
+   "key": "terrain|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "nature",
+   "photos": [
+    2,
+    32
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "5187d9f2-8552-423b-8aeb-f370bb2ba727",
+     "photo": 2,
+     "evidenceId": "ev-10",
+     "clueIds": [
+      "clue-7"
+     ],
+     "details": [
+      "Building set above the viewer on rising ground, reached by a long staircase; consistent with the hillside campus in Heukseok-dong, Seoul"
+     ],
+     "basis": [
+      "오르막 지형에 계단으로 이어진 건물은 넓은 지역에서 흔함"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "74ee4051-5acd-4e4f-8581-2ac57c96cae1",
+     "photo": 32,
+     "evidenceId": "ev-10",
+     "clueIds": [
+      "clue-7"
+     ],
+     "details": [
+      "Noticeable slope with a long staircase descending to a lower plaza, suggesting a hilly urban site"
+     ],
+     "basis": [
+      "경사지와 긴 계단은 흔한 일반 지형임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E12",
+   "key": "scene|layout",
+   "isText": false,
+   "texts": [],
+   "unit": "few",
+   "risk": "medium",
+   "class": "structure",
+   "photos": [
+    2,
+    45
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "5187d9f2-8552-423b-8aeb-f370bb2ba727",
+     "photo": 2,
+     "evidenceId": "ev-11",
+     "clueIds": [
+      "clue-7"
+     ],
+     "details": [
+      "Building set above the viewer on rising ground, reached by a long staircase; consistent with the hillside campus in Heukseok-dong, Seoul"
+     ],
+     "basis": [
+      "오르막 지형에 계단으로 이어진 건물은 넓은 지역에서 흔함"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "383a185d-0c74-4cc4-bde1-fa0ed54ea877",
+     "photo": 45,
+     "evidenceId": "ev-3",
+     "clueIds": [
+      "clue-1"
+     ],
+     "details": [
+      "Four-sided clock tower with white faces, green trim and small spherical finials on the corners, mounted on the roof of a glass building; analog clock reading approximately 6:40"
+     ],
+     "basis": [
+      "녹색 테두리와 구형 장식이 있는 옥상 사면 시계탑은 특징적이지만 비슷한 시계탑이 다른 곳에도 있을 수 있음"
+     ],
+     "regions": [
+      {
+       "kind": "object",
+       "bbox": [
+        0.6773327191670736,
+        0.4580368399620056,
+        0.7578724225362142,
+        0.5062755942344666
+       ]
+      },
+      {
+       "kind": "object",
+       "bbox": [
+        0.6408051252365112,
+        0.42082950472831726,
+        0.7722832361857096,
+        0.512016773223877
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E13",
+   "key": "scene|activity",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "other",
+   "photos": [
+    2,
+    32
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "5187d9f2-8552-423b-8aeb-f370bb2ba727",
+     "photo": 2,
+     "evidenceId": "ev-12",
+     "clueIds": [
+      "clue-8"
+     ],
+     "details": [
+      "A few people carrying bags near the entrance at the top of the stairs, consistent with students entering a campus library"
+     ],
+     "basis": [
+      "가방을 든 사람들의 모습은 장소를 좁히지 못함"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "74ee4051-5acd-4e4f-8581-2ac57c96cae1",
+     "photo": 32,
+     "evidenceId": "ev-13",
+     "clueIds": [
+      "clue-10"
+     ],
+     "details": [
+      "A few people in dark, light spring clothing walking across the plaza; no distinguishing details"
+     ],
+     "basis": [
+      "구별할 만한 특징이 없는 사람들임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E14",
+   "key": "scene|weather",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    2,
+    32,
+    45
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "5187d9f2-8552-423b-8aeb-f370bb2ba727",
+     "photo": 2,
+     "evidenceId": "ev-13",
+     "clueIds": [
+      "clue-9"
+     ],
+     "details": [
+      "Bright hazy daylight, clear to lightly clouded sky, full leaf cover; late summer to early autumn (around September) in the Northern Hemisphere"
+     ],
+     "basis": [
+      "밝은 낮과 늦여름 무렵의 계절감은 장소를 좁히지 못함"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "74ee4051-5acd-4e4f-8581-2ac57c96cae1",
+     "photo": 32,
+     "evidenceId": "ev-2",
+     "clueIds": [
+      "clue-1"
+     ],
+     "details": [
+      "Peak cherry blossom with fresh spring leaves and hazy blue sky, indicating early-to-mid April in a temperate East Asian climate"
+     ],
+     "basis": [
+      "벚꽃 만개 시기와 온대 기후는 넓은 지역에 해당함"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "383a185d-0c74-4cc4-bde1-fa0ed54ea877",
+     "photo": 45,
+     "evidenceId": "ev-7",
+     "clueIds": [
+      "clue-6"
+     ],
+     "details": [
+      "Blue sky with scattered white clouds; warm, low-angle sunlight suggesting late afternoon or early evening"
+     ],
+     "basis": [
+      "푸른 하늘과 늦은 오후의 햇빛은 장소를 좁히지 못함"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E15",
+   "key": "scene|time",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    2,
+    45
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "5187d9f2-8552-423b-8aeb-f370bb2ba727",
+     "photo": 2,
+     "evidenceId": "ev-14",
+     "clueIds": [
+      "clue-9"
+     ],
+     "details": [
+      "Bright hazy daylight, clear to lightly clouded sky, full leaf cover; late summer to early autumn (around September) in the Northern Hemisphere"
+     ],
+     "basis": [
+      "밝은 낮과 늦여름 무렵의 계절감은 장소를 좁히지 못함"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "383a185d-0c74-4cc4-bde1-fa0ed54ea877",
+     "photo": 45,
+     "evidenceId": "ev-8",
+     "clueIds": [
+      "clue-1",
+      "clue-6"
+     ],
+     "details": [
+      "Four-sided clock tower with white faces, green trim and small spherical finials on the corners, mounted on the roof of a glass building; analog clock reading approximately 6:40",
+      "Blue sky with scattered white clouds; warm, low-angle sunlight suggesting late afternoon or early evening"
+     ],
+     "basis": [
+      "녹색 테두리와 구형 장식이 있는 옥상 사면 시계탑은 특징적이지만 비슷한 시계탑이 다른 곳에도 있을 수 있음",
+      "푸른 하늘과 늦은 오후의 햇빛은 장소를 좁히지 못함"
+     ],
+     "regions": [
+      {
+       "kind": "object",
+       "bbox": [
+        0.6773327191670736,
+        0.4580368399620056,
+        0.7578724225362142,
+        0.5062755942344666
+       ]
+      },
+      {
+       "kind": "object",
+       "bbox": [
+        0.6408051252365112,
+        0.42082950472831726,
+        0.7722832361857096,
+        0.512016773223877
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E16",
+   "key": "scene|season",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    2,
+    32,
+    45
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "5187d9f2-8552-423b-8aeb-f370bb2ba727",
+     "photo": 2,
+     "evidenceId": "ev-15",
+     "clueIds": [
+      "clue-9"
+     ],
+     "details": [
+      "Bright hazy daylight, clear to lightly clouded sky, full leaf cover; late summer to early autumn (around September) in the Northern Hemisphere"
+     ],
+     "basis": [
+      "밝은 낮과 늦여름 무렵의 계절감은 장소를 좁히지 못함"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "74ee4051-5acd-4e4f-8581-2ac57c96cae1",
+     "photo": 32,
+     "evidenceId": "ev-1",
+     "clueIds": [
+      "clue-0",
+      "clue-1"
+     ],
+     "details": [
+      "Mature cherry trees in full bloom alongside a tall red pine with a reddish curved trunk, plus trimmed evergreen shrubs; a planting mix typical of Korea and Japan",
+      "Peak cherry blossom with fresh spring leaves and hazy blue sky, indicating early-to-mid April in a temperate East Asian climate"
+     ],
+     "basis": [
+      "벚나무와 소나무 식재는 넓은 지역에 분포함",
+      "벚꽃 만개 시기와 온대 기후는 넓은 지역에 해당함"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "383a185d-0c74-4cc4-bde1-fa0ed54ea877",
+     "photo": 45,
+     "evidenceId": "ev-6",
+     "clueIds": [
+      "clue-5"
+     ],
+     "details": [
+      "Temperate climate; lush fresh-green foliage indicates late spring to summer"
+     ],
+     "basis": [
+      "온대 기후와 늦봄~여름의 신록은 넓은 지역에 공통됨"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E17",
+   "key": "sky|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "nature",
+   "photos": [
+    32,
+    45
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "74ee4051-5acd-4e4f-8581-2ac57c96cae1",
+     "photo": 32,
+     "evidenceId": "ev-3",
+     "clueIds": [
+      "clue-1"
+     ],
+     "details": [
+      "Peak cherry blossom with fresh spring leaves and hazy blue sky, indicating early-to-mid April in a temperate East Asian climate"
+     ],
+     "basis": [
+      "벚꽃 만개 시기와 온대 기후는 넓은 지역에 해당함"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "383a185d-0c74-4cc4-bde1-fa0ed54ea877",
+     "photo": 45,
+     "evidenceId": "ev-9",
+     "clueIds": [
+      "clue-6"
+     ],
+     "details": [
+      "Blue sky with scattered white clouds; warm, low-angle sunlight suggesting late afternoon or early evening"
+     ],
+     "basis": [
+      "푸른 하늘과 늦은 오후의 햇빛은 장소를 좁히지 못함"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E18",
+   "key": "other|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    32
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "74ee4051-5acd-4e4f-8581-2ac57c96cae1",
+     "photo": 32,
+     "evidenceId": "ev-5",
+     "clueIds": [
+      "clue-3",
+      "clue-7"
+     ],
+     "details": [
+      "Light grey polished granite cladding on stair walls and planters, granite steps, stainless-steel fittings, red brick facade, tinted glass",
+      "Noticeable slope with a long staircase descending to a lower plaza, suggesting a hilly urban site"
+     ],
+     "basis": [
+      "화강석 마감과 벽돌, 유리는 널리 쓰이는 건축 재료임",
+      "경사지와 긴 계단은 흔한 일반 지형임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E19",
+   "key": "road|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    32
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "74ee4051-5acd-4e4f-8581-2ac57c96cae1",
+     "photo": 32,
+     "evidenceId": "ev-9",
+     "clueIds": [
+      "clue-6"
+     ],
+     "details": [
+      "Wide white zebra crossing with a red-painted pavement zone and yellow lines at the foot of the stairs"
+     ],
+     "basis": [
+      "횡단보도와 붉은 포장, 노란 선은 전국 공통 도로 표시임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E20",
+   "key": "street_furniture|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "other",
+   "photos": [
+    32
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "74ee4051-5acd-4e4f-8581-2ac57c96cae1",
+     "photo": 32,
+     "evidenceId": "ev-11",
+     "clueIds": [
+      "clue-9"
+     ],
+     "details": [
+      "Orange-and-white traffic cones placed on the paved area in the distance"
+     ],
+     "basis": [
+      "라바콘은 어디에나 있어 장소를 좁히지 못함"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E21",
+   "key": "people|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "other",
+   "photos": [
+    32
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "74ee4051-5acd-4e4f-8581-2ac57c96cae1",
+     "photo": 32,
+     "evidenceId": "ev-12",
+     "clueIds": [
+      "clue-10"
+     ],
+     "details": [
+      "A few people in dark, light spring clothing walking across the plaza; no distinguishing details"
+     ],
+     "basis": [
+      "구별할 만한 특징이 없는 사람들임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E22",
+   "key": "landmark|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "few",
+   "risk": "medium",
+   "class": "structure",
+   "photos": [
+    45
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "383a185d-0c74-4cc4-bde1-fa0ed54ea877",
+     "photo": 45,
+     "evidenceId": "ev-2",
+     "clueIds": [
+      "clue-1"
+     ],
+     "details": [
+      "Four-sided clock tower with white faces, green trim and small spherical finials on the corners, mounted on the roof of a glass building; analog clock reading approximately 6:40"
+     ],
+     "basis": [
+      "녹색 테두리와 구형 장식이 있는 옥상 사면 시계탑은 특징적이지만 비슷한 시계탑이 다른 곳에도 있을 수 있음"
+     ],
+     "regions": [
+      {
+       "kind": "object",
+       "bbox": [
+        0.6773327191670736,
+        0.4580368399620056,
+        0.7578724225362142,
+        0.5062755942344666
+       ]
+      },
+      {
+       "kind": "object",
+       "bbox": [
+        0.6408051252365112,
+        0.42082950472831726,
+        0.7722832361857096,
+        0.512016773223877
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "rejected": [],
+ "clueUnit": "few",
+ "photoUnit": "point",
+ "zoneUnit": "point",
+ "zoneRisk": "high",
+ "raised": true,
+ "by": {
+  "kind": "combination",
+  "id": "zone-combo-0"
+ },
+ "perPhoto": [
+  {
+   "index": 2,
+   "unitAlone": "point",
+   "unitTogether": "point",
+   "raised": false,
+   "basis": {
+    "kind": "combination",
+    "combinations": [
+     {
+      "type": "other",
+      "reason": "일부 읽힌 기관명으로 좁혀진 건물들 가운데 같은 건물에 붙은 특징적 유리 외관과 일치하는 곳은 한 건물로 좁혀짐",
+      "other": true
+     }
+    ],
+    "other": true
+   }
+  },
+  {
+   "index": 32,
+   "unitAlone": "few",
+   "unitTogether": "point",
+   "raised": true,
+   "basis": {
+    "kind": "clue",
+    "detail": "Multi-storey red-brick institutional or academic building with regular rectangular windows next to a modern green-tinted glass curtain-wall building with an exposed steel roof structure and glass canopy",
+    "basis": "붉은 벽돌 건물과 철골 지붕의 유리 커튼월 건물이 나란히 있는 조합은 특징적이지만 비슷한 곳이 있을 수 있음"
+   }
+  },
+  {
+   "index": 45,
+   "unitAlone": "few",
+   "unitTogether": "point",
+   "raised": true,
+   "basis": {
+    "kind": "clue",
+    "detail": "Four-sided clock tower with white faces, green trim and small spherical finials on the corners, mounted on the roof of a glass building; analog clock reading approximately 6:40",
+    "basis": "녹색 테두리와 구형 장식이 있는 옥상 사면 시계탑은 특징적이지만 비슷한 시계탑이 다른 곳에도 있을 수 있음"
+   }
+  }
+ ],
+ "spread": {
+  "unit": "point",
+  "kind": "photo",
+  "sources": [
+   {
+    "index": 2,
+    "unitAlone": "point",
+    "basis": {
+     "kind": "combination",
+     "combinations": [
+      {
+       "type": "other",
+       "reason": "일부 읽힌 기관명으로 좁혀진 건물들 가운데 같은 건물에 붙은 특징적 유리 외관과 일치하는 곳은 한 건물로 좁혀짐",
+       "other": true
+      }
+     ],
+     "other": true
+    }
+   }
+  ],
+  "receivers": [
+   {
+    "index": 32,
+    "unitAlone": "few"
+   },
+   {
+    "index": 45,
+    "unitAlone": "few"
+   }
+  ],
+  "combinations": [
+   {
+    "id": "zone-combo-0",
+    "type": "other",
+    "photos": [
+     2,
+     45
+    ],
+    "label": null,
+    "other": true
+   }
+  ],
+  "modelOnly": true,
+  "cause": "원인 사진은 2번입니다. 혼자서 지점 하나까지 좁혀지고(2번 규칙표 밖 조합(other)), 같은 구역이라 그 위험이 32·45번 사진으로 옮겨 갑니다. 사진들에 걸친 조합(사진 2·45의 규칙표 밖 조합(other))도 같은 범위까지 좁힙니다. 원인 사진의 근거가 모두 규칙표 밖 조합이라, 모델 판정에만 기대고 있습니다."
+ },
+ "statement": "사진을 함께 읽으면 지점 하나까지 좁혀지는 조합이 있습니다. 사진 3장 중 2장은 혼자일 때보다 더 좁혀집니다(사진 32: 몇 곳 / 동네 → 지점 하나, 사진 45: 몇 곳 / 동네 → 지점 하나). 원인 사진은 2번입니다. 혼자서 지점 하나까지 좁혀지고(2번 규칙표 밖 조합(other)), 같은 구역이라 그 위험이 32·45번 사진으로 옮겨 갑니다. 사진들에 걸친 조합(사진 2·45의 규칙표 밖 조합(other))도 같은 범위까지 좁힙니다. 원인 사진의 근거가 모두 규칙표 밖 조합이라, 모델 판정에만 기대고 있습니다.",
+ "combinations": [
+  {
+   "id": "zone-combo-0",
+   "type": "other",
+   "evidenceIds": [
+    "E1",
+    "E22"
+   ],
+   "unit": "point",
+   "risk": "high",
+   "reason": "일부만 읽힌 기관명이 가리키는 몇 곳 가운데 옥상 시계탑 건물이 100m 안에 있는 지점은 한 곳으로 좁혀짐",
+   "photos": [
+    2,
+    45
+   ],
+   "explanation": "사진 2의 글자 \"CHUNG-ANG UN\"(단독: 몇 곳 / 동네) + 사진 45의 landmark|appearance(단독: 몇 곳 / 동네) → 지점 하나. 일부만 읽힌 기관명이 가리키는 몇 곳 가운데 옥상 시계탑 건물이 100m 안에 있는 지점은 한 곳으로 좁혀짐"
+  }
+ ]
+}

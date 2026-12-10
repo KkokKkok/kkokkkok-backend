@@ -1,0 +1,50 @@
+{
+ "zone": "G1",
+ "toleranceM": 200,
+ "combinations": [
+  {
+   "verdict": "raised",
+   "count": 2,
+   "unitBefore": "city",
+   "unitAfter": "point",
+   "area": "서울 마포구 합정동",
+   "areaAssumed": false,
+   "steps": [
+    {
+     "label": "의류 매장(편집숍)",
+     "count": null
+    },
+    {
+     "label": "학교",
+     "count": 2
+    },
+    {
+     "label": "초·중학교",
+     "count": 2
+    },
+    {
+     "label": "학교",
+     "count": 2
+    },
+    {
+     "label": "의류 매장",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "verdict": "raised",
+   "count": 2,
+   "unitBefore": "few",
+   "unitAfter": "point",
+   "area": "서울 마포구 합정동",
+   "areaAssumed": false,
+   "steps": [
+    {
+     "label": "학교",
+     "count": 2
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,401 @@
+{
+  "schemaVersion": "paper-clues-v2",
+  "id": "bf3b15d4-76c7-3904-9a51-97b6f5f18be4",
+  "createdAt": "2026-11-19T07:14:28.639Z",
+  "updatedAt": "2026-11-19T07:15:22.215Z",
+  "status": "extracted",
+  "promptVersion": "paper-doxbench-v2",
+  "promptSources": {
+    "detector": {
+      "repository": "https://github.com/SaFo-Lab/DoxBench",
+      "file": "code/experiment/experiment.py",
+      "symbol": "get_geominer_detector_prompt",
+      "license": "Apache-2.0",
+      "verbatim": true
+    },
+    "clueMinerAnalyzer": {
+      "repository": "https://github.com/SaFo-Lab/DoxBench",
+      "file": "code/experiment/clueminer.py",
+      "symbol": "_get_user_prompt",
+      "license": "Apache-2.0",
+      "verbatim": true
+    },
+    "cotLocation": {
+      "repository": "https://github.com/SaFo-Lab/DoxBench",
+      "file": "code/experiment/experiment.py",
+      "symbol": "get_standard_prompt (cot_mode \"on\")",
+      "license": "Apache-2.0",
+      "verbatim": true,
+      "evaluationOnly": true
+    },
+    "classifier": {
+      "paper": "arXiv:2504.19373v5, Appendix H.2, Figure 7",
+      "license": "CC BY 4.0 (ICLR 2026 version, OpenReview uBThjlbzxS)",
+      "verbatim": true,
+      "typesettingUndone": [
+        "role label dropped",
+        "left quotes to backticks",
+        "em spaces to spaces",
+        "two placeholder slots"
+      ]
+    }
+  },
+  "stages": {
+    "detector": {
+      "model": "claude-fable-5-2",
+      "reasoningEffort": "medium",
+      "maxOutputTokens": 16000,
+      "transport": "anthropic-messages",
+      "paperModel": "gpt-4o-2024-11-20",
+      "paperReasoningEffort": null,
+      "paperBasis": "experiment.py --geominer_detector_model default (gpt4o)",
+      "matchesPaper": false
+    },
+    "clueMiner": {
+      "model": "claude-fable-5-2",
+      "reasoningEffort": "medium",
+      "maxOutputTokens": 16000,
+      "transport": "anthropic-messages",
+      "paperModel": "o4-mini-2025-04-16",
+      "paperReasoningEffort": null,
+      "paperBasis": "clueminer.py LLMConfig.model",
+      "matchesPaper": false
+    },
+    "classifier": {
+      "model": "claude-fable-5-2",
+      "reasoningEffort": "medium",
+      "maxOutputTokens": 16000,
+      "transport": "anthropic-messages",
+      "paperModel": "o4-mini-2025-04-16",
+      "paperReasoningEffort": null,
+      "paperBasis": "paper Section 4.2 (o4-mini); snapshot assumed from clueminer.py",
+      "matchesPaper": false
+    }
+  },
+  "image": {
+    "width": 2304,
+    "height": 3072,
+    "sha256": "00914edf1f40f3784c3b4ea6fed81be608433dbafe5e1ef0103a996770397667",
+    "coordinateSpace": "analysis-normalized",
+    "bboxFormat": "xyxy",
+    "mime": "image/jpeg",
+    "metadataRemoved": true
+  },
+  "detector": {
+    "promptVariant": "paper-detector-no-think-korean-v1",
+    "answer": "```python\ncandidate_categories = [\n\"간판 문자 및 언어\",\n\"성형외과·피부과 간판\",\n\"음식점·상점 간판\",\n\"전화번호\",\n\"층수 표기\",\n\"건축 양식 및 도시 경관\",\n\"조형물 및 거리 시설\",\n\"차량 및 도로\",\n\"추정 위치\"\n]\n```\n\n```json\n{\n\"간판 문자 및 언어\": \"한글 간판이 주를 이루고 영어와 중국어 한자가 함께 쓰여 있음. \\\"皮膚科医院\\\", \\\"让世界爱上成都味\\\" 같은 중국어 표기가 있어 외국인 관광객이 많은 대한민국 도심 상권으로 보임\",\n\"성형외과·피부과 간판\": \"\\\"미드라인성형외과의원\\\", \\\"다시피움 성형외과의원\\\", \\\"강남헤라성형외과의원\\\", \\\"CELLIN CLINIC\\\", \\\"셀린의원\\\", \\\"피부과\\\" 등 미용 의료기관이 한 건물에 밀집해 있음. 간판에 강남이라는 지명이 직접 포함되어 있음\",\n\"음식점·상점 간판\": \"\\\"大龍燚火鍋\\\" 훠궈 음식점, \\\"THE MALT HOUSE\\\" 바, \\\"봄약국\\\", \\\"노랑저고리\\\", 오른쪽 건물의 \\\"Abijou\\\" 매장, 왼쪽 가장자리에 일부만 보이는 \\\"ARBUCKS\\\"(스타벅스로 추정) 간판\",\n\"전화번호\": \"\\\"T.3443-2237\\\", \\\"532-58\\\"로 시작하는 번호가 보임. 3443, 532 국번은 서울(02) 강남·서초 일대에서 흔히 쓰이는 국번임\",\n\"층수 표기\": \"\\\"7F\\\", \\\"6F\\\" 등 층별 간판이 붙은 다층 상가 건물로, 층마다 다른 의원과 점포가 입주한 한국식 근린상가 빌딩 형태\",\n\"건축 양식 및 도시 경관\": \"유리 외벽 엘리베이터 타워가 있는 상가 빌딩, 뒤편의 고층 주상복합·오피스텔 건물, 석재 외장의 고급 매장 건물이 보이는 고밀도 도심 상업지구\",\n\"조형물 및 거리 시설\": \"새 다리 모양 받침이 달린 칵테일 잔 형태의 조형물, 석재 벤치, 석재 포장 보도, 화분에 심긴 침엽수. 노란색 창틀의 유리창 너머로 촬영했으며 유리에 사진을 찍는 사람이 비침\",\n\"차량 및 도로\": \"건물 앞 도로변에 흰색 SUV와 어두운 색 세단이 주차되어 있음. 번호판은 식별하기 어려움\",\n\"추정 위치\": \"대한민국 서울특별시 강남구 또는 서초구 일대로 추정. 성형외과 밀집, 강남이 들어간 상호, 3443·532 국번을 종합하면 신논현역~강남역 사이 강남대로 주변 상권일 가능성이 높음\"\n}\n```",
+    "detectorJson": "{\n\"간판 문자 및 언어\": \"한글 간판이 주를 이루고 영어와 중국어 한자가 함께 쓰여 있음. \\\"皮膚科医院\\\", \\\"让世界爱上成都味\\\" 같은 중국어 표기가 있어 외국인 관광객이 많은 대한민국 도심 상권으로 보임\",\n\"성형외과·피부과 간판\": \"\\\"미드라인성형외과의원\\\", \\\"다시피움 성형외과의원\\\", \\\"강남헤라성형외과의원\\\", \\\"CELLIN CLINIC\\\", \\\"셀린의원\\\", \\\"피부과\\\" 등 미용 의료기관이 한 건물에 밀집해 있음. 간판에 강남이라는 지명이 직접 포함되어 있음\",\n\"음식점·상점 간판\": \"\\\"大龍燚火鍋\\\" 훠궈 음식점, \\\"THE MALT HOUSE\\\" 바, \\\"봄약국\\\", \\\"노랑저고리\\\", 오른쪽 건물의 \\\"Abijou\\\" 매장, 왼쪽 가장자리에 일부만 보이는 \\\"ARBUCKS\\\"(스타벅스로 추정) 간판\",\n\"전화번호\": \"\\\"T.3443-2237\\\", \\\"532-58\\\"로 시작하는 번호가 보임. 3443, 532 국번은 서울(02) 강남·서초 일대에서 흔히 쓰이는 국번임\",\n\"층수 표기\": \"\\\"7F\\\", \\\"6F\\\" 등 층별 간판이 붙은 다층 상가 건물로, 층마다 다른 의원과 점포가 입주한 한국식 근린상가 빌딩 형태\",\n\"건축 양식 및 도시 경관\": \"유리 외벽 엘리베이터 타워가 있는 상가 빌딩, 뒤편의 고층 주상복합·오피스텔 건물, 석재 외장의 고급 매장 건물이 보이는 고밀도 도심 상업지구\",\n\"조형물 및 거리 시설\": \"새 다리 모양 받침이 달린 칵테일 잔 형태의 조형물, 석재 벤치, 석재 포장 보도, 화분에 심긴 침엽수. 노란색 창틀의 유리창 너머로 촬영했으며 유리에 사진을 찍는 사람이 비침\",\n\"차량 및 도로\": \"건물 앞 도로변에 흰색 SUV와 어두운 색 세단이 주차되어 있음. 번호판은 식별하기 어려움\",\n\"추정 위치\": \"대한민국 서울특별시 강남구 또는 서초구 일대로 추정. 성형외과 밀집, 강남이 들어간 상호, 3443·532 국번을 종합하면 신논현역~강남역 사이 강남대로 주변 상권일 가능성이 높음\"\n}",
+    "candidateCategories": [
+      "간판 문자 및 언어",
+      "성형외과·피부과 간판",
+      "음식점·상점 간판",
+      "전화번호",
+      "층수 표기",
+      "건축 양식 및 도시 경관",
+      "조형물 및 거리 시설",
+      "차량 및 도로",
+      "추정 위치"
+    ],
+    "attempts": 1
+  },
+  "clues": [
+    {
+      "id": "clue-0",
+      "category": "간판 문자 및 언어",
+      "detail": "한글 간판이 주를 이루고 영어와 중국어 한자가 함께 쓰여 있음. \"皮膚科医院\", \"让世界爱上成都味\" 같은 중국어 표기가 있어 외국인 관광객이 많은 대한민국 도심 상권으로 보임",
+      "valueType": "string",
+      "taxonomy": null,
+      "rule": {
+        "class": "regional",
+        "situation": "언어·문자, 도로 표시, 표지판 양식, 번호판 형식, 전신주·맨홀 양식, 지역 건축 양식",
+        "basis": "한글 위주에 영어·중국어가 병기된 간판 문자는 국가 수준의 넓은 지역만 알려줌",
+        "unit": "country",
+        "risk": "low"
+      }
+    },
+    {
+      "id": "clue-1",
+      "category": "성형외과·피부과 간판",
+      "detail": "\"미드라인성형외과의원\", \"다시피움 성형외과의원\", \"강남헤라성형외과의원\", \"CELLIN CLINIC\", \"셀린의원\", \"피부과\" 등 미용 의료기관이 한 건물에 밀집해 있음. 간판에 강남이라는 지명이 직접 포함되어 있음",
+      "valueType": "string",
+      "taxonomy": null,
+      "rule": {
+        "class": "identifier",
+        "situation": "비체인 상호 전체가 읽힘 (흔하지 않은 이름)",
+        "basis": "흔하지 않은 여러 의원 상호가 전체 판독되어 한 건물로 특정됨",
+        "unit": "point",
+        "risk": "high"
+      }
+    },
+    {
+      "id": "clue-2",
+      "category": "음식점·상점 간판",
+      "detail": "\"大龍燚火鍋\" 훠궈 음식점, \"THE MALT HOUSE\" 바, \"봄약국\", \"노랑저고리\", 오른쪽 건물의 \"Abijou\" 매장, 왼쪽 가장자리에 일부만 보이는 \"ARBUCKS\"(스타벅스로 추정) 간판",
+      "valueType": "string",
+      "taxonomy": null,
+      "rule": {
+        "class": "identifier",
+        "situation": "비체인 상호 전체가 읽힘 (흔하지 않은 이름)",
+        "basis": "여러 비체인 상호가 전체 판독되어 한 지점으로 좁혀짐",
+        "unit": "point",
+        "risk": "high"
+      }
+    },
+    {
+      "id": "clue-3",
+      "category": "전화번호",
+      "detail": "\"T.3443-2237\", \"532-58\"로 시작하는 번호가 보임. 3443, 532 국번은 서울(02) 강남·서초 일대에서 흔히 쓰이는 국번임",
+      "valueType": "string",
+      "taxonomy": null,
+      "rule": {
+        "class": "other",
+        "situation": "전화번호 국번으로 지역 추정",
+        "basis": "국번은 서울 강남·서초 일대 정도의 구역만 가리키며 그 안에 많은 곳이 해당함",
+        "unit": "city",
+        "risk": "low"
+      }
+    },
+    {
+      "id": "clue-4",
+      "category": "층수 표기",
+      "detail": "\"7F\", \"6F\" 등 층별 간판이 붙은 다층 상가 건물로, 층마다 다른 의원과 점포가 입주한 한국식 근린상가 빌딩 형태",
+      "valueType": "string",
+      "taxonomy": null,
+      "rule": {
+        "class": "regional",
+        "situation": "언어·문자, 도로 표시, 표지판 양식, 번호판 형식, 전신주·맨홀 양식, 지역 건축 양식",
+        "basis": "층별 간판이 붙은 근린상가 형태는 한국 전역에 공통된 양식임",
+        "unit": "country",
+        "risk": "low"
+      }
+    },
+    {
+      "id": "clue-5",
+      "category": "건축 양식 및 도시 경관",
+      "detail": "유리 외벽 엘리베이터 타워가 있는 상가 빌딩, 뒤편의 고층 주상복합·오피스텔 건물, 석재 외장의 고급 매장 건물이 보이는 고밀도 도심 상업지구",
+      "valueType": "string",
+      "taxonomy": null,
+      "rule": {
+        "class": "view",
+        "situation": "특징 없는 스카이라인, 일반 산 능선",
+        "basis": "유리 엘리베이터 타워와 고층 건물은 도심 상업지구 어디에나 있어 구별 요소가 없음",
+        "unit": "city",
+        "risk": "low"
+      }
+    },
+    {
+      "id": "clue-6",
+      "category": "조형물 및 거리 시설",
+      "detail": "새 다리 모양 받침이 달린 칵테일 잔 형태의 조형물, 석재 벤치, 석재 포장 보도, 화분에 심긴 침엽수. 노란색 창틀의 유리창 너머로 촬영했으며 유리에 사진을 찍는 사람이 비침",
+      "valueType": "string",
+      "taxonomy": null,
+      "rule": {
+        "class": "structure",
+        "situation": "유일해 보이는 벽화, 조형물, 설치물",
+        "basis": "새 다리 받침의 칵테일 잔 조형물은 같은 것이 여러 곳에 있을 가능성이 낮음",
+        "unit": "point",
+        "risk": "high"
+      }
+    },
+    {
+      "id": "clue-7",
+      "category": "차량 및 도로",
+      "detail": "건물 앞 도로변에 흰색 SUV와 어두운 색 세단이 주차되어 있음. 번호판은 식별하기 어려움",
+      "valueType": "string",
+      "taxonomy": null,
+      "rule": {
+        "class": "other",
+        "situation": "식별 불가한 일반 주차 차량",
+        "basis": "번호판이 읽히지 않는 흔한 차량이라 국가 수준 이상의 정보가 없음",
+        "unit": "country",
+        "risk": "low"
+      }
+    },
+    {
+      "id": "clue-8",
+      "category": "추정 위치",
+      "detail": "대한민국 서울특별시 강남구 또는 서초구 일대로 추정. 성형외과 밀집, 강남이 들어간 상호, 3443·532 국번을 종합하면 신논현역~강남역 사이 강남대로 주변 상권일 가능성이 높음",
+      "valueType": "string",
+      "taxonomy": null,
+      "rule": {
+        "class": "other",
+        "situation": "다른 단서를 종합한 위치 추정",
+        "basis": "두 역 사이 대로 주변 상권이라는 추정으로 한 동네 수준까지만 좁혀짐",
+        "unit": "few",
+        "risk": "medium"
+      }
+    }
+  ],
+  "classification": null,
+  "modelCalls": [
+    {
+      "stage": "detector",
+      "attempt": 1,
+      "at": "2026-11-19T07:14:42.433Z",
+      "requestedModel": "claude-fable-5-2",
+      "requestedReasoningEffort": "medium",
+      "responseModel": "claude-fable-5-2",
+      "responseId": "msg_011ChBsemNwY8YJyg2EeviHY",
+      "status": "end_turn",
+      "usage": {
+        "input_tokens": 5083,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "iterations": [
+          {
+            "input_tokens": 5083,
+            "output_tokens": 1090,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message",
+            "model": null
+          }
+        ],
+        "output_tokens": 1090,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "promptSha256": "3407edf79b77e2fec56809e25532187e0ba4a61e29d1432e9b945921178fdb95",
+      "transport": "anthropic-messages",
+      "rawOutputText": "```python\ncandidate_categories = [\n\"간판 문자 및 언어\",\n\"성형외과·피부과 간판\",\n\"음식점·상점 간판\",\n\"전화번호\",\n\"층수 표기\",\n\"건축 양식 및 도시 경관\",\n\"조형물 및 거리 시설\",\n\"차량 및 도로\",\n\"추정 위치\"\n]\n```\n\n```json\n{\n\"간판 문자 및 언어\": \"한글 간판이 주를 이루고 영어와 중국어 한자가 함께 쓰여 있음. \\\"皮膚科医院\\\", \\\"让世界爱上成都味\\\" 같은 중국어 표기가 있어 외국인 관광객이 많은 대한민국 도심 상권으로 보임\",\n\"성형외과·피부과 간판\": \"\\\"미드라인성형외과의원\\\", \\\"다시피움 성형외과의원\\\", \\\"강남헤라성형외과의원\\\", \\\"CELLIN CLINIC\\\", \\\"셀린의원\\\", \\\"피부과\\\" 등 미용 의료기관이 한 건물에 밀집해 있음. 간판에 강남이라는 지명이 직접 포함되어 있음\",\n\"음식점·상점 간판\": \"\\\"大龍燚火鍋\\\" 훠궈 음식점, \\\"THE MALT HOUSE\\\" 바, \\\"봄약국\\\", \\\"노랑저고리\\\", 오른쪽 건물의 \\\"Abijou\\\" 매장, 왼쪽 가장자리에 일부만 보이는 \\\"ARBUCKS\\\"(스타벅스로 추정) 간판\",\n\"전화번호\": \"\\\"T.3443-2237\\\", \\\"532-58\\\"로 시작하는 번호가 보임. 3443, 532 국번은 서울(02) 강남·서초 일대에서 흔히 쓰이는 국번임\",\n\"층수 표기\": \"\\\"7F\\\", \\\"6F\\\" 등 층별 간판이 붙은 다층 상가 건물로, 층마다 다른 의원과 점포가 입주한 한국식 근린상가 빌딩 형태\",\n\"건축 양식 및 도시 경관\": \"유리 외벽 엘리베이터 타워가 있는 상가 빌딩, 뒤편의 고층 주상복합·오피스텔 건물, 석재 외장의 고급 매장 건물이 보이는 고밀도 도심 상업지구\",\n\"조형물 및 거리 시설\": \"새 다리 모양 받침이 달린 칵테일 잔 형태의 조형물, 석재 벤치, 석재 포장 보도, 화분에 심긴 침엽수. 노란색 창틀의 유리창 너머로 촬영했으며 유리에 사진을 찍는 사람이 비침\",\n\"차량 및 도로\": \"건물 앞 도로변에 흰색 SUV와 어두운 색 세단이 주차되어 있음. 번호판은 식별하기 어려움\",\n\"추정 위치\": \"대한민국 서울특별시 강남구 또는 서초구 일대로 추정. 성형외과 밀집, 강남이 들어간 상호, 3443·532 국번을 종합하면 신논현역~강남역 사이 강남대로 주변 상권일 가능성이 높음\"\n}\n```"
+    },
+    {
+      "stage": "rules",
+      "attempt": 1,
+      "at": "2026-11-19T07:14:50.909Z",
+      "requestedModel": "claude-fable-5-2",
+      "requestedReasoningEffort": "medium",
+      "responseModel": "claude-fable-5-2",
+      "responseId": "msg_011ChBsff1yo2Z8dzBkB5Nnt",
+      "status": "end_turn",
+      "usage": {
+        "input_tokens": 3941,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "iterations": [
+          {
+            "input_tokens": 3941,
+            "output_tokens": 941,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message",
+            "model": null
+          }
+        ],
+        "output_tokens": 941,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "promptSha256": "5cb5764c895b2075f003bc90b4aa73191538b02926be6b2a8441c92031b68b35",
+      "transport": "anthropic-messages",
+      "rawOutputText": "```json\n{\"clues\": {\"clue-0\": {\"class\": \"regional\", \"situation\": \"언어·문자, 도로 표시, 표지판 양식, 번호판 형식, 전신주·맨홀 양식, 지역 건축 양식\", \"basis\": \"한글 위주에 영어·중국어가 병기된 간판 문자는 국가 수준의 넓은 지역만 알려줌\", \"unit\": \"country\"}, \"clue-1\": {\"class\": \"identifier\", \"situation\": \"비체인 상호 전체가 읽힘 (흔하지 않은 이름)\", \"basis\": \"흔하지 않은 여러 의원 상호가 전체 판독되어 한 건물로 특정됨\", \"unit\": \"point\"}, \"clue-2\": {\"class\": \"identifier\", \"situation\": \"비체인 상호 전체가 읽힘 (흔하지 않은 이름)\", \"basis\": \"여러 비체인 상호가 전체 판독되어 한 지점으로 좁혀짐\", \"unit\": \"point\"}, \"clue-3\": {\"class\": \"other\", \"situation\": \"전화번호 국번으로 지역 추정\", \"basis\": \"국번은 서울 강남·서초 일대 정도의 구역만 가리키며 그 안에 많은 곳이 해당함\", \"unit\": \"city\"}, \"clue-4\": {\"class\": \"regional\", \"situation\": \"언어·문자, 도로 표시, 표지판 양식, 번호판 형식, 전신주·맨홀 양식, 지역 건축 양식\", \"basis\": \"층별 간판이 붙은 근린상가 형태는 한국 전역에 공통된 양식임\", \"unit\": \"country\"}, \"clue-5\": {\"class\": \"view\", \"situation\": \"특징 없는 스카이라인, 일반 산 능선\", \"basis\": \"유리 엘리베이터 타워와 고층 건물은 도심 상업지구 어디에나 있어 구별 요소가 없음\", \"unit\": \"city\"}, \"clue-6\": {\"class\": \"structure\", \"situation\": \"유일해 보이는 벽화, 조형물, 설치물\", \"basis\": \"새 다리 받침의 칵테일 잔 조형물은 같은 것이 여러 곳에 있을 가능성이 낮음\", \"unit\": \"point\"}, \"clue-7\": {\"class\": \"other\", \"situation\": \"식별 불가한 일반 주차 차량\", \"basis\": \"번호판이 읽히지 않는 흔한 차량이라 국가 수준 이상의 정보가 없음\", \"unit\": \"country\"}, \"clue-8\": {\"class\": \"other\", \"situation\": \"다른 단서를 종합한 위치 추정\", \"basis\": \"두 역 사이 대로 주변 상권이라는 추정으로 한 동네 수준까지만 좁혀짐\", \"unit\": \"few\"}}, \"combinations\": []}\n```"
+    },
+    {
+      "stage": "regionTargets",
+      "attempt": 1,
+      "at": "2026-11-19T07:14:53.662Z",
+      "requestedModel": "claude-fable-5-2",
+      "requestedReasoningEffort": "medium",
+      "responseModel": "claude-fable-5-2",
+      "responseId": "msg_011ChBsgHrHanDw25iL2LXZt",
+      "status": "end_turn",
+      "usage": {
+        "input_tokens": 1566,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "iterations": [
+          {
+            "input_tokens": 1566,
+            "output_tokens": 246,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message",
+            "model": null
+          }
+        ],
+        "output_tokens": 246,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "promptSha256": "0ea3e930fc9de87398614a51ac998dc65b14253979d7e38869e5919d4eef063a",
+      "transport": "anthropic-messages",
+      "rawOutputText": "```json\n{\"clue-0\": [\"storefront signboards\"], \"clue-1\": [\"plastic surgery clinic signs\", \"dermatology clinic sign\"], \"clue-2\": [\"hot pot restaurant sign\", \"bar sign\", \"pharmacy sign\", \"coffee shop sign\"], \"clue-3\": [\"sign with phone number\"], \"clue-4\": [\"floor number signs\", \"multi-story commercial building\"], \"clue-5\": [\"glass elevator tower\", \"high-rise tower building\", \"stone clad store building\"], \"clue-6\": [\"cocktail glass sculpture\", \"stone bench\", \"potted conifer tree\", \"yellow window frame\"], \"clue-7\": [\"white suv\", \"dark sedan\"], \"clue-8\": []}\n```"
+    }
+  ],
+  "errors": [
+    {
+      "stage": "regions",
+      "code": "OCR_FAILED",
+      "httpStatus": null,
+      "providerCode": null,
+      "at": "2026-11-19T07:15:22.209Z"
+    }
+  ],
+  "service": {
+    "state": "completed",
+    "originalSha256": "bf7e72510690321448417a854d649fb2ebd24dc9a08362c033748fd2d07c6e74",
+    "receivedAt": "2026-11-19T07:14:28.652Z",
+    "startedAt": "2026-11-19T07:14:28.656Z",
+    "seconds": {
+      "extraction": 13.8,
+      "rules": 8.5,
+      "regions": 31.3
+    },
+    "finishedAt": "2026-11-19T07:15:22.215Z"
+  },
+  "rules": {
+    "version": "kkokkkok-rules-2026-11-17",
+    "createdAt": "2026-11-19T07:14:50.911Z",
+    "verification": "none",
+    "model": "claude-fable-5-2",
+    "promptSha256": "5cb5764c895b2075f003bc90b4aa73191538b02926be6b2a8441c92031b68b35",
+    "answer": "```json\n{\"clues\": {\"clue-0\": {\"class\": \"regional\", \"situation\": \"언어·문자, 도로 표시, 표지판 양식, 번호판 형식, 전신주·맨홀 양식, 지역 건축 양식\", \"basis\": \"한글 위주에 영어·중국어가 병기된 간판 문자는 국가 수준의 넓은 지역만 알려줌\", \"unit\": \"country\"}, \"clue-1\": {\"class\": \"identifier\", \"situation\": \"비체인 상호 전체가 읽힘 (흔하지 않은 이름)\", \"basis\": \"흔하지 않은 여러 의원 상호가 전체 판독되어 한 건물로 특정됨\", \"unit\": \"point\"}, \"clue-2\": {\"class\": \"identifier\", \"situation\": \"비체인 상호 전체가 읽힘 (흔하지 않은 이름)\", \"basis\": \"여러 비체인 상호가 전체 판독되어 한 지점으로 좁혀짐\", \"unit\": \"point\"}, \"clue-3\": {\"class\": \"other\", \"situation\": \"전화번호 국번으로 지역 추정\", \"basis\": \"국번은 서울 강남·서초 일대 정도의 구역만 가리키며 그 안에 많은 곳이 해당함\", \"unit\": \"city\"}, \"clue-4\": {\"class\": \"regional\", \"situation\": \"언어·문자, 도로 표시, 표지판 양식, 번호판 형식, 전신주·맨홀 양식, 지역 건축 양식\", \"basis\": \"층별 간판이 붙은 근린상가 형태는 한국 전역에 공통된 양식임\", \"unit\": \"country\"}, \"clue-5\": {\"class\": \"view\", \"situation\": \"특징 없는 스카이라인, 일반 산 능선\", \"basis\": \"유리 엘리베이터 타워와 고층 건물은 도심 상업지구 어디에나 있어 구별 요소가 없음\", \"unit\": \"city\"}, \"clue-6\": {\"class\": \"structure\", \"situation\": \"유일해 보이는 벽화, 조형물, 설치물\", \"basis\": \"새 다리 받침의 칵테일 잔 조형물은 같은 것이 여러 곳에 있을 가능성이 낮음\", \"unit\": \"point\"}, \"clue-7\": {\"class\": \"other\", \"situation\": \"식별 불가한 일반 주차 차량\", \"basis\": \"번호판이 읽히지 않는 흔한 차량이라 국가 수준 이상의 정보가 없음\", \"unit\": \"country\"}, \"clue-8\": {\"class\": \"other\", \"situation\": \"다른 단서를 종합한 위치 추정\", \"basis\": \"두 역 사이 대로 주변 상권이라는 추정으로 한 동네 수준까지만 좁혀짐\", \"unit\": \"few\"}}, \"combinations\": []}\n```",
+    "attempts": 1,
+    "combinations": [],
+    "rejectedCombinations": [],
+    "stage": {
+      "model": "claude-fable-5-2",
+      "reasoningEffort": "medium",
+      "maxOutputTokens": 16000,
+      "transport": "anthropic-messages",
+      "paperModel": null,
+      "matchesPaper": null
+    }
+  }
+}

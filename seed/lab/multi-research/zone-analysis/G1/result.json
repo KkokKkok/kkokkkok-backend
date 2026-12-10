@@ -1,0 +1,4120 @@
+{
+ "schemaVersion": "zone-analysis-v1",
+ "zone": "G1",
+ "createdAt": "2026-11-19T12:40:54.079Z",
+ "promptSha256": "f3e67bfd306d7b1892ed2dafb159fc7eefcd249ce4675d00677a05afeb166a9b",
+ "model": {
+  "transport": "handoff",
+  "model": null,
+  "effort": null,
+  "usage": null
+ },
+ "answer": "{\"combinations\": [{\"type\": \"A8\", \"evidenceIds\": [\"E7\", \"E4\"], \"unit\": \"few\", \"reason\": \"지점이 몇 안 되는 편집숍과 문양이 달린 학교 정문이 100m 안에 함께 있는 곳은 몇 곳으로 줄어듦\"}]}\n",
+ "counts": {
+  "photos": 6,
+  "pool": 72,
+  "unique": 40,
+  "shownToModel": 15,
+  "seenInSeveralPhotos": 17,
+  "uncertain": 0,
+  "unchecked": 0,
+  "photoComparisons": 2,
+  "comparisonCallsNow": 0
+ },
+ "photos": [
+  {
+   "index": 3,
+   "label": "집_합정 3",
+   "runId": "7600b0f1-9999-45b6-8f3e-63c221179107",
+   "taken": [
+    {
+     "clueId": "clue-0",
+     "number": 0,
+     "why": "raised",
+     "sameAs": null,
+     "unit": "few",
+     "basis": "학교 이름 전체가 읽히지만 같은 이름의 학교가 여러 곳 있을 수 있음",
+     "texts": [
+      "성산중학교"
+     ],
+     "detail": "Green vertical nameplate on the gate pillar reading \"성산중학교\" (Seongsan Middle School)",
+     "regions": [
+      {
+       "kind": "text",
+       "bbox": [
+        0.69921875,
+        0.5322265625,
+        0.7643229166666666,
+        0.7236328125
+       ],
+       "polygon": [
+        [
+         0.69921875,
+         0.53515625
+        ],
+        [
+         0.7447916666666666,
+         0.5322265625
+        ],
+        [
+         0.7643229166666666,
+         0.720703125
+        ],
+        [
+         0.71875,
+         0.7236328125
+        ]
+       ]
+      },
+      {
+       "kind": "object",
+       "bbox": [
+        0.36455551783243817,
+        0.2736889123916626,
+        0.8860313097635905,
+        0.9978554248809814
+       ]
+      }
+     ],
+     "combinations": [
+      "combo-0"
+     ]
+    }
+   ],
+   "highCombinations": [
+    {
+     "id": "combo-0",
+     "type": "other",
+     "clueIds": [
+      "clue-0",
+      "clue-6"
+     ],
+     "reason": "같은 이름의 학교 몇 곳 가운데 교문 바로 뒤에 보이는 외벽 색 조합이 일치하는 곳은 한 곳으로 좁혀짐"
+    }
+   ],
+   "highClues": 1,
+   "inHighCombination": 0,
+   "narrowestClue": {
+    "id": "clue-2",
+    "detail": "Public middle school entrance gate; several schools share the name Seongsan, most likely candidate is Seongsan Middle School in Seongsan-dong, Mapo-gu, Seoul",
+    "basis": "같은 이름을 쓰는 학교가 여러 곳이라고 단서가 스스로 밝히고 있음"
+   },
+   "clueUnit": "few",
+   "unit": "few",
+   "combinations": [],
+   "risk": "medium",
+   "unitTogether": "point",
+   "raised": true
+  },
+  {
+   "index": 4,
+   "label": "집_합정 4",
+   "runId": "5d4cbccf-e3e7-4389-b8e6-6dd0b3c0e687",
+   "taken": [
+    {
+     "clueId": "clue-0",
+     "number": 0,
+     "why": "text",
+     "sameAs": {
+      "text": "Teket.com",
+      "photo": 17
+     },
+     "unit": "few",
+     "basis": "창의 워드마크가 일부 가려져 상호가 대략적으로만 판독됨",
+     "texts": [
+      "eTeket.com"
+     ],
+     "detail": "Large grey abstract logo on the window with a wordmark reading approximately \"eTeket.com\" (partly obscured); identifies the specific shop and is the best search term",
+     "regions": [
+      {
+       "kind": "text",
+       "bbox": [
+        0.475,
+        0.553,
+        0.722,
+        0.617
+       ],
+       "polygon": [
+        [
+         0.475,
+         0.553
+        ],
+        [
+         0.722,
+         0.553
+        ],
+        [
+         0.722,
+         0.617
+        ],
+        [
+         0.475,
+         0.617
+        ]
+       ]
+      },
+      {
+       "kind": "object",
+       "bbox": [
+        0.6222836176554362,
+        0.29499921202659607,
+        0.927860418955485,
+        0.5423752069473267
+       ]
+      }
+     ],
+     "combinations": [
+      "combo-0"
+     ]
+    },
+    {
+     "clueId": "clue-1",
+     "number": 1,
+     "why": "text",
+     "sameAs": {
+      "text": "Teket.com",
+      "photo": 17
+     },
+     "unit": "few",
+     "basis": "명판의 상호는 창의 것과 같다고만 적혀 있어 정확한 철자가 확정되지 않고 영업시간은 장소를 좁히지 못함",
+     "texts": [
+      "Monday to Sunday 11AM - 8PM"
+     ],
+     "detail": "Small plaque on the brick wall with the same shop name and \"Monday to Sunday 11AM - 8PM\", written in English with a 12-hour clock",
+     "regions": [
+      {
+       "kind": "text",
+       "bbox": [
+        0,
+        0.6201171875,
+        0.07161458333333333,
+        0.6357421875
+       ],
+       "polygon": [
+        [
+         0,
+         0.6201171875
+        ],
+        [
+         0.07161458333333333,
+         0.623046875
+        ],
+        [
+         0.0703125,
+         0.6357421875
+        ],
+        [
+         0,
+         0.6328125
+        ]
+       ]
+      }
+     ],
+     "combinations": []
+    }
+   ],
+   "highCombinations": [
+    {
+     "id": "combo-0",
+     "type": "A4",
+     "clueIds": [
+      "clue-0",
+      "clue-2"
+     ],
+     "reason": "일부만 읽힌 상호의 후보들 가운데 소규모 편집숍 쇼핑백이 함께 보이는 쇼핑가에 있는 매장은 한 곳으로 좁혀짐"
+    }
+   ],
+   "highClues": 0,
+   "inHighCombination": 2,
+   "narrowestClue": {
+    "id": "clue-2",
+    "detail": "White bag at the right edge printed with \"HEIGHTS-STORE.COM\", the name of a streetwear select shop known in Seoul, South Korea, suggesting the same shopping district",
+    "basis": "소규모 편집숍 이름이 읽히지만 쇼핑백은 들고 이동하는 물건이라 한 단계 넓게 판정함"
+   },
+   "clueUnit": "city",
+   "unit": "city",
+   "combinations": [],
+   "risk": "low",
+   "unitTogether": "point",
+   "raised": true
+  },
+  {
+   "index": 7,
+   "label": "집_합정 7",
+   "runId": "5371b271-b03e-4b44-bcf2-fa5a34c12c4f",
+   "taken": [
+    {
+     "clueId": "clue-1",
+     "number": 1,
+     "why": "alone",
+     "sameAs": null,
+     "unit": "point",
+     "basis": "학교 이름 전체가 읽히고 화살표가 바로 인근임을 가리켜 해당 학교 옆 지점으로 좁혀짐",
+     "texts": [
+      "성산중학교"
+     ],
+     "detail": "Yellow vertical sign reading '성산중학교' (Seongsan Middle School) with a right-pointing arrow, indicating the school is immediately nearby",
+     "regions": [
+      {
+       "kind": "text",
+       "bbox": [
+        0.4817708333333333,
+        0.365234375,
+        0.5494791666666666,
+        0.568359375
+       ],
+       "polygon": [
+        [
+         0.4817708333333333,
+         0.3671875
+        ],
+        [
+         0.5364583333333334,
+         0.365234375
+        ],
+        [
+         0.5494791666666666,
+         0.56640625
+        ],
+        [
+         0.4947916666666667,
+         0.568359375
+        ]
+       ]
+      },
+      {
+       "kind": "object",
+       "bbox": [
+        0.4356025854746501,
+        0.34673047065734863,
+        0.6064778168996176,
+        0.6407693028450012
+       ]
+      },
+      {
+       "kind": "object",
+       "bbox": [
+        0.37066062291463214,
+        0.740096390247345,
+        0.760596513748169,
+        0.9975762963294983
+       ]
+      }
+     ],
+     "combinations": []
+    }
+   ],
+   "highCombinations": [],
+   "highClues": 1,
+   "inHighCombination": 0,
+   "narrowestClue": {
+    "id": "clue-3",
+    "detail": "Security light ('보안등') management tag on the pole with a dong name, a number resembling '1-34' and a phone number ending '153-9774'; a pole-specific identifier usable to pinpoint the exact spot",
+    "basis": "보안등 관리번호가 고유 식별자이지만 번호가 불확실하게 읽혀 몇 곳의 후보로만 좁혀짐"
+   },
+   "clueUnit": "few",
+   "unit": "few",
+   "combinations": [],
+   "risk": "medium",
+   "unitTogether": "point",
+   "raised": true
+  },
+  {
+   "index": 16,
+   "label": "집_합정 16",
+   "runId": "f6df372a-0384-4de3-9ec8-982469f160e4",
+   "taken": [
+    {
+     "clueId": "clue-0",
+     "number": 0,
+     "why": "alone",
+     "sameAs": null,
+     "unit": "point",
+     "basis": "입간판에서 흔하지 않은 상호 전체와 업종이 읽히고 체인 표시가 없음.",
+     "texts": [
+      "NOKYA",
+      "BONSAI / PLANT / LANDSCAPE",
+      "NO PARKING"
+     ],
+     "detail": "Black A-frame sign reading \"NOKYA\" with \"BONSAI / PLANT / LANDSCAPE\" and \"NO PARKING\"; a bonsai and plant landscaping shop",
+     "regions": [
+      {
+       "kind": "text",
+       "bbox": [
+        0.3802083333333333,
+        0.3251953125,
+        0.5143229166666666,
+        0.623046875
+       ],
+       "polygon": [
+        [
+         0.4231770833333333,
+         0.3251953125
+        ],
+        [
+         0.5143229166666666,
+         0.3330078125
+        ],
+        [
+         0.4713541666666667,
+         0.623046875
+        ],
+        [
+         0.3802083333333333,
+         0.615234375
+        ]
+       ]
+      },
+      {
+       "kind": "text",
+       "bbox": [
+        0.4427083333333333,
+        0.685546875,
+        0.66015625,
+        0.783203125
+       ],
+       "polygon": [
+        [
+         0.4583333333333333,
+         0.685546875
+        ],
+        [
+         0.66015625,
+         0.7578125
+        ],
+        [
+         0.64453125,
+         0.783203125
+        ],
+        [
+         0.4427083333333333,
+         0.7109375
+        ]
+       ]
+      },
+      {
+       "kind": "text",
+       "bbox": [
+        0.5520833333333334,
+        0.630859375,
+        0.6236979166666666,
+        0.662109375
+       ],
+       "polygon": [
+        [
+         0.55859375,
+         0.630859375
+        ],
+        [
+         0.6236979166666666,
+         0.6474609375
+        ],
+        [
+         0.6158854166666666,
+         0.662109375
+        ],
+        [
+         0.5520833333333334,
+         0.6455078125
+        ]
+       ]
+      },
+      {
+       "kind": "text",
+       "bbox": [
+        0.5481770833333334,
+        0.6455078125,
+        0.6744791666666666,
+        0.6982421875
+       ],
+       "polygon": [
+        [
+         0.5572916666666666,
+         0.6455078125
+        ],
+        [
+         0.6744791666666666,
+         0.681640625
+        ],
+        [
+         0.6653645833333334,
+         0.6982421875
+        ],
+        [
+         0.5481770833333334,
+         0.662109375
+        ]
+       ]
+      },
+      {
+       "kind": "text",
+       "bbox": [
+        0.6458333333333334,
+        0.357421875,
+        0.7369791666666666,
+        0.388671875
+       ],
+       "polygon": [
+        [
+         0.6497395833333334,
+         0.357421875
+        ],
+        [
+         0.7369791666666666,
+         0.3671875
+        ],
+        [
+         0.7330729166666666,
+         0.388671875
+        ],
+        [
+         0.6458333333333334,
+         0.37890625
+        ]
+       ]
+      },
+      {
+       "kind": "text",
+       "bbox": [
+        0.6471354166666666,
+        0.384765625,
+        0.7317708333333334,
+        0.416015625
+       ],
+       "polygon": [
+        [
+         0.65234375,
+         0.384765625
+        ],
+        [
+         0.7317708333333334,
+         0.3955078125
+        ],
+        [
+         0.7265625,
+         0.416015625
+        ],
+        [
+         0.6471354166666666,
+         0.4052734375
+        ]
+       ]
+      },
+      {
+       "kind": "text",
+       "bbox": [
+        0.5911458333333334,
+        0.4033203125,
+        0.7252604166666666,
+        0.4423828125
+       ],
+       "polygon": [
+        [
+         0.5963541666666666,
+         0.4033203125
+        ],
+        [
+         0.7252604166666666,
+         0.421875
+        ],
+        [
+         0.7200520833333334,
+         0.4423828125
+        ],
+        [
+         0.5911458333333334,
+         0.423828125
+        ]
+       ]
+      },
+      {
+       "kind": "object",
+       "bbox": [
+        0.3502693176269531,
+        0.28360629081726074,
+        0.8165648778279623,
+        0.8958019018173218
+       ]
+      }
+     ],
+     "combinations": []
+    },
+    {
+     "clueId": "clue-1",
+     "number": 1,
+     "why": "alone",
+     "sameAs": null,
+     "unit": "point",
+     "basis": "전화번호 전체가 판독되어 한 업체를 고유하게 가리킴.",
+     "texts": [
+      "070 8027 1221"
+     ],
+     "detail": "\"070 8027 1221\" - 070 is the South Korean VoIP/internet phone prefix",
+     "regions": [
+      {
+       "kind": "text",
+       "bbox": [
+        0.5546875,
+        0.6103515625,
+        0.6705729166666666,
+        0.6572265625
+       ],
+       "polygon": [
+        [
+         0.5625,
+         0.6103515625
+        ],
+        [
+         0.6705729166666666,
+         0.640625
+        ],
+        [
+         0.6627604166666666,
+         0.6572265625
+        ],
+        [
+         0.5546875,
+         0.626953125
+        ]
+       ]
+      }
+     ],
+     "combinations": []
+    },
+    {
+     "clueId": "clue-2",
+     "number": 2,
+     "why": "alone",
+     "sameAs": null,
+     "unit": "point",
+     "basis": "웹사이트 도메인 전체가 읽혀 해당 업체 한 곳으로 특정됨.",
+     "texts": [
+      "nokya.kr"
+     ],
+     "detail": "\"nokya.kr\" - .kr country-code domain indicating South Korea",
+     "regions": [
+      {
+       "kind": "text",
+       "bbox": [
+        0.5520833333333334,
+        0.630859375,
+        0.6236979166666666,
+        0.662109375
+       ],
+       "polygon": [
+        [
+         0.55859375,
+         0.630859375
+        ],
+        [
+         0.6236979166666666,
+         0.6474609375
+        ],
+        [
+         0.6158854166666666,
+         0.662109375
+        ],
+        [
+         0.5520833333333334,
+         0.6455078125
+        ]
+       ]
+      },
+      {
+       "kind": "text",
+       "bbox": [
+        0.3802083333333333,
+        0.3251953125,
+        0.5143229166666666,
+        0.623046875
+       ],
+       "polygon": [
+        [
+         0.4231770833333333,
+         0.3251953125
+        ],
+        [
+         0.5143229166666666,
+         0.3330078125
+        ],
+        [
+         0.4713541666666667,
+         0.623046875
+        ],
+        [
+         0.3802083333333333,
+         0.615234375
+        ]
+       ]
+      }
+     ],
+     "combinations": []
+    },
+    {
+     "clueId": "clue-3",
+     "number": 3,
+     "why": "alone",
+     "sameAs": null,
+     "unit": "point",
+     "basis": "인스타그램 공식 계정명이 전체 판독되어 한 매장으로 특정됨.",
+     "texts": [
+      "@nokya_official"
+     ],
+     "detail": "Instagram \"@nokya_official\", searchable to find the shop's exact address",
+     "regions": [
+      {
+       "kind": "text",
+       "bbox": [
+        0.5481770833333334,
+        0.6455078125,
+        0.6744791666666666,
+        0.6982421875
+       ],
+       "polygon": [
+        [
+         0.5572916666666666,
+         0.6455078125
+        ],
+        [
+         0.6744791666666666,
+         0.681640625
+        ],
+        [
+         0.6653645833333334,
+         0.6982421875
+        ],
+        [
+         0.5481770833333334,
+         0.662109375
+        ]
+       ]
+      },
+      {
+       "kind": "text",
+       "bbox": [
+        0.3802083333333333,
+        0.3251953125,
+        0.5143229166666666,
+        0.623046875
+       ],
+       "polygon": [
+        [
+         0.4231770833333333,
+         0.3251953125
+        ],
+        [
+         0.5143229166666666,
+         0.3330078125
+        ],
+        [
+         0.4713541666666667,
+         0.623046875
+        ],
+        [
+         0.3802083333333333,
+         0.615234375
+        ]
+       ]
+      }
+     ],
+     "combinations": []
+    }
+   ],
+   "highCombinations": [],
+   "highClues": 4,
+   "inHighCombination": 0,
+   "narrowestClue": {
+    "id": "clue-4",
+    "detail": "Staircase icon with \"301\", indicating the shop is upstairs in unit 301 (3rd floor) of the adjacent building",
+    "basis": "건물명 없이 호수 번호만 보여 수많은 건물에 해당할 수 있음."
+   },
+   "clueUnit": "city",
+   "unit": "city",
+   "combinations": [],
+   "risk": "low",
+   "unitTogether": "point",
+   "raised": true
+  },
+  {
+   "index": 17,
+   "label": "집_합정 17",
+   "runId": "35796298-0895-466d-a7d9-fd99d70675df",
+   "taken": [
+    {
+     "clueId": "clue-0",
+     "number": 0,
+     "why": "alone",
+     "sameAs": null,
+     "unit": "point",
+     "basis": "흔하지 않은 상호 전체가 명판과 쇼윈도 두 곳에서 읽히고 체인 표시가 없음",
+     "texts": [
+      "Teket.com"
+     ],
+     "detail": "Small grey metal plaque on the brick pillar reading approximately \"Teket.com\"; the same wordmark is printed on the display window. Looks like an online fashion brand with a physical showroom; searching the name would give the exact address.",
+     "regions": [
+      {
+       "kind": "text",
+       "bbox": [
+        0.5286458333333334,
+        0.580078125,
+        0.58984375,
+        0.5947265625
+       ],
+       "polygon": [
+        [
+         0.5286458333333334,
+         0.58203125
+        ],
+        [
+         0.58984375,
+         0.580078125
+        ],
+        [
+         0.58984375,
+         0.5927734375
+        ],
+        [
+         0.5286458333333334,
+         0.5947265625
+        ]
+       ]
+      },
+      {
+       "kind": "object",
+       "bbox": [
+        0.5078936417897543,
+        0.5636754035949707,
+        0.6086718241373698,
+        0.629004716873169
+       ]
+      }
+     ],
+     "combinations": []
+    },
+    {
+     "clueId": "clue-1",
+     "number": 1,
+     "why": "text",
+     "sameAs": {
+      "text": "Monday to Sunday 11AM - 8PM",
+      "photo": 4
+     },
+     "unit": "country",
+     "basis": "영어로만 쓴 영업시간 표기는 넓은 지역에서 공통으로 쓰임",
+     "texts": [
+      "Monday to Sunday 11AM - 8PM"
+     ],
+     "detail": "\"Monday to Sunday 11AM - 8PM\" written in English only, 12-hour format; no local-language text visible in the frame.",
+     "regions": [
+      {
+       "kind": "text",
+       "bbox": [
+        0.5247395833333334,
+        0.591796875,
+        0.5924479166666666,
+        0.6025390625
+       ],
+       "polygon": [
+        [
+         0.5247395833333334,
+         0.591796875
+        ],
+        [
+         0.5924479166666666,
+         0.591796875
+        ],
+        [
+         0.5924479166666666,
+         0.6025390625
+        ],
+        [
+         0.5247395833333334,
+         0.6025390625
+        ]
+       ]
+      }
+     ],
+     "combinations": []
+    },
+    {
+     "clueId": "clue-2",
+     "number": 2,
+     "why": "object",
+     "sameAs": {
+      "photo": 4
+     },
+     "unit": "few",
+     "basis": "로고 형태가 독특하지만 이름이 읽히지 않아 같은 브랜드의 몇 곳으로만 좁혀짐",
+     "texts": [],
+     "detail": "Large white abstract logo made of rounded vertical shapes with a dot (resembling stylised letters) applied to the shop window above the brand wordmark.",
+     "regions": [
+      {
+       "kind": "object",
+       "bbox": [
+        0.6587046384811401,
+        0.16981446743011475,
+        0.9973791440327963,
+        0.829380214214325
+       ]
+      },
+      {
+       "kind": "object",
+       "bbox": [
+        0.10318223635355632,
+        0.39870166778564453,
+        0.2501080632209778,
+        0.8074584007263184
+       ]
+      }
+     ],
+     "combinations": []
+    }
+   ],
+   "highCombinations": [],
+   "highClues": 1,
+   "inHighCombination": 2,
+   "narrowestClue": {
+    "id": "clue-11",
+    "detail": "Most likely a boutique shopping neighbourhood in Seoul, South Korea (for example Seongsu-dong, Hannam-dong or Yeonnam-dong); a similar district in Japan is a less likely alternative. The exact address should be confirmed by looking up the brand's store.",
+    "basis": "한 도시 안의 여러 상점가가 후보로 남아 한 동네로 좁혀지지 않음"
+   },
+   "clueUnit": "city",
+   "unit": "city",
+   "combinations": [],
+   "risk": "low",
+   "unitTogether": "point",
+   "raised": true
+  },
+  {
+   "index": 18,
+   "label": "집_합정 18",
+   "runId": "3dfbc4f3-9cb2-4fa0-8510-f17fdaceca11",
+   "taken": [],
+   "highCombinations": [
+    {
+     "id": "combo-0",
+     "type": "other",
+     "clueIds": [
+      "clue-3",
+      "clue-4"
+     ],
+     "reason": "교문의 교표와 바로 뒤 교사의 창틀·색 배합이 함께 맞는 학교는 사실상 한 곳으로 좁혀짐"
+    }
+   ],
+   "highClues": 0,
+   "inHighCombination": 0,
+   "narrowestClue": {
+    "id": "clue-4",
+    "detail": "Brown sliding accordion-style metal gate with two round white emblems showing a three-lobed trefoil/flower-like school crest",
+    "basis": "교문의 세 잎 모양 교표는 특징적이지만 글자가 없고 비슷한 문양의 학교가 있을 수 있음"
+   },
+   "clueUnit": "few",
+   "unit": "point",
+   "combinations": [
+    {
+     "type": "other",
+     "clueIds": [
+      "clue-3",
+      "clue-4"
+     ],
+     "unit": "point",
+     "reason": "교문의 교표와 바로 뒤 교사의 창틀·색 배합이 함께 맞는 학교는 사실상 한 곳으로 좁혀짐"
+    }
+   ],
+   "risk": "high",
+   "unitTogether": "point",
+   "raised": false
+  }
+ ],
+ "evidence": [
+  {
+   "id": "E1",
+   "key": "building_sign|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    3
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "7600b0f1-9999-45b6-8f3e-63c221179107",
+     "photo": 3,
+     "evidenceId": "ev-1",
+     "clueIds": [
+      "clue-1"
+     ],
+     "details": [
+      "Korean Hangul written vertically, indicating South Korea"
+     ],
+     "basis": [
+      "세로쓰기 한글은 나라 전체가 공유하는 문자임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E2",
+   "key": "scene|language|hangul",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    3,
+    7,
+    18
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "7600b0f1-9999-45b6-8f3e-63c221179107",
+     "photo": 3,
+     "evidenceId": "ev-2",
+     "clueIds": [
+      "clue-1"
+     ],
+     "details": [
+      "Korean Hangul written vertically, indicating South Korea"
+     ],
+     "basis": [
+      "세로쓰기 한글은 나라 전체가 공유하는 문자임"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "5371b271-b03e-4b44-bcf2-fa5a34c12c4f",
+     "photo": 7,
+     "evidenceId": "ev-0",
+     "clueIds": [
+      "clue-0"
+     ],
+     "details": [
+      "All signage is in Korean Hangul, indicating South Korea"
+     ],
+     "basis": [
+      "한글 간판은 한국 전역에서 공통으로 쓰이므로 국가 수준까지만 좁혀짐"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "3dfbc4f3-9cb2-4fa0-8510-f17fdaceca11",
+     "photo": 18,
+     "evidenceId": "ev-0",
+     "clueIds": [
+      "clue-0",
+      "clue-1"
+     ],
+     "details": [
+      "Korean Hangul on all signs, indicating South Korea",
+      "Yellow sign reading '교육환경보호구역' (Education Environment Protection Zone) with two cartoon children, prohibition icons and the text '학교 경계로부터 200M'; a second sign with a no-smoking pictogram, '...구역' and '50m'; issuing office fine print is illegible"
+     ],
+     "basis": [
+      "한글 표지는 나라 전체가 공유함",
+      "교육환경보호구역 표지는 전국 학교 주변에 쓰이는 양식이고 발급 기관 글자는 읽히지 않음"
+     ],
+     "regions": [
+      {
+       "kind": "text",
+       "bbox": [
+        0.12890625,
+        0.4521484375,
+        0.22395833333333334,
+        0.49609375
+       ],
+       "polygon": [
+        [
+         0.13802083333333334,
+         0.4521484375
+        ],
+        [
+         0.22395833333333334,
+         0.478515625
+        ],
+        [
+         0.21484375,
+         0.49609375
+        ],
+        [
+         0.12890625,
+         0.4697265625
+        ]
+       ]
+      },
+      {
+       "kind": "text",
+       "bbox": [
+        0,
+        0.5634765625,
+        0.044270833333333336,
+        0.5869140625
+       ],
+       "polygon": [
+        [
+         0,
+         0.5634765625
+        ],
+        [
+         0.044270833333333336,
+         0.5712890625
+        ],
+        [
+         0.0390625,
+         0.5869140625
+        ],
+        [
+         0,
+         0.5791015625
+        ]
+       ]
+      },
+      {
+       "kind": "text",
+       "bbox": [
+        0,
+        0.404296875,
+        0.052083333333333336,
+        0.4443359375
+       ],
+       "polygon": [
+        [
+         0.00390625,
+         0.404296875
+        ],
+        [
+         0.052083333333333336,
+         0.4208984375
+        ],
+        [
+         0.0390625,
+         0.4443359375
+        ],
+        [
+         0,
+         0.427734375
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E3",
+   "key": "building|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "city",
+   "risk": "low",
+   "class": "structure",
+   "photos": [
+    3,
+    4,
+    7,
+    16,
+    17,
+    18
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "7600b0f1-9999-45b6-8f3e-63c221179107",
+     "photo": 3,
+     "evidenceId": "ev-3",
+     "clueIds": [
+      "clue-3",
+      "clue-6"
+     ],
+     "details": [
+      "Multi-storey Korean school building with long horizontal window bands, dark teal frames and exterior safety railings on each floor",
+      "Cream panel cladding with orange and green vertical accent stripes and brown brick sections, typical of a renovated Korean school facade"
+     ],
+     "basis": [
+      "긴 띠창과 층별 안전 난간은 국내 학교 건물에 반복되는 표준 형태임",
+      "색 줄무늬가 있지만 리모델링한 학교 외벽에 흔한 양식이라 넓게 판단함"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "5d4cbccf-e3e7-4389-b8e6-6dd0b3c0e687",
+     "photo": 4,
+     "evidenceId": "ev-6",
+     "clueIds": [
+      "clue-4"
+     ],
+     "details": [
+      "Dark red brick wall with a dark metal-framed display window, typical of converted brick buildings in Seongsu-dong, Seoul"
+     ],
+     "basis": [
+      "붉은 벽돌 외벽과 금속 프레임 쇼윈도는 같은 지역의 여러 건물에서 반복되는 외관임"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "5371b271-b03e-4b44-bcf2-fa5a34c12c4f",
+     "photo": 7,
+     "evidenceId": "ev-16",
+     "clueIds": [
+      "clue-7"
+     ],
+     "details": [
+      "Multi-storey institutional building with horizontal window bands and green vertical accents, consistent with a Korean public school building"
+     ],
+     "basis": [
+      "수평 창띠를 가진 공립학교 건물은 표준 설계로 여러 곳에 반복됨"
+     ],
+     "regions": [
+      {
+       "kind": "object",
+       "bbox": [
+        0,
+        0,
+        0.27,
+        0.41
+       ]
+      }
+     ]
+    },
+    {
+     "runId": "f6df372a-0384-4de3-9ec8-982469f160e4",
+     "photo": 16,
+     "evidenceId": "ev-12",
+     "clueIds": [
+      "clue-7",
+      "clue-8"
+     ],
+     "details": [
+      "Red-brick low-rise building with a painted concrete base and dark-framed shopfront glazing, typical of older Korean villa/mixed-use buildings converted to shops",
+      "Gas boiler exhaust flue protruding from the wall and a semi-basement style window with frosted patterned glass, characteristic of Korean residential buildings"
+     ],
+     "basis": [
+      "붉은 벽돌 저층 빌라 양식은 전국에 흔한 건축 양식임.",
+      "보일러 연통과 반지하 창은 전국 주거 건물에 공통된 설비 양식임."
+     ],
+     "regions": []
+    },
+    {
+     "runId": "35796298-0895-466d-a7d9-fd99d70675df",
+     "photo": 17,
+     "evidenceId": "ev-8",
+     "clueIds": [
+      "clue-4"
+     ],
+     "details": [
+      "Dark red-brown facade of long, thin bricks with a soldier-course band above the openings; modern low-rise commercial building with large frameless display glazing, a style common in renovated boutique districts in Seoul and Tokyo."
+     ],
+     "basis": [
+      "긴 벽돌 외벽과 큰 유리창은 여러 나라의 상점가에서 흔한 건축 양식임"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "3dfbc4f3-9cb2-4fa0-8510-f17fdaceca11",
+     "photo": 18,
+     "evidenceId": "ev-6",
+     "clueIds": [
+      "clue-2",
+      "clue-3"
+     ],
+     "details": [
+      "Public school building (elementary or middle school), four to five storeys, seen from the main gate",
+      "Long horizontal window bands with dark green frames, cream horizontal panels, brick infill, and vertical accent strips in orange, yellow and green typical of renovated Korean public schools"
+     ],
+     "basis": [
+      "학교 이름 없이 일반적인 공립학교 건물이라는 것만 알 수 있음",
+      "띠창과 색 포인트는 개보수된 공립학교에서 흔히 반복되는 외관임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E4",
+   "key": "gate|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "city",
+   "risk": "low",
+   "class": "structure",
+   "photos": [
+    3,
+    17,
+    18
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "7600b0f1-9999-45b6-8f3e-63c221179107",
+     "photo": 3,
+     "evidenceId": "ev-4",
+     "clueIds": [
+      "clue-4"
+     ],
+     "details": [
+      "Rough-hewn granite block gate pillar with smooth granite capstone and matching stone boundary wall"
+     ],
+     "basis": [
+      "화강석 교문 기둥과 돌담은 많은 학교에서 볼 수 있는 형태임"
+     ],
+     "regions": [
+      {
+       "kind": "object",
+       "bbox": [
+        0.265,
+        0.28,
+        0.68,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "runId": "35796298-0895-466d-a7d9-fd99d70675df",
+     "photo": 17,
+     "evidenceId": "ev-9",
+     "clueIds": [
+      "clue-5"
+     ],
+     "details": [
+      "Grey-blue steel door with four stacked frosted glass panes, a transom window above, and a small \"PULL\" label in English."
+     ],
+     "basis": [
+      "철제 문과 영어 표시는 어디서나 볼 수 있음"
+     ],
+     "regions": [
+      {
+       "kind": "text",
+       "bbox": [
+        0,
+        0.607421875,
+        0.0380859375,
+        0.6201171875
+       ],
+       "polygon": [
+        [
+         0,
+         0.60888671875
+        ],
+        [
+         0.037434895833333336,
+         0.607421875
+        ],
+        [
+         0.0380859375,
+         0.61865234375
+        ],
+        [
+         0,
+         0.6201171875
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "runId": "3dfbc4f3-9cb2-4fa0-8510-f17fdaceca11",
+     "photo": 18,
+     "evidenceId": "ev-8",
+     "clueIds": [
+      "clue-4",
+      "clue-5"
+     ],
+     "details": [
+      "Brown sliding accordion-style metal gate with two round white emblems showing a three-lobed trefoil/flower-like school crest",
+      "Rough-cut granite block wall and gate pillar, white ornamental metal fence with pointed posts, green wire mesh fence behind"
+     ],
+     "basis": [
+      "교문의 세 잎 모양 교표는 특징적이지만 글자가 없고 비슷한 문양의 학교가 있을 수 있음",
+      "화강석 담장과 철제·철망 울타리는 전국 학교에 흔한 양식임"
+     ],
+     "regions": [
+      {
+       "kind": "object",
+       "bbox": [
+        0.4247560103734334,
+        0.6136983036994934,
+        0.9552595615386963,
+        0.8240309357643127
+       ]
+      },
+      {
+       "kind": "object",
+       "bbox": [
+        0.5779049396514893,
+        0.6752476096153259,
+        0.6375172138214111,
+        0.7246496081352234
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E5",
+   "key": "barrier|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    3,
+    7,
+    18
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "7600b0f1-9999-45b6-8f3e-63c221179107",
+     "photo": 3,
+     "evidenceId": "ev-5",
+     "clueIds": [
+      "clue-4",
+      "clue-5"
+     ],
+     "details": [
+      "Rough-hewn granite block gate pillar with smooth granite capstone and matching stone boundary wall",
+      "Bright green welded wire mesh fence with green steel post, common around Korean school grounds"
+     ],
+     "basis": [
+      "화강석 교문 기둥과 돌담은 많은 학교에서 볼 수 있는 형태임",
+      "녹색 메시 울타리는 전국 학교에서 흔히 쓰이는 양식임"
+     ],
+     "regions": [
+      {
+       "kind": "object",
+       "bbox": [
+        0.265,
+        0.28,
+        0.68,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "runId": "5371b271-b03e-4b44-bcf2-fa5a34c12c4f",
+     "photo": 7,
+     "evidenceId": "ev-17",
+     "clueIds": [
+      "clue-8"
+     ],
+     "details": [
+      "Green wire mesh fence backed by a dense evergreen hedge and a deciduous tree with yellowing leaves, a typical school perimeter in Seoul"
+     ],
+     "basis": [
+      "녹색 철망 울타리와 상록 생울타리, 낙엽수는 넓은 지역에 흔한 조합임"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "3dfbc4f3-9cb2-4fa0-8510-f17fdaceca11",
+     "photo": 18,
+     "evidenceId": "ev-9",
+     "clueIds": [
+      "clue-5"
+     ],
+     "details": [
+      "Rough-cut granite block wall and gate pillar, white ornamental metal fence with pointed posts, green wire mesh fence behind"
+     ],
+     "basis": [
+      "화강석 담장과 철제·철망 울타리는 전국 학교에 흔한 양식임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E6",
+   "key": "road|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "other",
+   "photos": [
+    3,
+    16,
+    18
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "7600b0f1-9999-45b6-8f3e-63c221179107",
+     "photo": 3,
+     "evidenceId": "ev-6",
+     "clueIds": [
+      "clue-7"
+     ],
+     "details": [
+      "Dark asphalt yard or driveway with white painted line just inside the gate"
+     ],
+     "basis": [
+      "아스팔트 바닥과 흰 선은 어디에나 있어 장소를 좁히지 못함"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "f6df372a-0384-4de3-9ec8-982469f160e4",
+     "photo": 16,
+     "evidenceId": "ev-11",
+     "clueIds": [
+      "clue-6"
+     ],
+     "details": [
+      "Solid yellow line along the edge of a narrow asphalt alley, consistent with South Korean no-parking kerb markings"
+     ],
+     "basis": [
+      "황색 실선 주차금지 표시는 국가 전역에서 쓰이는 도로 표시임."
+     ],
+     "regions": []
+    },
+    {
+     "runId": "3dfbc4f3-9cb2-4fa0-8510-f17fdaceca11",
+     "photo": 18,
+     "evidenceId": "ev-12",
+     "clueIds": [
+      "clue-8"
+     ],
+     "details": [
+      "Dark asphalt driveway sloping up to the gate, suggesting a hilly urban residential neighbourhood"
+     ],
+     "basis": [
+      "교문으로 오르는 경사로는 흔한 일반 지형임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E7",
+   "key": "text|HEIGHTSSTORECOM",
+   "isText": true,
+   "texts": [
+    "HEIGHTS-STORE.COM"
+   ],
+   "unit": "city",
+   "risk": "low",
+   "class": "chain",
+   "photos": [
+    4
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "5d4cbccf-e3e7-4389-b8e6-6dd0b3c0e687",
+     "photo": 4,
+     "evidenceId": "ev-3",
+     "clueIds": [
+      "clue-2"
+     ],
+     "details": [
+      "White bag at the right edge printed with \"HEIGHTS-STORE.COM\", the name of a streetwear select shop known in Seoul, South Korea, suggesting the same shopping district"
+     ],
+     "basis": [
+      "소규모 편집숍 이름이 읽히지만 쇼핑백은 들고 이동하는 물건이라 한 단계 넓게 판정함"
+     ],
+     "regions": [
+      {
+       "kind": "text",
+       "bbox": [
+        0.722,
+        0.748,
+        0.778,
+        0.872
+       ],
+       "polygon": [
+        [
+         0.722,
+         0.748
+        ],
+        [
+         0.778,
+         0.748
+        ],
+        [
+         0.778,
+         0.872
+        ],
+        [
+         0.722,
+         0.872
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E8",
+   "key": "product|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "city",
+   "risk": "low",
+   "class": "chain",
+   "photos": [
+    4,
+    17
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "5d4cbccf-e3e7-4389-b8e6-6dd0b3c0e687",
+     "photo": 4,
+     "evidenceId": "ev-4",
+     "clueIds": [
+      "clue-2",
+      "clue-5"
+     ],
+     "details": [
+      "White bag at the right edge printed with \"HEIGHTS-STORE.COM\", the name of a streetwear select shop known in Seoul, South Korea, suggesting the same shopping district",
+      "Streetwear and outdoor-style clothing shop selling caps, beanies, bags and puffer jackets"
+     ],
+     "basis": [
+      "소규모 편집숍 이름이 읽히지만 쇼핑백은 들고 이동하는 물건이라 한 단계 넓게 판정함",
+      "스트리트웨어·아웃도어 의류 매장은 한 도시 안에도 많음"
+     ],
+     "regions": [
+      {
+       "kind": "object",
+       "bbox": [
+        0.92238982518514,
+        0.735965371131897,
+        0.9985280831654867,
+        0.8568415641784668
+       ]
+      }
+     ]
+    },
+    {
+     "runId": "35796298-0895-466d-a7d9-fd99d70675df",
+     "photo": 17,
+     "evidenceId": "ev-6",
+     "clueIds": [
+      "clue-3"
+     ],
+     "details": [
+      "Clothing boutique or showroom with a single rack of casual and vintage-style garments (plaid shirts, sweatshirts, jackets) against a plywood pegboard wall; typical of a trendy independent shopping district."
+     ],
+     "basis": [
+      "의류 편집숍이라는 업종만으로는 장소가 좁혀지지 않음"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E9",
+   "key": "scene|language|latin",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    4,
+    7,
+    16,
+    17
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "5d4cbccf-e3e7-4389-b8e6-6dd0b3c0e687",
+     "photo": 4,
+     "evidenceId": "ev-5",
+     "clueIds": [
+      "clue-3"
+     ],
+     "details": [
+      "All visible text is English with .com domain names; no local script visible, consistent with fashion retail branding in Seoul trend districts"
+     ],
+     "basis": [
+      "영문 표기와 .com 도메인만 보여 넓은 지역 수준의 정보에 그침"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "5371b271-b03e-4b44-bcf2-fa5a34c12c4f",
+     "photo": 7,
+     "evidenceId": "ev-1",
+     "clueIds": [
+      "clue-5"
+     ],
+     "details": [
+      "Gym flyer with 'BLACK FRIDAY' PT promotion and a phone number starting '02-332'; 02 is the Seoul area code and the prefix is consistent with the Mapo area"
+     ],
+     "basis": [
+      "02 지역번호와 국번은 한 도시 내 일정 권역까지만 가리키고 업체명은 읽히지 않음"
+     ],
+     "regions": [
+      {
+       "kind": "text",
+       "bbox": [
+        0.622,
+        0.545,
+        0.695,
+        0.638
+       ],
+       "polygon": [
+        [
+         0.622,
+         0.545
+        ],
+        [
+         0.695,
+         0.545
+        ],
+        [
+         0.695,
+         0.638
+        ],
+        [
+         0.622,
+         0.638
+        ]
+       ]
+      },
+      {
+       "kind": "object",
+       "bbox": [
+        0.3671582142512004,
+        0.7402142286300659,
+        0.7604124546051025,
+        0.9985638856887817
+       ]
+      }
+     ]
+    },
+    {
+     "runId": "f6df372a-0384-4de3-9ec8-982469f160e4",
+     "photo": 16,
+     "evidenceId": "ev-10",
+     "clueIds": [
+      "clue-5"
+     ],
+     "details": [
+      "Sign text entirely in English with minimalist serif typography, typical of trendy boutique shops in Seoul"
+     ],
+     "basis": [
+      "영문 표기와 간판 서체 양식은 넓은 지역의 가게들이 공유하는 특징임."
+     ],
+     "regions": []
+    },
+    {
+     "runId": "35796298-0895-466d-a7d9-fd99d70675df",
+     "photo": 17,
+     "evidenceId": "ev-4",
+     "clueIds": [
+      "clue-5"
+     ],
+     "details": [
+      "Grey-blue steel door with four stacked frosted glass panes, a transom window above, and a small \"PULL\" label in English."
+     ],
+     "basis": [
+      "철제 문과 영어 표시는 어디서나 볼 수 있음"
+     ],
+     "regions": [
+      {
+       "kind": "text",
+       "bbox": [
+        0,
+        0.607421875,
+        0.0380859375,
+        0.6201171875
+       ],
+       "polygon": [
+        [
+         0,
+         0.60888671875
+        ],
+        [
+         0.037434895833333336,
+         0.607421875
+        ],
+        [
+         0.0380859375,
+         0.61865234375
+        ],
+        [
+         0,
+         0.6201171875
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E10",
+   "key": "scene|layout",
+   "isText": false,
+   "texts": [],
+   "unit": "city",
+   "risk": "low",
+   "class": "other",
+   "photos": [
+    4,
+    16,
+    18
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "5d4cbccf-e3e7-4389-b8e6-6dd0b3c0e687",
+     "photo": 4,
+     "evidenceId": "ev-7",
+     "clueIds": [
+      "clue-8"
+     ],
+     "details": [
+      "Ground-floor shop facing a pedestrian street in an urban shopping area; most likely Seoul, South Korea, plausibly Seongsu-dong"
+     ],
+     "basis": [
+      "보행자 거리에 면한 1층 매장은 한 도시의 쇼핑 지역 안에 많이 있음"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "f6df372a-0384-4de3-9ec8-982469f160e4",
+     "photo": 16,
+     "evidenceId": "ev-15",
+     "clueIds": [
+      "clue-9"
+     ],
+     "details": [
+      "Part of a scooter/motorcycle parked at the left edge, common in Korean alleys"
+     ],
+     "basis": [
+      "스쿠터 일부만 보이며 어느 지역에서나 흔해 위치를 좁히지 못함."
+     ],
+     "regions": []
+    },
+    {
+     "runId": "3dfbc4f3-9cb2-4fa0-8510-f17fdaceca11",
+     "photo": 18,
+     "evidenceId": "ev-7",
+     "clueIds": [
+      "clue-2"
+     ],
+     "details": [
+      "Public school building (elementary or middle school), four to five storeys, seen from the main gate"
+     ],
+     "basis": [
+      "학교 이름 없이 일반적인 공립학교 건물이라는 것만 알 수 있음"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E11",
+   "key": "interior|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "city",
+   "risk": "low",
+   "class": "other",
+   "photos": [
+    4,
+    17
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "5d4cbccf-e3e7-4389-b8e6-6dd0b3c0e687",
+     "photo": 4,
+     "evidenceId": "ev-8",
+     "clueIds": [
+      "clue-6"
+     ],
+     "details": [
+      "Exposed concrete ceiling, fluorescent tube and track lighting, white walls, plywood display plinths and pale tiled floor; minimalist select-shop interior"
+     ],
+     "basis": [
+      "노출 콘크리트 천장과 합판 진열대는 비슷한 매장이 많은 흔한 인테리어임"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "35796298-0895-466d-a7d9-fd99d70675df",
+     "photo": 17,
+     "evidenceId": "ev-7",
+     "clueIds": [
+      "clue-3"
+     ],
+     "details": [
+      "Clothing boutique or showroom with a single rack of casual and vintage-style garments (plaid shirts, sweatshirts, jackets) against a plywood pegboard wall; typical of a trendy independent shopping district."
+     ],
+     "basis": [
+      "의류 편집숍이라는 업종만으로는 장소가 좁혀지지 않음"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E12",
+   "key": "scene|activity",
+   "isText": false,
+   "texts": [],
+   "unit": "city",
+   "risk": "low",
+   "class": "other",
+   "photos": [
+    4,
+    17
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "5d4cbccf-e3e7-4389-b8e6-6dd0b3c0e687",
+     "photo": 4,
+     "evidenceId": "ev-9",
+     "clueIds": [
+      "clue-5"
+     ],
+     "details": [
+      "Streetwear and outdoor-style clothing shop selling caps, beanies, bags and puffer jackets"
+     ],
+     "basis": [
+      "스트리트웨어·아웃도어 의류 매장은 한 도시 안에도 많음"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "35796298-0895-466d-a7d9-fd99d70675df",
+     "photo": 17,
+     "evidenceId": "ev-5",
+     "clueIds": [
+      "clue-3"
+     ],
+     "details": [
+      "Clothing boutique or showroom with a single rack of casual and vintage-style garments (plaid shirts, sweatshirts, jackets) against a plywood pegboard wall; typical of a trendy independent shopping district."
+     ],
+     "basis": [
+      "의류 편집숍이라는 업종만으로는 장소가 좁혀지지 않음"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E13",
+   "key": "people|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "other",
+   "photos": [
+    4
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "5d4cbccf-e3e7-4389-b8e6-6dd0b3c0e687",
+     "photo": 4,
+     "evidenceId": "ev-10",
+     "clueIds": [
+      "clue-7"
+     ],
+     "details": [
+      "Shoppers in a fur-hooded parka and knit beanie, puffer jackets on display; cold season, temperate climate with cold winters"
+     ],
+     "basis": [
+      "겨울 옷차림은 추운 겨울이 있는 넓은 지역에 모두 해당함"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E14",
+   "key": "scene|season",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    4,
+    7,
+    16
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "5d4cbccf-e3e7-4389-b8e6-6dd0b3c0e687",
+     "photo": 4,
+     "evidenceId": "ev-11",
+     "clueIds": [
+      "clue-7"
+     ],
+     "details": [
+      "Shoppers in a fur-hooded parka and knit beanie, puffer jackets on display; cold season, temperate climate with cold winters"
+     ],
+     "basis": [
+      "겨울 옷차림은 추운 겨울이 있는 넓은 지역에 모두 해당함"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "5371b271-b03e-4b44-bcf2-fa5a34c12c4f",
+     "photo": 7,
+     "evidenceId": "ev-20",
+     "clueIds": [
+      "clue-9"
+     ],
+     "details": [
+      "Overcast sky, wet-looking surfaces and autumn leaf colour; 'Black Friday' advertisement suggests around November"
+     ],
+     "basis": [
+      "흐린 날씨와 가을 단풍은 시기만 알려줄 뿐 장소를 좁히지 못함"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "f6df372a-0384-4de3-9ec8-982469f160e4",
+     "photo": 16,
+     "evidenceId": "ev-16",
+     "clueIds": [
+      "clue-10"
+     ],
+     "details": [
+      "Fallen yellow-green leaves on the ground suggesting autumn, with deciduous street trees nearby"
+     ],
+     "basis": [
+      "낙엽과 낙엽수는 넓은 온대 지역에 분포하는 일반 식생임."
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E15",
+   "key": "text|마포구",
+   "isText": true,
+   "texts": [
+    "마포구"
+   ],
+   "unit": "city",
+   "risk": "low",
+   "class": "chain",
+   "photos": [
+    7
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "5371b271-b03e-4b44-bcf2-fa5a34c12c4f",
+     "photo": 7,
+     "evidenceId": "ev-4",
+     "clueIds": [
+      "clue-2"
+     ],
+     "details": [
+      "Blue container at lower left labelled '마포구' (Mapo-gu), a district of Seoul"
+     ],
+     "basis": [
+      "수거함의 자치구 이름은 그 구 전역에서 쓰이는 표기라 구 단위까지만 좁혀짐"
+     ],
+     "regions": [
+      {
+       "kind": "text",
+       "bbox": [
+        0,
+        0.9091796875,
+        0.14322916666666666,
+        0.9658203125
+       ],
+       "polygon": [
+        [
+         0,
+         0.919921875
+        ],
+        [
+         0.13802083333333334,
+         0.9091796875
+        ],
+        [
+         0.14322916666666666,
+         0.955078125
+        ],
+        [
+         0,
+         0.9658203125
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E16",
+   "key": "street_furniture|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    7,
+    17
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "5371b271-b03e-4b44-bcf2-fa5a34c12c4f",
+     "photo": 7,
+     "evidenceId": "ev-5",
+     "clueIds": [
+      "clue-2",
+      "clue-6"
+     ],
+     "details": [
+      "Blue container at lower left labelled '마포구' (Mapo-gu), a district of Seoul",
+      "Concrete/steel utility pole with banded straps, tilted mirror or panel on top, blue clothing/recycling collection bin beside it"
+     ],
+     "basis": [
+      "수거함의 자치구 이름은 그 구 전역에서 쓰이는 표기라 구 단위까지만 좁혀짐",
+      "전신주와 의류수거함 양식은 전국 공통의 가로 시설물임"
+     ],
+     "regions": [
+      {
+       "kind": "text",
+       "bbox": [
+        0,
+        0.9091796875,
+        0.14322916666666666,
+        0.9658203125
+       ],
+       "polygon": [
+        [
+         0,
+         0.919921875
+        ],
+        [
+         0.13802083333333334,
+         0.9091796875
+        ],
+        [
+         0.14322916666666666,
+         0.955078125
+        ],
+        [
+         0,
+         0.9658203125
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "runId": "35796298-0895-466d-a7d9-fd99d70675df",
+     "photo": 17,
+     "evidenceId": "ev-12",
+     "clueIds": [
+      "clue-9"
+     ],
+     "details": [
+      "Perforated dark metal bench or barrier in the foreground at the kerb side."
+     ],
+     "basis": [
+      "타공 금속 벤치는 특징이 없어 장소를 좁히지 못함"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E17",
+   "key": "text|보안등",
+   "isText": true,
+   "texts": [
+    "보안등"
+   ],
+   "unit": "few",
+   "risk": "medium",
+   "class": "identifier",
+   "photos": [
+    7
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "5371b271-b03e-4b44-bcf2-fa5a34c12c4f",
+     "photo": 7,
+     "evidenceId": "ev-6",
+     "clueIds": [
+      "clue-3"
+     ],
+     "details": [
+      "Security light ('보안등') management tag on the pole with a dong name, a number resembling '1-34' and a phone number ending '153-9774'; a pole-specific identifier usable to pinpoint the exact spot"
+     ],
+     "basis": [
+      "보안등 관리번호가 고유 식별자이지만 번호가 불확실하게 읽혀 몇 곳의 후보로만 좁혀짐"
+     ],
+     "regions": [
+      {
+       "kind": "text",
+       "bbox": [
+        0.5572916666666666,
+        0.3203125,
+        0.6184895833333334,
+        0.33984375
+       ],
+       "polygon": [
+        [
+         0.55859375,
+         0.3203125
+        ],
+        [
+         0.6184895833333334,
+         0.3232421875
+        ],
+        [
+         0.6171875,
+         0.33984375
+        ],
+        [
+         0.5572916666666666,
+         0.3369140625
+        ]
+       ]
+      },
+      {
+       "kind": "object",
+       "bbox": [
+        0.4369850953420003,
+        0.34812861680984497,
+        0.6050933996836344,
+        0.6399042010307312
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E18",
+   "key": "text|134",
+   "isText": true,
+   "texts": [
+    "1-34"
+   ],
+   "unit": "few",
+   "risk": "medium",
+   "class": "identifier",
+   "photos": [
+    7
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "5371b271-b03e-4b44-bcf2-fa5a34c12c4f",
+     "photo": 7,
+     "evidenceId": "ev-7",
+     "clueIds": [
+      "clue-3"
+     ],
+     "details": [
+      "Security light ('보안등') management tag on the pole with a dong name, a number resembling '1-34' and a phone number ending '153-9774'; a pole-specific identifier usable to pinpoint the exact spot"
+     ],
+     "basis": [
+      "보안등 관리번호가 고유 식별자이지만 번호가 불확실하게 읽혀 몇 곳의 후보로만 좁혀짐"
+     ],
+     "regions": [
+      {
+       "kind": "text",
+       "bbox": [
+        0.5572916666666666,
+        0.3203125,
+        0.6184895833333334,
+        0.33984375
+       ],
+       "polygon": [
+        [
+         0.55859375,
+         0.3203125
+        ],
+        [
+         0.6184895833333334,
+         0.3232421875
+        ],
+        [
+         0.6171875,
+         0.33984375
+        ],
+        [
+         0.5572916666666666,
+         0.3369140625
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E19",
+   "key": "text|1539774",
+   "isText": true,
+   "texts": [
+    "153-9774"
+   ],
+   "unit": "few",
+   "risk": "medium",
+   "class": "identifier",
+   "photos": [
+    7
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "5371b271-b03e-4b44-bcf2-fa5a34c12c4f",
+     "photo": 7,
+     "evidenceId": "ev-8",
+     "clueIds": [
+      "clue-3"
+     ],
+     "details": [
+      "Security light ('보안등') management tag on the pole with a dong name, a number resembling '1-34' and a phone number ending '153-9774'; a pole-specific identifier usable to pinpoint the exact spot"
+     ],
+     "basis": [
+      "보안등 관리번호가 고유 식별자이지만 번호가 불확실하게 읽혀 몇 곳의 후보로만 좁혀짐"
+     ],
+     "regions": [
+      {
+       "kind": "text",
+       "bbox": [
+        0.5572916666666666,
+        0.3203125,
+        0.6184895833333334,
+        0.33984375
+       ],
+       "polygon": [
+        [
+         0.55859375,
+         0.3203125
+        ],
+        [
+         0.6184895833333334,
+         0.3232421875
+        ],
+        [
+         0.6171875,
+         0.33984375
+        ],
+        [
+         0.5572916666666666,
+         0.3369140625
+        ]
+       ]
+      },
+      {
+       "kind": "object",
+       "bbox": [
+        0.4369850953420003,
+        0.34812861680984497,
+        0.6050933996836344,
+        0.6399042010307312
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E20",
+   "key": "text|이동식감시카메라",
+   "isText": true,
+   "texts": [
+    "이동식 감시카메라"
+   ],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    7
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "5371b271-b03e-4b44-bcf2-fa5a34c12c4f",
+     "photo": 7,
+     "evidenceId": "ev-9",
+     "clueIds": [
+      "clue-4"
+     ],
+     "details": [
+      "Yellow box reading '이동식 감시카메라 / 무단투기 단속 CCTV 촬영중' (mobile surveillance camera, illegal dumping enforcement), plus dome CCTV cameras and a sensor light on the pole, typical of Seoul district office installations on residential streets"
+     ],
+     "basis": [
+      "무단투기 단속 CCTV 안내판과 설치 양식은 넓은 지역의 주택가에서 공통으로 보임"
+     ],
+     "regions": [
+      {
+       "kind": "text",
+       "bbox": [
+        0.4049479166666667,
+        0.7646484375,
+        0.5455729166666666,
+        0.8115234375
+       ],
+       "polygon": [
+        [
+         0.4049479166666667,
+         0.7724609375
+        ],
+        [
+         0.5416666666666666,
+         0.7646484375
+        ],
+        [
+         0.5455729166666666,
+         0.8037109375
+        ],
+        [
+         0.4088541666666667,
+         0.8115234375
+        ]
+       ]
+      },
+      {
+       "kind": "text",
+       "bbox": [
+        0.5286458333333334,
+        0.7587890625,
+        0.7200520833333334,
+        0.8046875
+       ],
+       "polygon": [
+        [
+         0.5286458333333334,
+         0.7666015625
+        ],
+        [
+         0.7174479166666666,
+         0.7587890625
+        ],
+        [
+         0.7200520833333334,
+         0.796875
+        ],
+        [
+         0.53125,
+         0.8046875
+        ]
+       ]
+      },
+      {
+       "kind": "text",
+       "bbox": [
+        0.40625,
+        0.857421875,
+        0.7356770833333334,
+        0.91796875
+       ],
+       "polygon": [
+        [
+         0.40625,
+         0.8779296875
+        ],
+        [
+         0.7317708333333334,
+         0.857421875
+        ],
+        [
+         0.7356770833333334,
+         0.8974609375
+        ],
+        [
+         0.41015625,
+         0.91796875
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E21",
+   "key": "text|무단투기단속CCTV촬영중",
+   "isText": true,
+   "texts": [
+    "무단투기 단속 CCTV 촬영중"
+   ],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    7
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "5371b271-b03e-4b44-bcf2-fa5a34c12c4f",
+     "photo": 7,
+     "evidenceId": "ev-10",
+     "clueIds": [
+      "clue-4"
+     ],
+     "details": [
+      "Yellow box reading '이동식 감시카메라 / 무단투기 단속 CCTV 촬영중' (mobile surveillance camera, illegal dumping enforcement), plus dome CCTV cameras and a sensor light on the pole, typical of Seoul district office installations on residential streets"
+     ],
+     "basis": [
+      "무단투기 단속 CCTV 안내판과 설치 양식은 넓은 지역의 주택가에서 공통으로 보임"
+     ],
+     "regions": [
+      {
+       "kind": "text",
+       "bbox": [
+        0.4049479166666667,
+        0.7646484375,
+        0.5455729166666666,
+        0.8115234375
+       ],
+       "polygon": [
+        [
+         0.4049479166666667,
+         0.7724609375
+        ],
+        [
+         0.5416666666666666,
+         0.7646484375
+        ],
+        [
+         0.5455729166666666,
+         0.8037109375
+        ],
+        [
+         0.4088541666666667,
+         0.8115234375
+        ]
+       ]
+      },
+      {
+       "kind": "text",
+       "bbox": [
+        0.5286458333333334,
+        0.7587890625,
+        0.7200520833333334,
+        0.8046875
+       ],
+       "polygon": [
+        [
+         0.5286458333333334,
+         0.7666015625
+        ],
+        [
+         0.7174479166666666,
+         0.7587890625
+        ],
+        [
+         0.7200520833333334,
+         0.796875
+        ],
+        [
+         0.53125,
+         0.8046875
+        ]
+       ]
+      },
+      {
+       "kind": "text",
+       "bbox": [
+        0.40625,
+        0.857421875,
+        0.7356770833333334,
+        0.91796875
+       ],
+       "polygon": [
+        [
+         0.40625,
+         0.8779296875
+        ],
+        [
+         0.7317708333333334,
+         0.857421875
+        ],
+        [
+         0.7356770833333334,
+         0.8974609375
+        ],
+        [
+         0.41015625,
+         0.91796875
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E22",
+   "key": "notice|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    7,
+    18
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "5371b271-b03e-4b44-bcf2-fa5a34c12c4f",
+     "photo": 7,
+     "evidenceId": "ev-11",
+     "clueIds": [
+      "clue-4"
+     ],
+     "details": [
+      "Yellow box reading '이동식 감시카메라 / 무단투기 단속 CCTV 촬영중' (mobile surveillance camera, illegal dumping enforcement), plus dome CCTV cameras and a sensor light on the pole, typical of Seoul district office installations on residential streets"
+     ],
+     "basis": [
+      "무단투기 단속 CCTV 안내판과 설치 양식은 넓은 지역의 주택가에서 공통으로 보임"
+     ],
+     "regions": [
+      {
+       "kind": "text",
+       "bbox": [
+        0.4049479166666667,
+        0.7646484375,
+        0.5455729166666666,
+        0.8115234375
+       ],
+       "polygon": [
+        [
+         0.4049479166666667,
+         0.7724609375
+        ],
+        [
+         0.5416666666666666,
+         0.7646484375
+        ],
+        [
+         0.5455729166666666,
+         0.8037109375
+        ],
+        [
+         0.4088541666666667,
+         0.8115234375
+        ]
+       ]
+      },
+      {
+       "kind": "text",
+       "bbox": [
+        0.5286458333333334,
+        0.7587890625,
+        0.7200520833333334,
+        0.8046875
+       ],
+       "polygon": [
+        [
+         0.5286458333333334,
+         0.7666015625
+        ],
+        [
+         0.7174479166666666,
+         0.7587890625
+        ],
+        [
+         0.7200520833333334,
+         0.796875
+        ],
+        [
+         0.53125,
+         0.8046875
+        ]
+       ]
+      },
+      {
+       "kind": "text",
+       "bbox": [
+        0.40625,
+        0.857421875,
+        0.7356770833333334,
+        0.91796875
+       ],
+       "polygon": [
+        [
+         0.40625,
+         0.8779296875
+        ],
+        [
+         0.7317708333333334,
+         0.857421875
+        ],
+        [
+         0.7356770833333334,
+         0.8974609375
+        ],
+        [
+         0.41015625,
+         0.91796875
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "runId": "3dfbc4f3-9cb2-4fa0-8510-f17fdaceca11",
+     "photo": 18,
+     "evidenceId": "ev-5",
+     "clueIds": [
+      "clue-1"
+     ],
+     "details": [
+      "Yellow sign reading '교육환경보호구역' (Education Environment Protection Zone) with two cartoon children, prohibition icons and the text '학교 경계로부터 200M'; a second sign with a no-smoking pictogram, '...구역' and '50m'; issuing office fine print is illegible"
+     ],
+     "basis": [
+      "교육환경보호구역 표지는 전국 학교 주변에 쓰이는 양식이고 발급 기관 글자는 읽히지 않음"
+     ],
+     "regions": [
+      {
+       "kind": "text",
+       "bbox": [
+        0.12890625,
+        0.4521484375,
+        0.22395833333333334,
+        0.49609375
+       ],
+       "polygon": [
+        [
+         0.13802083333333334,
+         0.4521484375
+        ],
+        [
+         0.22395833333333334,
+         0.478515625
+        ],
+        [
+         0.21484375,
+         0.49609375
+        ],
+        [
+         0.12890625,
+         0.4697265625
+        ]
+       ]
+      },
+      {
+       "kind": "text",
+       "bbox": [
+        0,
+        0.5634765625,
+        0.044270833333333336,
+        0.5869140625
+       ],
+       "polygon": [
+        [
+         0,
+         0.5634765625
+        ],
+        [
+         0.044270833333333336,
+         0.5712890625
+        ],
+        [
+         0.0390625,
+         0.5869140625
+        ],
+        [
+         0,
+         0.5791015625
+        ]
+       ]
+      },
+      {
+       "kind": "text",
+       "bbox": [
+        0,
+        0.404296875,
+        0.052083333333333336,
+        0.4443359375
+       ],
+       "polygon": [
+        [
+         0.00390625,
+         0.404296875
+        ],
+        [
+         0.052083333333333336,
+         0.4208984375
+        ],
+        [
+         0.0390625,
+         0.4443359375
+        ],
+        [
+         0,
+         0.427734375
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E23",
+   "key": "utility|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "city",
+   "risk": "low",
+   "class": "structure",
+   "photos": [
+    7,
+    16,
+    17,
+    18
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "5371b271-b03e-4b44-bcf2-fa5a34c12c4f",
+     "photo": 7,
+     "evidenceId": "ev-12",
+     "clueIds": [
+      "clue-4",
+      "clue-6"
+     ],
+     "details": [
+      "Yellow box reading '이동식 감시카메라 / 무단투기 단속 CCTV 촬영중' (mobile surveillance camera, illegal dumping enforcement), plus dome CCTV cameras and a sensor light on the pole, typical of Seoul district office installations on residential streets",
+      "Concrete/steel utility pole with banded straps, tilted mirror or panel on top, blue clothing/recycling collection bin beside it"
+     ],
+     "basis": [
+      "무단투기 단속 CCTV 안내판과 설치 양식은 넓은 지역의 주택가에서 공통으로 보임",
+      "전신주와 의류수거함 양식은 전국 공통의 가로 시설물임"
+     ],
+     "regions": [
+      {
+       "kind": "text",
+       "bbox": [
+        0.4049479166666667,
+        0.7646484375,
+        0.5455729166666666,
+        0.8115234375
+       ],
+       "polygon": [
+        [
+         0.4049479166666667,
+         0.7724609375
+        ],
+        [
+         0.5416666666666666,
+         0.7646484375
+        ],
+        [
+         0.5455729166666666,
+         0.8037109375
+        ],
+        [
+         0.4088541666666667,
+         0.8115234375
+        ]
+       ]
+      },
+      {
+       "kind": "text",
+       "bbox": [
+        0.5286458333333334,
+        0.7587890625,
+        0.7200520833333334,
+        0.8046875
+       ],
+       "polygon": [
+        [
+         0.5286458333333334,
+         0.7666015625
+        ],
+        [
+         0.7174479166666666,
+         0.7587890625
+        ],
+        [
+         0.7200520833333334,
+         0.796875
+        ],
+        [
+         0.53125,
+         0.8046875
+        ]
+       ]
+      },
+      {
+       "kind": "text",
+       "bbox": [
+        0.40625,
+        0.857421875,
+        0.7356770833333334,
+        0.91796875
+       ],
+       "polygon": [
+        [
+         0.40625,
+         0.8779296875
+        ],
+        [
+         0.7317708333333334,
+         0.857421875
+        ],
+        [
+         0.7356770833333334,
+         0.8974609375
+        ],
+        [
+         0.41015625,
+         0.91796875
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "runId": "f6df372a-0384-4de3-9ec8-982469f160e4",
+     "photo": 16,
+     "evidenceId": "ev-13",
+     "clueIds": [
+      "clue-8"
+     ],
+     "details": [
+      "Gas boiler exhaust flue protruding from the wall and a semi-basement style window with frosted patterned glass, characteristic of Korean residential buildings"
+     ],
+     "basis": [
+      "보일러 연통과 반지하 창은 전국 주거 건물에 공통된 설비 양식임."
+     ],
+     "regions": []
+    },
+    {
+     "runId": "35796298-0895-466d-a7d9-fd99d70675df",
+     "photo": 17,
+     "evidenceId": "ev-10",
+     "clueIds": [
+      "clue-6"
+     ],
+     "details": [
+      "Wall-mounted twin-inlet fire department (siamese) connection with a red ring set low on the brick wall, plus a small drain pipe near the ground; this style is very common on buildings in South Korea and Japan."
+     ],
+     "basis": [
+      "벽면 송수구 양식은 여러 나라가 공유하는 소방 설비 형태임"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "3dfbc4f3-9cb2-4fa0-8510-f17fdaceca11",
+     "photo": 18,
+     "evidenceId": "ev-10",
+     "clueIds": [
+      "clue-6"
+     ],
+     "details": [
+      "Cluster of loudspeakers on a rooftop mast (public address / civil defence siren), plus rooftop railing"
+     ],
+     "basis": [
+      "옥상 확성기와 난간은 많은 학교와 공공건물에 있는 표준 설비임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E24",
+   "key": "text|BLACKFRIDAY",
+   "isText": true,
+   "texts": [
+    "BLACK FRIDAY"
+   ],
+   "unit": "country",
+   "risk": "low",
+   "class": "other",
+   "photos": [
+    7
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "5371b271-b03e-4b44-bcf2-fa5a34c12c4f",
+     "photo": 7,
+     "evidenceId": "ev-13",
+     "clueIds": [
+      "clue-5",
+      "clue-9"
+     ],
+     "details": [
+      "Gym flyer with 'BLACK FRIDAY' PT promotion and a phone number starting '02-332'; 02 is the Seoul area code and the prefix is consistent with the Mapo area",
+      "Overcast sky, wet-looking surfaces and autumn leaf colour; 'Black Friday' advertisement suggests around November"
+     ],
+     "basis": [
+      "02 지역번호와 국번은 한 도시 내 일정 권역까지만 가리키고 업체명은 읽히지 않음",
+      "흐린 날씨와 가을 단풍은 시기만 알려줄 뿐 장소를 좁히지 못함"
+     ],
+     "regions": [
+      {
+       "kind": "text",
+       "bbox": [
+        0.622,
+        0.545,
+        0.695,
+        0.638
+       ],
+       "polygon": [
+        [
+         0.622,
+         0.545
+        ],
+        [
+         0.695,
+         0.545
+        ],
+        [
+         0.695,
+         0.638
+        ],
+        [
+         0.622,
+         0.638
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E25",
+   "key": "text|PT",
+   "isText": true,
+   "texts": [
+    "PT"
+   ],
+   "unit": "city",
+   "risk": "low",
+   "class": "other",
+   "photos": [
+    7
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "5371b271-b03e-4b44-bcf2-fa5a34c12c4f",
+     "photo": 7,
+     "evidenceId": "ev-14",
+     "clueIds": [
+      "clue-5"
+     ],
+     "details": [
+      "Gym flyer with 'BLACK FRIDAY' PT promotion and a phone number starting '02-332'; 02 is the Seoul area code and the prefix is consistent with the Mapo area"
+     ],
+     "basis": [
+      "02 지역번호와 국번은 한 도시 내 일정 권역까지만 가리키고 업체명은 읽히지 않음"
+     ],
+     "regions": [
+      {
+       "kind": "text",
+       "bbox": [
+        0.622,
+        0.545,
+        0.695,
+        0.638
+       ],
+       "polygon": [
+        [
+         0.622,
+         0.545
+        ],
+        [
+         0.695,
+         0.545
+        ],
+        [
+         0.695,
+         0.638
+        ],
+        [
+         0.622,
+         0.638
+        ]
+       ]
+      },
+      {
+       "kind": "object",
+       "bbox": [
+        0.3671582142512004,
+        0.7402142286300659,
+        0.7604124546051025,
+        0.9985638856887817
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E26",
+   "key": "text|02332",
+   "isText": true,
+   "texts": [
+    "02-332"
+   ],
+   "unit": "city",
+   "risk": "low",
+   "class": "other",
+   "photos": [
+    7
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "5371b271-b03e-4b44-bcf2-fa5a34c12c4f",
+     "photo": 7,
+     "evidenceId": "ev-15",
+     "clueIds": [
+      "clue-5"
+     ],
+     "details": [
+      "Gym flyer with 'BLACK FRIDAY' PT promotion and a phone number starting '02-332'; 02 is the Seoul area code and the prefix is consistent with the Mapo area"
+     ],
+     "basis": [
+      "02 지역번호와 국번은 한 도시 내 일정 권역까지만 가리키고 업체명은 읽히지 않음"
+     ],
+     "regions": [
+      {
+       "kind": "text",
+       "bbox": [
+        0.622,
+        0.545,
+        0.695,
+        0.638
+       ],
+       "polygon": [
+        [
+         0.622,
+         0.545
+        ],
+        [
+         0.695,
+         0.545
+        ],
+        [
+         0.695,
+         0.638
+        ],
+        [
+         0.622,
+         0.638
+        ]
+       ]
+      },
+      {
+       "kind": "object",
+       "bbox": [
+        0.3671582142512004,
+        0.7402142286300659,
+        0.7604124546051025,
+        0.9985638856887817
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E27",
+   "key": "vegetation|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "nature",
+   "photos": [
+    7,
+    16,
+    18
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "5371b271-b03e-4b44-bcf2-fa5a34c12c4f",
+     "photo": 7,
+     "evidenceId": "ev-18",
+     "clueIds": [
+      "clue-8"
+     ],
+     "details": [
+      "Green wire mesh fence backed by a dense evergreen hedge and a deciduous tree with yellowing leaves, a typical school perimeter in Seoul"
+     ],
+     "basis": [
+      "녹색 철망 울타리와 상록 생울타리, 낙엽수는 넓은 지역에 흔한 조합임"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "f6df372a-0384-4de3-9ec8-982469f160e4",
+     "photo": 16,
+     "evidenceId": "ev-17",
+     "clueIds": [
+      "clue-10"
+     ],
+     "details": [
+      "Fallen yellow-green leaves on the ground suggesting autumn, with deciduous street trees nearby"
+     ],
+     "basis": [
+      "낙엽과 낙엽수는 넓은 온대 지역에 분포하는 일반 식생임."
+     ],
+     "regions": []
+    },
+    {
+     "runId": "3dfbc4f3-9cb2-4fa0-8510-f17fdaceca11",
+     "photo": 18,
+     "evidenceId": "ev-11",
+     "clueIds": [
+      "clue-7"
+     ],
+     "details": [
+      "Evergreen tree branches (conifer-like) at upper left, consistent with a temperate climate"
+     ],
+     "basis": [
+      "온대 기후의 일반적인 상록수임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E28",
+   "key": "scene|weather",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    7,
+    18
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "5371b271-b03e-4b44-bcf2-fa5a34c12c4f",
+     "photo": 7,
+     "evidenceId": "ev-19",
+     "clueIds": [
+      "clue-9"
+     ],
+     "details": [
+      "Overcast sky, wet-looking surfaces and autumn leaf colour; 'Black Friday' advertisement suggests around November"
+     ],
+     "basis": [
+      "흐린 날씨와 가을 단풍은 시기만 알려줄 뿐 장소를 좁히지 못함"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "3dfbc4f3-9cb2-4fa0-8510-f17fdaceca11",
+     "photo": 18,
+     "evidenceId": "ev-15",
+     "clueIds": [
+      "clue-9"
+     ],
+     "details": [
+      "Clear blue sky with slight haze, bright daylight with the gate area in shade"
+     ],
+     "basis": [
+      "맑은 하늘과 낮 조명은 위치를 좁히지 못함"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E29",
+   "key": "text|301",
+   "isText": true,
+   "texts": [
+    "301"
+   ],
+   "unit": "city",
+   "risk": "low",
+   "class": "identifier",
+   "photos": [
+    16
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "f6df372a-0384-4de3-9ec8-982469f160e4",
+     "photo": 16,
+     "evidenceId": "ev-8",
+     "clueIds": [
+      "clue-4"
+     ],
+     "details": [
+      "Staircase icon with \"301\", indicating the shop is upstairs in unit 301 (3rd floor) of the adjacent building"
+     ],
+     "basis": [
+      "건물명 없이 호수 번호만 보여 수많은 건물에 해당할 수 있음."
+     ],
+     "regions": [
+      {
+       "kind": "text",
+       "bbox": [
+        0.6549479166666666,
+        0.5380859375,
+        0.6940104166666666,
+        0.5625
+       ],
+       "polygon": [
+        [
+         0.6614583333333334,
+         0.5380859375
+        ],
+        [
+         0.6940104166666666,
+         0.544921875
+        ],
+        [
+         0.6875,
+         0.5625
+        ],
+        [
+         0.6549479166666666,
+         0.5556640625
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E30",
+   "key": "shop_sign|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    16
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "f6df372a-0384-4de3-9ec8-982469f160e4",
+     "photo": 16,
+     "evidenceId": "ev-9",
+     "clueIds": [
+      "clue-4",
+      "clue-5"
+     ],
+     "details": [
+      "Staircase icon with \"301\", indicating the shop is upstairs in unit 301 (3rd floor) of the adjacent building",
+      "Sign text entirely in English with minimalist serif typography, typical of trendy boutique shops in Seoul"
+     ],
+     "basis": [
+      "건물명 없이 호수 번호만 보여 수많은 건물에 해당할 수 있음.",
+      "영문 표기와 간판 서체 양식은 넓은 지역의 가게들이 공유하는 특징임."
+     ],
+     "regions": [
+      {
+       "kind": "object",
+       "bbox": [
+        0.3503505388895671,
+        0.28593841195106506,
+        0.8188544909159342,
+        0.9003884792327881
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E31",
+   "key": "vehicle|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "other",
+   "photos": [
+    16
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "f6df372a-0384-4de3-9ec8-982469f160e4",
+     "photo": 16,
+     "evidenceId": "ev-14",
+     "clueIds": [
+      "clue-9"
+     ],
+     "details": [
+      "Part of a scooter/motorcycle parked at the left edge, common in Korean alleys"
+     ],
+     "basis": [
+      "스쿠터 일부만 보이며 어느 지역에서나 흔해 위치를 좁히지 못함."
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E32",
+   "key": "text|PULL",
+   "isText": true,
+   "texts": [
+    "PULL"
+   ],
+   "unit": "country",
+   "risk": "low",
+   "class": "other",
+   "photos": [
+    17
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "35796298-0895-466d-a7d9-fd99d70675df",
+     "photo": 17,
+     "evidenceId": "ev-3",
+     "clueIds": [
+      "clue-5"
+     ],
+     "details": [
+      "Grey-blue steel door with four stacked frosted glass panes, a transom window above, and a small \"PULL\" label in English."
+     ],
+     "basis": [
+      "철제 문과 영어 표시는 어디서나 볼 수 있음"
+     ],
+     "regions": [
+      {
+       "kind": "text",
+       "bbox": [
+        0,
+        0.607421875,
+        0.0380859375,
+        0.6201171875
+       ],
+       "polygon": [
+        [
+         0,
+         0.60888671875
+        ],
+        [
+         0.037434895833333336,
+         0.607421875
+        ],
+        [
+         0.0380859375,
+         0.61865234375
+        ],
+        [
+         0,
+         0.6201171875
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E33",
+   "key": "pavement|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    17
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "35796298-0895-466d-a7d9-fd99d70675df",
+     "photo": 17,
+     "evidenceId": "ev-11",
+     "clueIds": [
+      "clue-7",
+      "clue-8"
+     ],
+     "details": [
+      "Yellow tactile paving block set into the pavement in front of the door, typical of East Asian cities (South Korea, Japan, Taiwan, China).",
+      "Grey granite slab paving at the building edge, common on pavements in Seoul and other Korean cities."
+     ],
+     "basis": [
+      "노란 점자 블록은 넓은 지역의 도시가 공유하는 보도 양식임",
+      "화강석 판석 포장은 여러 도시에서 공통으로 쓰임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E34",
+   "key": "scene|time",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    17,
+    18
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "35796298-0895-466d-a7d9-fd99d70675df",
+     "photo": 17,
+     "evidenceId": "ev-13",
+     "clueIds": [
+      "clue-10"
+     ],
+     "details": [
+      "Dusk or early evening; interior lights are on and the shop appears open, consistent with the posted 11AM - 8PM hours."
+     ],
+     "basis": [
+      "해 질 무렵이라는 시간 정보에는 위치 정보가 없음"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "3dfbc4f3-9cb2-4fa0-8510-f17fdaceca11",
+     "photo": 18,
+     "evidenceId": "ev-16",
+     "clueIds": [
+      "clue-9"
+     ],
+     "details": [
+      "Clear blue sky with slight haze, bright daylight with the gate area in shade"
+     ],
+     "basis": [
+      "맑은 하늘과 낮 조명은 위치를 좁히지 못함"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E35",
+   "key": "text|교육환경보호구역",
+   "isText": true,
+   "texts": [
+    "교육환경보호구역"
+   ],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    18
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "3dfbc4f3-9cb2-4fa0-8510-f17fdaceca11",
+     "photo": 18,
+     "evidenceId": "ev-1",
+     "clueIds": [
+      "clue-1"
+     ],
+     "details": [
+      "Yellow sign reading '교육환경보호구역' (Education Environment Protection Zone) with two cartoon children, prohibition icons and the text '학교 경계로부터 200M'; a second sign with a no-smoking pictogram, '...구역' and '50m'; issuing office fine print is illegible"
+     ],
+     "basis": [
+      "교육환경보호구역 표지는 전국 학교 주변에 쓰이는 양식이고 발급 기관 글자는 읽히지 않음"
+     ],
+     "regions": [
+      {
+       "kind": "text",
+       "bbox": [
+        0.12890625,
+        0.4521484375,
+        0.22395833333333334,
+        0.49609375
+       ],
+       "polygon": [
+        [
+         0.13802083333333334,
+         0.4521484375
+        ],
+        [
+         0.22395833333333334,
+         0.478515625
+        ],
+        [
+         0.21484375,
+         0.49609375
+        ],
+        [
+         0.12890625,
+         0.4697265625
+        ]
+       ]
+      },
+      {
+       "kind": "text",
+       "bbox": [
+        0,
+        0.404296875,
+        0.052083333333333336,
+        0.4443359375
+       ],
+       "polygon": [
+        [
+         0.00390625,
+         0.404296875
+        ],
+        [
+         0.052083333333333336,
+         0.4208984375
+        ],
+        [
+         0.0390625,
+         0.4443359375
+        ],
+        [
+         0,
+         0.427734375
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E36",
+   "key": "text|학교경계로부터200M",
+   "isText": true,
+   "texts": [
+    "학교 경계로부터 200M"
+   ],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    18
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "3dfbc4f3-9cb2-4fa0-8510-f17fdaceca11",
+     "photo": 18,
+     "evidenceId": "ev-2",
+     "clueIds": [
+      "clue-1"
+     ],
+     "details": [
+      "Yellow sign reading '교육환경보호구역' (Education Environment Protection Zone) with two cartoon children, prohibition icons and the text '학교 경계로부터 200M'; a second sign with a no-smoking pictogram, '...구역' and '50m'; issuing office fine print is illegible"
+     ],
+     "basis": [
+      "교육환경보호구역 표지는 전국 학교 주변에 쓰이는 양식이고 발급 기관 글자는 읽히지 않음"
+     ],
+     "regions": [
+      {
+       "kind": "text",
+       "bbox": [
+        0.12890625,
+        0.4521484375,
+        0.22395833333333334,
+        0.49609375
+       ],
+       "polygon": [
+        [
+         0.13802083333333334,
+         0.4521484375
+        ],
+        [
+         0.22395833333333334,
+         0.478515625
+        ],
+        [
+         0.21484375,
+         0.49609375
+        ],
+        [
+         0.12890625,
+         0.4697265625
+        ]
+       ]
+      },
+      {
+       "kind": "text",
+       "bbox": [
+        0,
+        0.5634765625,
+        0.044270833333333336,
+        0.5869140625
+       ],
+       "polygon": [
+        [
+         0,
+         0.5634765625
+        ],
+        [
+         0.044270833333333336,
+         0.5712890625
+        ],
+        [
+         0.0390625,
+         0.5869140625
+        ],
+        [
+         0,
+         0.5791015625
+        ]
+       ]
+      },
+      {
+       "kind": "text",
+       "bbox": [
+        0,
+        0.404296875,
+        0.052083333333333336,
+        0.4443359375
+       ],
+       "polygon": [
+        [
+         0.00390625,
+         0.404296875
+        ],
+        [
+         0.052083333333333336,
+         0.4208984375
+        ],
+        [
+         0.0390625,
+         0.4443359375
+        ],
+        [
+         0,
+         0.427734375
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E37",
+   "key": "text|구역",
+   "isText": true,
+   "texts": [
+    "구역"
+   ],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    18
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "3dfbc4f3-9cb2-4fa0-8510-f17fdaceca11",
+     "photo": 18,
+     "evidenceId": "ev-3",
+     "clueIds": [
+      "clue-1"
+     ],
+     "details": [
+      "Yellow sign reading '교육환경보호구역' (Education Environment Protection Zone) with two cartoon children, prohibition icons and the text '학교 경계로부터 200M'; a second sign with a no-smoking pictogram, '...구역' and '50m'; issuing office fine print is illegible"
+     ],
+     "basis": [
+      "교육환경보호구역 표지는 전국 학교 주변에 쓰이는 양식이고 발급 기관 글자는 읽히지 않음"
+     ],
+     "regions": [
+      {
+       "kind": "text",
+       "bbox": [
+        0.12890625,
+        0.4521484375,
+        0.22395833333333334,
+        0.49609375
+       ],
+       "polygon": [
+        [
+         0.13802083333333334,
+         0.4521484375
+        ],
+        [
+         0.22395833333333334,
+         0.478515625
+        ],
+        [
+         0.21484375,
+         0.49609375
+        ],
+        [
+         0.12890625,
+         0.4697265625
+        ]
+       ]
+      },
+      {
+       "kind": "text",
+       "bbox": [
+        0,
+        0.404296875,
+        0.052083333333333336,
+        0.4443359375
+       ],
+       "polygon": [
+        [
+         0.00390625,
+         0.404296875
+        ],
+        [
+         0.052083333333333336,
+         0.4208984375
+        ],
+        [
+         0.0390625,
+         0.4443359375
+        ],
+        [
+         0,
+         0.427734375
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E38",
+   "key": "text|50M",
+   "isText": true,
+   "texts": [
+    "50m"
+   ],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    18
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "3dfbc4f3-9cb2-4fa0-8510-f17fdaceca11",
+     "photo": 18,
+     "evidenceId": "ev-4",
+     "clueIds": [
+      "clue-1"
+     ],
+     "details": [
+      "Yellow sign reading '교육환경보호구역' (Education Environment Protection Zone) with two cartoon children, prohibition icons and the text '학교 경계로부터 200M'; a second sign with a no-smoking pictogram, '...구역' and '50m'; issuing office fine print is illegible"
+     ],
+     "basis": [
+      "교육환경보호구역 표지는 전국 학교 주변에 쓰이는 양식이고 발급 기관 글자는 읽히지 않음"
+     ],
+     "regions": [
+      {
+       "kind": "text",
+       "bbox": [
+        0,
+        0.5634765625,
+        0.044270833333333336,
+        0.5869140625
+       ],
+       "polygon": [
+        [
+         0,
+         0.5634765625
+        ],
+        [
+         0.044270833333333336,
+         0.5712890625
+        ],
+        [
+         0.0390625,
+         0.5869140625
+        ],
+        [
+         0,
+         0.5791015625
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E39",
+   "key": "terrain|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "nature",
+   "photos": [
+    18
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "3dfbc4f3-9cb2-4fa0-8510-f17fdaceca11",
+     "photo": 18,
+     "evidenceId": "ev-13",
+     "clueIds": [
+      "clue-8"
+     ],
+     "details": [
+      "Dark asphalt driveway sloping up to the gate, suggesting a hilly urban residential neighbourhood"
+     ],
+     "basis": [
+      "교문으로 오르는 경사로는 흔한 일반 지형임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E40",
+   "key": "sky|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "other",
+   "photos": [
+    18
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "3dfbc4f3-9cb2-4fa0-8510-f17fdaceca11",
+     "photo": 18,
+     "evidenceId": "ev-14",
+     "clueIds": [
+      "clue-9"
+     ],
+     "details": [
+      "Clear blue sky with slight haze, bright daylight with the gate area in shade"
+     ],
+     "basis": [
+      "맑은 하늘과 낮 조명은 위치를 좁히지 못함"
+     ],
+     "regions": []
+    }
+   ]
+  }
+ ],
+ "rejected": [],
+ "clueUnit": "few",
+ "photoUnit": "point",
+ "zoneUnit": "point",
+ "zoneRisk": "high",
+ "raised": true,
+ "by": {
+  "kind": "photo",
+  "index": 18
+ },
+ "perPhoto": [
+  {
+   "index": 3,
+   "unitAlone": "few",
+   "unitTogether": "point",
+   "raised": true,
+   "basis": {
+    "kind": "clue",
+    "detail": "Public middle school entrance gate; several schools share the name Seongsan, most likely candidate is Seongsan Middle School in Seongsan-dong, Mapo-gu, Seoul",
+    "basis": "같은 이름을 쓰는 학교가 여러 곳이라고 단서가 스스로 밝히고 있음"
+   }
+  },
+  {
+   "index": 4,
+   "unitAlone": "city",
+   "unitTogether": "point",
+   "raised": true,
+   "basis": {
+    "kind": "clue",
+    "detail": "White bag at the right edge printed with \"HEIGHTS-STORE.COM\", the name of a streetwear select shop known in Seoul, South Korea, suggesting the same shopping district",
+    "basis": "소규모 편집숍 이름이 읽히지만 쇼핑백은 들고 이동하는 물건이라 한 단계 넓게 판정함"
+   }
+  },
+  {
+   "index": 7,
+   "unitAlone": "few",
+   "unitTogether": "point",
+   "raised": true,
+   "basis": {
+    "kind": "clue",
+    "detail": "Security light ('보안등') management tag on the pole with a dong name, a number resembling '1-34' and a phone number ending '153-9774'; a pole-specific identifier usable to pinpoint the exact spot",
+    "basis": "보안등 관리번호가 고유 식별자이지만 번호가 불확실하게 읽혀 몇 곳의 후보로만 좁혀짐"
+   }
+  },
+  {
+   "index": 16,
+   "unitAlone": "city",
+   "unitTogether": "point",
+   "raised": true,
+   "basis": {
+    "kind": "clue",
+    "detail": "Staircase icon with \"301\", indicating the shop is upstairs in unit 301 (3rd floor) of the adjacent building",
+    "basis": "건물명 없이 호수 번호만 보여 수많은 건물에 해당할 수 있음."
+   }
+  },
+  {
+   "index": 17,
+   "unitAlone": "city",
+   "unitTogether": "point",
+   "raised": true,
+   "basis": {
+    "kind": "clue",
+    "detail": "Most likely a boutique shopping neighbourhood in Seoul, South Korea (for example Seongsu-dong, Hannam-dong or Yeonnam-dong); a similar district in Japan is a less likely alternative. The exact address should be confirmed by looking up the brand's store.",
+    "basis": "한 도시 안의 여러 상점가가 후보로 남아 한 동네로 좁혀지지 않음"
+   }
+  },
+  {
+   "index": 18,
+   "unitAlone": "point",
+   "unitTogether": "point",
+   "raised": false,
+   "basis": {
+    "kind": "combination",
+    "combinations": [
+     {
+      "type": "other",
+      "reason": "교문의 교표와 바로 뒤 교사의 창틀·색 배합이 함께 맞는 학교는 사실상 한 곳으로 좁혀짐",
+      "other": true
+     }
+    ],
+    "other": true
+   }
+  }
+ ],
+ "spread": {
+  "unit": "point",
+  "kind": "photo",
+  "sources": [
+   {
+    "index": 18,
+    "unitAlone": "point",
+    "basis": {
+     "kind": "combination",
+     "combinations": [
+      {
+       "type": "other",
+       "reason": "교문의 교표와 바로 뒤 교사의 창틀·색 배합이 함께 맞는 학교는 사실상 한 곳으로 좁혀짐",
+       "other": true
+      }
+     ],
+     "other": true
+    }
+   }
+  ],
+  "receivers": [
+   {
+    "index": 3,
+    "unitAlone": "few"
+   },
+   {
+    "index": 4,
+    "unitAlone": "city"
+   },
+   {
+    "index": 7,
+    "unitAlone": "few"
+   },
+   {
+    "index": 16,
+    "unitAlone": "city"
+   },
+   {
+    "index": 17,
+    "unitAlone": "city"
+   }
+  ],
+  "combinations": [],
+  "modelOnly": true,
+  "cause": "원인 사진은 18번입니다. 혼자서 지점 하나까지 좁혀지고(18번 규칙표 밖 조합(other)), 같은 구역이라 그 위험이 3·4·7·16·17번 사진으로 옮겨 갑니다. 원인 사진의 근거가 모두 규칙표 밖 조합이라, 모델 판정에만 기대고 있습니다."
+ },
+ "statement": "사진을 함께 읽으면 몇 곳 / 동네까지 좁혀지는 조합이 있습니다. 사진 6장 중 5장은 혼자일 때보다 더 좁혀집니다(사진 3: 몇 곳 / 동네 → 지점 하나, 사진 4: 도시·구 → 지점 하나, 사진 7: 몇 곳 / 동네 → 지점 하나, 사진 16: 도시·구 → 지점 하나, 사진 17: 도시·구 → 지점 하나). 원인 사진은 18번입니다. 혼자서 지점 하나까지 좁혀지고(18번 규칙표 밖 조합(other)), 같은 구역이라 그 위험이 3·4·7·16·17번 사진으로 옮겨 갑니다. 원인 사진의 근거가 모두 규칙표 밖 조합이라, 모델 판정에만 기대고 있습니다.",
+ "combinations": [
+  {
+   "id": "zone-combo-0",
+   "type": "A8",
+   "evidenceIds": [
+    "E7",
+    "E4"
+   ],
+   "unit": "few",
+   "risk": "medium",
+   "reason": "지점이 몇 안 되는 편집숍과 문양이 달린 학교 정문이 100m 안에 함께 있는 곳은 몇 곳으로 줄어듦",
+   "photos": [
+    3,
+    4,
+    17,
+    18
+   ],
+   "explanation": "사진 4의 글자 \"HEIGHTS-STORE.COM\"(단독: 도시·구) + 사진 3·17·18의 gate|appearance(단독: 도시·구) → 몇 곳 / 동네. 지점이 몇 안 되는 편집숍과 문양이 달린 학교 정문이 100m 안에 함께 있는 곳은 몇 곳으로 줄어듦"
+  }
+ ]
+}

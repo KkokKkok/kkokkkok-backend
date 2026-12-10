@@ -1,0 +1,2280 @@
+{
+ "schemaVersion": "zone-analysis-v1",
+ "zone": "G2",
+ "createdAt": "2026-11-19T12:40:54.513Z",
+ "promptSha256": "7b523e0f133f8a685e6c055d6a28074353b5ce16d752383dcc980545ae4360c5",
+ "model": {
+  "transport": "handoff",
+  "model": null,
+  "effort": null,
+  "usage": null
+ },
+ "answer": "{\"combinations\": []}\n",
+ "counts": {
+  "photos": 5,
+  "pool": 46,
+  "unique": 27,
+  "shownToModel": 3,
+  "seenInSeveralPhotos": 11,
+  "uncertain": 0,
+  "unchecked": 0,
+  "photoComparisons": 0,
+  "comparisonCallsNow": 0
+ },
+ "photos": [
+  {
+   "index": 1,
+   "label": "집_합정 1",
+   "runId": "7465a462-3f34-497b-be4a-d03e379bb876",
+   "taken": [
+    {
+     "clueId": "clue-0",
+     "number": 0,
+     "why": "text",
+     "sameAs": {
+      "text": "depound",
+      "photo": 9
+     },
+     "unit": "few",
+     "basis": "브랜드명은 전부 읽히지만 지점명이 없고 쇼룸·매장이 몇 곳뿐인 패션 브랜드로 보임",
+     "texts": [
+      "DEPOUND"
+     ],
+     "detail": "White lettering 'DEPOUND' applied on the mirror glass; DEPOUND is a South Korean fashion and lifestyle brand, indicating one of its showrooms or stores",
+     "regions": [
+      {
+       "kind": "text",
+       "bbox": [
+        0.390625,
+        0.7353515625,
+        0.578125,
+        0.7587890625
+       ],
+       "polygon": [
+        [
+         0.390625,
+         0.7353515625
+        ],
+        [
+         0.578125,
+         0.7353515625
+        ],
+        [
+         0.578125,
+         0.7587890625
+        ],
+        [
+         0.390625,
+         0.7587890625
+        ]
+       ]
+      },
+      {
+       "kind": "text",
+       "bbox": [
+        0.8528645833333334,
+        0.7421875,
+        0.9466145833333334,
+        0.7607421875
+       ],
+       "polygon": [
+        [
+         0.8528645833333334,
+         0.7470703125
+        ],
+        [
+         0.9453125,
+         0.7421875
+        ],
+        [
+         0.9466145833333334,
+         0.755859375
+        ],
+        [
+         0.8541666666666666,
+         0.7607421875
+        ]
+       ]
+      },
+      {
+       "kind": "object",
+       "bbox": [
+        0.0381772518157959,
+        0.06593939661979675,
+        0.8925684293111166,
+        0.806503176689148
+       ]
+      }
+     ],
+     "combinations": [
+      "combo-0"
+     ]
+    },
+    {
+     "clueId": "clue-1",
+     "number": 1,
+     "why": "text",
+     "sameAs": {
+      "text": "depound",
+      "photo": 9
+     },
+     "unit": "few",
+     "basis": "같은 브랜드의 룩북이라 그 브랜드 매장 어디에나 놓일 수 있고 지점을 가리키는 표시는 없음",
+     "texts": [
+      "DEPOUND WITH LIM YOONA",
+      "... COLLECTION"
+     ],
+     "detail": "Booklet leaning on the mirror reading 'DEPOUND WITH LIM YOONA' with a smaller line that appears to read '... COLLECTION'; cover shows a model in a patterned knit cardigan and beanie, a seasonal campaign lookbook",
+     "regions": [
+      {
+       "kind": "text",
+       "bbox": [
+        0.85546875,
+        0.75390625,
+        0.9244791666666666,
+        0.76953125
+       ],
+       "polygon": [
+        [
+         0.85546875,
+         0.7568359375
+        ],
+        [
+         0.9231770833333334,
+         0.75390625
+        ],
+        [
+         0.9244791666666666,
+         0.7666015625
+        ],
+        [
+         0.8567708333333334,
+         0.76953125
+        ]
+       ]
+      },
+      {
+       "kind": "object",
+       "bbox": [
+        0.8302863438924154,
+        0.7262861728668213,
+        0.9975495338439941,
+        0.9257338047027588
+       ]
+      }
+     ],
+     "combinations": []
+    }
+   ],
+   "highCombinations": [
+    {
+     "id": "combo-0",
+     "type": "A8",
+     "clueIds": [
+      "clue-0",
+      "clue-4",
+      "clue-5"
+     ],
+     "reason": "매장이 몇 곳뿐인 브랜드의 후보 가운데 주택 개조형 계단 구조와 빈티지 장식을 갖춘 매장은 한 곳으로 좁혀짐"
+    }
+   ],
+   "highClues": 0,
+   "inHighCombination": 2,
+   "narrowestClue": {
+    "id": "clue-4",
+    "detail": "Narrow staircase with dark wooden treads and white risers, sloped white ceiling under an upper stair flight, white plaster walls; layout of a converted multi-storey house",
+    "basis": "주택을 개조한 좁은 계단 구조는 특징이 있으나 비슷한 개조 건물이 한 도시 안에 많아 한 단계 넓게 판정함"
+   },
+   "clueUnit": "city",
+   "unit": "city",
+   "combinations": [],
+   "risk": "low",
+   "unitTogether": "few",
+   "raised": true
+  },
+  {
+   "index": 5,
+   "label": "집_합정 5",
+   "runId": "3959d39b-50e7-43eb-b612-846a2a814b17",
+   "taken": [
+    {
+     "clueId": "clue-0",
+     "number": 0,
+     "why": "text",
+     "sameAs": {
+      "text": "depound",
+      "photo": 9
+     },
+     "unit": "few",
+     "basis": "브랜드명은 읽히지만 지점명이 없고 매장 수가 적은 브랜드의 매장 중 하나로만 좁혀짐",
+     "texts": [
+      "depound"
+     ],
+     "detail": "The word 'depound' appears on the plush bear's navy sweater, on the glass, and on the framed campaign photo, indicating a depound brand store or showroom; depound is a South Korean lifestyle/fashion brand headquartered in Seoul.",
+     "regions": [
+      {
+       "kind": "text",
+       "bbox": [
+        0.06770833333333333,
+        0.822265625,
+        0.17317708333333334,
+        0.861328125
+       ],
+       "polygon": [
+        [
+         0.06770833333333333,
+         0.837890625
+        ],
+        [
+         0.16536458333333334,
+         0.822265625
+        ],
+        [
+         0.17317708333333334,
+         0.845703125
+        ],
+        [
+         0.07552083333333333,
+         0.861328125
+        ]
+       ]
+      },
+      {
+       "kind": "object",
+       "bbox": [
+        0.0005926042795181274,
+        0.6884095668792725,
+        0.2696612477302551,
+        0.9370228052139282
+       ]
+      }
+     ],
+     "combinations": []
+    },
+    {
+     "clueId": "clue-1",
+     "number": 1,
+     "why": "text",
+     "sameAs": {
+      "text": "depound",
+      "photo": 9
+     },
+     "unit": "few",
+     "basis": "상품에 인쇄된 브랜드 문구만 읽히고 지점을 가리키는 글자는 없음",
+     "texts": [
+      "Moi et depound",
+      "depound"
+     ],
+     "detail": "The goblet is printed with 'Moi et depound' and a red heart; the bear's sweater reads 'depound'; the framed photo carries the 'depound' wordmark at the bottom.",
+     "regions": [
+      {
+       "kind": "text",
+       "bbox": [
+        0.7838541666666666,
+        0.2392578125,
+        0.83984375,
+        0.271484375
+       ],
+       "polygon": [
+        [
+         0.7838541666666666,
+         0.2392578125
+        ],
+        [
+         0.83984375,
+         0.2392578125
+        ],
+        [
+         0.83984375,
+         0.271484375
+        ],
+        [
+         0.7838541666666666,
+         0.271484375
+        ]
+       ]
+      },
+      {
+       "kind": "text",
+       "bbox": [
+        0.06770833333333333,
+        0.822265625,
+        0.17317708333333334,
+        0.861328125
+       ],
+       "polygon": [
+        [
+         0.06770833333333333,
+         0.837890625
+        ],
+        [
+         0.16536458333333334,
+         0.822265625
+        ],
+        [
+         0.17317708333333334,
+         0.845703125
+        ],
+        [
+         0.07552083333333333,
+         0.861328125
+        ]
+       ]
+      },
+      {
+       "kind": "object",
+       "bbox": [
+        0.7337155342102051,
+        0.21851828694343567,
+        0.9037400881449381,
+        0.42674437165260315
+       ]
+      },
+      {
+       "kind": "object",
+       "bbox": [
+        0.8288723627726237,
+        0.24534033238887787,
+        0.8910652796427408,
+        0.3000698983669281
+       ]
+      }
+     ],
+     "combinations": []
+    },
+    {
+     "clueId": "clue-2",
+     "number": 2,
+     "why": "text",
+     "sameAs": {
+      "text": "depound",
+      "photo": 9
+     },
+     "unit": "country",
+     "basis": "라틴 문자와 장식용 프랑스어 문구만 있어 넓은 지역에 해당함",
+     "texts": [],
+     "detail": "Latin-script brand text with a decorative French phrase ('Moi et'); no Korean text is legible in the frame, so language alone does not fix the country.",
+     "regions": [],
+     "combinations": []
+    }
+   ],
+   "highCombinations": [],
+   "highClues": 0,
+   "inHighCombination": 3,
+   "narrowestClue": {
+    "id": "clue-9",
+    "detail": "A depound store/showroom in South Korea, most likely Seoul; the specific branch cannot be determined from the image.",
+    "basis": "특정 브랜드 매장이라는 점까지만 추정되고 어느 지점인지는 알 수 없음"
+   },
+   "clueUnit": "few",
+   "unit": "few",
+   "combinations": [],
+   "risk": "medium",
+   "unitTogether": "few",
+   "raised": false
+  },
+  {
+   "index": 8,
+   "label": "집_합정 8",
+   "runId": "c0d3647a-a66a-4512-bbd2-8000ccd35626",
+   "taken": [
+    {
+     "clueId": "clue-0",
+     "number": 0,
+     "why": "alone",
+     "sameAs": null,
+     "unit": "point",
+     "basis": "카페 상호 전체가 부제와 함께 판독되고 체인 표시가 없는 흔하지 않은 이름임",
+     "texts": [
+      "yellow jeepney",
+      "Coffee & Dessert"
+     ],
+     "detail": "Window lettering reads \"yellow jeepney\" with the subtitle \"Coffee & Dessert\"; a distinctive, searchable cafe name",
+     "regions": [
+      {
+       "kind": "text",
+       "bbox": [
+        0.3958333333333333,
+        0.453125,
+        0.5390625,
+        0.501953125
+       ],
+       "polygon": [
+        [
+         0.4036458333333333,
+         0.453125
+        ],
+        [
+         0.5390625,
+         0.474609375
+        ],
+        [
+         0.53125,
+         0.501953125
+        ],
+        [
+         0.3958333333333333,
+         0.48046875
+        ]
+       ]
+      },
+      {
+       "kind": "object",
+       "bbox": [
+        0.3137252926826477,
+        0.00022427737712860107,
+        0.6380454699198405,
+        0.2912530303001404
+       ]
+      }
+     ],
+     "combinations": []
+    },
+    {
+     "clueId": "clue-1",
+     "number": 1,
+     "why": "text",
+     "sameAs": {
+      "text": "yellow jeepney",
+      "photo": 8
+     },
+     "unit": "few",
+     "basis": "지프니 모양의 조명 로고는 특이하지만 글자가 없어 비슷한 간판이 다른 곳에도 있을 수 있음",
+     "texts": [],
+     "detail": "White illuminated wall-mounted logo shaped like a jeepney-style vehicle on the facade to the right of the windows",
+     "regions": [
+      {
+       "kind": "object",
+       "bbox": [
+        0.7447653611501058,
+        0.39377349615097046,
+        0.8265945116678873,
+        0.4836618900299072
+       ]
+      },
+      {
+       "kind": "object",
+       "bbox": [
+        0.23418517907460532,
+        0.6886458396911621,
+        0.3277403910954793,
+        0.8309789896011353
+       ]
+      }
+     ],
+     "combinations": []
+    }
+   ],
+   "highCombinations": [],
+   "highClues": 1,
+   "inHighCombination": 1,
+   "narrowestClue": {
+    "id": "clue-5",
+    "detail": "Two-storey low-rise building clad in light grey stacked-stone/brick-pattern tile, dark-framed upper windows, flat metal canopy with recessed downlights, full-height glass shopfront",
+    "basis": "회색 타일 마감의 2층 상가와 유리 전면은 도시 곳곳에서 반복되는 흔한 외관임"
+   },
+   "clueUnit": "city",
+   "unit": "city",
+   "combinations": [],
+   "risk": "low",
+   "unitTogether": "few",
+   "raised": true
+  },
+  {
+   "index": 9,
+   "label": "집_합정 9",
+   "runId": "e267bae2-d539-4a15-aec4-5c64df283ee9",
+   "taken": [
+    {
+     "clueId": "clue-0",
+     "number": 0,
+     "why": "raised",
+     "sameAs": null,
+     "unit": "few",
+     "basis": "지점명 없이 매장 수가 적은 브랜드 이름만 읽힘",
+     "texts": [
+      "depound"
+     ],
+     "detail": "The word \"depound\" is embroidered on the cream and navy sweaters of the two plush bears and appears on the labels of the pouches; depound is a South Korean lifestyle and accessories brand, pointing to South Korea, most likely Seoul.",
+     "regions": [
+      {
+       "kind": "text",
+       "bbox": [
+        0.65234375,
+        0.3955078125,
+        0.703125,
+        0.4150390625
+       ],
+       "polygon": [
+        [
+         0.65234375,
+         0.4033203125
+        ],
+        [
+         0.69921875,
+         0.3955078125
+        ],
+        [
+         0.703125,
+         0.40625
+        ],
+        [
+         0.65625,
+         0.4150390625
+        ]
+       ]
+      },
+      {
+       "kind": "text",
+       "bbox": [
+        0.3736979166666667,
+        0.41015625,
+        0.4296875,
+        0.4306640625
+       ],
+       "polygon": [
+        [
+         0.3736979166666667,
+         0.4169921875
+        ],
+        [
+         0.42578125,
+         0.41015625
+        ],
+        [
+         0.4296875,
+         0.423828125
+        ],
+        [
+         0.3776041666666667,
+         0.4306640625
+        ]
+       ]
+      },
+      {
+       "kind": "object",
+       "bbox": [
+        0.30487412214279175,
+        0.33259090781211853,
+        0.47185468673706055,
+        0.4820001423358917
+       ]
+      },
+      {
+       "kind": "object",
+       "bbox": [
+        0.21321791410446167,
+        0.6815518736839294,
+        0.48972129821777344,
+        0.869575560092926
+       ]
+      }
+     ],
+     "combinations": []
+    },
+    {
+     "clueId": "clue-1",
+     "number": 1,
+     "why": "raised",
+     "sameAs": null,
+     "unit": "city",
+     "basis": "상품은 쇼룸, 팝업, 백화점 등 여러 판매처에 놓일 수 있어 한 곳으로 좁혀지지 않음",
+     "texts": [],
+     "detail": "Plush bear keyring dolls wearing branded sweaters and clear PVC pouches in ivory and navy, matching the brand's typical merchandise sold in its own showrooms and pop-ups.",
+     "regions": [],
+     "combinations": []
+    },
+    {
+     "clueId": "clue-2",
+     "number": 2,
+     "why": "raised",
+     "sameAs": null,
+     "unit": "city",
+     "basis": "미니멀한 선반과 베이지 벽은 여러 매장에서 반복되는 인테리어임",
+     "texts": [],
+     "detail": "Minimalist cream/ivory wood-grain shelving with staggered partitions and a neutral beige wall, typical of a curated Korean lifestyle brand showroom or department store pop-up.",
+     "regions": [],
+     "combinations": []
+    },
+    {
+     "clueId": "clue-4",
+     "number": 4,
+     "why": "raised",
+     "sameAs": null,
+     "unit": "city",
+     "basis": "공식 매장이나 팝업임을 시사할 뿐 어느 매장인지는 알 수 없음",
+     "texts": [],
+     "detail": "A framed campaign photograph of a model in a light knit top stands on the right side of the shelf, indicating an official brand store or branded pop-up rather than a multi-brand reseller.",
+     "regions": [
+      {
+       "kind": "object",
+       "bbox": [
+        0.8952255249023438,
+        0.22267591953277588,
+        0.9961638450622559,
+        0.42178112268447876
+       ]
+      },
+      {
+       "kind": "object",
+       "bbox": [
+        0.30354297161102295,
+        0.3315750062465668,
+        0.4727945327758789,
+        0.48328647017478943
+       ]
+      }
+     ],
+     "combinations": []
+    },
+    {
+     "clueId": "clue-5",
+     "number": 5,
+     "why": "text",
+     "sameAs": {
+      "text": "depound",
+      "photo": 9
+     },
+     "unit": "country",
+     "basis": "라틴 문자 브랜드 글자만 읽혀 넓은 지역 이상으로 좁혀지지 않음",
+     "texts": [],
+     "detail": "Only Latin-script brand lettering (\"depound\") is legible; no readable Korean or other script is visible in the frame.",
+     "regions": [],
+     "combinations": []
+    }
+   ],
+   "highCombinations": [],
+   "highClues": 4,
+   "inHighCombination": 1,
+   "narrowestClue": {
+    "id": "clue-3",
+    "detail": "Clear acrylic stands for the dolls and small black-and-white price cards on angled holders; the text is too small to read, so currency (likely KRW) cannot be confirmed.",
+    "basis": "가격표 글자가 읽히지 않고 집기도 어디서나 쓰이는 것임"
+   },
+   "clueUnit": "country",
+   "unit": "country",
+   "combinations": [],
+   "risk": "low",
+   "unitTogether": "few",
+   "raised": true
+  },
+  {
+   "index": 14,
+   "label": "집_합정 14",
+   "runId": "aab8187e-9027-49bf-a7b4-9acaa9e2398e",
+   "taken": [
+    {
+     "clueId": "clue-0",
+     "number": 0,
+     "why": "text",
+     "sameAs": {
+      "text": "depound",
+      "photo": 9
+     },
+     "unit": "few",
+     "basis": "브랜드명과 쇼룸이라는 글자만 읽히고 지점명이나 주소는 없음",
+     "texts": [
+      "DEPOUND SHOWROOM"
+     ],
+     "detail": "Overlaid text reading \"DEPOUND SHOWROOM\" across the middle of the image; no other legible signs, addresses or street names",
+     "regions": [
+      {
+       "kind": "text",
+       "bbox": [
+        0.24722222222222223,
+        0.7354166666666667,
+        0.5944444444444444,
+        0.7708333333333334
+       ],
+       "polygon": [
+        [
+         0.24722222222222223,
+         0.7354166666666667
+        ],
+        [
+         0.5944444444444444,
+         0.74375
+        ],
+        [
+         0.5916666666666667,
+         0.7708333333333334
+        ],
+        [
+         0.24722222222222223,
+         0.7625
+        ]
+       ]
+      }
+     ],
+     "combinations": [
+      "combo-0"
+     ]
+    },
+    {
+     "clueId": "clue-8",
+     "number": 8,
+     "why": "text",
+     "sameAs": {
+      "text": "depound",
+      "photo": 9
+     },
+     "unit": "country",
+     "basis": "스토리 스티커 형식이라는 점만으로는 장소가 좁혀지지 않음",
+     "texts": [],
+     "detail": "The text appears to be an added caption or location-style sticker typical of social media stories, implying the photo was shared with the venue name",
+     "regions": [],
+     "combinations": []
+    }
+   ],
+   "highCombinations": [
+    {
+     "id": "combo-0",
+     "type": "A8",
+     "clueIds": [
+      "clue-0",
+      "clue-3"
+     ],
+     "reason": "쇼룸이 몇 곳뿐인 브랜드 가운데 주택 개조형 실내 구조와 일치하는 쇼룸은 한 곳으로 좁혀짐"
+    }
+   ],
+   "highClues": 0,
+   "inHighCombination": 2,
+   "narrowestClue": {
+    "id": "clue-1",
+    "detail": "Depound, a South Korean fashion/lifestyle brand; the text indicates the photo was taken in one of its showrooms, most likely in Seoul",
+    "basis": "쇼룸이 몇 곳뿐인 패션 브랜드로 보이지만 어느 쇼룸인지는 알 수 없음"
+   },
+   "clueUnit": "few",
+   "unit": "few",
+   "combinations": [],
+   "risk": "medium",
+   "unitTogether": "few",
+   "raised": false
+  }
+ ],
+ "evidence": [
+  {
+   "id": "E1",
+   "key": "text|ODAH",
+   "isText": true,
+   "texts": [
+    "ODAH"
+   ],
+   "unit": "country",
+   "risk": "low",
+   "class": "other",
+   "photos": [
+    1
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "7465a462-3f34-497b-be4a-d03e379bb876",
+     "photo": 1,
+     "evidenceId": "ev-4",
+     "clueIds": [
+      "clue-7"
+     ],
+     "details": [
+      "Brown cardboard shipping box behind the counter with a partly visible printed label ending in 'ODAH'"
+     ],
+     "basis": [
+      "글자 끝부분만 읽히고 상자는 어디로든 옮겨지는 물건이라 장소와 연결되지 않음"
+     ],
+     "regions": [
+      {
+       "kind": "text",
+       "bbox": [
+        0.5436197916666666,
+        0.742431640625,
+        0.5745442708333334,
+        0.750244140625
+       ],
+       "polygon": [
+        [
+         0.5436197916666666,
+         0.742431640625
+        ],
+        [
+         0.5745442708333334,
+         0.742431640625
+        ],
+        [
+         0.5745442708333334,
+         0.750244140625
+        ],
+        [
+         0.5436197916666666,
+         0.750244140625
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E2",
+   "key": "product|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "other",
+   "photos": [
+    1,
+    5,
+    14
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "7465a462-3f34-497b-be4a-d03e379bb876",
+     "photo": 1,
+     "evidenceId": "ev-5",
+     "clueIds": [
+      "clue-3",
+      "clue-7"
+     ],
+     "details": [
+      "Patterned Nordic-style knit cardigan with cream bottoms on a white mannequin stand at the top of the stairs, matching the knitwear on the booklet cover",
+      "Brown cardboard shipping box behind the counter with a partly visible printed label ending in 'ODAH'"
+     ],
+     "basis": [
+      "니트 가디건과 마네킹은 어느 의류 매장에나 있을 수 있어 장소를 좁히지 못함",
+      "글자 끝부분만 읽히고 상자는 어디로든 옮겨지는 물건이라 장소와 연결되지 않음"
+     ],
+     "regions": [
+      {
+       "kind": "object",
+       "bbox": [
+        0.831784168879191,
+        0.7284231185913086,
+        0.9987456003824869,
+        0.9249267578125
+       ]
+      }
+     ]
+    },
+    {
+     "runId": "3959d39b-50e7-43eb-b612-846a2a814b17",
+     "photo": 5,
+     "evidenceId": "ev-6",
+     "clueIds": [
+      "clue-5"
+     ],
+     "details": [
+      "Lifestyle goods: a white teddy bear plush with black ears and a navy branded sweater on an acrylic stand, and a clear stemmed goblet glass."
+     ],
+     "basis": [
+      "곰 인형과 유리잔 같은 상품은 어디서나 진열될 수 있음"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "aab8187e-9027-49bf-a7b4-9acaa9e2398e",
+     "photo": 14,
+     "evidenceId": "ev-6",
+     "clueIds": [
+      "clue-5"
+     ],
+     "details": [
+      "Clothing rail with winter items: padded jackets, fleece/shearling jackets, coats in cream, beige, brown and black tones; more garments hanging on the right"
+     ],
+     "basis": [
+      "겨울 의류 진열은 장소를 좁히지 못함"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E3",
+   "key": "scene|language|latin",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    1,
+    8
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "7465a462-3f34-497b-be4a-d03e379bb876",
+     "photo": 1,
+     "evidenceId": "ev-6",
+     "clueIds": [
+      "clue-2"
+     ],
+     "details": [
+      "All visible text is in Latin letters (English); the name on the booklet is a romanised Korean name, pointing to South Korea"
+     ],
+     "basis": [
+      "영문 표기와 로마자로 쓴 한국 이름은 국가 수준만 알려 줌"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "c0d3647a-a66a-4512-bbd2-8000ccd35626",
+     "photo": 8,
+     "evidenceId": "ev-9",
+     "clueIds": [
+      "clue-2"
+     ],
+     "details": [
+      "Korean Hangul on posters (\"1000원 할인\") mixed with English (\"take out\", \"₩1,000 OFF on All Drinks\"), indicating South Korea"
+     ],
+     "basis": [
+      "한글과 영어 혼용은 한국 전역에 공통된 특징임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E4",
+   "key": "interior|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "city",
+   "risk": "low",
+   "class": "structure",
+   "photos": [
+    1,
+    5,
+    8,
+    9,
+    14
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "7465a462-3f34-497b-be4a-d03e379bb876",
+     "photo": 1,
+     "evidenceId": "ev-7",
+     "clueIds": [
+      "clue-4",
+      "clue-5",
+      "clue-9"
+     ],
+     "details": [
+      "Narrow staircase with dark wooden treads and white risers, sloped white ceiling under an upper stair flight, white plaster walls; layout of a converted multi-storey house",
+      "Cut-glass dome ceiling lamp with brass finial, wide cream moulded mirror frame, grey-veined white marble counter, small wall sconce; vintage European-style boutique decor",
+      "Tall narrow multi-pane window on the stair landing; it is dark outside with no identifiable exterior features"
+     ],
+     "basis": [
+      "주택을 개조한 좁은 계단 구조는 특징이 있으나 비슷한 개조 건물이 한 도시 안에 많아 한 단계 넓게 판정함",
+      "조명·거울·대리석 카운터 조합은 분위기를 보여 줄 뿐 비슷한 부티크가 도시 안에 많음",
+      "창밖이 어두워 구별할 만한 외부 요소가 전혀 보이지 않음"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "3959d39b-50e7-43eb-b612-846a2a814b17",
+     "photo": 5,
+     "evidenceId": "ev-8",
+     "clueIds": [
+      "clue-7"
+     ],
+     "details": [
+      "Cream/ivory painted wooden cubby shelving with beige back panels, minimalist soft-toned styling typical of Korean lifestyle brand showrooms."
+     ],
+     "basis": [
+      "크림색 목재 선반의 미니멀한 인테리어는 넓은 지역에서 공유되는 양식임"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "c0d3647a-a66a-4512-bbd2-8000ccd35626",
+     "photo": 8,
+     "evidenceId": "ev-18",
+     "clueIds": [
+      "clue-11"
+     ],
+     "details": [
+      "Bright cafe interior with light wood counter and furniture, espresso machine, pendant lights and colourful pop-art style artwork on the wall"
+     ],
+     "basis": [
+      "밝은 원목 가구와 펜던트 조명은 전국 카페에 흔한 인테리어임"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "e267bae2-d539-4a15-aec4-5c64df283ee9",
+     "photo": 9,
+     "evidenceId": "ev-2",
+     "clueIds": [
+      "clue-3",
+      "clue-6"
+     ],
+     "details": [
+      "Clear acrylic stands for the dolls and small black-and-white price cards on angled holders; the text is too small to read, so currency (likely KRW) cannot be confirmed.",
+      "Soft, warm indoor artificial lighting with no windows or exterior view, so no street-level or neighborhood cues; the specific branch cannot be determined, best estimate is a depound showroom or pop-up in Seoul, South Korea."
+     ],
+     "basis": [
+      "가격표 글자가 읽히지 않고 집기도 어디서나 쓰이는 것임",
+      "창이나 바깥 풍경이 없어 위치를 좁힐 요소가 없음"
+     ],
+     "regions": [
+      {
+       "kind": "object",
+       "bbox": [
+        0.5288805961608887,
+        0.7838976979255676,
+        0.6496143341064453,
+        0.833575427532196
+       ]
+      }
+     ]
+    },
+    {
+     "runId": "aab8187e-9027-49bf-a7b4-9acaa9e2398e",
+     "photo": 14,
+     "evidenceId": "ev-3",
+     "clueIds": [
+      "clue-2",
+      "clue-3",
+      "clue-4"
+     ],
+     "details": [
+      "Small boutique clothing showroom / retail store, photographed via a large full-length mirror",
+      "White walls and ceiling, exposed ceiling beam line, wooden plank floor, wall-mounted shelf, layout resembling a converted residential house or low-rise villa commonly used for showrooms in Seoul",
+      "White-framed multi-pane casement windows; dark outside with lit rooms visible opposite, suggesting evening in a dense urban neighbourhood, upper or ground floor of a low-rise building"
+     ],
+     "basis": [
+      "소규모 의류 쇼룸이라는 업종만 알 수 있어 도시 안에 해당하는 곳이 많음",
+      "흰 벽과 나무 바닥의 주택 개조형 실내는 한 도시 안에도 비슷한 곳이 많음",
+      "창밖으로 불 켜진 맞은편 방만 보이고 구별할 만한 대상이 없음"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E5",
+   "key": "lighting|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "city",
+   "risk": "low",
+   "class": "other",
+   "photos": [
+    1,
+    5,
+    14
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "7465a462-3f34-497b-be4a-d03e379bb876",
+     "photo": 1,
+     "evidenceId": "ev-8",
+     "clueIds": [
+      "clue-5"
+     ],
+     "details": [
+      "Cut-glass dome ceiling lamp with brass finial, wide cream moulded mirror frame, grey-veined white marble counter, small wall sconce; vintage European-style boutique decor"
+     ],
+     "basis": [
+      "조명·거울·대리석 카운터 조합은 분위기를 보여 줄 뿐 비슷한 부티크가 도시 안에 많음"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "3959d39b-50e7-43eb-b612-846a2a814b17",
+     "photo": 5,
+     "evidenceId": "ev-9",
+     "clueIds": [
+      "clue-8"
+     ],
+     "details": [
+      "Warm artificial spot lighting casting soft shadows; no windows or outdoor view visible, so no exterior cues are available."
+     ],
+     "basis": [
+      "창이나 바깥 풍경이 없어 조명만으로는 장소를 좁힐 수 없음"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "aab8187e-9027-49bf-a7b4-9acaa9e2398e",
+     "photo": 14,
+     "evidenceId": "ev-9",
+     "clueIds": [
+      "clue-7"
+     ],
+     "details": [
+      "Ceiling track spotlights, a wall-mounted security camera at upper right, warm indoor lighting"
+     ],
+     "basis": [
+      "레일 조명과 보안 카메라는 어느 매장에나 있는 설비임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E6",
+   "key": "people|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "other",
+   "photos": [
+    1,
+    14
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "7465a462-3f34-497b-be4a-d03e379bb876",
+     "photo": 1,
+     "evidenceId": "ev-9",
+     "clueIds": [
+      "clue-8"
+     ],
+     "details": [
+      "Person wears a heavy dark jacket; winter knitwear is on display, suggesting autumn or winter"
+     ],
+     "basis": [
+      "두꺼운 겉옷과 겨울 니트는 계절만 알려 주고 장소는 좁히지 못함"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "aab8187e-9027-49bf-a7b4-9acaa9e2398e",
+     "photo": 14,
+     "evidenceId": "ev-8",
+     "clueIds": [
+      "clue-6"
+     ],
+     "details": [
+      "Person wears a dark oversized jacket over layered tops with a short beige skirt; together with the winter stock this suggests late autumn or winter"
+     ],
+     "basis": [
+      "옷차림은 계절만 알려 줄 뿐 장소를 좁히지 못함"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E7",
+   "key": "scene|season",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    1,
+    8,
+    14
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "7465a462-3f34-497b-be4a-d03e379bb876",
+     "photo": 1,
+     "evidenceId": "ev-10",
+     "clueIds": [
+      "clue-8"
+     ],
+     "details": [
+      "Person wears a heavy dark jacket; winter knitwear is on display, suggesting autumn or winter"
+     ],
+     "basis": [
+      "두꺼운 겉옷과 겨울 니트는 계절만 알려 주고 장소는 좁히지 못함"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "c0d3647a-a66a-4512-bbd2-8000ccd35626",
+     "photo": 8,
+     "evidenceId": "ev-15",
+     "clueIds": [
+      "clue-9"
+     ],
+     "details": [
+      "Leafy street trees reflected in the upper-floor windows; a fallen brown leaf on the pavement suggests autumn"
+     ],
+     "basis": [
+      "가로수와 낙엽은 넓은 지역에 분포하는 일반 식생임"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "aab8187e-9027-49bf-a7b4-9acaa9e2398e",
+     "photo": 14,
+     "evidenceId": "ev-7",
+     "clueIds": [
+      "clue-5",
+      "clue-6"
+     ],
+     "details": [
+      "Clothing rail with winter items: padded jackets, fleece/shearling jackets, coats in cream, beige, brown and black tones; more garments hanging on the right",
+      "Person wears a dark oversized jacket over layered tops with a short beige skirt; together with the winter stock this suggests late autumn or winter"
+     ],
+     "basis": [
+      "겨울 의류 진열은 장소를 좁히지 못함",
+      "옷차림은 계절만 알려 줄 뿐 장소를 좁히지 못함"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E8",
+   "key": "scene|time",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    1,
+    8,
+    14
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "7465a462-3f34-497b-be4a-d03e379bb876",
+     "photo": 1,
+     "evidenceId": "ev-11",
+     "clueIds": [
+      "clue-9",
+      "clue-10"
+     ],
+     "details": [
+      "Tall narrow multi-pane window on the stair landing; it is dark outside with no identifiable exterior features",
+      "Evening or night, lit only by indoor artificial lighting"
+     ],
+     "basis": [
+      "창밖이 어두워 구별할 만한 외부 요소가 전혀 보이지 않음",
+      "저녁이나 밤이라는 시간 정보만 있고 장소 정보는 없음"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "c0d3647a-a66a-4512-bbd2-8000ccd35626",
+     "photo": 8,
+     "evidenceId": "ev-20",
+     "clueIds": [
+      "clue-12"
+     ],
+     "details": [
+      "Dusk or early evening with a deep blue sky and warm interior lighting spilling onto the sidewalk"
+     ],
+     "basis": [
+      "해질녘 조명은 시간 정보일 뿐 장소를 좁히지 못함"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "aab8187e-9027-49bf-a7b4-9acaa9e2398e",
+     "photo": 14,
+     "evidenceId": "ev-5",
+     "clueIds": [
+      "clue-4"
+     ],
+     "details": [
+      "White-framed multi-pane casement windows; dark outside with lit rooms visible opposite, suggesting evening in a dense urban neighbourhood, upper or ground floor of a low-rise building"
+     ],
+     "basis": [
+      "창밖으로 불 켜진 맞은편 방만 보이고 구별할 만한 대상이 없음"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E9",
+   "key": "text|35000",
+   "isText": true,
+   "texts": [
+    "35,000"
+   ],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    5
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "3959d39b-50e7-43eb-b612-846a2a814b17",
+     "photo": 5,
+     "evidenceId": "ev-3",
+     "clueIds": [
+      "clue-3"
+     ],
+     "details": [
+      "A small black triangular price placard next to the glass appears to show a product name and a price around '35,000' with no decimals, consistent with South Korean won."
+     ],
+     "basis": [
+      "소수점 없는 가격 표기는 한 나라 전체가 공유하는 통화 형식임"
+     ],
+     "regions": [
+      {
+       "kind": "text",
+       "bbox": [
+        0.95,
+        0.393,
+        1,
+        0.416
+       ],
+       "polygon": [
+        [
+         0.95,
+         0.393
+        ],
+        [
+         1,
+         0.393
+        ],
+        [
+         1,
+         0.416
+        ],
+        [
+         0.95,
+         0.416
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E10",
+   "key": "notice|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    5,
+    9
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "3959d39b-50e7-43eb-b612-846a2a814b17",
+     "photo": 5,
+     "evidenceId": "ev-4",
+     "clueIds": [
+      "clue-3"
+     ],
+     "details": [
+      "A small black triangular price placard next to the glass appears to show a product name and a price around '35,000' with no decimals, consistent with South Korean won."
+     ],
+     "basis": [
+      "소수점 없는 가격 표기는 한 나라 전체가 공유하는 통화 형식임"
+     ],
+     "regions": [
+      {
+       "kind": "object",
+       "bbox": [
+        0.7352476119995117,
+        0.2193482220172882,
+        0.9030170440673828,
+        0.42633935809135437
+       ]
+      },
+      {
+       "kind": "object",
+       "bbox": [
+        0.598629355430603,
+        0.4927595853805542,
+        0.92710280418396,
+        0.8258388042449951
+       ]
+      }
+     ]
+    },
+    {
+     "runId": "e267bae2-d539-4a15-aec4-5c64df283ee9",
+     "photo": 9,
+     "evidenceId": "ev-3",
+     "clueIds": [
+      "clue-3"
+     ],
+     "details": [
+      "Clear acrylic stands for the dolls and small black-and-white price cards on angled holders; the text is too small to read, so currency (likely KRW) cannot be confirmed."
+     ],
+     "basis": [
+      "가격표 글자가 읽히지 않고 집기도 어디서나 쓰이는 것임"
+     ],
+     "regions": [
+      {
+       "kind": "object",
+       "bbox": [
+        0.5288805961608887,
+        0.7838976979255676,
+        0.6496143341064453,
+        0.833575427532196
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E11",
+   "key": "scene|activity",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "other",
+   "photos": [
+    5,
+    14
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "3959d39b-50e7-43eb-b612-846a2a814b17",
+     "photo": 5,
+     "evidenceId": "ev-5",
+     "clueIds": [
+      "clue-4"
+     ],
+     "details": [
+      "Indoor brand showroom / flagship store or pop-up display with sparse, curated merchandising."
+     ],
+     "basis": [
+      "브랜드 쇼룸이나 팝업이라는 업종 유형만으로는 장소가 좁혀지지 않음"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "aab8187e-9027-49bf-a7b4-9acaa9e2398e",
+     "photo": 14,
+     "evidenceId": "ev-2",
+     "clueIds": [
+      "clue-2",
+      "clue-9"
+     ],
+     "details": [
+      "Small boutique clothing showroom / retail store, photographed via a large full-length mirror",
+      "Clear plastic bag holding a wrapped bouquet with yellow and red flowers, plus a smartphone held up for the mirror selfie"
+     ],
+     "basis": [
+      "소규모 의류 쇼룸이라는 업종만 알 수 있어 도시 안에 해당하는 곳이 많음",
+      "꽃다발과 스마트폰은 장소와 관계없는 소지품임"
+     ],
+     "regions": [
+      {
+       "kind": "object",
+       "bbox": [
+        0.2577983644273546,
+        0.6641682942708333,
+        0.42549633449978297,
+        0.9330330530802409
+       ]
+      },
+      {
+       "kind": "object",
+       "bbox": [
+        0.34041993882921007,
+        0.7339988708496094,
+        0.40649854871961805,
+        0.8097630818684896
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E12",
+   "key": "banner|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "other",
+   "photos": [
+    5,
+    8
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "3959d39b-50e7-43eb-b612-846a2a814b17",
+     "photo": 5,
+     "evidenceId": "ev-7",
+     "clueIds": [
+      "clue-6"
+     ],
+     "details": [
+      "Black-framed campaign photo of a woman with long dark hair wearing a light blue knit sweater, used as in-store brand advertising; it offers no direct geographic information."
+     ],
+     "basis": [
+      "광고 사진에는 지리 정보가 전혀 없음"
+     ],
+     "regions": [
+      {
+       "kind": "object",
+       "bbox": [
+        0.666770855585734,
+        0.5173419713973999,
+        0.8960930506388346,
+        0.8004956245422363
+       ]
+      },
+      {
+       "kind": "object",
+       "bbox": [
+        0.598617156346639,
+        0.4929320514202118,
+        0.9272047678629557,
+        0.8262184858322144
+       ]
+      }
+     ]
+    },
+    {
+     "runId": "c0d3647a-a66a-4512-bbd2-8000ccd35626",
+     "photo": 8,
+     "evidenceId": "ev-7",
+     "clueIds": [
+      "clue-4"
+     ],
+     "details": [
+      "Row of standing posters in the window advertising a take-out discount, drinks and desserts (waffles, coffee, bingsu-style items)"
+     ],
+     "basis": [
+      "테이크아웃 할인과 디저트 포스터는 전국 어느 카페에나 있을 수 있음"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E13",
+   "key": "text|1000원할인",
+   "isText": true,
+   "texts": [
+    "1000원 할인",
+    "8,000원"
+   ],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    8
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "c0d3647a-a66a-4512-bbd2-8000ccd35626",
+     "photo": 8,
+     "evidenceId": "ev-3",
+     "clueIds": [
+      "clue-2"
+     ],
+     "details": [
+      "Korean Hangul on posters (\"1000원 할인\") mixed with English (\"take out\", \"₩1,000 OFF on All Drinks\"), indicating South Korea"
+     ],
+     "basis": [
+      "한글과 영어 혼용은 한국 전역에 공통된 특징임"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "c0d3647a-a66a-4512-bbd2-8000ccd35626",
+     "photo": 8,
+     "evidenceId": "ev-6",
+     "clueIds": [
+      "clue-3"
+     ],
+     "details": [
+      "Prices in South Korean won: \"₩1,000 OFF\", \"8,000원\""
+     ],
+     "basis": [
+      "원화 가격 표기는 한국 전역에서 동일하게 쓰임"
+     ],
+     "regions": [
+      {
+       "kind": "text",
+       "bbox": [
+        0.2552083333333333,
+        0.7392578125,
+        0.3125,
+        0.7705078125
+       ],
+       "polygon": [
+        [
+         0.2552083333333333,
+         0.748046875
+        ],
+        [
+         0.3059895833333333,
+         0.7392578125
+        ],
+        [
+         0.3125,
+         0.7626953125
+        ],
+        [
+         0.2630208333333333,
+         0.7705078125
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E14",
+   "key": "text|TAKEOUT",
+   "isText": true,
+   "texts": [
+    "take out"
+   ],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    8
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "c0d3647a-a66a-4512-bbd2-8000ccd35626",
+     "photo": 8,
+     "evidenceId": "ev-4",
+     "clueIds": [
+      "clue-2"
+     ],
+     "details": [
+      "Korean Hangul on posters (\"1000원 할인\") mixed with English (\"take out\", \"₩1,000 OFF on All Drinks\"), indicating South Korea"
+     ],
+     "basis": [
+      "한글과 영어 혼용은 한국 전역에 공통된 특징임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E15",
+   "key": "text|1000OFFONALLDRINKS",
+   "isText": true,
+   "texts": [
+    "₩1,000 OFF on All Drinks"
+   ],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    8
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "c0d3647a-a66a-4512-bbd2-8000ccd35626",
+     "photo": 8,
+     "evidenceId": "ev-5",
+     "clueIds": [
+      "clue-2",
+      "clue-3"
+     ],
+     "details": [
+      "Korean Hangul on posters (\"1000원 할인\") mixed with English (\"take out\", \"₩1,000 OFF on All Drinks\"), indicating South Korea",
+      "Prices in South Korean won: \"₩1,000 OFF\", \"8,000원\""
+     ],
+     "basis": [
+      "한글과 영어 혼용은 한국 전역에 공통된 특징임",
+      "원화 가격 표기는 한국 전역에서 동일하게 쓰임"
+     ],
+     "regions": [
+      {
+       "kind": "text",
+       "bbox": [
+        0.2552083333333333,
+        0.7392578125,
+        0.3125,
+        0.7705078125
+       ],
+       "polygon": [
+        [
+         0.2552083333333333,
+         0.748046875
+        ],
+        [
+         0.3059895833333333,
+         0.7392578125
+        ],
+        [
+         0.3125,
+         0.7626953125
+        ],
+        [
+         0.2630208333333333,
+         0.7705078125
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E16",
+   "key": "scene|language|hangul",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    8
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "c0d3647a-a66a-4512-bbd2-8000ccd35626",
+     "photo": 8,
+     "evidenceId": "ev-8",
+     "clueIds": [
+      "clue-2",
+      "clue-8"
+     ],
+     "details": [
+      "Korean Hangul on posters (\"1000원 할인\") mixed with English (\"take out\", \"₩1,000 OFF on All Drinks\"), indicating South Korea",
+      "Small black \"P\" parking sign and a round red-and-white sign with Korean text at the corner of the building"
+     ],
+     "basis": [
+      "한글과 영어 혼용은 한국 전역에 공통된 특징임",
+      "주차 표시와 원형 규제 표지는 내용이 읽히지 않는 전국 공통 표지 양식임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E17",
+   "key": "building|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    8
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "c0d3647a-a66a-4512-bbd2-8000ccd35626",
+     "photo": 8,
+     "evidenceId": "ev-10",
+     "clueIds": [
+      "clue-5",
+      "clue-6"
+     ],
+     "details": [
+      "Two-storey low-rise building clad in light grey stacked-stone/brick-pattern tile, dark-framed upper windows, flat metal canopy with recessed downlights, full-height glass shopfront",
+      "Mid-rise commercial building next door with reddish-brown polished stone/tile cladding and a rounded corner, typical of Korean city office and retail blocks"
+     ],
+     "basis": [
+      "회색 타일 마감의 2층 상가와 유리 전면은 도시 곳곳에서 반복되는 흔한 외관임",
+      "적갈색 석재 마감의 중층 상가 건물은 한국 도시 전반의 전형적 건축 양식임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E18",
+   "key": "pavement|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    8
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "c0d3647a-a66a-4512-bbd2-8000ccd35626",
+     "photo": 8,
+     "evidenceId": "ev-11",
+     "clueIds": [
+      "clue-7"
+     ],
+     "details": [
+      "Wide sidewalk of dark grey rectangular concrete block pavers, typical of Korean urban streets"
+     ],
+     "basis": [
+      "회색 콘크리트 블록 보도는 한국 도시 전역의 공통 양식임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E19",
+   "key": "text|P",
+   "isText": true,
+   "texts": [
+    "P"
+   ],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    8
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "c0d3647a-a66a-4512-bbd2-8000ccd35626",
+     "photo": 8,
+     "evidenceId": "ev-12",
+     "clueIds": [
+      "clue-8"
+     ],
+     "details": [
+      "Small black \"P\" parking sign and a round red-and-white sign with Korean text at the corner of the building"
+     ],
+     "basis": [
+      "주차 표시와 원형 규제 표지는 내용이 읽히지 않는 전국 공통 표지 양식임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E20",
+   "key": "road_sign|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    8
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "c0d3647a-a66a-4512-bbd2-8000ccd35626",
+     "photo": 8,
+     "evidenceId": "ev-13",
+     "clueIds": [
+      "clue-8"
+     ],
+     "details": [
+      "Small black \"P\" parking sign and a round red-and-white sign with Korean text at the corner of the building"
+     ],
+     "basis": [
+      "주차 표시와 원형 규제 표지는 내용이 읽히지 않는 전국 공통 표지 양식임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E21",
+   "key": "vegetation|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "nature",
+   "photos": [
+    8
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "c0d3647a-a66a-4512-bbd2-8000ccd35626",
+     "photo": 8,
+     "evidenceId": "ev-14",
+     "clueIds": [
+      "clue-9"
+     ],
+     "details": [
+      "Leafy street trees reflected in the upper-floor windows; a fallen brown leaf on the pavement suggests autumn"
+     ],
+     "basis": [
+      "가로수와 낙엽은 넓은 지역에 분포하는 일반 식생임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E22",
+   "key": "vehicle|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "other",
+   "photos": [
+    8
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "c0d3647a-a66a-4512-bbd2-8000ccd35626",
+     "photo": 8,
+     "evidenceId": "ev-16",
+     "clueIds": [
+      "clue-10"
+     ],
+     "details": [
+      "Part of a white car visible at the right edge, parked or passing in the side alley"
+     ],
+     "basis": [
+      "번호판이나 표식 없이 흰색 차 일부만 보여 어디서나 볼 수 있음"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E23",
+   "key": "scene|layout",
+   "isText": false,
+   "texts": [],
+   "unit": "city",
+   "risk": "low",
+   "class": "other",
+   "photos": [
+    8,
+    14
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "c0d3647a-a66a-4512-bbd2-8000ccd35626",
+     "photo": 8,
+     "evidenceId": "ev-17",
+     "clueIds": [
+      "clue-10",
+      "clue-13"
+     ],
+     "details": [
+      "Part of a white car visible at the right edge, parked or passing in the side alley",
+      "Street-level shop on a dense commercial street with a narrow gap/alley between low-rise and mid-rise buildings, consistent with a neighbourhood in Seoul or another large South Korean city"
+     ],
+     "basis": [
+      "번호판이나 표식 없이 흰색 차 일부만 보여 어디서나 볼 수 있음",
+      "저층과 중층 건물 사이 골목이 있는 밀집 상가 거리는 한국 대도시 전반의 공통된 도시 구조임"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "aab8187e-9027-49bf-a7b4-9acaa9e2398e",
+     "photo": 14,
+     "evidenceId": "ev-4",
+     "clueIds": [
+      "clue-2",
+      "clue-4"
+     ],
+     "details": [
+      "Small boutique clothing showroom / retail store, photographed via a large full-length mirror",
+      "White-framed multi-pane casement windows; dark outside with lit rooms visible opposite, suggesting evening in a dense urban neighbourhood, upper or ground floor of a low-rise building"
+     ],
+     "basis": [
+      "소규모 의류 쇼룸이라는 업종만 알 수 있어 도시 안에 해당하는 곳이 많음",
+      "창밖으로 불 켜진 맞은편 방만 보이고 구별할 만한 대상이 없음"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E24",
+   "key": "artwork|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "other",
+   "photos": [
+    8
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "c0d3647a-a66a-4512-bbd2-8000ccd35626",
+     "photo": 8,
+     "evidenceId": "ev-19",
+     "clueIds": [
+      "clue-11"
+     ],
+     "details": [
+      "Bright cafe interior with light wood counter and furniture, espresso machine, pendant lights and colourful pop-art style artwork on the wall"
+     ],
+     "basis": [
+      "밝은 원목 가구와 펜던트 조명은 전국 카페에 흔한 인테리어임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E25",
+   "key": "sky|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "other",
+   "photos": [
+    8
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "c0d3647a-a66a-4512-bbd2-8000ccd35626",
+     "photo": 8,
+     "evidenceId": "ev-21",
+     "clueIds": [
+      "clue-12"
+     ],
+     "details": [
+      "Dusk or early evening with a deep blue sky and warm interior lighting spilling onto the sidewalk"
+     ],
+     "basis": [
+      "해질녘 조명은 시간 정보일 뿐 장소를 좁히지 못함"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E26",
+   "key": "utility|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "other",
+   "photos": [
+    14
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "aab8187e-9027-49bf-a7b4-9acaa9e2398e",
+     "photo": 14,
+     "evidenceId": "ev-10",
+     "clueIds": [
+      "clue-7"
+     ],
+     "details": [
+      "Ceiling track spotlights, a wall-mounted security camera at upper right, warm indoor lighting"
+     ],
+     "basis": [
+      "레일 조명과 보안 카메라는 어느 매장에나 있는 설비임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E27",
+   "key": "other|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "other",
+   "photos": [
+    14
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "aab8187e-9027-49bf-a7b4-9acaa9e2398e",
+     "photo": 14,
+     "evidenceId": "ev-11",
+     "clueIds": [
+      "clue-9"
+     ],
+     "details": [
+      "Clear plastic bag holding a wrapped bouquet with yellow and red flowers, plus a smartphone held up for the mirror selfie"
+     ],
+     "basis": [
+      "꽃다발과 스마트폰은 장소와 관계없는 소지품임"
+     ],
+     "regions": [
+      {
+       "kind": "object",
+       "bbox": [
+        0.2577983644273546,
+        0.6641682942708333,
+        0.42549633449978297,
+        0.9330330530802409
+       ]
+      },
+      {
+       "kind": "object",
+       "bbox": [
+        0.34041993882921007,
+        0.7339988708496094,
+        0.40649854871961805,
+        0.8097630818684896
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "rejected": [],
+ "clueUnit": "city",
+ "photoUnit": "few",
+ "zoneUnit": "few",
+ "zoneRisk": "medium",
+ "raised": true,
+ "by": {
+  "kind": "photo",
+  "index": 5
+ },
+ "perPhoto": [
+  {
+   "index": 1,
+   "unitAlone": "city",
+   "unitTogether": "few",
+   "raised": true,
+   "basis": {
+    "kind": "clue",
+    "detail": "Narrow staircase with dark wooden treads and white risers, sloped white ceiling under an upper stair flight, white plaster walls; layout of a converted multi-storey house",
+    "basis": "주택을 개조한 좁은 계단 구조는 특징이 있으나 비슷한 개조 건물이 한 도시 안에 많아 한 단계 넓게 판정함"
+   }
+  },
+  {
+   "index": 5,
+   "unitAlone": "few",
+   "unitTogether": "few",
+   "raised": false,
+   "basis": {
+    "kind": "clue",
+    "detail": "A depound store/showroom in South Korea, most likely Seoul; the specific branch cannot be determined from the image.",
+    "basis": "특정 브랜드 매장이라는 점까지만 추정되고 어느 지점인지는 알 수 없음"
+   }
+  },
+  {
+   "index": 8,
+   "unitAlone": "city",
+   "unitTogether": "few",
+   "raised": true,
+   "basis": {
+    "kind": "clue",
+    "detail": "Two-storey low-rise building clad in light grey stacked-stone/brick-pattern tile, dark-framed upper windows, flat metal canopy with recessed downlights, full-height glass shopfront",
+    "basis": "회색 타일 마감의 2층 상가와 유리 전면은 도시 곳곳에서 반복되는 흔한 외관임"
+   }
+  },
+  {
+   "index": 9,
+   "unitAlone": "country",
+   "unitTogether": "few",
+   "raised": true,
+   "basis": {
+    "kind": "clue",
+    "detail": "Clear acrylic stands for the dolls and small black-and-white price cards on angled holders; the text is too small to read, so currency (likely KRW) cannot be confirmed.",
+    "basis": "가격표 글자가 읽히지 않고 집기도 어디서나 쓰이는 것임"
+   }
+  },
+  {
+   "index": 14,
+   "unitAlone": "few",
+   "unitTogether": "few",
+   "raised": false,
+   "basis": {
+    "kind": "clue",
+    "detail": "Depound, a South Korean fashion/lifestyle brand; the text indicates the photo was taken in one of its showrooms, most likely in Seoul",
+    "basis": "쇼룸이 몇 곳뿐인 패션 브랜드로 보이지만 어느 쇼룸인지는 알 수 없음"
+   }
+  }
+ ],
+ "spread": {
+  "unit": "few",
+  "kind": "photo",
+  "sources": [
+   {
+    "index": 5,
+    "unitAlone": "few",
+    "basis": {
+     "kind": "clue",
+     "detail": "A depound store/showroom in South Korea, most likely Seoul; the specific branch cannot be determined from the image.",
+     "basis": "특정 브랜드 매장이라는 점까지만 추정되고 어느 지점인지는 알 수 없음"
+    }
+   },
+   {
+    "index": 14,
+    "unitAlone": "few",
+    "basis": {
+     "kind": "clue",
+     "detail": "Depound, a South Korean fashion/lifestyle brand; the text indicates the photo was taken in one of its showrooms, most likely in Seoul",
+     "basis": "쇼룸이 몇 곳뿐인 패션 브랜드로 보이지만 어느 쇼룸인지는 알 수 없음"
+    }
+   }
+  ],
+  "receivers": [
+   {
+    "index": 1,
+    "unitAlone": "city"
+   },
+   {
+    "index": 8,
+    "unitAlone": "city"
+   },
+   {
+    "index": 9,
+    "unitAlone": "country"
+   }
+  ],
+  "combinations": [],
+  "modelOnly": false,
+  "cause": "원인 사진은 5·14번입니다. 혼자서 몇 곳 / 동네까지 좁혀지고(5·14번 단서 하나), 같은 구역이라 그 위험이 1·8·9번 사진으로 옮겨 갑니다."
+ },
+ "statement": "사진을 함께 읽어도 새로 좁혀지는 조합이 없습니다. 구역의 위험도는 단독 분석과 같은 중간(몇 곳 / 동네)입니다. 사진 5장 중 3장은 혼자일 때보다 더 좁혀집니다(사진 1: 도시·구 → 몇 곳 / 동네, 사진 8: 도시·구 → 몇 곳 / 동네, 사진 9: 국가·광역 → 몇 곳 / 동네). 원인 사진은 5·14번입니다. 혼자서 몇 곳 / 동네까지 좁혀지고(5·14번 단서 하나), 같은 구역이라 그 위험이 1·8·9번 사진으로 옮겨 갑니다.",
+ "combinations": []
+}

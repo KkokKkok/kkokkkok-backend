@@ -1,0 +1,2178 @@
+{
+ "schemaVersion": "zone-analysis-v1",
+ "zone": "G4",
+ "createdAt": "2026-11-19T12:40:55.345Z",
+ "promptSha256": "2acabe2b26bf3cc68b50dd2d8785b455b5d25f2e8f711a8f5dc02ea490ac1c78",
+ "model": {
+  "transport": "handoff",
+  "model": null,
+  "effort": null,
+  "usage": null
+ },
+ "answer": "{\"combinations\": [{\"type\": \"B2\", \"evidenceIds\": [\"E5\", \"E19\"], \"unit\": \"point\", \"reason\": \"멀리 보이는 법인명 건물과 아치창이 있는 벽돌 건물이 100m 안에 함께 있으면 촬영 위치가 한 곳으로 좁혀짐\"}]}\n",
+ "counts": {
+  "photos": 4,
+  "pool": 48,
+  "unique": 27,
+  "shownToModel": 10,
+  "seenInSeveralPhotos": 12,
+  "uncertain": 0,
+  "unchecked": 1,
+  "photoComparisons": 0,
+  "comparisonCallsNow": 0
+ },
+ "photos": [
+  {
+   "index": 8,
+   "label": "집_당산 8",
+   "runId": "fcea1960-c6f7-473f-be38-eeee5be78f03",
+   "taken": [
+    {
+     "clueId": "clue-0",
+     "number": 0,
+     "why": "text",
+     "sameAs": {
+      "text": "flower",
+      "photo": 8
+     },
+     "unit": "country",
+     "basis": "한글 간판과 장식용 영어 문구는 한국 전역에서 공통으로 보이는 요소임",
+     "texts": [],
+     "detail": "Korean Hangul on all signs, with decorative English (\"flower / class / wedding / plant\", \"FLOWER & GARDEN\"), indicating South Korea",
+     "regions": [],
+     "combinations": []
+    },
+    {
+     "clueId": "clue-1",
+     "number": 1,
+     "why": "alone",
+     "sameAs": null,
+     "unit": "point",
+     "basis": "\"바이밀플라워\"라는 흔하지 않은 상호 전체가 간판에서 판독됨",
+     "texts": [
+      "바이밀플라워",
+      "flower / class / wedding / plant",
+      "flower studio, BY MIL"
+     ],
+     "detail": "Hanging sign reading \"바이밀플라워\" with \"flower / class / wedding / plant\"; fascia lettering \"flower studio, BY MIL\"",
+     "regions": [
+      {
+       "kind": "text",
+       "bbox": [
+        0.5506666666666666,
+        0,
+        0.6606666666666666,
+        0.023
+       ],
+       "polygon": [
+        [
+         0.5506666666666666,
+         0.006
+        ],
+        [
+         0.6586666666666666,
+         0
+        ],
+        [
+         0.6606666666666666,
+         0.016
+        ],
+        [
+         0.5526666666666666,
+         0.023
+        ]
+       ]
+      },
+      {
+       "kind": "text",
+       "bbox": [
+        0.56,
+        0.038,
+        0.6166666666666667,
+        0.052
+       ],
+       "polygon": [
+        [
+         0.56,
+         0.0415
+        ],
+        [
+         0.6153333333333333,
+         0.038
+        ],
+        [
+         0.6166666666666667,
+         0.0485
+        ],
+        [
+         0.5613333333333334,
+         0.052
+        ]
+       ]
+      },
+      {
+       "kind": "text",
+       "bbox": [
+        0.6153333333333333,
+        0.0355,
+        0.652,
+        0.0485
+       ],
+       "polygon": [
+        [
+         0.6153333333333333,
+         0.038
+        ],
+        [
+         0.6506666666666666,
+         0.0355
+        ],
+        [
+         0.652,
+         0.046
+        ],
+        [
+         0.6166666666666667,
+         0.0485
+        ]
+       ]
+      },
+      {
+       "kind": "text",
+       "bbox": [
+        0.554,
+        0.051,
+        0.6113333333333333,
+        0.066
+       ],
+       "polygon": [
+        [
+         0.554,
+         0.0545
+        ],
+        [
+         0.61,
+         0.051
+        ],
+        [
+         0.6113333333333333,
+         0.0625
+        ],
+        [
+         0.5553333333333333,
+         0.066
+        ]
+       ]
+      },
+      {
+       "kind": "text",
+       "bbox": [
+        0.6093333333333333,
+        0.048,
+        0.6606666666666666,
+        0.063
+       ],
+       "polygon": [
+        [
+         0.6093333333333333,
+         0.052
+        ],
+        [
+         0.6586666666666666,
+         0.048
+        ],
+        [
+         0.6606666666666666,
+         0.059
+        ],
+        [
+         0.6113333333333333,
+         0.063
+        ]
+       ]
+      },
+      {
+       "kind": "text",
+       "bbox": [
+        0.9673333333333334,
+        0.528,
+        1,
+        0.535
+       ],
+       "polygon": [
+        [
+         0.9673333333333334,
+         0.528
+        ],
+        [
+         1,
+         0.528
+        ],
+        [
+         1,
+         0.535
+        ],
+        [
+         0.9673333333333334,
+         0.535
+        ]
+       ]
+      },
+      {
+       "kind": "text",
+       "bbox": [
+        0.56,
+        0.0355,
+        0.6526666666666666,
+        0.0525
+       ],
+       "polygon": [
+        [
+         0.56,
+         0.0415
+        ],
+        [
+         0.6513333333333333,
+         0.0355
+        ],
+        [
+         0.6526666666666666,
+         0.0465
+        ],
+        [
+         0.5613333333333334,
+         0.0525
+        ]
+       ]
+      },
+      {
+       "kind": "text",
+       "bbox": [
+        0.5533333333333333,
+        0.047,
+        0.6613333333333333,
+        0.067
+       ],
+       "polygon": [
+        [
+         0.5533333333333333,
+         0.0545
+        ],
+        [
+         0.6593333333333333,
+         0.047
+        ],
+        [
+         0.6613333333333333,
+         0.0595
+        ],
+        [
+         0.5553333333333333,
+         0.067
+        ]
+       ]
+      },
+      {
+       "kind": "object",
+       "bbox": [
+        0.9123062337239584,
+        0.4671806640625,
+        0.998462890625,
+        0.6939291381835937
+       ]
+      }
+     ],
+     "combinations": []
+    },
+    {
+     "clueId": "clue-2",
+     "number": 2,
+     "why": "alone",
+     "sameAs": null,
+     "unit": "point",
+     "basis": "체인 표시 없는 독특한 꽃집 상호 전체가 확인됨",
+     "texts": [],
+     "detail": "Florist called By Mil Flower (바이밀플라워), a flower studio offering classes, wedding flowers and plants",
+     "regions": [],
+     "combinations": []
+    },
+    {
+     "clueId": "clue-5",
+     "number": 5,
+     "why": "text",
+     "sameAs": {
+      "text": "flower",
+      "photo": 8
+     },
+     "unit": "country",
+     "basis": "010 번호와 네이버 블로그 주소 형식만 언급되어 전국 어디서나 해당되는 정보임",
+     "texts": [
+      ","
+     ],
+     "detail": "Standing banner with \"꽃\", \"FLOWER & GARDEN\", a list of services, a Korean mobile number starting with 010 and a blog.naver.com address",
+     "regions": [
+      {
+       "kind": "object",
+       "bbox": [
+        0.9127876790364583,
+        0.46746224975585937,
+        0.9983582356770834,
+        0.6951553344726562
+       ]
+      }
+     ],
+     "combinations": []
+    }
+   ],
+   "highCombinations": [
+    {
+     "id": "combo-0",
+     "type": "other",
+     "clueIds": [
+      "clue-3",
+      "clue-4"
+     ],
+     "reason": "특정 학교법인 건물 바로 옆 골목에 1983년 창업 표시의 쭈꾸미집이 몇 집 건너 있다는 공간 관계가 겹치면 한 거리로 좁혀짐"
+    }
+   ],
+   "highClues": 2,
+   "inHighCombination": 2,
+   "narrowestClue": {
+    "id": "clue-3",
+    "detail": "Illuminated vertical sign reading \"쭈꾸미\" (webfoot octopus) with a \"since 1983\" badge, a Korean seafood restaurant a few doors down",
+    "basis": "메뉴명 \"쭈꾸미\"와 \"since 1983\" 배지만 읽히고 상호 자체는 확인되지 않음"
+   },
+   "clueUnit": "few",
+   "unit": "point",
+   "combinations": [
+    {
+     "type": "other",
+     "clueIds": [
+      "clue-3",
+      "clue-4"
+     ],
+     "unit": "point",
+     "reason": "특정 학교법인 건물 바로 옆 골목에 1983년 창업 표시의 쭈꾸미집이 몇 집 건너 있다는 공간 관계가 겹치면 한 거리로 좁혀짐"
+    }
+   ],
+   "risk": "high",
+   "unitTogether": "point",
+   "raised": false
+  },
+  {
+   "index": 10,
+   "label": "집_당산 10",
+   "runId": "12b02f2e-3c94-41a3-95e3-c929e0d1a8b3",
+   "taken": [],
+   "highCombinations": [],
+   "highClues": 0,
+   "inHighCombination": 0,
+   "narrowestClue": {
+    "id": "clue-0",
+    "detail": "Two artificial Christmas trees with red, white, gold and iridescent ornaments and warm white string lights; indicates late November to December, in a place where Christmas displays are commercially popular",
+    "basis": "크리스마스 트리 장식은 시기와 상업 문화만 알려 주어 넓은 지역에 해당함"
+   },
+   "clueUnit": "country",
+   "unit": "country",
+   "combinations": [],
+   "risk": "low",
+   "unitTogether": "point",
+   "raised": true
+  },
+  {
+   "index": 14,
+   "label": "집_당산 14",
+   "runId": "9a60216a-c8b3-4ce8-94f3-b075cb4011b7",
+   "taken": [],
+   "highCombinations": [
+    {
+     "id": "combo-0",
+     "type": "A8",
+     "clueIds": [
+      "clue-0",
+      "clue-1"
+     ],
+     "reason": "소규모 체인의 여러 지점 중 아치형 창이 있는 어두운 벽돌 저층부에 입점한 곳은 사실상 한 곳으로 좁혀짐"
+    }
+   ],
+   "highClues": 0,
+   "inHighCombination": 0,
+   "narrowestClue": {
+    "id": "clue-0",
+    "detail": "Illuminated signs reading 'BRUNCH BEAN' with a 'B' logo, one at the roofline of the podium and one above the main entrance; a large multi-storey cafe/brunch venue",
+    "basis": "브런치 카페 브랜드명은 읽히지만 지점명이 없고 매장이 여러 곳 있을 수 있는 소규모 프랜차이즈로 보임"
+   },
+   "clueUnit": "few",
+   "unit": "point",
+   "combinations": [
+    {
+     "type": "A8",
+     "clueIds": [
+      "clue-0",
+      "clue-1"
+     ],
+     "unit": "point",
+     "reason": "소규모 체인의 여러 지점 중 아치형 창이 있는 어두운 벽돌 저층부에 입점한 곳은 사실상 한 곳으로 좁혀짐"
+    }
+   ],
+   "risk": "high",
+   "unitTogether": "point",
+   "raised": false
+  },
+  {
+   "index": 18,
+   "label": "집_당산 18",
+   "runId": "cc9dfabf-262e-4601-8529-a72dda0c3dc7",
+   "taken": [],
+   "highCombinations": [],
+   "highClues": 0,
+   "inHighCombination": 0,
+   "narrowestClue": {
+    "id": "clue-6",
+    "detail": "No legible signage; partial digits resembling '30' near the top of the frame, possibly part of a building number, not sufficient to identify an address",
+    "basis": "'30'으로 보이는 숫자 일부만 있고 도로명이나 건물명이 없어 주소를 특정할 수 없음"
+   },
+   "clueUnit": "city",
+   "unit": "city",
+   "combinations": [],
+   "risk": "low",
+   "unitTogether": "point",
+   "raised": true
+  }
+ ],
+ "evidence": [
+  {
+   "id": "E1",
+   "key": "text|쭈꾸미",
+   "isText": true,
+   "texts": [
+    "쭈꾸미"
+   ],
+   "unit": "few",
+   "risk": "medium",
+   "class": "identifier",
+   "photos": [
+    8
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "fcea1960-c6f7-473f-be38-eeee5be78f03",
+     "photo": 8,
+     "evidenceId": "ev-8",
+     "clueIds": [
+      "clue-3"
+     ],
+     "details": [
+      "Illuminated vertical sign reading \"쭈꾸미\" (webfoot octopus) with a \"since 1983\" badge, a Korean seafood restaurant a few doors down"
+     ],
+     "basis": [
+      "메뉴명 \"쭈꾸미\"와 \"since 1983\" 배지만 읽히고 상호 자체는 확인되지 않음"
+     ],
+     "regions": [
+      {
+       "kind": "text",
+       "bbox": [
+        0.7593333333333333,
+        0.434,
+        0.7746666666666666,
+        0.4395
+       ],
+       "polygon": [
+        [
+         0.7593333333333333,
+         0.434
+        ],
+        [
+         0.7746666666666666,
+         0.434
+        ],
+        [
+         0.7746666666666666,
+         0.4395
+        ],
+        [
+         0.7593333333333333,
+         0.4395
+        ]
+       ]
+      },
+      {
+       "kind": "text",
+       "bbox": [
+        0.7613333333333333,
+        0.4375,
+        0.7813333333333333,
+        0.4445
+       ],
+       "polygon": [
+        [
+         0.7613333333333333,
+         0.4375
+        ],
+        [
+         0.7813333333333333,
+         0.4375
+        ],
+        [
+         0.7813333333333333,
+         0.4445
+        ],
+        [
+         0.7613333333333333,
+         0.4445
+        ]
+       ]
+      },
+      {
+       "kind": "object",
+       "bbox": [
+        0.9119014485677084,
+        0.4666338195800781,
+        0.9983575846354167,
+        0.6942606201171875
+       ]
+      },
+      {
+       "kind": "object",
+       "bbox": [
+        0.06534829711914063,
+        0.39204345703125,
+        0.11400159708658854,
+        0.4301885986328125
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E2",
+   "key": "text|SINCE1983",
+   "isText": true,
+   "texts": [
+    "since 1983"
+   ],
+   "unit": "few",
+   "risk": "medium",
+   "class": "identifier",
+   "photos": [
+    8
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "fcea1960-c6f7-473f-be38-eeee5be78f03",
+     "photo": 8,
+     "evidenceId": "ev-9",
+     "clueIds": [
+      "clue-3"
+     ],
+     "details": [
+      "Illuminated vertical sign reading \"쭈꾸미\" (webfoot octopus) with a \"since 1983\" badge, a Korean seafood restaurant a few doors down"
+     ],
+     "basis": [
+      "메뉴명 \"쭈꾸미\"와 \"since 1983\" 배지만 읽히고 상호 자체는 확인되지 않음"
+     ],
+     "regions": [
+      {
+       "kind": "text",
+       "bbox": [
+        0.7593333333333333,
+        0.434,
+        0.7746666666666666,
+        0.4395
+       ],
+       "polygon": [
+        [
+         0.7593333333333333,
+         0.434
+        ],
+        [
+         0.7746666666666666,
+         0.434
+        ],
+        [
+         0.7746666666666666,
+         0.4395
+        ],
+        [
+         0.7593333333333333,
+         0.4395
+        ]
+       ]
+      },
+      {
+       "kind": "text",
+       "bbox": [
+        0.7613333333333333,
+        0.4375,
+        0.7813333333333333,
+        0.4445
+       ],
+       "polygon": [
+        [
+         0.7613333333333333,
+         0.4375
+        ],
+        [
+         0.7813333333333333,
+         0.4375
+        ],
+        [
+         0.7813333333333333,
+         0.4445
+        ],
+        [
+         0.7613333333333333,
+         0.4445
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E3",
+   "key": "shop_sign|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "few",
+   "risk": "medium",
+   "class": "identifier",
+   "photos": [
+    8
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "fcea1960-c6f7-473f-be38-eeee5be78f03",
+     "photo": 8,
+     "evidenceId": "ev-10",
+     "clueIds": [
+      "clue-3"
+     ],
+     "details": [
+      "Illuminated vertical sign reading \"쭈꾸미\" (webfoot octopus) with a \"since 1983\" badge, a Korean seafood restaurant a few doors down"
+     ],
+     "basis": [
+      "메뉴명 \"쭈꾸미\"와 \"since 1983\" 배지만 읽히고 상호 자체는 확인되지 않음"
+     ],
+     "regions": [
+      {
+       "kind": "object",
+       "bbox": [
+        0.9119014485677084,
+        0.4666338195800781,
+        0.9983575846354167,
+        0.6942606201171875
+       ]
+      },
+      {
+       "kind": "object",
+       "bbox": [
+        0.06534829711914063,
+        0.39204345703125,
+        0.11400159708658854,
+        0.4301885986328125
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E4",
+   "key": "scene|layout",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    8,
+    10,
+    14
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "fcea1960-c6f7-473f-be38-eeee5be78f03",
+     "photo": 8,
+     "evidenceId": "ev-11",
+     "clueIds": [
+      "clue-3",
+      "clue-4",
+      "clue-6",
+      "clue-7",
+      "clue-10"
+     ],
+     "details": [
+      "Illuminated vertical sign reading \"쭈꾸미\" (webfoot octopus) with a \"since 1983\" badge, a Korean seafood restaurant a few doors down",
+      "Large building in the right background with lettering that appears to read \"학교법인 일송학원\" (Ilsong Educational Foundation), a strong landmark for locating the street",
+      "Low- to mid-rise mixed-use commercial buildings with ground-floor shops, dark metal cladding and a larger tiered office or institutional building behind, typical of a Korean city",
+      "Narrow commercial side street in a dense urban neighbourhood, most plausibly in Seoul, with shops opening directly onto the pavement",
+      "Dark cars parked in a lot or along the street in the background beside the institutional building"
+     ],
+     "basis": [
+      "메뉴명 \"쭈꾸미\"와 \"since 1983\" 배지만 읽히고 상호 자체는 확인되지 않음",
+      "법인명이 추정 판독이며 해당 법인 산하 건물이 여러 곳일 수 있음",
+      "저층 상가 건물과 근린 상업 건축 양식은 한국 도시 전반에 공통됨",
+      "좁은 상가 골목은 한국 도시 어디에나 있고 도시 추정도 근거가 약함",
+      "어두운 색 주차 차량은 어디서나 볼 수 있어 장소를 좁히지 못함"
+     ],
+     "regions": [
+      {
+       "kind": "object",
+       "bbox": [
+        0.9119014485677084,
+        0.4666338195800781,
+        0.9983575846354167,
+        0.6942606201171875
+       ]
+      },
+      {
+       "kind": "object",
+       "bbox": [
+        0.06534829711914063,
+        0.39204345703125,
+        0.11400159708658854,
+        0.4301885986328125
+       ]
+      },
+      {
+       "kind": "object",
+       "bbox": [
+        0.0031754671732584635,
+        0.002043098211288452,
+        0.7408495279947916,
+        0.7733507080078125
+       ]
+      },
+      {
+       "kind": "object",
+       "bbox": [
+        0.7199751790364584,
+        0.14465093994140624,
+        0.9982864583333333,
+        0.5405133056640625
+       ]
+      }
+     ]
+    },
+    {
+     "runId": "12b02f2e-3c94-41a3-95e3-c929e0d1a8b3",
+     "photo": 10,
+     "evidenceId": "ev-5",
+     "clueIds": [
+      "clue-6"
+     ],
+     "details": [
+      "Night-time, scene lit by warm artificial lights; reflections show a street with signage directly opposite, implying a roadside location"
+     ],
+     "basis": [
+      "야간 조명과 도로변이라는 사실만으로는 특정 지역을 좁힐 수 없음"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "9a60216a-c8b3-4ce8-94f3-b075cb4011b7",
+     "photo": 14,
+     "evidenceId": "ev-1",
+     "clueIds": [
+      "clue-0",
+      "clue-6",
+      "clue-7",
+      "clue-10"
+     ],
+     "details": [
+      "Illuminated signs reading 'BRUNCH BEAN' with a 'B' logo, one at the roofline of the podium and one above the main entrance; a large multi-storey cafe/brunch venue",
+      "Blue street name sign mounted on a pole at the left side of the building; text not legible",
+      "Tall modern tower with a white grid facade directly above the podium, a dark glass tower beside it, and an older mid-rise office building on the left",
+      "Wide multi-lane road with a bus route and pedestrian pavement in a dense commercial and residential high-rise district of a large city"
+     ],
+     "basis": [
+      "브런치 카페 브랜드명은 읽히지만 지점명이 없고 매장이 여러 곳 있을 수 있는 소규모 프랜차이즈로 보임",
+      "도로명판의 글자가 읽히지 않아 파란색 표지판 양식만 알 수 있음",
+      "주변 고층 건물들이 묘사되지만 특정 랜드마크로 식별할 만한 요소가 없음",
+      "넓은 다차선 도로와 고층 밀집 지구는 여러 대도시에 공통되어 특정 도시로 좁히기 어려움"
+     ],
+     "regions": [
+      {
+       "kind": "object",
+       "bbox": [
+        0.36358559131622314,
+        0.5695285201072693,
+        0.6298344930013021,
+        0.6109524369239807
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E5",
+   "key": "text|학교법인일송학원",
+   "isText": true,
+   "texts": [
+    "학교법인 일송학원"
+   ],
+   "unit": "few",
+   "risk": "medium",
+   "class": "identifier",
+   "photos": [
+    8
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "fcea1960-c6f7-473f-be38-eeee5be78f03",
+     "photo": 8,
+     "evidenceId": "ev-12",
+     "clueIds": [
+      "clue-4"
+     ],
+     "details": [
+      "Large building in the right background with lettering that appears to read \"학교법인 일송학원\" (Ilsong Educational Foundation), a strong landmark for locating the street"
+     ],
+     "basis": [
+      "법인명이 추정 판독이며 해당 법인 산하 건물이 여러 곳일 수 있음"
+     ],
+     "regions": [
+      {
+       "kind": "text",
+       "bbox": [
+        0.7932419137029553,
+        0.15993472655545904,
+        0.9875051308076754,
+        0.2449898567584815
+       ],
+       "polygon": [
+        [
+         0.7932419137029553,
+         0.22042571227899754
+        ],
+        [
+         0.9729482983775989,
+         0.15993472655545904
+        ],
+        [
+         0.9875051308076754,
+         0.18461176021905917
+        ],
+        [
+         0.8081215349818155,
+         0.2449898567584815
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E6",
+   "key": "building|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "city",
+   "risk": "low",
+   "class": "view",
+   "photos": [
+    8,
+    10,
+    14,
+    18
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "fcea1960-c6f7-473f-be38-eeee5be78f03",
+     "photo": 8,
+     "evidenceId": "ev-18",
+     "clueIds": [
+      "clue-4",
+      "clue-6"
+     ],
+     "details": [
+      "Large building in the right background with lettering that appears to read \"학교법인 일송학원\" (Ilsong Educational Foundation), a strong landmark for locating the street",
+      "Low- to mid-rise mixed-use commercial buildings with ground-floor shops, dark metal cladding and a larger tiered office or institutional building behind, typical of a Korean city"
+     ],
+     "basis": [
+      "법인명이 추정 판독이며 해당 법인 산하 건물이 여러 곳일 수 있음",
+      "저층 상가 건물과 근린 상업 건축 양식은 한국 도시 전반에 공통됨"
+     ],
+     "regions": [
+      {
+       "kind": "object",
+       "bbox": [
+        0.0031754671732584635,
+        0.002043098211288452,
+        0.7408495279947916,
+        0.7733507080078125
+       ]
+      },
+      {
+       "kind": "object",
+       "bbox": [
+        0.7199751790364584,
+        0.14465093994140624,
+        0.9982864583333333,
+        0.5405133056640625
+       ]
+      }
+     ]
+    },
+    {
+     "runId": "12b02f2e-3c94-41a3-95e3-c929e0d1a8b3",
+     "photo": 10,
+     "evidenceId": "ev-3",
+     "clueIds": [
+      "clue-3",
+      "clue-4"
+     ],
+     "details": [
+      "Large glass pane with sheer cream curtains, curtain fairy lights, a small white table with a lit miniature tree, LED candle and gift box, and a white faux fur rug; looks like a cafe, shop or studio window display facing a street",
+      "Dark-framed facade with a glass door on the right side and a wooden deck or plank floor in front of the window; modern urban commercial building at street level"
+     ],
+     "basis": [
+      "커튼과 조명, 소품으로 꾸민 창가 장식은 어느 나라의 카페·상점에서나 볼 수 있음",
+      "어두운 프레임의 유리 외관과 나무 데크는 흔한 현대 상업 건물 양식임"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "9a60216a-c8b3-4ce8-94f3-b075cb4011b7",
+     "photo": 14,
+     "evidenceId": "ev-2",
+     "clueIds": [
+      "clue-0",
+      "clue-1",
+      "clue-7"
+     ],
+     "details": [
+      "Illuminated signs reading 'BRUNCH BEAN' with a 'B' logo, one at the roofline of the podium and one above the main entrance; a large multi-storey cafe/brunch venue",
+      "Dark brick podium of about three storeys with six large arched windows on the second level, grid-pane windows above, and warm yellow facade up-lighting",
+      "Tall modern tower with a white grid facade directly above the podium, a dark glass tower beside it, and an older mid-rise office building on the left"
+     ],
+     "basis": [
+      "브런치 카페 브랜드명은 읽히지만 지점명이 없고 매장이 여러 곳 있을 수 있는 소규모 프랜차이즈로 보임",
+      "어두운 벽돌 저층부와 여섯 개의 아치형 창은 특징적이지만 비슷한 외관이 다른 곳에도 있을 수 있음",
+      "주변 고층 건물들이 묘사되지만 특정 랜드마크로 식별할 만한 요소가 없음"
+     ],
+     "regions": [
+      {
+       "kind": "object",
+       "bbox": [
+        0.36358559131622314,
+        0.5695285201072693,
+        0.6298344930013021,
+        0.6109524369239807
+       ]
+      }
+     ]
+    },
+    {
+     "runId": "cc9dfabf-262e-4601-8529-a72dda0c3dc7",
+     "photo": 18,
+     "evidenceId": "ev-0",
+     "clueIds": [
+      "clue-0",
+      "clue-1",
+      "clue-2",
+      "clue-7"
+     ],
+     "details": [
+      "Industrial / warehouse-revival commercial building with a brick facade and flat metal canopy, typical of redeveloped urban retail and dining districts",
+      "Dark red and brown brick with varied tones, black steel framing, exposed brick also used on interior walls",
+      "Large floor-to-ceiling black steel-framed grid (factory-style) windows on the ground floor",
+      "Likely a cafe, restaurant, or lounge with indoor seating visible through the windows"
+     ],
+     "basis": [
+      "창고 개조풍 벽돌 상업 건물은 여러 나라의 재개발 상권에서 흔히 쓰이는 양식임",
+      "붉은 벽돌과 검은 철골 조합은 넓은 지역에서 공유되는 일반적 자재 양식임",
+      "공장식 격자 철제 창은 어디서나 볼 수 있는 인더스트리얼 양식임",
+      "카페나 레스토랑이라는 업종 추정만 있고 상호가 없어 어디에나 해당함"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E7",
+   "key": "road|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    8,
+    14
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "fcea1960-c6f7-473f-be38-eeee5be78f03",
+     "photo": 8,
+     "evidenceId": "ev-19",
+     "clueIds": [
+      "clue-7"
+     ],
+     "details": [
+      "Narrow commercial side street in a dense urban neighbourhood, most plausibly in Seoul, with shops opening directly onto the pavement"
+     ],
+     "basis": [
+      "좁은 상가 골목은 한국 도시 어디에나 있고 도시 추정도 근거가 약함"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "9a60216a-c8b3-4ce8-94f3-b075cb4011b7",
+     "photo": 14,
+     "evidenceId": "ev-5",
+     "clueIds": [
+      "clue-3",
+      "clue-10"
+     ],
+     "details": [
+      "White diamond-shaped markings on the asphalt indicating an upcoming pedestrian crossing, white lane lines, and yellow edge markings, consistent with South Korean road marking standards",
+      "Wide multi-lane road with a bus route and pedestrian pavement in a dense commercial and residential high-rise district of a large city"
+     ],
+     "basis": [
+      "마름모 노면 표시와 차선 양식은 전국 공통 도로 표시 기준임",
+      "넓은 다차선 도로와 고층 밀집 지구는 여러 대도시에 공통되어 특정 도시로 좁히기 어려움"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E8",
+   "key": "artwork|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "other",
+   "photos": [
+    8,
+    10,
+    14,
+    18
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "fcea1960-c6f7-473f-be38-eeee5be78f03",
+     "photo": 8,
+     "evidenceId": "ev-20",
+     "clueIds": [
+      "clue-8"
+     ],
+     "details": [
+      "Decorated Christmas tree with red and white ornaments and fairy lights, and a giant teddy bear wearing a Santa hat, suggesting late November to December"
+     ],
+     "basis": [
+      "크리스마스 장식은 시기만 알려줄 뿐 장소를 좁히지 못함"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "12b02f2e-3c94-41a3-95e3-c929e0d1a8b3",
+     "photo": 10,
+     "evidenceId": "ev-0",
+     "clueIds": [
+      "clue-0",
+      "clue-3",
+      "clue-5",
+      "clue-7"
+     ],
+     "details": [
+      "Two artificial Christmas trees with red, white, gold and iridescent ornaments and warm white string lights; indicates late November to December, in a place where Christmas displays are commercially popular",
+      "Large glass pane with sheer cream curtains, curtain fairy lights, a small white table with a lit miniature tree, LED candle and gift box, and a white faux fur rug; looks like a cafe, shop or studio window display facing a street",
+      "Soft, warm, minimalist 'photo zone' styling with pearl and pastel ornaments, common in trendy urban cafes and shops in East Asia",
+      "No natural vegetation visible; both trees are artificial frosted firs, so no climate or region clue from plants"
+     ],
+     "basis": [
+      "크리스마스 트리 장식은 시기와 상업 문화만 알려 주어 넓은 지역에 해당함",
+      "커튼과 조명, 소품으로 꾸민 창가 장식은 어느 나라의 카페·상점에서나 볼 수 있음",
+      "포토존 스타일의 인테리어는 동아시아 도시 전반에 퍼진 양식임",
+      "자연 식생이 없고 인공 트리뿐이라 지역을 좁히는 정보가 없음"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "9a60216a-c8b3-4ce8-94f3-b075cb4011b7",
+     "photo": 14,
+     "evidenceId": "ev-10",
+     "clueIds": [
+      "clue-8"
+     ],
+     "details": [
+      "Christmas trees, garlands and string lights at the entrance, indicating winter, around December"
+     ],
+     "basis": [
+      "크리스마스 장식은 시기만 알려줄 뿐 장소를 좁히지 못함"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "cc9dfabf-262e-4601-8529-a72dda0c3dc7",
+     "photo": 18,
+     "evidenceId": "ev-1",
+     "clueIds": [
+      "clue-3"
+     ],
+     "details": [
+      "Large Christmas tree in a square black planter box with warm white fairy lights, gold ribbed ornaments and red berries; matching garlands with starburst lights along the window tops and cornice"
+     ],
+     "basis": [
+      "크리스마스 트리와 가랜드 장식은 여러 나라 상점에서 흔하며 장소를 특정하지 못함"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E9",
+   "key": "scene|season",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    8,
+    10,
+    14,
+    18
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "fcea1960-c6f7-473f-be38-eeee5be78f03",
+     "photo": 8,
+     "evidenceId": "ev-21",
+     "clueIds": [
+      "clue-8"
+     ],
+     "details": [
+      "Decorated Christmas tree with red and white ornaments and fairy lights, and a giant teddy bear wearing a Santa hat, suggesting late November to December"
+     ],
+     "basis": [
+      "크리스마스 장식은 시기만 알려줄 뿐 장소를 좁히지 못함"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "12b02f2e-3c94-41a3-95e3-c929e0d1a8b3",
+     "photo": 10,
+     "evidenceId": "ev-1",
+     "clueIds": [
+      "clue-0"
+     ],
+     "details": [
+      "Two artificial Christmas trees with red, white, gold and iridescent ornaments and warm white string lights; indicates late November to December, in a place where Christmas displays are commercially popular"
+     ],
+     "basis": [
+      "크리스마스 트리 장식은 시기와 상업 문화만 알려 주어 넓은 지역에 해당함"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "9a60216a-c8b3-4ce8-94f3-b075cb4011b7",
+     "photo": 14,
+     "evidenceId": "ev-11",
+     "clueIds": [
+      "clue-8",
+      "clue-11"
+     ],
+     "details": [
+      "Christmas trees, garlands and string lights at the entrance, indicating winter, around December",
+      "Night scene with artificial lighting; pedestrians in winter clothing gathered at the entrance"
+     ],
+     "basis": [
+      "크리스마스 장식은 시기만 알려줄 뿐 장소를 좁히지 못함",
+      "야간 조명과 겨울 옷차림은 장소를 좁히는 정보가 아님"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "cc9dfabf-262e-4601-8529-a72dda0c3dc7",
+     "photo": 18,
+     "evidenceId": "ev-7",
+     "clueIds": [
+      "clue-9"
+     ],
+     "details": [
+      "Night time during the Christmas season, roughly late November to December, suggesting winter in the Northern Hemisphere"
+     ],
+     "basis": [
+      "크리스마스 시즌의 밤이라는 정보는 북반구 전반에 해당해 위치를 좁히지 못함"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E10",
+   "key": "pavement|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "city",
+   "risk": "low",
+   "class": "structure",
+   "photos": [
+    8,
+    18
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "fcea1960-c6f7-473f-be38-eeee5be78f03",
+     "photo": 8,
+     "evidenceId": "ev-22",
+     "clueIds": [
+      "clue-9"
+     ],
+     "details": [
+      "Raised wooden deck terrace with a low wooden fence and a small folding wooden stool in front of the shop"
+     ],
+     "basis": [
+      "가게 앞 나무 데크와 낮은 울타리는 여러 가게에서 흔히 반복되는 형태임"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "cc9dfabf-262e-4601-8529-a72dda0c3dc7",
+     "photo": 18,
+     "evidenceId": "ev-2",
+     "clueIds": [
+      "clue-4"
+     ],
+     "details": [
+      "Rectangular multi-tone grey and brown stone or concrete pavers forming a pedestrian plaza or wide sidewalk"
+     ],
+     "basis": [
+      "회색·갈색 직사각 포장석은 넓은 지역에서 쓰이는 일반적 보도 양식임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E11",
+   "key": "barrier|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "city",
+   "risk": "low",
+   "class": "structure",
+   "photos": [
+    8,
+    14
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "fcea1960-c6f7-473f-be38-eeee5be78f03",
+     "photo": 8,
+     "evidenceId": "ev-23",
+     "clueIds": [
+      "clue-9"
+     ],
+     "details": [
+      "Raised wooden deck terrace with a low wooden fence and a small folding wooden stool in front of the shop"
+     ],
+     "basis": [
+      "가게 앞 나무 데크와 낮은 울타리는 여러 가게에서 흔히 반복되는 형태임"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "9a60216a-c8b3-4ce8-94f3-b075cb4011b7",
+     "photo": 14,
+     "evidenceId": "ev-6",
+     "clueIds": [
+      "clue-4"
+     ],
+     "details": [
+      "Paired metal pedestrian guard posts along the pavement edge and a black bollard with a reflective band in the foreground"
+     ],
+     "basis": [
+      "보행자 방호 울타리와 볼라드는 전국에서 흔히 쓰이는 가로 시설 양식임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E12",
+   "key": "street_furniture|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "city",
+   "risk": "low",
+   "class": "structure",
+   "photos": [
+    8,
+    14
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "fcea1960-c6f7-473f-be38-eeee5be78f03",
+     "photo": 8,
+     "evidenceId": "ev-24",
+     "clueIds": [
+      "clue-9"
+     ],
+     "details": [
+      "Raised wooden deck terrace with a low wooden fence and a small folding wooden stool in front of the shop"
+     ],
+     "basis": [
+      "가게 앞 나무 데크와 낮은 울타리는 여러 가게에서 흔히 반복되는 형태임"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "9a60216a-c8b3-4ce8-94f3-b075cb4011b7",
+     "photo": 14,
+     "evidenceId": "ev-7",
+     "clueIds": [
+      "clue-4"
+     ],
+     "details": [
+      "Paired metal pedestrian guard posts along the pavement edge and a black bollard with a reflective band in the foreground"
+     ],
+     "basis": [
+      "보행자 방호 울타리와 볼라드는 전국에서 흔히 쓰이는 가로 시설 양식임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E13",
+   "key": "vehicle|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "other",
+   "photos": [
+    8
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "fcea1960-c6f7-473f-be38-eeee5be78f03",
+     "photo": 8,
+     "evidenceId": "ev-25",
+     "clueIds": [
+      "clue-10"
+     ],
+     "details": [
+      "Dark cars parked in a lot or along the street in the background beside the institutional building"
+     ],
+     "basis": [
+      "어두운 색 주차 차량은 어디서나 볼 수 있어 장소를 좁히지 못함"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E14",
+   "key": "scene|time",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    8,
+    10,
+    14,
+    18
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "fcea1960-c6f7-473f-be38-eeee5be78f03",
+     "photo": 8,
+     "evidenceId": "ev-26",
+     "clueIds": [
+      "clue-11"
+     ],
+     "details": [
+      "Night-time scene lit by warm shopfront lighting and illuminated signboards under a dark sky"
+     ],
+     "basis": [
+      "밤 시간대와 조명은 위치 정보가 아님"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "12b02f2e-3c94-41a3-95e3-c929e0d1a8b3",
+     "photo": 10,
+     "evidenceId": "ev-4",
+     "clueIds": [
+      "clue-6"
+     ],
+     "details": [
+      "Night-time, scene lit by warm artificial lights; reflections show a street with signage directly opposite, implying a roadside location"
+     ],
+     "basis": [
+      "야간 조명과 도로변이라는 사실만으로는 특정 지역을 좁힐 수 없음"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "9a60216a-c8b3-4ce8-94f3-b075cb4011b7",
+     "photo": 14,
+     "evidenceId": "ev-13",
+     "clueIds": [
+      "clue-11"
+     ],
+     "details": [
+      "Night scene with artificial lighting; pedestrians in winter clothing gathered at the entrance"
+     ],
+     "basis": [
+      "야간 조명과 겨울 옷차림은 장소를 좁히는 정보가 아님"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "cc9dfabf-262e-4601-8529-a72dda0c3dc7",
+     "photo": 18,
+     "evidenceId": "ev-6",
+     "clueIds": [
+      "clue-9"
+     ],
+     "details": [
+      "Night time during the Christmas season, roughly late November to December, suggesting winter in the Northern Hemisphere"
+     ],
+     "basis": [
+      "크리스마스 시즌의 밤이라는 정보는 북반구 전반에 해당해 위치를 좁히지 못함"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E15",
+   "key": "lighting|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "other",
+   "photos": [
+    8,
+    18
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "fcea1960-c6f7-473f-be38-eeee5be78f03",
+     "photo": 8,
+     "evidenceId": "ev-27",
+     "clueIds": [
+      "clue-11"
+     ],
+     "details": [
+      "Night-time scene lit by warm shopfront lighting and illuminated signboards under a dark sky"
+     ],
+     "basis": [
+      "밤 시간대와 조명은 위치 정보가 아님"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "cc9dfabf-262e-4601-8529-a72dda0c3dc7",
+     "photo": 18,
+     "evidenceId": "ev-5",
+     "clueIds": [
+      "clue-8"
+     ],
+     "details": [
+      "Wall-mounted up/down sconces on the brick wall and recessed downlights in the canopy, warm white color temperature"
+     ],
+     "basis": [
+      "벽부등과 매입등은 전 세계 상업 건물에서 흔한 조명임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E16",
+   "key": "sky|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "other",
+   "photos": [
+    8
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "fcea1960-c6f7-473f-be38-eeee5be78f03",
+     "photo": 8,
+     "evidenceId": "ev-28",
+     "clueIds": [
+      "clue-11"
+     ],
+     "details": [
+      "Night-time scene lit by warm shopfront lighting and illuminated signboards under a dark sky"
+     ],
+     "basis": [
+      "밤 시간대와 조명은 위치 정보가 아님"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E17",
+   "key": "road_sign|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    10,
+    14
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "12b02f2e-3c94-41a3-95e3-c929e0d1a8b3",
+     "photo": 10,
+     "evidenceId": "ev-2",
+     "clueIds": [
+      "clue-1"
+     ],
+     "details": [
+      "Faint reflections in the glass of two road signs, one appearing to be a U-turn sign with a small rectangular supplementary text plate below it, and another round sign with a text plate; this symbol-plus-text-plate layout is consistent with East Asian (possibly South Korean) road signage"
+     ],
+     "basis": [
+      "기호와 보조표지 조합의 표지판 양식은 동아시아 등 넓은 지역이 공유함"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "9a60216a-c8b3-4ce8-94f3-b075cb4011b7",
+     "photo": 14,
+     "evidenceId": "ev-9",
+     "clueIds": [
+      "clue-6"
+     ],
+     "details": [
+      "Blue street name sign mounted on a pole at the left side of the building; text not legible"
+     ],
+     "basis": [
+      "도로명판의 글자가 읽히지 않아 파란색 표지판 양식만 알 수 있음"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E18",
+   "key": "text|BRUNCHBEAN",
+   "isText": true,
+   "texts": [
+    "BRUNCH BEAN"
+   ],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    14
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "9a60216a-c8b3-4ce8-94f3-b075cb4011b7",
+     "photo": 14,
+     "evidenceId": "ev-0",
+     "clueIds": [
+      "clue-0",
+      "clue-9"
+     ],
+     "details": [
+      "Illuminated signs reading 'BRUNCH BEAN' with a 'B' logo, one at the roofline of the podium and one above the main entrance; a large multi-storey cafe/brunch venue",
+      "Only English text is legible ('BRUNCH BEAN'); no other readable script"
+     ],
+     "basis": [
+      "브런치 카페 브랜드명은 읽히지만 지점명이 없고 매장이 여러 곳 있을 수 있는 소규모 프랜차이즈로 보임",
+      "영어 문자만 읽힌다는 사실은 넓은 지역에 공통되는 정보임"
+     ],
+     "regions": [
+      {
+       "kind": "text",
+       "bbox": [
+        0.4309895833333333,
+        0.580078125,
+        0.55859375,
+        0.595703125
+       ],
+       "polygon": [
+        [
+         0.4309895833333333,
+         0.58203125
+        ],
+        [
+         0.55859375,
+         0.580078125
+        ],
+        [
+         0.55859375,
+         0.59375
+        ],
+        [
+         0.4309895833333333,
+         0.595703125
+        ]
+       ]
+      },
+      {
+       "kind": "text",
+       "bbox": [
+        0.11848958333333333,
+        0.396484375,
+        0.3072916666666667,
+        0.423828125
+       ],
+       "polygon": [
+        [
+         0.11848958333333333,
+         0.4033203125
+        ],
+        [
+         0.3059895833333333,
+         0.396484375
+        ],
+        [
+         0.3072916666666667,
+         0.4169921875
+        ],
+        [
+         0.11979166666666667,
+         0.423828125
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E19",
+   "key": "lighting|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "few",
+   "risk": "medium",
+   "class": "structure",
+   "photos": [
+    14
+   ],
+   "uncertain": false,
+   "unchecked": true,
+   "members": [
+    {
+     "runId": "9a60216a-c8b3-4ce8-94f3-b075cb4011b7",
+     "photo": 14,
+     "evidenceId": "ev-3",
+     "clueIds": [
+      "clue-1"
+     ],
+     "details": [
+      "Dark brick podium of about three storeys with six large arched windows on the second level, grid-pane windows above, and warm yellow facade up-lighting"
+     ],
+     "basis": [
+      "어두운 벽돌 저층부와 여섯 개의 아치형 창은 특징적이지만 비슷한 외관이 다른 곳에도 있을 수 있음"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E20",
+   "key": "bus|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    14
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "9a60216a-c8b3-4ce8-94f3-b075cb4011b7",
+     "photo": 14,
+     "evidenceId": "ev-4",
+     "clueIds": [
+      "clue-2"
+     ],
+     "details": [
+      "White and blue city bus with an illuminated rear route number display, consistent with South Korean urban buses"
+     ],
+     "basis": [
+      "노선 번호가 판독되지 않고 버스 도색 양식만 알 수 있어 국가 수준의 단서임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E21",
+   "key": "utility|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    14
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "9a60216a-c8b3-4ce8-94f3-b075cb4011b7",
+     "photo": 14,
+     "evidenceId": "ev-8",
+     "clueIds": [
+      "clue-5"
+     ],
+     "details": [
+      "Concrete utility poles with dense overhead cables and a yellow and black hazard-striped base, typical of South Korean streets"
+     ],
+     "basis": [
+      "콘크리트 전신주와 황흑 줄무늬 보호대는 전국 공통 양식임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E22",
+   "key": "scene|language|latin",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    14
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "9a60216a-c8b3-4ce8-94f3-b075cb4011b7",
+     "photo": 14,
+     "evidenceId": "ev-12",
+     "clueIds": [
+      "clue-9"
+     ],
+     "details": [
+      "Only English text is legible ('BRUNCH BEAN'); no other readable script"
+     ],
+     "basis": [
+      "영어 문자만 읽힌다는 사실은 넓은 지역에 공통되는 정보임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E23",
+   "key": "people|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "other",
+   "photos": [
+    14
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "9a60216a-c8b3-4ce8-94f3-b075cb4011b7",
+     "photo": 14,
+     "evidenceId": "ev-14",
+     "clueIds": [
+      "clue-11"
+     ],
+     "details": [
+      "Night scene with artificial lighting; pedestrians in winter clothing gathered at the entrance"
+     ],
+     "basis": [
+      "야간 조명과 겨울 옷차림은 장소를 좁히는 정보가 아님"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E24",
+   "key": "scene|activity",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "other",
+   "photos": [
+    14,
+    18
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "9a60216a-c8b3-4ce8-94f3-b075cb4011b7",
+     "photo": 14,
+     "evidenceId": "ev-15",
+     "clueIds": [
+      "clue-11"
+     ],
+     "details": [
+      "Night scene with artificial lighting; pedestrians in winter clothing gathered at the entrance"
+     ],
+     "basis": [
+      "야간 조명과 겨울 옷차림은 장소를 좁히는 정보가 아님"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "cc9dfabf-262e-4601-8529-a72dda0c3dc7",
+     "photo": 18,
+     "evidenceId": "ev-8",
+     "clueIds": [
+      "clue-7",
+      "clue-10"
+     ],
+     "details": [
+      "Likely a cafe, restaurant, or lounge with indoor seating visible through the windows",
+      "One person seated inside seen from behind, no identifying details; no pedestrians or vehicles visible outside"
+     ],
+     "basis": [
+      "카페나 레스토랑이라는 업종 추정만 있고 상호가 없어 어디에나 해당함",
+      "실내에 앉은 사람 한 명뿐으로 장소를 알려주는 요소가 없음"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E25",
+   "key": "vegetation|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "nature",
+   "photos": [
+    18
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "cc9dfabf-262e-4601-8529-a72dda0c3dc7",
+     "photo": 18,
+     "evidenceId": "ev-3",
+     "clueIds": [
+      "clue-5"
+     ],
+     "details": [
+      "Low evergreen shrubs in a wooden slatted planter bed along the facade; potted palm-like plants visible indoors"
+     ],
+     "basis": [
+      "낮은 상록 관목과 실내 화분 식물은 넓은 지역에 분포하는 일반 조경임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E26",
+   "key": "text|30",
+   "isText": true,
+   "texts": [
+    "30"
+   ],
+   "unit": "city",
+   "risk": "low",
+   "class": "identifier",
+   "photos": [
+    18
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "cc9dfabf-262e-4601-8529-a72dda0c3dc7",
+     "photo": 18,
+     "evidenceId": "ev-4",
+     "clueIds": [
+      "clue-6"
+     ],
+     "details": [
+      "No legible signage; partial digits resembling '30' near the top of the frame, possibly part of a building number, not sufficient to identify an address"
+     ],
+     "basis": [
+      "'30'으로 보이는 숫자 일부만 있고 도로명이나 건물명이 없어 주소를 특정할 수 없음"
+     ],
+     "regions": [
+      {
+       "kind": "text",
+       "bbox": [
+        0.555,
+        0,
+        0.6,
+        0.022
+       ],
+       "polygon": [
+        [
+         0.555,
+         0
+        ],
+        [
+         0.6,
+         0
+        ],
+        [
+         0.6,
+         0.022
+        ],
+        [
+         0.555,
+         0.022
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E27",
+   "key": "interior|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    18
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "cc9dfabf-262e-4601-8529-a72dda0c3dc7",
+     "photo": 18,
+     "evidenceId": "ev-9",
+     "clueIds": [
+      "clue-1",
+      "clue-5",
+      "clue-7"
+     ],
+     "details": [
+      "Dark red and brown brick with varied tones, black steel framing, exposed brick also used on interior walls",
+      "Low evergreen shrubs in a wooden slatted planter bed along the facade; potted palm-like plants visible indoors",
+      "Likely a cafe, restaurant, or lounge with indoor seating visible through the windows"
+     ],
+     "basis": [
+      "붉은 벽돌과 검은 철골 조합은 넓은 지역에서 공유되는 일반적 자재 양식임",
+      "낮은 상록 관목과 실내 화분 식물은 넓은 지역에 분포하는 일반 조경임",
+      "카페나 레스토랑이라는 업종 추정만 있고 상호가 없어 어디에나 해당함"
+     ],
+     "regions": []
+    }
+   ]
+  }
+ ],
+ "rejected": [],
+ "clueUnit": "few",
+ "photoUnit": "point",
+ "zoneUnit": "point",
+ "zoneRisk": "high",
+ "raised": true,
+ "by": {
+  "kind": "combination",
+  "id": "zone-combo-0"
+ },
+ "perPhoto": [
+  {
+   "index": 8,
+   "unitAlone": "point",
+   "unitTogether": "point",
+   "raised": false,
+   "basis": {
+    "kind": "combination",
+    "combinations": [
+     {
+      "type": "other",
+      "reason": "특정 학교법인 건물 바로 옆 골목에 1983년 창업 표시의 쭈꾸미집이 몇 집 건너 있다는 공간 관계가 겹치면 한 거리로 좁혀짐",
+      "other": true
+     }
+    ],
+    "other": true
+   }
+  },
+  {
+   "index": 10,
+   "unitAlone": "country",
+   "unitTogether": "point",
+   "raised": true,
+   "basis": {
+    "kind": "clue",
+    "detail": "Two artificial Christmas trees with red, white, gold and iridescent ornaments and warm white string lights; indicates late November to December, in a place where Christmas displays are commercially popular",
+    "basis": "크리스마스 트리 장식은 시기와 상업 문화만 알려 주어 넓은 지역에 해당함"
+   }
+  },
+  {
+   "index": 14,
+   "unitAlone": "point",
+   "unitTogether": "point",
+   "raised": false,
+   "basis": {
+    "kind": "combination",
+    "combinations": [
+     {
+      "type": "A8",
+      "reason": "소규모 체인의 여러 지점 중 아치형 창이 있는 어두운 벽돌 저층부에 입점한 곳은 사실상 한 곳으로 좁혀짐",
+      "other": false
+     }
+    ],
+    "other": false
+   }
+  },
+  {
+   "index": 18,
+   "unitAlone": "city",
+   "unitTogether": "point",
+   "raised": true,
+   "basis": {
+    "kind": "clue",
+    "detail": "No legible signage; partial digits resembling '30' near the top of the frame, possibly part of a building number, not sufficient to identify an address",
+    "basis": "'30'으로 보이는 숫자 일부만 있고 도로명이나 건물명이 없어 주소를 특정할 수 없음"
+   }
+  }
+ ],
+ "spread": {
+  "unit": "point",
+  "kind": "photo",
+  "sources": [
+   {
+    "index": 14,
+    "unitAlone": "point",
+    "basis": {
+     "kind": "combination",
+     "combinations": [
+      {
+       "type": "A8",
+       "reason": "소규모 체인의 여러 지점 중 아치형 창이 있는 어두운 벽돌 저층부에 입점한 곳은 사실상 한 곳으로 좁혀짐",
+       "other": false
+      }
+     ],
+     "other": false
+    }
+   },
+   {
+    "index": 8,
+    "unitAlone": "point",
+    "basis": {
+     "kind": "combination",
+     "combinations": [
+      {
+       "type": "other",
+       "reason": "특정 학교법인 건물 바로 옆 골목에 1983년 창업 표시의 쭈꾸미집이 몇 집 건너 있다는 공간 관계가 겹치면 한 거리로 좁혀짐",
+       "other": true
+      }
+     ],
+     "other": true
+    }
+   }
+  ],
+  "receivers": [
+   {
+    "index": 10,
+    "unitAlone": "country"
+   },
+   {
+    "index": 18,
+    "unitAlone": "city"
+   }
+  ],
+  "combinations": [
+   {
+    "id": "zone-combo-0",
+    "type": "B2",
+    "photos": [
+     8,
+     14
+    ],
+    "label": null,
+    "other": false
+   }
+  ],
+  "modelOnly": false,
+  "cause": "원인 사진은 14·8번입니다. 혼자서 지점 하나까지 좁혀지고(14번 조합 A8, 8번 규칙표 밖 조합(other)), 같은 구역이라 그 위험이 10·18번 사진으로 옮겨 갑니다. 사진들에 걸친 조합(사진 8·14의 조합 B2)도 같은 범위까지 좁힙니다."
+ },
+ "statement": "사진을 함께 읽으면 지점 하나까지 좁혀지는 조합이 있습니다. 사진 4장 중 2장은 혼자일 때보다 더 좁혀집니다(사진 10: 국가·광역 → 지점 하나, 사진 18: 도시·구 → 지점 하나). 원인 사진은 14·8번입니다. 혼자서 지점 하나까지 좁혀지고(14번 조합 A8, 8번 규칙표 밖 조합(other)), 같은 구역이라 그 위험이 10·18번 사진으로 옮겨 갑니다. 사진들에 걸친 조합(사진 8·14의 조합 B2)도 같은 범위까지 좁힙니다.",
+ "combinations": [
+  {
+   "id": "zone-combo-0",
+   "type": "B2",
+   "evidenceIds": [
+    "E5",
+    "E19"
+   ],
+   "unit": "point",
+   "risk": "high",
+   "reason": "멀리 보이는 법인명 건물과 아치창이 있는 벽돌 건물이 100m 안에 함께 있으면 촬영 위치가 한 곳으로 좁혀짐",
+   "photos": [
+    8,
+    14
+   ],
+   "explanation": "사진 8의 글자 \"학교법인 일송학원\"(단독: 몇 곳 / 동네) + 사진 14의 lighting|appearance(단독: 몇 곳 / 동네) → 지점 하나. 멀리 보이는 법인명 건물과 아치창이 있는 벽돌 건물이 100m 안에 함께 있으면 촬영 위치가 한 곳으로 좁혀짐"
+  }
+ ]
+}

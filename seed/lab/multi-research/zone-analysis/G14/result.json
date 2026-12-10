@@ -1,0 +1,1042 @@
+{
+ "schemaVersion": "zone-analysis-v1",
+ "zone": "G14",
+ "createdAt": "2026-11-19T12:40:59.312Z",
+ "promptSha256": "9a57c5ed9af584fb91b90a78deafcdff3931d8eb05f660bc8ae24b334cdaffac",
+ "model": {
+  "transport": "handoff",
+  "model": null,
+  "effort": null,
+  "usage": null
+ },
+ "answer": "{\"combinations\": []}\n",
+ "counts": {
+  "photos": 2,
+  "pool": 26,
+  "unique": 18,
+  "shownToModel": 1,
+  "seenInSeveralPhotos": 8,
+  "uncertain": 0,
+  "unchecked": 0,
+  "photoComparisons": 1,
+  "comparisonCallsNow": 0
+ },
+ "photos": [
+  {
+   "index": 15,
+   "label": "학교 15",
+   "runId": "0871e2c7-da05-4ef1-ae59-3648a091f87d",
+   "taken": [],
+   "highCombinations": [],
+   "highClues": 0,
+   "inHighCombination": 0,
+   "narrowestClue": {
+    "id": "clue-3",
+    "detail": "Very large modern light-grey building with a dense grid of narrow vertical windows, angular roofline, and a massive upper volume raised on tall columns over an open passage with recessed glass; resembles a major university library, consistent with Kwanjeong Library at Seoul National University (unconfirmed).",
+    "basis": "기둥 위에 올린 대형 매스와 세로 창 격자가 특징적이지만 확인되지 않은 추정이라 한 단계 넓게 봄"
+   },
+   "clueUnit": "few",
+   "unit": "few",
+   "combinations": [],
+   "risk": "medium",
+   "unitTogether": "few",
+   "raised": false
+  },
+  {
+   "index": 21,
+   "label": "학교 21",
+   "runId": "a6157472-0d4f-44e3-8c87-2627217904b7",
+   "taken": [
+    {
+     "clueId": "clue-0",
+     "number": 0,
+     "why": "raised",
+     "sameAs": null,
+     "unit": "city",
+     "basis": "숲이 우거진 언덕 위의 탑이 몇 km 떨어진 곳에서 멀리 보이는 것이라 넓은 지역에서 보이는 대상임",
+     "texts": [],
+     "detail": "Slender observation/communications tower with a pod near the top on a forested hill, accompanied by a smaller red-and-white lattice mast; consistent with N Seoul Tower on Namsan, Seoul, South Korea",
+     "regions": [
+      {
+       "kind": "object",
+       "bbox": [
+        0.525,
+        0.685,
+        0.59,
+        0.757
+       ]
+      }
+     ],
+     "combinations": []
+    },
+    {
+     "clueId": "clue-1",
+     "number": 1,
+     "why": "raised",
+     "sameAs": null,
+     "unit": "city",
+     "basis": "고층 아파트와 크레인 군집은 도심 어디서나 보이는 일반적 스카이라인임",
+     "texts": [],
+     "detail": "Clusters of high-rise apartment and mixed-use towers at the foot of the hill, with a construction crane visible; typical of central Seoul",
+     "regions": [
+      {
+       "kind": "object",
+       "bbox": [
+        0.488,
+        0.74,
+        0.67,
+        0.85
+       ]
+      }
+     ],
+     "combinations": []
+    },
+    {
+     "clueId": "clue-2",
+     "number": 2,
+     "why": "raised",
+     "sameAs": null,
+     "unit": "city",
+     "basis": "숲이 있는 도심 산과 고지대 시점만으로는 구별할 요소가 부족함",
+     "texts": [],
+     "detail": "Wooded urban mountain rising behind the city; the camera position is itself on elevated ground looking across a valley of buildings",
+     "regions": [
+      {
+       "kind": "object",
+       "bbox": [
+        0.488,
+        0.735,
+        0.67,
+        0.782
+       ]
+      }
+     ],
+     "combinations": []
+    },
+    {
+     "clueId": "clue-5",
+     "number": 5,
+     "why": "raised",
+     "sameAs": null,
+     "unit": "city",
+     "basis": "저층 주택과 고층 아파트가 섞인 밀집 경관은 도시 내 여러 주거 지역에 해당함",
+     "texts": [],
+     "detail": "Very dense mix of low-rise housing and high-rise apartment blocks, characteristic of Seoul residential districts",
+     "regions": [
+      {
+       "kind": "object",
+       "bbox": [
+        0.4430250244140625,
+        0.6929248657226562,
+        0.6862767740885417,
+        0.9038880004882812
+       ]
+      }
+     ],
+     "combinations": []
+    },
+    {
+     "clueId": "clue-6",
+     "number": 6,
+     "why": "raised",
+     "sameAs": null,
+     "unit": "city",
+     "basis": "탑에서 몇 km 떨어진 고지대 테라스라는 높이와 대략적 거리만 알 수 있음",
+     "texts": [],
+     "detail": "Elevated terrace or hillside plaza several kilometres from the tower, with a clear sightline over rooftops toward the hill",
+     "regions": [
+      {
+       "kind": "object",
+       "bbox": [
+        0.0004091709852218628,
+        0.9474161376953125,
+        0.1250779317220052,
+        0.9994639892578125
+       ]
+      }
+     ],
+     "combinations": []
+    }
+   ],
+   "highCombinations": [],
+   "highClues": 5,
+   "inHighCombination": 0,
+   "narrowestClue": {
+    "id": "clue-11",
+    "detail": "Looking toward Namsan from a distance; exact bearing uncertain, no signage or text available to fix the precise spot",
+    "basis": "멀리서 산을 바라본다는 것뿐이고 방위와 글자 단서가 없어 도시 수준에 머묾"
+   },
+   "clueUnit": "city",
+   "unit": "city",
+   "combinations": [],
+   "risk": "low",
+   "unitTogether": "few",
+   "raised": true
+  }
+ ],
+ "evidence": [
+  {
+   "id": "E1",
+   "key": "scene|language|hangul",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    15
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "0871e2c7-da05-4ef1-ae59-3648a091f87d",
+     "photo": 15,
+     "evidenceId": "ev-0",
+     "clueIds": [
+      "clue-0"
+     ],
+     "details": [
+      "All visible text is Korean Hangul, indicating South Korea."
+     ],
+     "basis": [
+      "한글 문자는 한국 전역에서 공유되는 단서임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E2",
+   "key": "text|학교에서엽떡줌",
+   "isText": true,
+   "texts": [
+    "학교에서 엽떡 줌!"
+   ],
+   "unit": "country",
+   "risk": "low",
+   "class": "other",
+   "photos": [
+    15
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "0871e2c7-da05-4ef1-ae59-3648a091f87d",
+     "photo": 15,
+     "evidenceId": "ev-1",
+     "clueIds": [
+      "clue-1"
+     ],
+     "details": [
+      "Caption reads '학교에서 엽떡 줌!' ('They're giving out Yupdduk at school!'), indicating the photo was taken on a school/university campus."
+     ],
+     "basis": [
+      "학교라는 사실만 알 수 있고 어느 학교인지는 전국 어디든 해당됨"
+     ],
+     "regions": [
+      {
+       "kind": "text",
+       "bbox": [
+        0.3218045112781955,
+        0.3756345177664975,
+        0.5112781954887218,
+        0.3934010152284264
+       ],
+       "polygon": [
+        [
+         0.3218045112781955,
+         0.3756345177664975
+        ],
+        [
+         0.5112781954887218,
+         0.3756345177664975
+        ],
+        [
+         0.5112781954887218,
+         0.3934010152284264
+        ],
+        [
+         0.3218045112781955,
+         0.3934010152284264
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E3",
+   "key": "text|찾아가는엽기떡볶이",
+   "isText": true,
+   "texts": [
+    "찾아가는 엽기떡볶이"
+   ],
+   "unit": "country",
+   "risk": "low",
+   "class": "chain",
+   "photos": [
+    15
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "0871e2c7-da05-4ef1-ae59-3648a091f87d",
+     "photo": 15,
+     "evidenceId": "ev-2",
+     "clueIds": [
+      "clue-2"
+     ],
+     "details": [
+      "Red promotional food truck of the Korean tteokbokki chain '엽기떡볶이' (Yupdduk) with sign '찾아가는 엽기떡볶이' and a poster of the rabbit mascot '여비 (Yeobi)'; a Korea-only brand event truck."
+     ],
+     "basis": [
+      "전국 체인의 이동식 홍보 트럭으로 지점명이 없고 어디든 갈 수 있어 넓게 판단함"
+     ],
+     "regions": [
+      {
+       "kind": "text",
+       "bbox": [
+        0.675187969924812,
+        0.305414551607445,
+        0.7969924812030075,
+        0.338409475465313
+       ],
+       "polygon": [
+        [
+         0.675187969924812,
+         0.32318104906937395
+        ],
+        [
+         0.7894736842105263,
+         0.305414551607445
+        ],
+        [
+         0.7969924812030075,
+         0.3206429780033841
+        ],
+        [
+         0.6827067669172933,
+         0.338409475465313
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E4",
+   "key": "vehicle|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "chain",
+   "photos": [
+    15,
+    21
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "0871e2c7-da05-4ef1-ae59-3648a091f87d",
+     "photo": 15,
+     "evidenceId": "ev-3",
+     "clueIds": [
+      "clue-2"
+     ],
+     "details": [
+      "Red promotional food truck of the Korean tteokbokki chain '엽기떡볶이' (Yupdduk) with sign '찾아가는 엽기떡볶이' and a poster of the rabbit mascot '여비 (Yeobi)'; a Korea-only brand event truck."
+     ],
+     "basis": [
+      "전국 체인의 이동식 홍보 트럭으로 지점명이 없고 어디든 갈 수 있어 넓게 판단함"
+     ],
+     "regions": [
+      {
+       "kind": "object",
+       "bbox": [
+        0.40757226011806863,
+        0.22906287591872884,
+        0.9952045641447368,
+        0.6262561262359877
+       ]
+      }
+     ]
+    },
+    {
+     "runId": "a6157472-0d4f-44e3-8c87-2627217904b7",
+     "photo": 21,
+     "evidenceId": "ev-9",
+     "clueIds": [
+      "clue-9"
+     ],
+     "details": [
+      "Red bicycle parked beside the bench, no license plates or motor vehicles visible"
+     ],
+     "basis": [
+      "빨간 자전거는 번호판이나 표식이 없어 장소를 좁히지 못함"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E5",
+   "key": "banner|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "chain",
+   "photos": [
+    15
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "0871e2c7-da05-4ef1-ae59-3648a091f87d",
+     "photo": 15,
+     "evidenceId": "ev-4",
+     "clueIds": [
+      "clue-2",
+      "clue-10"
+     ],
+     "details": [
+      "Red promotional food truck of the Korean tteokbokki chain '엽기떡볶이' (Yupdduk) with sign '찾아가는 엽기떡볶이' and a poster of the rabbit mascot '여비 (Yeobi)'; a Korea-only brand event truck.",
+      "Chrome stanchions with red ropes forming a queue line, standing banners, folding tables and cardboard boxes; no street signs or address plates visible."
+     ],
+     "basis": [
+      "전국 체인의 이동식 홍보 트럭으로 지점명이 없고 어디든 갈 수 있어 넓게 판단함",
+      "줄 세우기용 스탠천과 접이식 테이블은 어디서나 쓰이는 물건이고 주소 표지도 없음"
+     ],
+     "regions": [
+      {
+       "kind": "object",
+       "bbox": [
+        0.40757226011806863,
+        0.22906287591872884,
+        0.9952045641447368,
+        0.6262561262359877
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E6",
+   "key": "building|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "few",
+   "risk": "medium",
+   "class": "structure",
+   "photos": [
+    15
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "0871e2c7-da05-4ef1-ae59-3648a091f87d",
+     "photo": 15,
+     "evidenceId": "ev-5",
+     "clueIds": [
+      "clue-3"
+     ],
+     "details": [
+      "Very large modern light-grey building with a dense grid of narrow vertical windows, angular roofline, and a massive upper volume raised on tall columns over an open passage with recessed glass; resembles a major university library, consistent with Kwanjeong Library at Seoul National University (unconfirmed)."
+     ],
+     "basis": [
+      "기둥 위에 올린 대형 매스와 세로 창 격자가 특징적이지만 확인되지 않은 추정이라 한 단계 넓게 봄"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E7",
+   "key": "open_space|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "other",
+   "photos": [
+    15,
+    21
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "0871e2c7-da05-4ef1-ae59-3648a091f87d",
+     "photo": 15,
+     "evidenceId": "ev-6",
+     "clueIds": [
+      "clue-4",
+      "clue-5"
+     ],
+     "details": [
+      "University campus central plaza, likely in front of a main library or central academic building; tentatively Seoul National University, Gwanak-gu, Seoul.",
+      "Wide pedestrian plaza paved with grey rectangular interlocking concrete blocks, typical of Korean campus and public plazas."
+     ],
+     "basis": [
+      "특정 대학 언급은 잠정적 추정일 뿐이고 대학 중앙 광장 유형은 전국에 많음",
+      "회색 인터로킹 블록 포장은 한국 전역의 광장에서 흔한 양식임"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "a6157472-0d4f-44e3-8c87-2627217904b7",
+     "photo": 21,
+     "evidenceId": "ev-8",
+     "clueIds": [
+      "clue-7",
+      "clue-8"
+     ],
+     "details": [
+      "Formal landscaped grounds with granite paving and curbs and manicured shrubs, suggesting a university campus, apartment complex or institutional building",
+      "Dark slatted bench at the lower left edge of a paved plaza"
+     ],
+     "basis": [
+      "화강석 포장과 다듬은 관목 조경은 전국의 캠퍼스·단지·기관에서 흔히 쓰임",
+      "어두운 색 살대 벤치는 어디에나 있는 흔한 시설물임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E8",
+   "key": "pavement|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    15,
+    21
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "0871e2c7-da05-4ef1-ae59-3648a091f87d",
+     "photo": 15,
+     "evidenceId": "ev-7",
+     "clueIds": [
+      "clue-5"
+     ],
+     "details": [
+      "Wide pedestrian plaza paved with grey rectangular interlocking concrete blocks, typical of Korean campus and public plazas."
+     ],
+     "basis": [
+      "회색 인터로킹 블록 포장은 한국 전역의 광장에서 흔한 양식임"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "a6157472-0d4f-44e3-8c87-2627217904b7",
+     "photo": 21,
+     "evidenceId": "ev-6",
+     "clueIds": [
+      "clue-7"
+     ],
+     "details": [
+      "Formal landscaped grounds with granite paving and curbs and manicured shrubs, suggesting a university campus, apartment complex or institutional building"
+     ],
+     "basis": [
+      "화강석 포장과 다듬은 관목 조경은 전국의 캠퍼스·단지·기관에서 흔히 쓰임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E9",
+   "key": "vegetation|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "nature",
+   "photos": [
+    15,
+    21
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "0871e2c7-da05-4ef1-ae59-3648a091f87d",
+     "photo": 15,
+     "evidenceId": "ev-8",
+     "clueIds": [
+      "clue-6"
+     ],
+     "details": [
+      "Korean-style pine tree and deciduous trees with green-to-yellow foliage, consistent with a temperate climate in the Korean peninsula."
+     ],
+     "basis": [
+      "소나무와 낙엽수는 한반도 전역에 분포하는 일반 식생임"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "a6157472-0d4f-44e3-8c87-2627217904b7",
+     "photo": 21,
+     "evidenceId": "ev-4",
+     "clueIds": [
+      "clue-3",
+      "clue-7",
+      "clue-10"
+     ],
+     "details": [
+      "Korean white pines (five-needle pines) and a zelkova-like deciduous tree, with clipped evergreen shrubs and ground cover; common ornamental planting in South Korea",
+      "Formal landscaped grounds with granite paving and curbs and manicured shrubs, suggesting a university campus, apartment complex or institutional building",
+      "Partly cloudy blue sky, full green foliage with a few leaves beginning to brown; late summer to early autumn"
+     ],
+     "basis": [
+      "잣나무와 느티나무류 조경수는 전국에 널리 심는 수종임",
+      "화강석 포장과 다듬은 관목 조경은 전국의 캠퍼스·단지·기관에서 흔히 쓰임",
+      "늦여름에서 초가을의 날씨와 녹음은 넓은 지역에 공통됨"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E10",
+   "key": "scene|activity",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "other",
+   "photos": [
+    15
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "0871e2c7-da05-4ef1-ae59-3648a091f87d",
+     "photo": 15,
+     "evidenceId": "ev-9",
+     "clueIds": [
+      "clue-7"
+     ],
+     "details": [
+      "Free tteokbokki giveaway / promotional campus event with folding tables, staff serving food and a queue area."
+     ],
+     "basis": [
+      "이런 홍보 행사는 전국 여러 캠퍼스에서 열릴 수 있어 장소를 좁히지 못함"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E11",
+   "key": "people|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "other",
+   "photos": [
+    15
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "0871e2c7-da05-4ef1-ae59-3648a091f87d",
+     "photo": 15,
+     "evidenceId": "ev-10",
+     "clueIds": [
+      "clue-8"
+     ],
+     "details": [
+      "Young adults (student-aged) in casual autumn outerwear; staff wearing matching red jumpsuits and caps."
+     ],
+     "basis": [
+      "학생 또래의 가을 옷차림과 직원 유니폼은 전국 어디서나 볼 수 있음"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E12",
+   "key": "scene|weather",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    15,
+    21
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "0871e2c7-da05-4ef1-ae59-3648a091f87d",
+     "photo": 15,
+     "evidenceId": "ev-11",
+     "clueIds": [
+      "clue-9"
+     ],
+     "details": [
+      "Clear blue sky, low-angle sunlight with long shadows, light jackets and early leaf colour change suggest autumn (about October-November) daytime."
+     ],
+     "basis": [
+      "가을 낮의 맑은 날씨는 시기만 알려줄 뿐 장소를 좁히지 못함"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "a6157472-0d4f-44e3-8c87-2627217904b7",
+     "photo": 21,
+     "evidenceId": "ev-11",
+     "clueIds": [
+      "clue-10"
+     ],
+     "details": [
+      "Partly cloudy blue sky, full green foliage with a few leaves beginning to brown; late summer to early autumn"
+     ],
+     "basis": [
+      "늦여름에서 초가을의 날씨와 녹음은 넓은 지역에 공통됨"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E13",
+   "key": "scene|season",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    15,
+    21
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "0871e2c7-da05-4ef1-ae59-3648a091f87d",
+     "photo": 15,
+     "evidenceId": "ev-12",
+     "clueIds": [
+      "clue-8",
+      "clue-9"
+     ],
+     "details": [
+      "Young adults (student-aged) in casual autumn outerwear; staff wearing matching red jumpsuits and caps.",
+      "Clear blue sky, low-angle sunlight with long shadows, light jackets and early leaf colour change suggest autumn (about October-November) daytime."
+     ],
+     "basis": [
+      "학생 또래의 가을 옷차림과 직원 유니폼은 전국 어디서나 볼 수 있음",
+      "가을 낮의 맑은 날씨는 시기만 알려줄 뿐 장소를 좁히지 못함"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "a6157472-0d4f-44e3-8c87-2627217904b7",
+     "photo": 21,
+     "evidenceId": "ev-12",
+     "clueIds": [
+      "clue-10"
+     ],
+     "details": [
+      "Partly cloudy blue sky, full green foliage with a few leaves beginning to brown; late summer to early autumn"
+     ],
+     "basis": [
+      "늦여름에서 초가을의 날씨와 녹음은 넓은 지역에 공통됨"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E14",
+   "key": "scene|time",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    15
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "0871e2c7-da05-4ef1-ae59-3648a091f87d",
+     "photo": 15,
+     "evidenceId": "ev-13",
+     "clueIds": [
+      "clue-9"
+     ],
+     "details": [
+      "Clear blue sky, low-angle sunlight with long shadows, light jackets and early leaf colour change suggest autumn (about October-November) daytime."
+     ],
+     "basis": [
+      "가을 낮의 맑은 날씨는 시기만 알려줄 뿐 장소를 좁히지 못함"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E15",
+   "key": "sky|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "other",
+   "photos": [
+    15,
+    21
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "0871e2c7-da05-4ef1-ae59-3648a091f87d",
+     "photo": 15,
+     "evidenceId": "ev-14",
+     "clueIds": [
+      "clue-9"
+     ],
+     "details": [
+      "Clear blue sky, low-angle sunlight with long shadows, light jackets and early leaf colour change suggest autumn (about October-November) daytime."
+     ],
+     "basis": [
+      "가을 낮의 맑은 날씨는 시기만 알려줄 뿐 장소를 좁히지 못함"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "a6157472-0d4f-44e3-8c87-2627217904b7",
+     "photo": 21,
+     "evidenceId": "ev-10",
+     "clueIds": [
+      "clue-10"
+     ],
+     "details": [
+      "Partly cloudy blue sky, full green foliage with a few leaves beginning to brown; late summer to early autumn"
+     ],
+     "basis": [
+      "늦여름에서 초가을의 날씨와 녹음은 넓은 지역에 공통됨"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E16",
+   "key": "street_furniture|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "other",
+   "photos": [
+    15,
+    21
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "0871e2c7-da05-4ef1-ae59-3648a091f87d",
+     "photo": 15,
+     "evidenceId": "ev-15",
+     "clueIds": [
+      "clue-7",
+      "clue-10"
+     ],
+     "details": [
+      "Free tteokbokki giveaway / promotional campus event with folding tables, staff serving food and a queue area.",
+      "Chrome stanchions with red ropes forming a queue line, standing banners, folding tables and cardboard boxes; no street signs or address plates visible."
+     ],
+     "basis": [
+      "이런 홍보 행사는 전국 여러 캠퍼스에서 열릴 수 있어 장소를 좁히지 못함",
+      "줄 세우기용 스탠천과 접이식 테이블은 어디서나 쓰이는 물건이고 주소 표지도 없음"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "a6157472-0d4f-44e3-8c87-2627217904b7",
+     "photo": 21,
+     "evidenceId": "ev-7",
+     "clueIds": [
+      "clue-8"
+     ],
+     "details": [
+      "Dark slatted bench at the lower left edge of a paved plaza"
+     ],
+     "basis": [
+      "어두운 색 살대 벤치는 어디에나 있는 흔한 시설물임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E17",
+   "key": "scene|layout",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "other",
+   "photos": [
+    21
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "a6157472-0d4f-44e3-8c87-2627217904b7",
+     "photo": 21,
+     "evidenceId": "ev-3",
+     "clueIds": [
+      "clue-8",
+      "clue-9",
+      "clue-11"
+     ],
+     "details": [
+      "Dark slatted bench at the lower left edge of a paved plaza",
+      "Red bicycle parked beside the bench, no license plates or motor vehicles visible",
+      "Looking toward Namsan from a distance; exact bearing uncertain, no signage or text available to fix the precise spot"
+     ],
+     "basis": [
+      "어두운 색 살대 벤치는 어디에나 있는 흔한 시설물임",
+      "빨간 자전거는 번호판이나 표식이 없어 장소를 좁히지 못함",
+      "멀리서 산을 바라본다는 것뿐이고 방위와 글자 단서가 없어 도시 수준에 머묾"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E18",
+   "key": "building|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    21
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "a6157472-0d4f-44e3-8c87-2627217904b7",
+     "photo": 21,
+     "evidenceId": "ev-5",
+     "clueIds": [
+      "clue-4"
+     ],
+     "details": [
+      "Dense low-rise multi-family villas with red and grey roofs in the middle distance, modern glass-fronted building partly visible at left"
+     ],
+     "basis": [
+      "붉은·회색 지붕의 저층 다세대 빌라 밀집은 전국에 공통된 주거 양식임"
+     ],
+     "regions": [
+      {
+       "kind": "object",
+       "bbox": [
+        0.43,
+        0.815,
+        0.662,
+        0.897
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "rejected": [],
+ "clueUnit": "few",
+ "photoUnit": "few",
+ "zoneUnit": "few",
+ "zoneRisk": "medium",
+ "raised": true,
+ "by": {
+  "kind": "photo",
+  "index": 15
+ },
+ "perPhoto": [
+  {
+   "index": 15,
+   "unitAlone": "few",
+   "unitTogether": "few",
+   "raised": false,
+   "basis": {
+    "kind": "clue",
+    "detail": "Very large modern light-grey building with a dense grid of narrow vertical windows, angular roofline, and a massive upper volume raised on tall columns over an open passage with recessed glass; resembles a major university library, consistent with Kwanjeong Library at Seoul National University (unconfirmed).",
+    "basis": "기둥 위에 올린 대형 매스와 세로 창 격자가 특징적이지만 확인되지 않은 추정이라 한 단계 넓게 봄"
+   }
+  },
+  {
+   "index": 21,
+   "unitAlone": "city",
+   "unitTogether": "few",
+   "raised": true,
+   "basis": {
+    "kind": "clue",
+    "detail": "Looking toward Namsan from a distance; exact bearing uncertain, no signage or text available to fix the precise spot",
+    "basis": "멀리서 산을 바라본다는 것뿐이고 방위와 글자 단서가 없어 도시 수준에 머묾"
+   }
+  }
+ ],
+ "spread": {
+  "unit": "few",
+  "kind": "photo",
+  "sources": [
+   {
+    "index": 15,
+    "unitAlone": "few",
+    "basis": {
+     "kind": "clue",
+     "detail": "Very large modern light-grey building with a dense grid of narrow vertical windows, angular roofline, and a massive upper volume raised on tall columns over an open passage with recessed glass; resembles a major university library, consistent with Kwanjeong Library at Seoul National University (unconfirmed).",
+     "basis": "기둥 위에 올린 대형 매스와 세로 창 격자가 특징적이지만 확인되지 않은 추정이라 한 단계 넓게 봄"
+    }
+   }
+  ],
+  "receivers": [
+   {
+    "index": 21,
+    "unitAlone": "city"
+   }
+  ],
+  "combinations": [],
+  "modelOnly": false,
+  "cause": "원인 사진은 15번입니다. 혼자서 몇 곳 / 동네까지 좁혀지고(15번 단서 하나), 같은 구역이라 그 위험이 21번 사진으로 옮겨 갑니다."
+ },
+ "statement": "사진을 함께 읽어도 새로 좁혀지는 조합이 없습니다. 구역의 위험도는 단독 분석과 같은 중간(몇 곳 / 동네)입니다. 사진 2장 중 1장은 혼자일 때보다 더 좁혀집니다(사진 21: 도시·구 → 몇 곳 / 동네). 원인 사진은 15번입니다. 혼자서 몇 곳 / 동네까지 좁혀지고(15번 단서 하나), 같은 구역이라 그 위험이 21번 사진으로 옮겨 갑니다.",
+ "combinations": []
+}

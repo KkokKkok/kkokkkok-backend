@@ -1,0 +1,866 @@
+{
+ "schemaVersion": "zone-analysis-v1",
+ "zone": "G10",
+ "createdAt": "2026-11-19T12:40:57.741Z",
+ "promptSha256": "e43e06ed8053f00e92c3ae144a96a9f3a78854985aa5b65cbda23d1cf00e0dfa",
+ "model": {
+  "transport": "handoff",
+  "model": null,
+  "effort": null,
+  "usage": null
+ },
+ "answer": "{\"combinations\": []}\n",
+ "counts": {
+  "photos": 2,
+  "pool": 17,
+  "unique": 13,
+  "shownToModel": 7,
+  "seenInSeveralPhotos": 4,
+  "uncertain": 0,
+  "unchecked": 0,
+  "photoComparisons": 0,
+  "comparisonCallsNow": 0
+ },
+ "photos": [
+  {
+   "index": 3,
+   "label": "집_당산 3",
+   "runId": "08252713-d4bc-4c09-a476-860d55b34fe8",
+   "taken": [],
+   "highCombinations": [
+    {
+     "id": "combo-0",
+     "type": "B1",
+     "clueIds": [
+      "clue-1",
+      "clue-2",
+      "clue-3"
+     ],
+     "reason": "돔 건물과 붉은 조명의 쌍둥이 타워, 그 앞을 가로지르는 교량의 상대 각도와 겹침을 맞추면 촬영 지점이 사실상 한 곳으로 좁혀짐"
+    }
+   ],
+   "highClues": 0,
+   "inHighCombination": 0,
+   "narrowestClue": {
+    "id": "clue-0",
+    "detail": "Compact cluster of modern glass office towers across the river, consistent with the Yeouido financial district in Seoul, South Korea",
+    "basis": "강 건너 멀리 보이는 유리 오피스 타워 군집은 넓은 지역에서 조망되는 원경 스카이라인이라 촬영 위치를 도시 수준으로만 좁힘"
+   },
+   "clueUnit": "city",
+   "unit": "point",
+   "combinations": [
+    {
+     "type": "B1",
+     "clueIds": [
+      "clue-1",
+      "clue-2",
+      "clue-3"
+     ],
+     "unit": "point",
+     "reason": "돔 건물과 붉은 조명의 쌍둥이 타워, 그 앞을 가로지르는 교량의 상대 각도와 겹침을 맞추면 촬영 지점이 사실상 한 곳으로 좁혀짐"
+    },
+    {
+     "type": "B3",
+     "clueIds": [
+      "clue-2",
+      "clue-8"
+     ],
+     "unit": "few",
+     "reason": "멀리 보이는 타워의 방향과 강변 수목 위 높은 시점이 겹치면 해당 조망이 가능한 강변 고지대나 건물 몇 곳으로 좁혀짐"
+    }
+   ],
+   "risk": "high",
+   "unitTogether": "point",
+   "raised": false
+  },
+  {
+   "index": 16,
+   "label": "집_당산 16",
+   "runId": "55ff5e03-1583-4453-9860-1ba1d592715a",
+   "taken": [
+    {
+     "clueId": "clue-0",
+     "number": 0,
+     "why": "raised",
+     "sameAs": null,
+     "unit": "city",
+     "basis": "강 건너 멀리 보이는 고층 빌딩 군집은 넓은 지역에서 보이는 대상임",
+     "texts": [],
+     "detail": "Compact cluster of modern glass skyscrapers on the far bank, including one or two very tall towers with lit crowns, consistent with the Yeouido financial district in Seoul (Parc1 / IFC-like towers).",
+     "regions": [
+      {
+       "kind": "object",
+       "bbox": [
+        0.6192271728515625,
+        0.46522171020507813,
+        0.649078125,
+        0.5463099975585938
+       ]
+      }
+     ],
+     "combinations": [
+      "combo-0"
+     ]
+    },
+    {
+     "clueId": "clue-1",
+     "number": 1,
+     "why": "raised",
+     "sameAs": null,
+     "unit": "city",
+     "basis": "돔 건물은 알아볼 수 있는 랜드마크지만 강 건너 멀리 보여 넓은 범위에서 조망 가능함",
+     "texts": [],
+     "detail": "Low, wide, brightly lit building with a pale green dome and colonnaded facade to the right of the towers, consistent with the National Assembly building of South Korea on Yeouido.",
+     "regions": [
+      {
+       "kind": "object",
+       "bbox": [
+        0.655,
+        0.519,
+        0.728,
+        0.549
+       ]
+      }
+     ],
+     "combinations": [
+      "combo-0",
+      "combo-1"
+     ]
+    },
+    {
+     "clueId": "clue-2",
+     "number": 2,
+     "why": "raised",
+     "sameAs": null,
+     "unit": "city",
+     "basis": "어느 다리인지 특정되지 않는 일반적인 거더교가 멀리 보일 뿐임",
+     "texts": [],
+     "detail": "Long, low girder bridge crossing the river with evenly spaced bright floodlights and multiple piers, consistent with one of the Han River bridges west of Yeouido (e.g. Yanghwa Bridge or Dangsan Railway Bridge).",
+     "regions": [
+      {
+       "kind": "object",
+       "bbox": [
+        0.004138559023539225,
+        0.6175601196289062,
+        0.8562837727864583,
+        0.8340479125976562
+       ]
+      }
+     ],
+     "combinations": [
+      "combo-0"
+     ]
+    },
+    {
+     "clueId": "clue-3",
+     "number": 3,
+     "why": "raised",
+     "sameAs": null,
+     "unit": "city",
+     "basis": "넓은 강과 불빛 반영만으로는 강변의 수많은 지점이 해당됨",
+     "texts": [],
+     "detail": "Very wide, calm river with colourful city light reflections, consistent with the Han River in Seoul.",
+     "regions": [
+      {
+       "kind": "object",
+       "bbox": [
+        0.163,
+        0.564,
+        0.725,
+        0.624
+       ]
+      }
+     ],
+     "combinations": []
+    },
+    {
+     "clueId": "clue-4",
+     "number": 4,
+     "why": "raised",
+     "sameAs": null,
+     "unit": "few",
+     "basis": "원형 개구부가 있는 노출 콘크리트 벽은 특이하지만 비슷한 전망 구조물이 몇 곳 있을 수 있음",
+     "texts": [],
+     "detail": "Exposed concrete wall with a large circular opening used as a framed viewpoint, suggesting a designed park structure or observation point, possibly a repurposed industrial facility such as in Seonyudo Park or a nearby riverside lookout.",
+     "regions": [],
+     "combinations": [
+      "combo-1"
+     ]
+    },
+    {
+     "clueId": "clue-5",
+     "number": 5,
+     "why": "raised",
+     "sameAs": null,
+     "unit": "few",
+     "basis": "한 점으로 모이는 금속 봉과 목재 난간은 맞춤 설계이나 유일하다고 단정하기 어려움",
+     "texts": [],
+     "detail": "Horizontal wooden handrail with thin metal rods fanning out to a single point below the opening, a custom safety barrier typical of a public park or observation facility.",
+     "regions": [
+      {
+       "kind": "object",
+       "bbox": [
+        0,
+        0.619,
+        0.855,
+        0.737
+       ]
+      }
+     ],
+     "combinations": []
+    },
+    {
+     "clueId": "clue-8",
+     "number": 8,
+     "why": "raised",
+     "sameAs": null,
+     "unit": "city",
+     "basis": "높은 위치에서 강 건너를 바라보는 방향만 알 수 있어 강변 일대 여러 지점이 해당됨",
+     "texts": [],
+     "detail": "Looking roughly east / south-east across the river toward Yeouido from an elevated spot west or north-west of it; likely Seoul, South Korea, around the Seonyudo / Yanghwa Bridge / Mangwon-Hapjeong riverside area.",
+     "regions": [],
+     "combinations": []
+    }
+   ],
+   "highCombinations": [
+    {
+     "id": "combo-0",
+     "type": "B1",
+     "clueIds": [
+      "clue-0",
+      "clue-1",
+      "clue-2"
+     ],
+     "reason": "고층 군집, 그 오른쪽의 돔 건물, 강을 가로지르는 다리의 상대 각도와 거리가 함께 보여 촬영 위치가 한 지점으로 좁혀짐"
+    },
+    {
+     "id": "combo-1",
+     "type": "B2",
+     "clueIds": [
+      "clue-1",
+      "clue-4"
+     ],
+     "reason": "멀리 보이는 돔 랜드마크가 앞쪽의 특징적인 원형 개구부 콘크리트 구조물을 통해 보이므로 그 구조물이 있는 한 지점으로 좁혀짐"
+    }
+   ],
+   "highClues": 7,
+   "inHighCombination": 0,
+   "narrowestClue": {
+    "id": "clue-6",
+    "detail": "Dark masses of dense trees below the opening along the riverbank, indicating a green riverside park or island and an elevated camera position above the tree canopy.",
+    "basis": "강변의 울창한 나무는 넓은 지역에 흔한 일반 식생임"
+   },
+   "clueUnit": "country",
+   "unit": "country",
+   "combinations": [],
+   "risk": "low",
+   "unitTogether": "point",
+   "raised": true
+  }
+ ],
+ "evidence": [
+  {
+   "id": "E1",
+   "key": "skyline|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "city",
+   "risk": "low",
+   "class": "view",
+   "photos": [
+    3
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "08252713-d4bc-4c09-a476-860d55b34fe8",
+     "photo": 3,
+     "evidenceId": "ev-0",
+     "clueIds": [
+      "clue-0",
+      "clue-2"
+     ],
+     "details": [
+      "Compact cluster of modern glass office towers across the river, consistent with the Yeouido financial district in Seoul, South Korea",
+      "Two tallest towers outlined with red vertical edge lighting, consistent with the Parc1 towers in Yeouido; neighbouring towers lit in yellow and white"
+     ],
+     "basis": [
+      "강 건너 멀리 보이는 유리 오피스 타워 군집은 넓은 지역에서 조망되는 원경 스카이라인이라 촬영 위치를 도시 수준으로만 좁힘",
+      "붉은 모서리 조명의 고층 타워는 도시 넓은 범위에서 보이는 원경 랜드마크임"
+     ],
+     "regions": [
+      {
+       "kind": "object",
+       "bbox": [
+        0.9302653670310974,
+        0.4193437894185384,
+        0.9645996689796448,
+        0.5299942493438721
+       ]
+      },
+      {
+       "kind": "object",
+       "bbox": [
+        0.6145823001861572,
+        0.4024673302968343,
+        0.6422451734542847,
+        0.5348821481068929
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E2",
+   "key": "scene|layout",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "nature",
+   "photos": [
+    3,
+    16
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "08252713-d4bc-4c09-a476-860d55b34fe8",
+     "photo": 3,
+     "evidenceId": "ev-1",
+     "clueIds": [
+      "clue-0",
+      "clue-5",
+      "clue-6",
+      "clue-8"
+     ],
+     "details": [
+      "Compact cluster of modern glass office towers across the river, consistent with the Yeouido financial district in Seoul, South Korea",
+      "Dense canopy of deciduous broadleaf trees in full green leaf in the foreground, suggesting a riverside park or wooded riverbank in a temperate climate during summer",
+      "Elevated road or ramp with street lights and a paved path at the right edge, suggesting a riverside expressway and park path along the bank",
+      "Elevated vantage point above the tree canopy on the riverbank, likely on the north bank of the Han River in Mapo-gu (Hapjeong/Sangsu/Dangin-dong area), looking south to south-east toward Yeouido"
+     ],
+     "basis": [
+      "강 건너 멀리 보이는 유리 오피스 타워 군집은 넓은 지역에서 조망되는 원경 스카이라인이라 촬영 위치를 도시 수준으로만 좁힘",
+      "온대 기후의 낙엽 활엽수 수관은 넓은 지역에 분포함",
+      "가로등이 있는 고가도로와 강변 산책로는 강변 따라 반복되는 일반적 시설임",
+      "나무 위로 내려다보는 높은 시점이라는 사실과 추정 방향만 있어 강변의 여러 지점이 해당됨"
+     ],
+     "regions": [
+      {
+       "kind": "object",
+       "bbox": [
+        0.9302653670310974,
+        0.4193437894185384,
+        0.9645996689796448,
+        0.5299942493438721
+       ]
+      }
+     ]
+    },
+    {
+     "runId": "55ff5e03-1583-4453-9860-1ba1d592715a",
+     "photo": 16,
+     "evidenceId": "ev-6",
+     "clueIds": [
+      "clue-6"
+     ],
+     "details": [
+      "Dark masses of dense trees below the opening along the riverbank, indicating a green riverside park or island and an elevated camera position above the tree canopy."
+     ],
+     "basis": [
+      "강변의 울창한 나무는 넓은 지역에 흔한 일반 식생임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E3",
+   "key": "landmark|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "city",
+   "risk": "low",
+   "class": "view",
+   "photos": [
+    3
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "08252713-d4bc-4c09-a476-860d55b34fe8",
+     "photo": 3,
+     "evidenceId": "ev-2",
+     "clueIds": [
+      "clue-1"
+     ],
+     "details": [
+      "Low, wide building with a pale green dome on the skyline, consistent with the National Assembly building of South Korea at the western end of Yeouido"
+     ],
+     "basis": [
+      "돔 지붕 건물이 스카이라인 위에 멀리 작게 보여 넓은 지역에서 관찰 가능함"
+     ],
+     "regions": [
+      {
+       "kind": "object",
+       "bbox": [
+        0.3201463222503662,
+        0.5476605892181396,
+        0.3435107469558716,
+        0.5654699802398682
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E4",
+   "key": "bridge|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "city",
+   "risk": "low",
+   "class": "structure",
+   "photos": [
+    3
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "08252713-d4bc-4c09-a476-860d55b34fe8",
+     "photo": 3,
+     "evidenceId": "ev-3",
+     "clueIds": [
+      "clue-3"
+     ],
+     "details": [
+      "Long, low concrete girder bridge on evenly spaced piers with yellow pier uplighting and a row of thin poles along the deck; likely a Han River crossing between Mapo-gu and Yeouido/Yeongdeungpo, such as Seogang Bridge or the Dangsan railway bridge"
+     ],
+     "basis": [
+      "등간격 교각의 콘크리트 거더교는 여러 강 횡단 교량에 반복되는 형식이고 어느 다리인지도 특정되지 않음"
+     ],
+     "regions": [
+      {
+       "kind": "object",
+       "bbox": [
+        0.11823426187038422,
+        0.5397657155990601,
+        0.14713265001773834,
+        0.5734620094299316
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E5",
+   "key": "water|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "city",
+   "risk": "low",
+   "class": "view",
+   "photos": [
+    3
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "08252713-d4bc-4c09-a476-860d55b34fe8",
+     "photo": 3,
+     "evidenceId": "ev-4",
+     "clueIds": [
+      "clue-4"
+     ],
+     "details": [
+      "Very wide, calm river with a distant lit shoreline, consistent with the Han River in Seoul"
+     ],
+     "basis": [
+      "넓고 잔잔한 강과 먼 강변 불빛만으로는 강변 전체 구간이 해당되어 구별 요소가 없음"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E6",
+   "key": "vegetation|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "nature",
+   "photos": [
+    3,
+    16
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "08252713-d4bc-4c09-a476-860d55b34fe8",
+     "photo": 3,
+     "evidenceId": "ev-5",
+     "clueIds": [
+      "clue-5"
+     ],
+     "details": [
+      "Dense canopy of deciduous broadleaf trees in full green leaf in the foreground, suggesting a riverside park or wooded riverbank in a temperate climate during summer"
+     ],
+     "basis": [
+      "온대 기후의 낙엽 활엽수 수관은 넓은 지역에 분포함"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "55ff5e03-1583-4453-9860-1ba1d592715a",
+     "photo": 16,
+     "evidenceId": "ev-5",
+     "clueIds": [
+      "clue-6"
+     ],
+     "details": [
+      "Dark masses of dense trees below the opening along the riverbank, indicating a green riverside park or island and an elevated camera position above the tree canopy."
+     ],
+     "basis": [
+      "강변의 울창한 나무는 넓은 지역에 흔한 일반 식생임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E7",
+   "key": "scene|season",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    3
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "08252713-d4bc-4c09-a476-860d55b34fe8",
+     "photo": 3,
+     "evidenceId": "ev-6",
+     "clueIds": [
+      "clue-5",
+      "clue-7"
+     ],
+     "details": [
+      "Dense canopy of deciduous broadleaf trees in full green leaf in the foreground, suggesting a riverside park or wooded riverbank in a temperate climate during summer",
+      "Heavy overcast sky at dusk with city lights on, humid atmosphere, suggesting a summer evening, possibly the East Asian rainy season"
+     ],
+     "basis": [
+      "온대 기후의 낙엽 활엽수 수관은 넓은 지역에 분포함",
+      "흐린 여름 저녁 하늘과 습한 대기는 넓은 기후권 전체에 해당하는 정보임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E8",
+   "key": "road|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "city",
+   "risk": "low",
+   "class": "structure",
+   "photos": [
+    3
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "08252713-d4bc-4c09-a476-860d55b34fe8",
+     "photo": 3,
+     "evidenceId": "ev-7",
+     "clueIds": [
+      "clue-6"
+     ],
+     "details": [
+      "Elevated road or ramp with street lights and a paved path at the right edge, suggesting a riverside expressway and park path along the bank"
+     ],
+     "basis": [
+      "가로등이 있는 고가도로와 강변 산책로는 강변 따라 반복되는 일반적 시설임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E9",
+   "key": "lighting|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "city",
+   "risk": "low",
+   "class": "structure",
+   "photos": [
+    3
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "08252713-d4bc-4c09-a476-860d55b34fe8",
+     "photo": 3,
+     "evidenceId": "ev-8",
+     "clueIds": [
+      "clue-6"
+     ],
+     "details": [
+      "Elevated road or ramp with street lights and a paved path at the right edge, suggesting a riverside expressway and park path along the bank"
+     ],
+     "basis": [
+      "가로등이 있는 고가도로와 강변 산책로는 강변 따라 반복되는 일반적 시설임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E10",
+   "key": "pavement|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "city",
+   "risk": "low",
+   "class": "structure",
+   "photos": [
+    3
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "08252713-d4bc-4c09-a476-860d55b34fe8",
+     "photo": 3,
+     "evidenceId": "ev-9",
+     "clueIds": [
+      "clue-6"
+     ],
+     "details": [
+      "Elevated road or ramp with street lights and a paved path at the right edge, suggesting a riverside expressway and park path along the bank"
+     ],
+     "basis": [
+      "가로등이 있는 고가도로와 강변 산책로는 강변 따라 반복되는 일반적 시설임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E11",
+   "key": "scene|weather",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    3,
+    16
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "08252713-d4bc-4c09-a476-860d55b34fe8",
+     "photo": 3,
+     "evidenceId": "ev-10",
+     "clueIds": [
+      "clue-7"
+     ],
+     "details": [
+      "Heavy overcast sky at dusk with city lights on, humid atmosphere, suggesting a summer evening, possibly the East Asian rainy season"
+     ],
+     "basis": [
+      "흐린 여름 저녁 하늘과 습한 대기는 넓은 기후권 전체에 해당하는 정보임"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "55ff5e03-1583-4453-9860-1ba1d592715a",
+     "photo": 16,
+     "evidenceId": "ev-8",
+     "clueIds": [
+      "clue-7"
+     ],
+     "details": [
+      "Night-time, deep blue clear sky, illuminated buildings and bridge; warm artificial light on the concrete wall from a nearby lamp."
+     ],
+     "basis": [
+      "밤 시간과 조명 상태는 장소를 좁히는 정보가 거의 없음"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E12",
+   "key": "scene|time",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    3,
+    16
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "08252713-d4bc-4c09-a476-860d55b34fe8",
+     "photo": 3,
+     "evidenceId": "ev-11",
+     "clueIds": [
+      "clue-7"
+     ],
+     "details": [
+      "Heavy overcast sky at dusk with city lights on, humid atmosphere, suggesting a summer evening, possibly the East Asian rainy season"
+     ],
+     "basis": [
+      "흐린 여름 저녁 하늘과 습한 대기는 넓은 기후권 전체에 해당하는 정보임"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "55ff5e03-1583-4453-9860-1ba1d592715a",
+     "photo": 16,
+     "evidenceId": "ev-7",
+     "clueIds": [
+      "clue-7"
+     ],
+     "details": [
+      "Night-time, deep blue clear sky, illuminated buildings and bridge; warm artificial light on the concrete wall from a nearby lamp."
+     ],
+     "basis": [
+      "밤 시간과 조명 상태는 장소를 좁히는 정보가 거의 없음"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E13",
+   "key": "sky|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "other",
+   "photos": [
+    16
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "55ff5e03-1583-4453-9860-1ba1d592715a",
+     "photo": 16,
+     "evidenceId": "ev-9",
+     "clueIds": [
+      "clue-7"
+     ],
+     "details": [
+      "Night-time, deep blue clear sky, illuminated buildings and bridge; warm artificial light on the concrete wall from a nearby lamp."
+     ],
+     "basis": [
+      "밤 시간과 조명 상태는 장소를 좁히는 정보가 거의 없음"
+     ],
+     "regions": []
+    }
+   ]
+  }
+ ],
+ "rejected": [],
+ "clueUnit": "city",
+ "photoUnit": "point",
+ "zoneUnit": "point",
+ "zoneRisk": "high",
+ "raised": true,
+ "by": {
+  "kind": "photo",
+  "index": 3
+ },
+ "perPhoto": [
+  {
+   "index": 3,
+   "unitAlone": "point",
+   "unitTogether": "point",
+   "raised": false,
+   "basis": {
+    "kind": "combination",
+    "combinations": [
+     {
+      "type": "B1",
+      "reason": "돔 건물과 붉은 조명의 쌍둥이 타워, 그 앞을 가로지르는 교량의 상대 각도와 겹침을 맞추면 촬영 지점이 사실상 한 곳으로 좁혀짐",
+      "other": false
+     }
+    ],
+    "other": false
+   }
+  },
+  {
+   "index": 16,
+   "unitAlone": "country",
+   "unitTogether": "point",
+   "raised": true,
+   "basis": {
+    "kind": "clue",
+    "detail": "Dark masses of dense trees below the opening along the riverbank, indicating a green riverside park or island and an elevated camera position above the tree canopy.",
+    "basis": "강변의 울창한 나무는 넓은 지역에 흔한 일반 식생임"
+   }
+  }
+ ],
+ "spread": {
+  "unit": "point",
+  "kind": "photo",
+  "sources": [
+   {
+    "index": 3,
+    "unitAlone": "point",
+    "basis": {
+     "kind": "combination",
+     "combinations": [
+      {
+       "type": "B1",
+       "reason": "돔 건물과 붉은 조명의 쌍둥이 타워, 그 앞을 가로지르는 교량의 상대 각도와 겹침을 맞추면 촬영 지점이 사실상 한 곳으로 좁혀짐",
+       "other": false
+      }
+     ],
+     "other": false
+    }
+   }
+  ],
+  "receivers": [
+   {
+    "index": 16,
+    "unitAlone": "country"
+   }
+  ],
+  "combinations": [],
+  "modelOnly": false,
+  "cause": "원인 사진은 3번입니다. 혼자서 지점 하나까지 좁혀지고(3번 조합 B1), 같은 구역이라 그 위험이 16번 사진으로 옮겨 갑니다."
+ },
+ "statement": "사진을 함께 읽어도 새로 좁혀지는 조합이 없습니다. 구역의 위험도는 단독 분석과 같은 높음(지점 하나)입니다. 사진 2장 중 1장은 혼자일 때보다 더 좁혀집니다(사진 16: 국가·광역 → 지점 하나). 원인 사진은 3번입니다. 혼자서 지점 하나까지 좁혀지고(3번 조합 B1), 같은 구역이라 그 위험이 16번 사진으로 옮겨 갑니다.",
+ "combinations": []
+}

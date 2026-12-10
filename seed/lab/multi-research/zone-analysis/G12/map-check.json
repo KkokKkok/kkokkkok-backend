@@ -1,0 +1,208 @@
+{
+ "schemaVersion": "zone-map-check-v4",
+ "zone": "G12",
+ "createdAt": "2026-11-19T12:42:34.409Z",
+ "source": "Kakao Local API",
+ "kakaoCalls": 2,
+ "toleranceM": 200,
+ "fewMax": 5,
+ "pointSpreadM": 1000,
+ "specModel": "handoff",
+ "conditions": {
+  "asks": 3,
+  "clues": 26,
+  "searched": 11,
+  "readings": 0,
+  "readSearched": 0,
+  "readHandled": 0,
+  "joined": [],
+  "unanimous": 1,
+  "disagreed": 0
+ },
+ "perPhoto": [
+  {
+   "index": 2,
+   "ruleUnit": "city",
+   "clueUnit": "city",
+   "regrade": "none",
+   "count": null,
+   "verdict": "none",
+   "area": null,
+   "labels": [],
+   "note": "지도에 실리는 장소 단서가 없습니다.",
+   "unitAlone": "city",
+   "unitTogether": "point",
+   "raised": true,
+   "basis": {
+    "kind": "clue",
+    "detail": "Green four-lobed, clover-like emblem to the left of the name, usable to confirm the brand or branch",
+    "basis": "녹색 클로버형 문양만으로는 특정 기관을 식별할 수 없어 여러 곳에 해당함"
+   }
+  },
+  {
+   "index": 6,
+   "ruleUnit": "point",
+   "clueUnit": "few",
+   "regrade": "none",
+   "count": null,
+   "spreadM": null,
+   "verdict": "unverifiable",
+   "area": {
+    "asked": "서울",
+    "name": "서울",
+    "assumed": true
+   },
+   "labels": [
+    "병원(양·한방 진료)"
+   ],
+   "used": [],
+   "steps": [],
+   "note": "장소 종류가 서울(가정) 안에 너무 많아 전부 찾지 않았습니다(병원(양·한방 진료)). 이 패턴으로는 세지 못했습니다.",
+   "unitAlone": "point",
+   "unitTogether": "point",
+   "raised": false,
+   "basis": {
+    "kind": "combination",
+    "combinations": [
+     {
+      "type": "other",
+      "reason": "일부만 읽힌 건물명과 같은 건물 유리문의 일부 상호가 겹치는 곳은 사실상 한 건물로 좁혀짐",
+      "other": true
+     },
+     {
+      "type": "other",
+      "reason": "일부 읽힌 건물명 후보들 가운데 간판의 특이한 양·한방 진료과목 조합을 가진 의원이 입주한 건물은 한 곳으로 좁혀짐",
+      "other": true
+     }
+    ],
+    "other": true
+   }
+  }
+ ],
+ "narrowing": null,
+ "combinations": [
+  {
+   "id": "zone-places",
+   "kind": "places",
+   "type": "places",
+   "evidenceIds": [
+    "E14",
+    "E15",
+    "E16",
+    "E17",
+    "E18",
+    "E19",
+    "E20",
+    "E21",
+    "E22",
+    "E23",
+    "E25"
+   ],
+   "claim": "구역의 사진들에 나온 장소 단서를 전부 겹쳤을 때",
+   "features": [
+    {
+     "id": "E14@6",
+     "evidenceId": "E14",
+     "photo": 6,
+     "key": "text|양방진료과목",
+     "texts": [
+      "양방진료과목"
+     ],
+     "role": "place",
+     "areaName": null,
+     "label": "병원(양·한방 진료)",
+     "brand": null,
+     "categoryGroup": "HP8",
+     "categoryIncludes": [],
+     "keyword": "병원",
+     "unsearched": "양방·한방 진료과목을 나란히 적은 조명 간판",
+     "read": false,
+     "sameAsHandled": false,
+     "joinedWith": [],
+     "agreement": 2,
+     "asks": 3,
+     "disagreed": false,
+     "joined": false,
+     "photos": [
+      6
+     ],
+     "evidenceIds": [
+      "E14",
+      "E15",
+      "E16",
+      "E17",
+      "E18",
+      "E19",
+      "E20",
+      "E21",
+      "E22",
+      "E23",
+      "E25"
+     ]
+    }
+   ],
+   "toleranceM": 200,
+   "unitBefore": "few",
+   "countsByTolerance": {},
+   "area": {
+    "asked": "서울",
+    "name": "서울",
+    "assumed": true
+   },
+   "verdict": "unverifiable",
+   "steps": [],
+   "note": "장소 종류가 서울(가정) 안에 너무 많아 전부 찾지 않았습니다(병원(양·한방 진료)). 이 패턴으로는 세지 못했습니다.",
+   "unitAfter": "few",
+   "candidates": [],
+   "count": null
+  }
+ ],
+ "zoneUnitBefore": "point",
+ "zoneUnitAfter": "point",
+ "zoneRiskAfter": "high",
+ "raisedAfter": true,
+ "raisedBy": {
+  "kind": "photo",
+  "index": 6
+ },
+ "raisedPhotos": [
+  2
+ ],
+ "regradedPhotos": [],
+ "spread": {
+  "unit": "point",
+  "kind": "photo",
+  "sources": [
+   {
+    "index": 6,
+    "unitAlone": "point",
+    "basis": {
+     "kind": "combination",
+     "combinations": [
+      {
+       "type": "other",
+       "reason": "일부만 읽힌 건물명과 같은 건물 유리문의 일부 상호가 겹치는 곳은 사실상 한 건물로 좁혀짐",
+       "other": true
+      },
+      {
+       "type": "other",
+       "reason": "일부 읽힌 건물명 후보들 가운데 간판의 특이한 양·한방 진료과목 조합을 가진 의원이 입주한 건물은 한 곳으로 좁혀짐",
+       "other": true
+      }
+     ],
+     "other": true
+    }
+   }
+  ],
+  "receivers": [
+   {
+    "index": 2,
+    "unitAlone": "city"
+   }
+  ],
+  "combinations": [],
+  "modelOnly": true,
+  "cause": "원인 사진은 6번입니다. 혼자서 지점 하나까지 좁혀지고(6번 규칙표 밖 조합(other)), 같은 구역이라 그 위험이 2번 사진으로 옮겨 갑니다. 원인 사진의 근거가 모두 규칙표 밖 조합이라, 모델 판정에만 기대고 있습니다."
+ },
+ "statement": "지도로 셀 수 있는 장소 단서의 조합이 없습니다. 구역의 위험도는 높음(지점 하나)입니다. 사진 2장 중 1장은 혼자일 때보다 더 좁혀집니다(사진 2: 도시·구 → 지점 하나). 원인 사진은 6번입니다. 혼자서 지점 하나까지 좁혀지고(6번 규칙표 밖 조합(other)), 같은 구역이라 그 위험이 2번 사진으로 옮겨 갑니다. 원인 사진의 근거가 모두 규칙표 밖 조합이라, 모델 판정에만 기대고 있습니다."
+}
