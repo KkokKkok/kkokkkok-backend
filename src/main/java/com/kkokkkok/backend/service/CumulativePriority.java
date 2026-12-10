@@ -110,7 +110,12 @@ final class CumulativePriority {
                     if (!(item instanceof Map<?, ?> cue) || !pick.id().equals(cue.get("assetId"))) continue;
                     count++;
                     double specificity = cue.get("specificity") instanceof Number number ? number.doubleValue() : 0;
-                    if (title == null || specificity > strongest) { title = String.valueOf(cue.get("title")); strongest = specificity; }
+                    // Named as the photo's own result names it (the card wording), else by the kind of cue.
+                    if (title == null || specificity > strongest) {
+                        title = cue.get("display") instanceof Map<?, ?> display && display.get("title") instanceof String label && !label.isBlank()
+                                ? label : String.valueOf(cue.get("title"));
+                        strongest = specificity;
+                    }
                     if (photo.get("inspectionId") == null && cue.get("inspectionId") != null) photo.put("inspectionId", cue.get("inspectionId"));
                 }
                 photo.put("topCueTitle", title);

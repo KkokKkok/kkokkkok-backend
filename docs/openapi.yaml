@@ -1087,7 +1087,9 @@ components:
         groups:
           type: array
           description: >-
-            그룹마다 evidence[]에 사진별 단서가 하나씩 들어갑니다(assetId, inspectionId, cueId, title, specificity).
+            그룹마다 evidence[]에 사진별 단서가 하나씩 들어갑니다(assetId, inspectionId, cueId, title, display, specificity).
+            title은 같은 종류의 단서면 사진이 달라도 같은 이름이고, display.title은 그 단서가 그 사진에서 무엇인지를 적은
+            명사형 문구입니다(사진 검사의 riskFactors[].display.title. 문구가 없는 단서에는 display가 없음).
             두 계산 모두 같은 형식이며, exposure-score-v4에서는 위치를 좁히는 단서만 들어가고 사진 한 장 안의 조합으로
             값이 올라간 단서에 combination(조합 유형)이 붙습니다.
             riskLevel은 그룹의 등급(high, caution, low, not_assessed)입니다.
@@ -1113,7 +1115,7 @@ components:
                   groupId: { type: string, format: uuid }
                   scoreReduction: { type: integer }
                   scoreReductionExact: { type: number, description: 정수로 배분하기 전의 몫 }
-                  topCueTitle: { type: [string, 'null'] }
+                  topCueTitle: { type: [string, 'null'], description: 'evidence에서 가장 강한 단서의 display.title, 없으면 title' }
                   cueCount: { type: integer }
                   riskLevel: { type: string, enum: [high, caution, low, not_assessed] }
         excluded: { type: array, items: { type: object, additionalProperties: true } }
@@ -1151,7 +1153,7 @@ components:
         scoreAfterEditsReadTogether: { type: [integer, 'null'], description: exposure-score-v4만. 그 뒤 사진을 함께 봤을 때의 점수 }
         crossWarnings:
           type: array
-          description: exposure-score-v4만. 한 장씩 편집해도 사진을 함께 보면 다시 좁혀지는 그룹. 이미 누적 구역 분석이 된 사진 묶음에서만 나옵니다.
+          description: exposure-score-v4만. 한 장씩 편집해도 사진을 함께 보면 다시 좁혀지는 그룹. 사진 간 조합이 분석된 묶음(groups[].crossStatus가 done)에서만 나옵니다.
           items:
             type: object
             properties:
@@ -1161,6 +1163,52 @@ components:
               unitReadTogether: { type: string }
               combinations: { type: array, items: { type: object, additionalProperties: true } }
               text: { type: string }
+        accumulation:
+          type: [object, 'null']
+          description: >-
+            exposure-score-v4만. 점수를 "가장 많이 드러나는 사진 한 장만 있을 때"와 견준 값. together는 실행의 score와 같고,
+            added는 together − alone.score(사진이 여러 장이라 더해진 점수), addedReadTogether는 같은 장소의 사진을 함께
+            읽으면 그 위에 더해지는 점수입니다. afterEdits는 단서를 한 장씩 지운 뒤의 같은 값이며, 그 together는
+            scoreAfterEdits와 같습니다. 서비스가 주지 않거나 점수를 계산하지 않았으면 null.
+          properties:
+            alone: { $ref: '#/components/schemas/CumulativeAlonePhoto' }
+            together: { type: integer }
+            riskLevel: { type: string, enum: [low, caution, high] }
+            added: { type: integer }
+            addedReadTogether: { type: integer }
+            text: { type: [string, 'null'] }
+            afterEdits:
+              type: object
+              properties:
+                steps: { type: integer, description: 적용한 편집 단계 수 }
+                alone: { $ref: '#/components/schemas/CumulativeAlonePhoto' }
+                together: { type: integer }
+                riskLevel: { type: string, enum: [low, caution, high] }
+                added: { type: integer }
+                addedReadTogether: { type: integer }
+                text: { type: [string, 'null'] }
+        crossAnalysis:
+          type: object
+          description: >-
+            exposure-score-v4만. 사진 간 조합 분석의 상태별 그룹 수. 서비스는 처음 보는 사진 묶음을 응답 뒤에 분석하므로,
+            pending이 0보다 크면 같은 사진으로 다시 실행했을 때 조합과 경고가 더해질 수 있습니다. 그룹마다의 상태는
+            groups[].crossStatus(done, pending, failed, unavailable, single, off)와 groups[].crossMapCheck(checked, budget,
+            not_checked, null)에 있습니다.
+            groups[].crossCombinations[].mapCheck{verdict, decided, count, area, areaAssumed, upperBound, steps[{label, count, skipped}], text}는
+            조합 하나를 지도에서 센 결과입니다(장소와 좌표는 없음).
+          properties:
+            done: { type: integer }
+            pending: { type: integer }
+            failed: { type: integer }
+            unavailable: { type: integer }
+    CumulativeAlonePhoto:
+      type: object
+      description: 가장 많이 드러나는 사진 한 장만 올렸다고 볼 때의 점수와 그 사진. 한 장은 한 곳을 한 번 본 것이라 50점을 넘지 않습니다.
+      properties:
+        score: { type: integer }
+        riskLevel: { type: string, enum: [low, caution, high] }
+        assetId: { type: [string, 'null'], format: uuid }
+        groupId: { type: [string, 'null'], format: uuid }
     InspectionRequest:
       type: object
       description: 저장된 사진 자산 한 개를 분석합니다. 사진 태그는 이 요청에 포함하지 않습니다. EXIF GPS가 없을 때 locationFallback으로 촬영 위치를 보완할 수 있습니다.

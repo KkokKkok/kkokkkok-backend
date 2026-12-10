@@ -47,7 +47,9 @@ class CumulativeRemoteMapperTest {
                                       {"id":"%s","clues":[{"clueId":"clue-2","key":"text|합성간판","label":"'합성 간판' 글자","text":"합성 간판","s":1,"unit":"point","combination":null},
                                                            {"clueId":"clue-7","key":"%s|clue-7","label":"시각 단서(wall)","text":null,"s":0.6,"unit":"few","combination":"A2"}]}],
                             "repeat":0.5,"share":1,"analysed":true,"deciding":["'합성 간판' 글자"],
-                            "cross":[{"type":"A8","unit":"point","unitByModel":"few","capped":false,"unitSource":"map","photos":[1,2],"members":["'합성 간판' 글자","gate appearance"],"reason":"r"}]},
+                            "cross":[{"type":"A8","unit":"point","unitByModel":"few","capped":false,"unitSource":"map","photos":[1,2],"members":["'합성 간판' 글자","gate appearance"],"reason":"r",
+                                      "map":{"verdict":"raised","decided":true,"count":1,"area":"합성시","areaAssumed":false,"upperBound":true,
+                                             "steps":[{"label":"합성 체인","count":3,"skipped":false},{"label":"합성 가게","count":null,"skipped":true}],"note":"합성시 안에서 1곳입니다."}}]},
                            {"id":"P2","name":"장소 2","photoIds":["%s"],"photos":[{"id":"%s","clues":[]}],"L":0,"unit":null,"unitKo":"단서 없음","k":0,"w":0,"band":null,"repeat":0,"share":0,"analysed":false,"deciding":[],"cross":[]}],
                  "excluded":{"noClue":1,"noGps":0,"missing":[],"noGpsIds":[],"notJudged":["%s"]}}
                 """.formatted(RUN_1, RUN_2, RUN_1, RUN_1, RUN_2, RUN_1, RUN_1, RUN_2, RUN_2, RUN_3, RUN_3, RUN_3));
@@ -97,6 +99,21 @@ class CumulativeRemoteMapperTest {
         Map<?, ?> combination = (Map<?, ?>) ((List<?>) group.get("crossCombinations")).get(0);
         assertEquals(List.of(ASSET_1, ASSET_2), combination.get("assetIds"));
         assertEquals("map", combination.get("unitSource"));
+        // What the map count of the combination found: no place and no position.
+        Map<String, Object> check = new java.util.LinkedHashMap<>();
+        check.put("verdict", "raised");
+        check.put("decided", true);
+        check.put("count", 1);
+        check.put("area", "합성시");
+        check.put("areaAssumed", false);
+        check.put("upperBound", true);
+        Map<String, Object> skipped = new java.util.LinkedHashMap<>();
+        skipped.put("label", "합성 가게");
+        skipped.put("count", null);
+        skipped.put("skipped", true);
+        check.put("steps", List.of(Map.of("label", "합성 체인", "count", 3, "skipped", false), skipped));
+        check.put("text", "합성시 안에서 1곳입니다.");
+        assertEquals(check, combination.get("mapCheck"));
         assertEquals("over_3km", ((Map<?, ?>) ((List<?>) fields.get("groups")).get(1)).get("placeDistanceBand"));
 
         Map<?, ?> edit = (Map<?, ?>) ((List<?>) fields.get("edits")).get(0);
@@ -132,6 +149,80 @@ class CumulativeRemoteMapperTest {
         assertEquals(List.of(), ((Map<?, ?>) ((List<?>) fields.get("groups")).get(0)).get("evidence"));
         assertEquals("not_assessed", fields.get("scoreStatus"));
         assertEquals("not_assessed", fields.get("riskLevel"));
+    }
+
+    @Test void saysWhereTheAnalysisAcrossPhotosStands() {
+        // Two photos the service has not analysed together yet, one photo alone, and a group of an
+        // answer from before the service said (analysed or not is all it gave).
+        Map<String, Object> fields = CumulativeRemoteMapper.fields(answer("""
+                {"algorithmVersion":"exposure-score-v4","score":20,"grade":"low","A":0,"B":0.2,"sentences":[],"edits":[],
+                 "residual":{"steps":0,"S":20,"SCross":20,"reopened":[],"left":[]},
+                 "groups":[{"id":"P1","name":"장소 1","photoIds":["%s","%s"],"L":0.2,"k":2,"band":"500m","repeat":0,"deciding":[],"cross":[],"analysed":false,"crossStatus":"pending","crossMap":null},
+                           {"id":"P2","name":"장소 2","photoIds":["%s"],"L":0.2,"k":1,"band":"1km","repeat":0,"deciding":[],"cross":[],"analysed":false,"crossStatus":"single","crossMap":null},
+                           {"id":"G1","name":"장소 3","photoIds":[],"L":0.2,"k":1,"band":"1km","repeat":0,"deciding":[],"cross":[],"analysed":true,"crossMap":"budget"}],
+                 "excluded":{"missing":[],"notJudged":[]}}
+                """.formatted(RUN_1, RUN_2, RUN_3)), MEMBERS);
+        List<?> groups = (List<?>) fields.get("groups");
+        assertEquals(List.of("pending", "single", "done"), groups.stream().map(group -> ((Map<?, ?>) group).get("crossStatus")).toList());
+        assertFalse((Boolean) ((Map<?, ?>) groups.get(0)).get("crossAnalysed"));
+        assertNull(((Map<?, ?>) groups.get(0)).get("crossMapCheck"));
+        assertEquals("budget", ((Map<?, ?>) groups.get(2)).get("crossMapCheck"));
+        assertEquals(Map.of("done", 1, "pending", 1, "failed", 0, "unavailable", 0), fields.get("crossAnalysis"));
+        // A service that does not set the score against one photo: nothing is made up.
+        assertNull(fields.get("accumulation"));
+    }
+
+    @Test void setsTheScoreAgainstOnePhotoByItself() {
+        Map<String, Object> fields = CumulativeRemoteMapper.fields(answer("""
+                {"algorithmVersion":"exposure-score-v4","score":75,"grade":"high","A":0.5,"B":0.5,"sentences":[],"edits":[],
+                 "residual":{"steps":1,"S":22,"SCross":54,"reopened":[],"left":[]},
+                 "accumulation":{"alone":{"score":50,"grade":"caution","photoId":"%s","groupId":"P1"},"together":75,"grade":"high","added":25,"cross":0,"text":"지금",
+                                 "afterEdits":{"steps":1,"alone":{"score":13,"grade":"low","photoId":"%s","groupId":"P1"},"together":22,"grade":"low","added":9,"cross":32,"text":"편집 뒤"}},
+                 "groups":[{"id":"P1","name":"합성 가게","photoIds":["%s","%s"],"L":1,"k":2,"band":"500m","repeat":0.5,"deciding":[],"cross":[],"analysed":true,"crossStatus":"done","crossMap":"checked"}],
+                 "excluded":{"missing":[],"notJudged":[]}}
+                """.formatted(RUN_1, RUN_2, RUN_1, RUN_2)), MEMBERS);
+        Object groupId = ((Map<?, ?>) ((List<?>) fields.get("groups")).get(0)).get("groupId");
+        Map<?, ?> now = (Map<?, ?>) fields.get("accumulation");
+        assertEquals(Map.of("score", 50, "riskLevel", "caution", "assetId", ASSET_1, "groupId", groupId), now.get("alone"));
+        assertEquals(List.of(75, "high", 25, 0, "지금"), List.of(now.get("together"), now.get("riskLevel"), now.get("added"), now.get("addedReadTogether"), now.get("text")));
+        Map<?, ?> after = (Map<?, ?>) now.get("afterEdits");
+        assertEquals(ASSET_2, ((Map<?, ?>) after.get("alone")).get("assetId"));
+        assertEquals(List.of(1, 22, 9, 32, "편집 뒤"), List.of(after.get("steps"), after.get("together"), after.get("added"), after.get("addedReadTogether"), after.get("text")));
+        assertEquals(fields.get("scoreAfterEdits"), after.get("together"));
+    }
+
+    private static final String GROUP_FOR_THE_CHECK = """
+            "groups":[{"id":"P1","name":"합성 가게","photoIds":["%s","%s"],"L":0.6,"k":2,"band":"500m","repeat":0.2,"deciding":[],"cross":[],
+                       "photos":[{"id":"%s","clues":[{"clueId":"clue-1","key":"text|합성간판","label":"'합성 간판' 글자","text":"합성 간판","s":0.6,"unit":"few","combination":null},
+                                                      {"clueId":"clue-4","key":"%s|clue-4","label":"시각 단서(gate)","text":null,"s":0.2,"unit":"city","combination":null}]}]}],
+            """.formatted(RUN_1, RUN_2, RUN_1, RUN_1);
+
+    @Test void saysWhatACueIsInItsPhotoBesideTheNameThePhotosShare() {
+        // The inspection of the first photo worded two of its cues (riskFactors[].display.title); the
+        // second photo's inspection worded none.
+        List<CumulativeRemoteMapper.Member> members = List.of(
+                new CumulativeRemoteMapper.Member(ASSET_1, RUN_1, "hash-1", Map.of("clue-4", "합성 외관", "clue-1", "합성 상호", "clue-6", "합성 바닥"),
+                        Map.of("clue-1", "합성 건물 간판 \"합성 간판\"", "clue-4", "합성 벽돌 아치형 정문", "clue-9", " ")),
+                new CumulativeRemoteMapper.Member(ASSET_2, RUN_2, "hash-2"));
+        Map<String, Object> fields = CumulativeRemoteMapper.fields(answer("""
+                {"algorithmVersion":"exposure-score-v4","score":40,"grade":"caution","A":0.2,"B":0.3,"sentences":[],"edits":[],
+                 "residual":{"steps":0,"S":40,"SCross":40,"reopened":[],"left":[]},
+                 "priority":{"SBefore":40,"SAfter":20,"photos":[{"id":"%s","reduction":20,"share":20.0}]},
+                 %s
+                 "excluded":{"missing":[],"notJudged":[]}}
+                """.formatted(RUN_1, GROUP_FOR_THE_CHECK)), members);
+
+        // The title stays the name photos are counted by; the wording is put beside it.
+        Map<?, ?> group = (Map<?, ?>) ((List<?>) fields.get("groups")).get(0);
+        assertEquals(List.of(
+                Map.of("assetId", ASSET_1, "inspectionId", RUN_1, "cueId", "clue-1", "title", "'합성 간판' 글자",
+                        "display", Map.of("title", "합성 건물 간판 \"합성 간판\""), "specificity", 0.6),
+                Map.of("assetId", ASSET_1, "inspectionId", RUN_1, "cueId", "clue-4", "title", "합성 외관",
+                        "display", Map.of("title", "합성 벽돌 아치형 정문"), "specificity", 0.2)),
+                group.get("evidence"));
+        // A photo to protect first is named by what its strongest cue is in it.
+        Map<?, ?> pick = (Map<?, ?>) ((List<?>) ((Map<?, ?>) fields.get("protectionPriority")).get("photos")).get(0);
+        assertEquals("합성 건물 간판 \"합성 간판\"", pick.get("topCueTitle"));
     }
 
     /**
