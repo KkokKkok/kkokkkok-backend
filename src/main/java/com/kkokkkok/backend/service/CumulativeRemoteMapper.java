@@ -10,9 +10,17 @@ import java.util.UUID;
 /**
  * Turns the cumulative score service's answer (kkokkkok-multi-research-poc, POST /api/cumulative)
  * into the fields of a cumulative run snapshot. The fields the provisional calculation already gave
- * keep their names and meaning ({@code groups[].evidence} is one item per cue per photo there too); {@code reasons}, {@code edits}, {@code crossWarnings} and the
+ * keep their names and meaning ({@code groups[].evidence} is one item per cue per photo there too); {@code reasons}, {@code edits}, {@code crossWarnings}, {@code accumulation} and the
  * per-group {@code unit}/{@code crossCombinations} are added. The service names a photo by its
  * position in the request (1-based); here every such number becomes an asset id.
+ *
+ * <p>The service analyses a group of photos it has not seen before in the background, so a run can
+ * be answered before that is done. {@code groups[].crossStatus} says where a group stands
+ * ({@code done}, {@code pending}, {@code failed}, {@code unavailable}, {@code single} for one photo,
+ * {@code off}), {@code groups[].crossMapCheck} how far the map check of its combinations went
+ * ({@code crossCombinations[].mapCheck} is what it found for one combination), and
+ * {@code crossAnalysis} counts the groups by status. A snapshot is what was known when the run was
+ * made: a later run of the same photos carries what has been analysed since.
  */
 final class CumulativeRemoteMapper {
     private CumulativeRemoteMapper() {}
@@ -20,9 +28,18 @@ final class CumulativeRemoteMapper {
     /**
      * A photo sent to the service, in request order. {@code cueTitles} are the titles its single-photo
      * inspection gave its cues ({@code riskFactors[].id -> title}), so a cue is named here as there.
+     * {@code cueLabels} are the card wordings of that inspection ({@code riskFactors[].id -> display.title}):
+     * what the cue is in this photo, as a noun phrase. Only the cues the inspection worded are in it.
      */
-    record Member(UUID assetId, UUID inspectionId, String contentHash, Map<String, String> cueTitles) {
-        Member(UUID assetId, UUID inspectionId, String contentHash) { this(assetId, inspectionId, contentHash, Map.of()); }
+    record Member(UUID assetId, UUID inspectionId, String contentHash, Map<String, String> cueTitles, Map<String, String> cueLabels) {
+        Member(UUID assetId, UUID inspectionId, String contentHash) { this(assetId, inspectionId, contentHash, Map.of(), Map.of()); }
+        Member(UUID assetId, UUID inspectionId, String contentHash, Map<String, String> cueTitles) { this(assetId, inspectionId, contentHash, cueTitles, Map.of()); }
+
+        /** {@code {"title": …}} as a single-photo result gives it, or null for a cue without a wording. */
+        Map<String, Object> display(String cueId) {
+            String label = cueLabels.get(cueId);
+            return label == null || label.isBlank() ? null : Map.of("title", label);
+        }
     }
 
     static Map<String, Object> fields(Map<String, Object> api, List<Member> members) {
@@ -55,7 +72,11 @@ final class CumulativeRemoteMapper {
             view.put("evidence", evidence(group, byInspection, specificity));
             view.put("unit", group.get("unit"));
             view.put("unitLabel", group.get("unitKo"));
-            view.put("crossAnalysed", Boolean.TRUE.equals(group.get("analysed")));
+            boolean analysed = Boolean.TRUE.equals(group.get("analysed"));
+            view.put("crossAnalysed", analysed);
+            // A service that does not say (before the background analysis): analysed or not, as it was.
+            view.put("crossStatus", group.get("crossStatus") instanceof String status ? status : analysed ? "done" : "off");
+            view.put("crossMapCheck", group.get("crossMap"));
             view.put("crossCombinations", maps(group.get("cross")).stream().map(combination -> {
                 Map<String, Object> item = new LinkedHashMap<>();
                 item.put("type", combination.get("type"));
@@ -64,6 +85,8 @@ final class CumulativeRemoteMapper {
                 item.put("heldUntilVerified", Boolean.TRUE.equals(combination.get("capped")));
                 item.put("members", strings(combination.get("members")));
                 item.put("assetIds", assetsOf(combination.get("photos"), members));
+                Map<String, Object> check = mapCheck(combination.get("map"));
+                if (check != null) item.put("mapCheck", check);
                 return item;
             }).toList());
             groups.add(view);
@@ -89,7 +112,9 @@ final class CumulativeRemoteMapper {
         Map<String, Object> residual = map(api.get("residual"));
         fields.put("scoreAfterEdits", residual.get("S"));
         fields.put("scoreAfterEditsReadTogether", residual.get("SCross"));
-        fields.put("crossWarnings", warnings(residual, members, groupIds));
+        fields.put("crossWarnings", warnings(residual, members, groupIds, maps(api.get("groups"))));
+        fields.put("accumulation", score == null ? null : accumulation(map(api.get("accumulation")), byInspection, groupIds));
+        fields.put("crossAnalysis", crossAnalysis(groups));
         fields.put("protectionPriority", CumulativePriority.view(score, priority(api, byInspection), groups));
         return fields;
     }
@@ -113,6 +138,9 @@ final class CumulativeRemoteMapper {
      * Writing is named by its letters, the same in every photo it is read in; any other cue by the
      * title of its single-photo inspection. {@code specificity} is the strongest the cue reaches in
      * its photo: its own, or that of a combination within the photo ({@code combination}, its type).
+     * {@code title} is the same for every photo that shows the same kind of cue, which is how photos
+     * are counted as sharing one; {@code display.title} says what the cue is in this one photo (the
+     * card wording of its inspection) and is left out when the inspection has none for the cue.
      * A service that does not list the cues per photo yet gives the deciding labels only, as before.
      */
     private static List<Map<String, Object>> evidence(Map<String, Object> group, Map<String, Member> byInspection, double groupSpecificity) {
@@ -132,6 +160,7 @@ final class CumulativeRemoteMapper {
                 item.put("inspectionId", member.inspectionId());
                 item.put("cueId", cueId);
                 item.put("title", writing || inspected == null || inspected.isBlank() ? String.valueOf(clue.get("label")) : inspected);
+                if (member.display(cueId) != null) item.put("display", member.display(cueId));
                 item.put("specificity", number(clue.get("s")));
                 if (clue.get("combination") != null) item.put("combination", clue.get("combination"));
                 out.add(item);
@@ -183,15 +212,40 @@ final class CumulativeRemoteMapper {
         return out;
     }
 
-    private static List<Map<String, Object>> warnings(Map<String, Object> residual, List<Member> members, Map<String, UUID> groupIds) {
+    /**
+     * The groups that photos read together narrow again once each photo is edited by itself. A
+     * combination is {@code name} (its members in plain words), {@code detail} (why it narrows, and what a
+     * map count of it found, as sentences) and {@code label}: the name and the sentences, one per line,
+     * for a client that shows one text. When the service counted every kind of place the group's photos
+     * show ({@code groups[].places}), that count is the last item ({@code kind: places}).
+     */
+    private static List<Map<String, Object>> warnings(Map<String, Object> residual, List<Member> members, Map<String, UUID> groupIds,
+                                                      List<Map<String, Object>> serviceGroups) {
         List<Map<String, Object>> out = new ArrayList<>();
         for (Map<String, Object> group : maps(residual.get("reopened"))) {
-            List<Map<String, Object>> combinations = maps(group.get("by")).stream().map(by -> {
+            List<Map<String, Object>> combinations = new ArrayList<>(maps(group.get("by")).stream().map(by -> {
+                List<String> detail = strings(by.get("detail"));
                 Map<String, Object> item = new LinkedHashMap<>();
-                item.put("label", by.get("label"));
+                item.put("kind", "combination");
+                item.put("name", by.get("label"));
+                item.put("detail", detail);
+                item.put("label", detail.isEmpty() ? by.get("label") : by.get("label") + "\n" + String.join("\n", detail));
                 item.put("assetIds", assetsOf(by.get("photos"), members));
                 return item;
-            }).toList();
+            }).toList());
+            Map<String, Object> places = serviceGroups.stream().filter(candidate -> Objects.equals(candidate.get("id"), group.get("groupId")))
+                    .findFirst().map(candidate -> map(candidate.get("places"))).orElse(Map.of());
+            if (places.get("line") instanceof String line && !line.isBlank()) {
+                Map<String, Object> item = new LinkedHashMap<>();
+                item.put("kind", "places");
+                item.put("name", "사진에 보이는 장소 전부");
+                item.put("detail", List.of(line));
+                item.put("label", "사진에 보이는 장소를 모두 겹치면: " + line);
+                item.put("assetIds", assetsOf(places.get("photos"), members));
+                Map<String, Object> check = mapCheck(places.get("map"));
+                if (check != null) item.put("mapCheck", check);
+                combinations.add(item);
+            }
             String alone = unitName(number(group.get("ownL"))), together = unitName(number(group.get("L")));
             String how = maps(group.get("by")).stream()
                     .map(by -> "사진 " + String.join("·", strings(by.get("photos"))) + "을(를) 함께 보면 " + by.get("label"))
@@ -206,6 +260,78 @@ final class CumulativeRemoteMapper {
                     + how + "(으)로 다시 " + together + "이(가) 돼요.");
             out.add(item);
         }
+        return out;
+    }
+
+    /**
+     * The score set against what one photo gives by itself: {@code alone} is the score of the photo that
+     * gives the most away were it the only one, {@code together} the run's score, {@code added} the
+     * difference (what having several photos adds), {@code addedReadTogether} what reading a place's
+     * photos together adds on top. {@code afterEdits} is the same once the cues are erased photo by
+     * photo ({@code together} there is {@code scoreAfterEdits}). Null when the service gives none.
+     */
+    private static Map<String, Object> accumulation(Map<String, Object> source, Map<String, Member> byInspection, Map<String, UUID> groupIds) {
+        if (source.isEmpty()) return null;
+        Map<String, Object> out = accumulationState(source, byInspection, groupIds);
+        Map<String, Object> after = map(source.get("afterEdits"));
+        if (!after.isEmpty()) {
+            Map<String, Object> edited = accumulationState(after, byInspection, groupIds);
+            edited.put("steps", (int) number(after.get("steps")));
+            out.put("afterEdits", edited);
+        }
+        return out;
+    }
+
+    private static Map<String, Object> accumulationState(Map<String, Object> source, Map<String, Member> byInspection, Map<String, UUID> groupIds) {
+        Map<String, Object> strongest = map(source.get("alone"));
+        Member member = byInspection.get(String.valueOf(strongest.get("photoId")));
+        Map<String, Object> alone = new LinkedHashMap<>();
+        alone.put("score", (int) number(strongest.get("score")));
+        alone.put("riskLevel", strongest.get("grade"));
+        alone.put("assetId", member == null ? null : member.assetId());
+        alone.put("groupId", groupIds.get(String.valueOf(strongest.get("groupId"))));
+        Map<String, Object> out = new LinkedHashMap<>();
+        out.put("alone", alone);
+        out.put("together", (int) number(source.get("together")));
+        out.put("riskLevel", source.get("grade"));
+        out.put("added", (int) number(source.get("added")));
+        out.put("addedReadTogether", (int) number(source.get("cross")));
+        out.put("text", source.get("text"));
+        return out;
+    }
+
+    /** How many groups stand at each status the service can still change or has settled. */
+    private static Map<String, Object> crossAnalysis(List<Map<String, Object>> groups) {
+        Map<String, Object> counts = new LinkedHashMap<>();
+        for (String status : List.of("done", "pending", "failed", "unavailable"))
+            counts.put(status, (int) groups.stream().filter(group -> status.equals(group.get("crossStatus"))).count());
+        return counts;
+    }
+
+    /**
+     * What the map count of a combination found: in how many spots its members stand together, in which
+     * area, and what was left after each member. {@code decided} false: counted, but the unit is still the
+     * model's (the area was only assumed and the count is an upper bound). No place and no position; null
+     * when the service counted nothing for the combination.
+     */
+    private static Map<String, Object> mapCheck(Object value) {
+        Map<String, Object> map = map(value);
+        if (map.isEmpty()) return null;
+        Map<String, Object> out = new LinkedHashMap<>();
+        out.put("verdict", map.get("verdict"));
+        out.put("decided", Boolean.TRUE.equals(map.get("decided")));
+        out.put("count", map.get("count") instanceof Number count ? count.intValue() : null);
+        out.put("area", map.get("area") instanceof String area ? area : null);
+        out.put("areaAssumed", map.get("areaAssumed") instanceof Boolean assumed ? assumed : null);
+        out.put("upperBound", map.get("upperBound") instanceof Boolean bound ? bound : null);
+        out.put("steps", maps(map.get("steps")).stream().map(step -> {
+            Map<String, Object> item = new LinkedHashMap<>();
+            item.put("label", step.get("label"));
+            item.put("count", step.get("count") instanceof Number count ? count.intValue() : null);
+            item.put("skipped", Boolean.TRUE.equals(step.get("skipped")));
+            return item;
+        }).toList());
+        out.put("text", map.get("note") instanceof String note ? note : null);
         return out;
     }
 

@@ -289,7 +289,7 @@ public class CumulativeAnalysisService {
             UUID inspectionId = photo.inspection().getInspectionId();
             request.add(new CumulativeScoreClient.Photo(inspectionId.toString(), request.size() + 1,
                     photo.latitude(), photo.longitude(), photo.visitDate().toString()));
-            members.add(new CumulativeRemoteMapper.Member(photo.asset().getId(), inspectionId, photo.contentHash(), cueTitles(photo)));
+            members.add(new CumulativeRemoteMapper.Member(photo.asset().getId(), inspectionId, photo.contentHash(), cueTitles(photo), cueLabels(photo)));
         }
         try {
             Map<String, Object> answer = scoreClient.score(place.getLatitude(), place.getLongitude(), request);
@@ -351,7 +351,7 @@ public class CumulativeAnalysisService {
                 double specificity = specificity(cue);
                 if (specificity <= 0) continue;
                 cues.add(new CueEvidence(photo, String.valueOf(cue.getOrDefault("id", "")),
-                        readableCue(cue), specificity, editable(cue)));
+                        readableCue(cue), cardLabel(cue), specificity, editable(cue)));
             }
         }
         double specificity = cues.stream().mapToDouble(CueEvidence::specificity).max().orElse(0);
@@ -391,6 +391,24 @@ public class CumulativeAnalysisService {
             titles.put(String.valueOf(cue.get("id")), readableCue(cue));
         }
         return titles;
+    }
+
+    /** {@code riskFactors[].id -> display.title}: the card wording of the cues the inspection worded. */
+    private Map<String, String> cueLabels(PhotoEvidence photo) {
+        Map<String, String> labels = new LinkedHashMap<>();
+        if (photo.analysis().get("riskFactors") instanceof List<?> factors) for (Object item : factors) {
+            if (!(item instanceof Map<?, ?> rawCue) || rawCue.get("id") == null) continue;
+            @SuppressWarnings("unchecked") Map<String, Object> cue = (Map<String, Object>) rawCue;
+            String label = cardLabel(cue);
+            if (label != null) labels.put(String.valueOf(cue.get("id")), label);
+        }
+        return labels;
+    }
+
+    /** What the cue is in its photo, as the single-photo result words it ({@code display.title}); null without one. */
+    private static String cardLabel(Map<String, Object> cue) {
+        return cue.get("display") instanceof Map<?, ?> display && display.get("title") instanceof String text && !text.isBlank()
+                ? text.trim() : null;
     }
 
     /** A cue an edit can cover: it has a place in the photo, or it is the photo's metadata (removed on re-encoding). */
@@ -498,7 +516,7 @@ public class CumulativeAnalysisService {
         }
     }
 
-    private record CueEvidence(PhotoEvidence photo, String id, String title, double specificity, boolean editable) {}
+    private record CueEvidence(PhotoEvidence photo, String id, String title, String label, double specificity, boolean editable) {}
 
     private record GroupEvidence(UUID groupId, String name, List<PhotoEvidence> photos,
                                  List<PhotoEvidence> uniquePhotos, List<CueEvidence> cues,
@@ -538,10 +556,17 @@ public class CumulativeAnalysisService {
             result.put("riskLevel", CumulativePriority.riskLevel(specificity));
             result.put("centerAssetId", centerAssetId);
             result.put("repeatContribution", Math.round(repeatContribution * 10_000.0) / 10_000.0);
-            result.put("evidence", cues.stream().map(cue -> Map.of(
-                    "assetId", cue.photo().asset().getId(),
-                    "inspectionId", cue.photo().inspection().getInspectionId(),
-                    "cueId", cue.id(), "title", cue.title(), "specificity", cue.specificity())).toList());
+            result.put("evidence", cues.stream().map(cue -> {
+                Map<String, Object> item = new LinkedHashMap<>();
+                item.put("assetId", cue.photo().asset().getId());
+                item.put("inspectionId", cue.photo().inspection().getInspectionId());
+                item.put("cueId", cue.id());
+                item.put("title", cue.title());
+                // What the cue is in this photo; the title is the kind of cue, shared between photos.
+                if (cue.label() != null) item.put("display", Map.of("title", cue.label()));
+                item.put("specificity", cue.specificity());
+                return item;
+            }).toList());
             return result;
         }
     }
