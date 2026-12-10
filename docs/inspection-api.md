@@ -23,7 +23,7 @@
 }
 ```
 
-`GET /api/assets`는 목록, `GET /api/assets/{assetId}`는 상세, `GET /api/assets/{assetId}/content`는 비공개 이미지 바이트를 돌려줍니다. 라벨은 `PUT /api/assets/{assetId}/labels`에 `{"labels":["집"]}`로 교체하며, 자산 삭제는 `DELETE /api/assets/{assetId}`입니다. 수정 자산은 `assetRole=edited`, `parentAssetId`에 원본 자산 ID를 표시합니다. EXIF가 없거나 읽을 수 없는 경우에도 업로드는 성공하고 `locationStatus`는 `unavailable`이 됩니다. GPS 좌표와 파일 저장 키는 일반 응답에 포함하지 않습니다.
+`GET /api/assets`는 목록, `GET /api/assets/{assetId}`는 상세, `GET /api/assets/{assetId}/content`는 비공개 이미지 바이트를 돌려줍니다. 라벨은 `PUT /api/assets/{assetId}/labels`에 `{"labels":["집"]}`로 교체하며, 자산 삭제는 `DELETE /api/assets/{assetId}`입니다(분석 기록·보호 편집·장소 연결도 함께 삭제, 아래 참고). 수정 자산은 `assetRole=edited`, `parentAssetId`에 원본 자산 ID를 표시합니다. EXIF가 없거나 읽을 수 없는 경우에도 업로드는 성공하고 `locationStatus`는 `unavailable`이 됩니다. GPS 좌표와 파일 저장 키는 일반 응답에 포함하지 않습니다.
 
 현재 구현은 로컬 개발용 저장 방식이며 사진 갤러리는 아직 설치 단위로 격리되지 않습니다. 누적 분석의 민감 장소·실행 이력은 `X-Installation-Id`별로 구분하지만, 이 헤더는 로그인 인증이 아닙니다. 이 계약을 다중 사용자 프로덕션 API로 간주하지 않습니다. 자산 삭제 뒤 분석 기록을 처리하는 규칙은 후속 설계 대상입니다.
 
@@ -208,6 +208,34 @@ X-App-Api-Key: <앱 키>
 ```
 
 존재하지 않는 자산은 404입니다. 이 API는 사진 한 장의 개별 실행 기록만 제공합니다.
+
+## DELETE /api/inspections/{inspectionId}
+
+앱의 검사 기록에서 기록 하나를 지울 때 호출합니다(2026-12-10 추가). 본문은 없고 응답은 `204 No Content`입니다.
+
+- 이 분석 기록과, 이 기록으로 만든 보호 편집(수정 사진과 그 재검사)을 함께 삭제합니다. 분석 서버에 남은 결과도 지웁니다.
+- 이 기록이 사진의 마지막 분석 기록이면 사진까지 삭제합니다. 이때 처리는 `DELETE /api/assets/{assetId}`와 같습니다. 같은 사진에 다른 분석 기록이 남아 있으면 사진은 그대로 둡니다.
+- `inspectionId`가 아직 없는 `submitting` 기록은 처음 요청에 쓴 `Idempotency-Key` 값으로 지울 수 있습니다.
+- 분석이나 보호 편집이 아직 진행 중이면 `409 DATA_IN_USE`, 모르는 ID이거나 로그인 모드에서 다른 사용자의 기록이면 404입니다.
+
+```http
+DELETE /api/inspections/33333333-3333-4333-8333-333333333333
+X-App-Api-Key: <앱 키>
+```
+
+## DELETE /api/assets/{assetId}
+
+사진 한 장과 거기서 나온 자료를 모두 삭제합니다. 대상은 사진 파일, 이 사진의 분석 기록, 이 사진으로 만든 보호 편집(수정 사진과 재검사), 장소 연결입니다. 응답은 `204 No Content`입니다. 이전에는 사진 파일과 자산 메타데이터만 지워서 분석 기록이 남았습니다. 이미 저장된 누적 분석 결과 스냅샷은 남고, 앱은 지워진 사진을 빼고 보여 줍니다. 진행 중인 분석이나 편집이 있으면 `409 DATA_IN_USE`입니다.
+
+## DELETE /api/cumulative-runs/{runId}
+
+누적 분석 결과 스냅샷 하나를 지웁니다(2026-12-10 추가). 장소와 장소에 연결한 사진은 그대로 남습니다. `X-Installation-Id`가 장소를 등록한 설치와 다르거나 모르는 결과이면 404이고, 성공하면 `204 No Content`입니다.
+
+```http
+DELETE /api/cumulative-runs/44444444-4444-4444-8444-444444444444
+X-App-Api-Key: <앱 키>
+X-Installation-Id: <설치 ID>
+```
 
 ## 다량 단독 분석
 

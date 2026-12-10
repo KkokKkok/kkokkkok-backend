@@ -137,11 +137,15 @@ paths:
     delete:
       tags: [자산]
       summary: 자산 삭제
-      description: 자산 이미지 파일과 메타데이터를 삭제합니다. 파생 자산·분석 기록과의 전체 삭제 정책은 미정입니다.
+      description: |
+        자산 이미지 파일과 메타데이터를 삭제합니다. 이 사진의 분석 기록, 이 사진으로 만든 보호 편집(수정 사진과 재검사 포함),
+        장소 연결도 함께 삭제합니다. 누적 분석 결과 스냅샷은 남습니다.
+        진행 중인 분석이나 편집이 있으면 409 `DATA_IN_USE`를 반환합니다.
       operationId: deleteAsset
       responses:
         '204': { description: 삭제 완료 }
         '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
         '401': { $ref: '#/components/responses/Unauthorized' }
   /api/assets/{assetId}/content:
     parameters:
@@ -319,6 +323,20 @@ paths:
             application/json:
               schema: { $ref: '#/components/schemas/InspectionResult' }
         '404': { $ref: '#/components/responses/NotFound' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+    delete:
+      tags: [단독 분석]
+      summary: 검사 기록 하나 삭제
+      description: |
+        분석 기록 하나와 그 기록으로 만든 보호 편집(수정 사진과 재검사 포함)을 삭제합니다.
+        이 기록이 사진의 마지막 분석 기록이면 `DELETE /api/assets/{assetId}`처럼 사진까지 삭제합니다.
+        `inspectionId`가 아직 없는 요청은 `Idempotency-Key`로 보낸 요청 ID로 삭제할 수 있습니다.
+        분석이나 편집이 진행 중이면 409 `DATA_IN_USE`를 반환합니다.
+      operationId: deleteInspection
+      responses:
+        '204': { description: 삭제 완료 }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
         '401': { $ref: '#/components/responses/Unauthorized' }
   /api/edits:
     post:
@@ -566,6 +584,13 @@ paths:
           content:
             application/json:
               schema: { $ref: '#/components/schemas/CumulativeRun' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    delete:
+      tags: [누적 분석]
+      summary: 누적 분석 결과 하나 삭제
+      description: 이 결과 스냅샷만 삭제합니다. 장소와 장소에 연결한 사진은 남습니다.
+      responses:
+        '204': { description: 삭제 완료 }
         '404': { $ref: '#/components/responses/NotFound' }
   /api/cumulative-runs/place/{placeId}:
     parameters:

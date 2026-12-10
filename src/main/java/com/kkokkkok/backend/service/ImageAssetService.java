@@ -125,12 +125,6 @@ public class ImageAssetService {
     }
 
     @Transactional
-    public void delete(UUID id) {
-        ImageAsset asset = find(id);
-        storage.delete(asset.getStorageKey());
-        repository.delete(asset);
-    }
-
     private ImageAsset find(UUID id) {
         var asset = repository.findById(id).orElseThrow(() -> new ApiFailure(404, "ASSET_NOT_FOUND", "사진을 찾을 수 없습니다."));
         ownership.require(asset.getOwnerInstallationId());
