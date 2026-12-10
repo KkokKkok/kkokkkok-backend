@@ -107,9 +107,14 @@ final class CumulativeRemoteMapper {
         fields.put("combinationComponent", number(api.get("B")));
         fields.put("groups", groups);
         fields.put("photoOrder", members.stream().map(Member::assetId).toList());
-        fields.put("reasons", maps(api.get("sentences")).stream().map(line -> String.valueOf(line.get("text"))).toList());
-        fields.put("edits", edits(api, byInspection, groupIds));
         Map<String, Object> residual = map(api.get("residual"));
+        // What a client that draws only the reasons would otherwise not show: see notes().
+        List<Map<String, Object>> notes = notes(api, residual);
+        List<String> reasons = new ArrayList<>(maps(api.get("sentences")).stream().map(line -> String.valueOf(line.get("text"))).toList());
+        notes.forEach(note -> reasons.add(String.valueOf(note.get("text"))));
+        fields.put("reasons", reasons);
+        fields.put("notes", notes);
+        fields.put("edits", edits(api, byInspection, groupIds));
         fields.put("scoreAfterEdits", residual.get("S"));
         fields.put("scoreAfterEditsReadTogether", residual.get("SCross"));
         fields.put("crossWarnings", warnings(residual, members, groupIds, maps(api.get("groups"))));
@@ -209,6 +214,39 @@ final class CumulativeRemoteMapper {
             }).toList());
             out.add(item);
         }
+        return out;
+    }
+
+    /**
+     * Sentences beside the score's own reasons, each {@code {kind, text}} and each also a last line of
+     * {@code reasons}, kept to one paragraph: what reading the photos together narrows the place down to,
+     * as the map counted it. Of the combinations across photos ({@code combination}) and of every kind of
+     * place the photos show ({@code places}), over all groups, the one count with the fewest spots is
+     * said. A group that has a cross warning says its own there and is left out. {@code pending}: the
+     * analysis across photos is still running, so a later run may say more.
+     */
+    private static List<Map<String, Object>> notes(Map<String, Object> api, Map<String, Object> residual) {
+        List<Object> warned = maps(residual.get("reopened")).stream().map(group -> group.get("groupId")).toList();
+        boolean pending = false;
+        String kind = null, text = null;
+        double fewest = Double.MAX_VALUE;
+        for (Map<String, Object> group : maps(api.get("groups"))) {
+            pending |= "pending".equals(group.get("crossStatus"));
+            if (warned.contains(group.get("id"))) continue;
+            List<Map<String, Object>> counted = new ArrayList<>(maps(group.get("cross")));
+            Map<String, Object> places = new LinkedHashMap<>(map(group.get("places")));
+            if (!places.isEmpty()) { places.put("places", true); counted.add(places); }
+            for (Map<String, Object> item : counted) {
+                if (!(map(item.get("map")).get("count") instanceof Number count) || !(item.get("short") instanceof String line) || line.isBlank()) continue;
+                if (count.doubleValue() >= fewest) continue;
+                fewest = count.doubleValue();
+                kind = item.containsKey("places") ? "places" : "combination";
+                text = line;
+            }
+        }
+        List<Map<String, Object>> out = new ArrayList<>();
+        if (text != null) out.add(new LinkedHashMap<>(Map.of("kind", kind, "text", text)));
+        if (pending) out.add(new LinkedHashMap<>(Map.of("kind", "pending", "text", "사진을 함께 읽는 분석이 진행 중이에요. 1~2분 뒤 다시 실행하면 결과가 더해져요.")));
         return out;
     }
 

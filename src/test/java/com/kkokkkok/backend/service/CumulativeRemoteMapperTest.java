@@ -186,6 +186,25 @@ class CumulativeRemoteMapperTest {
         assertNull(fields.get("accumulation"));
     }
 
+    @Test void addsWhatElseTheServiceFoundToTheReasons() {
+        Map<String, Object> fields = CumulativeRemoteMapper.fields(answer("""
+                {"algorithmVersion":"exposure-score-v4","score":50,"grade":"caution","A":0,"B":0.5,"sentences":[{"kind":"single","text":"합성 이유"}],"edits":[],
+                 "residual":{"steps":0,"S":50,"SCross":50,"reopened":[],"left":[]},
+                 "accumulation":{"alone":{"score":50,"grade":"caution","photoId":"%s","groupId":"P1"},"together":50,"grade":"caution","added":0,"cross":0,"text":"합성 비교 문장."},
+                 "groups":[{"id":"P1","name":"합성 가게","photoIds":["%s","%s"],"L":1,"k":1,"band":"500m","repeat":0,"deciding":[],"crossStatus":"done","crossMap":"checked",
+                            "places":{"line":"합성 장소 문장.","short":"합성 장소 짧은 문장.","photos":[1,2],"map":{"verdict":"kept","count":5,"steps":[]}},
+                            "cross":[{"type":"A1","unit":"few","photos":[1,2],"members":[],"label":"합성 둘 조합","detail":["합성 이유.","합성시 안에서 최대 40곳이에요."],"short":"합성 둘 짧은 문장.","map":{"verdict":"kept","count":40,"steps":[]}},
+                                     {"type":"A2","unit":"point","photos":[1,2],"members":[],"label":"합성 셋 조합","detail":["합성시 안에서 최대 3곳이에요."],"short":"합성 셋 짧은 문장.","map":{"verdict":"kept","count":3,"steps":[]}},
+                                     {"type":"A1","unit":"few","photos":[1,2],"members":[],"label":"합성 넷 조합","detail":["합성시 안에서 최대 90곳이에요."],"map":{"verdict":"kept","count":90,"steps":[]}},
+                                     {"type":"A1","unit":"few","photos":[1,2],"members":[],"label":"세지 않은 조합","detail":["합성 이유."],"map":null}]},
+                           {"id":"P2","name":"다른 곳","photoIds":["%s"],"L":0.2,"k":1,"band":"500m","repeat":0,"deciding":[],"crossStatus":"pending","crossMap":null,"cross":[]}],
+                 "excluded":{"missing":[],"notJudged":[]}}
+                """.formatted(RUN_1, RUN_1, RUN_2, RUN_3)), MEMBERS);
+        // The score's own reason, then one paragraph: the count with the fewest spots; and what is still running.
+        assertEquals(List.of("합성 이유", "합성 셋 짧은 문장.", "사진을 함께 읽는 분석이 진행 중이에요. 1~2분 뒤 다시 실행하면 결과가 더해져요."), fields.get("reasons"));
+        assertEquals(List.of("combination", "pending"), ((List<?>) fields.get("notes")).stream().map(note -> ((Map<?, ?>) note).get("kind")).toList());
+    }
+
     @Test void setsTheScoreAgainstOnePhotoByItself() {
         Map<String, Object> fields = CumulativeRemoteMapper.fields(answer("""
                 {"algorithmVersion":"exposure-score-v4","score":75,"grade":"high","A":0.5,"B":0.5,"sentences":[],"edits":[],
