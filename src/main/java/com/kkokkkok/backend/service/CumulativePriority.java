@@ -104,16 +104,19 @@ final class CumulativePriority {
                 if (!(group.get("assetIds") instanceof List<?> assetIds) || !assetIds.contains(pick.id())) continue;
                 photo.put("groupId", group.get("groupId"));
                 String title = null;
+                Object display = null;
                 double strongest = 0;
                 int count = 0;
                 if (group.get("evidence") instanceof List<?> evidence) for (Object item : evidence) {
                     if (!(item instanceof Map<?, ?> cue) || !pick.id().equals(cue.get("assetId"))) continue;
                     count++;
                     double specificity = cue.get("specificity") instanceof Number number ? number.doubleValue() : 0;
-                    if (title == null || specificity > strongest) { title = String.valueOf(cue.get("title")); strongest = specificity; }
+                    if (title == null || specificity > strongest) { title = String.valueOf(cue.get("title")); display = cue.get("display"); strongest = specificity; }
                     if (photo.get("inspectionId") == null && cue.get("inspectionId") != null) photo.put("inspectionId", cue.get("inspectionId"));
                 }
                 photo.put("topCueTitle", title);
+                // That cue's card wording from its single-photo inspection, when it has one.
+                if (display != null) photo.put("topCueDisplay", display);
                 photo.put("cueCount", count);
                 photo.put("riskLevel", riskLevel(strongest));
             }

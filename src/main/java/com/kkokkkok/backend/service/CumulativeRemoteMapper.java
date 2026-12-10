@@ -20,9 +20,13 @@ final class CumulativeRemoteMapper {
     /**
      * A photo sent to the service, in request order. {@code cueTitles} are the titles its single-photo
      * inspection gave its cues ({@code riskFactors[].id -> title}), so a cue is named here as there.
+     * {@code cueDisplays} are the card wordings of that inspection ({@code riskFactors[].id -> {title, reason}}),
+     * for the cues that have one.
      */
-    record Member(UUID assetId, UUID inspectionId, String contentHash, Map<String, String> cueTitles) {
-        Member(UUID assetId, UUID inspectionId, String contentHash) { this(assetId, inspectionId, contentHash, Map.of()); }
+    record Member(UUID assetId, UUID inspectionId, String contentHash, Map<String, String> cueTitles,
+                  Map<String, Map<String, String>> cueDisplays) {
+        Member(UUID assetId, UUID inspectionId, String contentHash, Map<String, String> cueTitles) { this(assetId, inspectionId, contentHash, cueTitles, Map.of()); }
+        Member(UUID assetId, UUID inspectionId, String contentHash) { this(assetId, inspectionId, contentHash, Map.of(), Map.of()); }
     }
 
     static Map<String, Object> fields(Map<String, Object> api, List<Member> members) {
@@ -110,6 +114,8 @@ final class CumulativeRemoteMapper {
     /**
      * One item per cue per photo, as the provisional calculation gives them: {@code assetId},
      * {@code inspectionId}, {@code cueId}, {@code title}, {@code specificity}; the strongest first.
+     * {@code display} ({@code title}, {@code reason}) is added when the cue's single-photo inspection
+     * has a card wording: what to show for the cue. {@code title} stays what tells cues apart.
      * Writing is named by its letters, the same in every photo it is read in; any other cue by the
      * title of its single-photo inspection. {@code specificity} is the strongest the cue reaches in
      * its photo: its own, or that of a combination within the photo ({@code combination}, its type).
@@ -132,6 +138,8 @@ final class CumulativeRemoteMapper {
                 item.put("inspectionId", member.inspectionId());
                 item.put("cueId", cueId);
                 item.put("title", writing || inspected == null || inspected.isBlank() ? String.valueOf(clue.get("label")) : inspected);
+                Map<String, String> wording = member.cueDisplays().get(cueId);
+                if (wording != null) item.put("display", wording);
                 item.put("specificity", number(clue.get("s")));
                 if (clue.get("combination") != null) item.put("combination", clue.get("combination"));
                 out.add(item);

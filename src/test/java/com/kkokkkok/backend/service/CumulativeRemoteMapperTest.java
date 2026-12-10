@@ -31,6 +31,35 @@ class CumulativeRemoteMapperTest {
         return new ObjectMapper().readValue(json, new TypeReference<>() {});
     }
 
+    @Test void addsTheSinglePhotoCardWordingToACueThatHasOne() {
+        Map<String, Object> api = answer("""
+                {"score":80,"grade":"high","A":0.5,"B":0,
+                 "priority":{"SBefore":80,"SAfter":40,"photos":[{"id":"%s","reduction":40,"share":40.0}]},
+                 "groups":[{"id":"P1","name":"합성 간판","photoIds":["%s","%s"],"L":1,"k":2,"band":"500m",
+                            "photos":[{"id":"%s","clues":[{"clueId":"clue-1","label":"'합성 간판' 글자","text":"합성 간판","s":1},
+                                                           {"clueId":"clue-4","label":"시각 단서(gate)","text":null,"s":0.6}]},
+                                      {"id":"%s","clues":[{"clueId":"clue-2","label":"'합성 간판' 글자","text":"합성 간판","s":1}]}]}]}
+                """.formatted(RUN_1, RUN_1, RUN_2, RUN_1, RUN_2));
+        Map<String, String> sign = Map.of("title", "합성 건물 간판 \"합성 간판\"", "reason", "상호 전체 판독");
+        Map<String, String> gate = Map.of("title", "합성 벽돌 정문");
+        List<CumulativeRemoteMapper.Member> members = List.of(
+                new CumulativeRemoteMapper.Member(ASSET_1, RUN_1, "hash-1", Map.of("clue-4", "합성 외관"), Map.of("clue-1", sign, "clue-4", gate)),
+                new CumulativeRemoteMapper.Member(ASSET_2, RUN_2, "hash-2"));
+
+        Map<String, Object> fields = CumulativeRemoteMapper.fields(api, members);
+        Map<?, ?> group = (Map<?, ?>) ((List<?>) fields.get("groups")).get(0);
+        // The title still tells the cues apart (the same writing has the same title in both photos);
+        // display is what to show, and only the photo whose inspection worded the cue has it.
+        assertEquals(List.of(
+                Map.of("assetId", ASSET_1, "inspectionId", RUN_1, "cueId", "clue-1", "title", "'합성 간판' 글자", "display", sign, "specificity", 1.0),
+                Map.of("assetId", ASSET_2, "inspectionId", RUN_2, "cueId", "clue-2", "title", "'합성 간판' 글자", "specificity", 1.0),
+                Map.of("assetId", ASSET_1, "inspectionId", RUN_1, "cueId", "clue-4", "title", "합성 외관", "display", gate, "specificity", 0.6)),
+                group.get("evidence"));
+        Map<?, ?> pick = (Map<?, ?>) ((List<?>) ((Map<?, ?>) fields.get("protectionPriority")).get("photos")).get(0);
+        assertEquals("'합성 간판' 글자", pick.get("topCueTitle"));
+        assertEquals(sign, pick.get("topCueDisplay"));
+    }
+
     @Test void keepsTheExistingFieldsAndAddsReasonsEditsAndWarnings() {
         Map<String, Object> api = answer("""
                 {"algorithmVersion":"exposure-score-v4","score":91,"grade":"high","A":0.5,"B":0.82,"m":2.5,

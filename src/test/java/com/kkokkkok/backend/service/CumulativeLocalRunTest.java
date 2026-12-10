@@ -65,6 +65,13 @@ class CumulativeLocalRunTest {
                 : Map.of("id", id, "title", title, "modelRisk", risk);
     }
 
+    /** A cue with the single-photo card wording (riskFactors[].display). */
+    private static Map<String, Object> worded(Map<String, Object> cue, String title, String reason) {
+        Map<String, Object> out = new java.util.LinkedHashMap<>(cue);
+        out.put("display", Map.of("title", title, "reason", reason));
+        return out;
+    }
+
     @SafeVarargs
     private UUID photo(UUID placeId, double latitude, int day, byte seed, Map<String, Object>... cues) {
         UUID id = UUID.randomUUID();
@@ -88,7 +95,7 @@ class CumulativeLocalRunTest {
         // whose only cue has no place in the photo (an edit cannot cover it).
         UUID first = photo(place.getId(), 10.0001, 1, (byte) 1, cue("c1", "합성 간판", "high", true));
         UUID second = photo(place.getId(), 10.0002, 2, (byte) 2, cue("c1", "합성 간판", "high", true));
-        UUID third = photo(place.getId(), 10.003, 3, (byte) 3, cue("c1", "합성 외관", "medium", true), cue("c2", "합성 분위기", "low", false));
+        UUID third = photo(place.getId(), 10.003, 3, (byte) 3, worded(cue("c1", "합성 외관", "medium", true), "합성 벽돌 아치형 정문", "특징적 외관 · 합성 근거"), cue("c2", "합성 분위기", "low", false));
         UUID fourth = photo(place.getId(), 10.006, 4, (byte) 4, cue("c1", "합성 추정", "high", false));
 
         Map<String, Object> run = service.run(owner, place.getId(), List.of(first, second, third, fourth));
@@ -110,6 +117,14 @@ class CumulativeLocalRunTest {
         Map<String, Object> pick = picks.stream().filter(item -> third.equals(item.get("assetId"))).findFirst().orElseThrow();
         assertEquals(middle.get("groupId"), pick.get("groupId"));
         assertEquals("합성 외관", pick.get("topCueTitle"));
+        // The card wording of the single-photo inspection comes along where a cue has one; the title stays.
+        assertEquals(Map.of("title", "합성 벽돌 아치형 정문", "reason", "특징적 외관 · 합성 근거"), pick.get("topCueDisplay"));
+        @SuppressWarnings("unchecked") List<Map<String, Object>> middleEvidence = (List<Map<String, Object>>) middle.get("evidence");
+        Map<String, Object> wordedCue = middleEvidence.stream().filter(item -> "c1".equals(item.get("cueId"))).findFirst().orElseThrow();
+        assertEquals("합성 외관", wordedCue.get("title"));
+        assertEquals(Map.of("title", "합성 벽돌 아치형 정문", "reason", "특징적 외관 · 합성 근거"), wordedCue.get("display"));
+        assertTrue(middleEvidence.stream().filter(item -> "c2".equals(item.get("cueId"))).noneMatch(item -> item.containsKey("display")));
+        assertTrue(picks.stream().filter(item -> first.equals(item.get("assetId"))).noneMatch(item -> item.containsKey("topCueDisplay")));
         assertEquals(2, pick.get("cueCount"));
         assertEquals("caution", pick.get("riskLevel"));
 

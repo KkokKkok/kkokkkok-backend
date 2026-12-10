@@ -94,6 +94,7 @@ Content-Type: application/json
   - `groups[].evidence`: 임시 계산과 같이 사진마다 단서 하나씩입니다(`assetId`, `inspectionId`, `cueId`, `title`, `specificity`). `cueId`는 그 사진 검사의 `riskFactors[].id`입니다.
     - 위치를 좁히지 못하는 단서(국가·광역 단위)는 넣지 않습니다. 그래서 `evidence`에 `assetId`가 없는 사진은 단서가 없는 사진입니다.
     - `title`: 글자 단서는 읽힌 글자(`'○○' 글자`)이고, 같은 글자가 여러 사진에서 읽히면 같은 제목입니다. 그 밖의 단서는 사진 검사의 `riskFactors[].title`입니다.
+    - `display` (2026-12-10 추가, 두 계산 공통): 그 단서의 사진 검사에 단서 카드 문구(`riskFactors[].display`)가 있으면 그대로 실어 줍니다. `{"title":"합성 건물 간판 \"합성 간판\"","reason":"상호 전체 판독 · 체인 표시 없음"}` 형태이고 `reason`은 없을 수 있습니다. 문구가 없는 단서(낮음 단서, 문구를 만들지 못한 단서, 문구 추가 전의 검사)에는 이 필드가 없습니다. 앱은 `display.title`이 있으면 그것을 보여 주고 없으면 `title`을 보여 줍니다. 같은 단서인지는 계속 `title`로 구분합니다(`display.title`은 사진마다 표현이 달라 구분에 쓰지 않습니다). 이 변경 전에 저장된 실행 결과에는 없습니다.
     - `specificity`: 그 사진 안에서 이 단서가 닿는 가장 좁은 값입니다. 단서 혼자의 값이거나, 사진 한 장 안의 조합에 든 단서는 그 조합의 값입니다(이때 `combination`에 조합 유형). 사진 간 조합은 넣지 않습니다.
     - 값이 큰 단서가 앞에 옵니다. 그룹의 `specificity`는 `evidence`의 최댓값과 같습니다.
   - `reasons`: 점수의 근거 문장
@@ -127,6 +128,7 @@ Content-Type: application/json
   - 사진별 감점은 고른 사진들의 Shapley 값(편집 순서를 모두 따졌을 때의 평균 기여)으로 나누고, 반올림한 점수의 감점과 합이 맞도록 정수로 배분합니다. 그래서 `scoreReduction`은 "이 사진만 고쳤을 때의 감점"이 아니라 "함께 고쳤을 때 이 사진의 몫"입니다.
   - `scoreReductionExact`는 정수로 배분하기 전의 몫(소수 둘째 자리)입니다. 드러난 장소가 많아 점수가 100 근처에 붙어 있으면 사진 한 장의 몫이 1점보다 작아 `scoreReduction`이 0으로 나올 수 있습니다.
   - `topCueTitle`, `cueCount`, `riskLevel`은 그 사진의 `evidence`에서 가장 강한 단서의 제목, 단서 수, 그 단서의 등급입니다.
+  - `topCueDisplay` (2026-12-10 추가): 그 단서의 `evidence[].display`입니다. 문구가 없는 단서면 이 필드가 없고, 앱은 `topCueTitle`을 보여 줍니다.
 - `groups[].map`: 그룹의 위치입니다. **로그인 모드에서 인증된 소유자에게만** 넣습니다(장소의 `latitude`·`longitude`와 같은 기준). 그 밖의 모드에서는 이 필드가 없습니다.
 
 ```json

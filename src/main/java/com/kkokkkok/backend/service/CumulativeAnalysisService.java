@@ -289,7 +289,7 @@ public class CumulativeAnalysisService {
             UUID inspectionId = photo.inspection().getInspectionId();
             request.add(new CumulativeScoreClient.Photo(inspectionId.toString(), request.size() + 1,
                     photo.latitude(), photo.longitude(), photo.visitDate().toString()));
-            members.add(new CumulativeRemoteMapper.Member(photo.asset().getId(), inspectionId, photo.contentHash(), cueTitles(photo)));
+            members.add(new CumulativeRemoteMapper.Member(photo.asset().getId(), inspectionId, photo.contentHash(), cueTitles(photo), cueDisplays(photo)));
         }
         try {
             Map<String, Object> answer = scoreClient.score(place.getLatitude(), place.getLongitude(), request);
@@ -351,7 +351,7 @@ public class CumulativeAnalysisService {
                 double specificity = specificity(cue);
                 if (specificity <= 0) continue;
                 cues.add(new CueEvidence(photo, String.valueOf(cue.getOrDefault("id", "")),
-                        readableCue(cue), specificity, editable(cue)));
+                        readableCue(cue), cardWording(cue), specificity, editable(cue)));
             }
         }
         double specificity = cues.stream().mapToDouble(CueEvidence::specificity).max().orElse(0);
@@ -391,6 +391,31 @@ public class CumulativeAnalysisService {
             titles.put(String.valueOf(cue.get("id")), readableCue(cue));
         }
         return titles;
+    }
+
+    /**
+     * {@code riskFactors[].id -> display} of the photo's inspection: the card wording the single-photo
+     * result shows for a cue (a noun phrase and one line of reason). Only cues that have one.
+     */
+    private Map<String, Map<String, String>> cueDisplays(PhotoEvidence photo) {
+        Map<String, Map<String, String>> displays = new LinkedHashMap<>();
+        if (photo.analysis().get("riskFactors") instanceof List<?> factors) for (Object item : factors) {
+            if (!(item instanceof Map<?, ?> rawCue) || rawCue.get("id") == null) continue;
+            @SuppressWarnings("unchecked") Map<String, Object> cue = (Map<String, Object>) rawCue;
+            Map<String, String> wording = cardWording(cue);
+            if (wording != null) displays.put(String.valueOf(cue.get("id")), wording);
+        }
+        return displays;
+    }
+
+    /** {@code {title, reason}} from a cue's {@code display}, or null when it has no title to show. */
+    static Map<String, String> cardWording(Map<String, Object> cue) {
+        if (!(cue.get("display") instanceof Map<?, ?> display)) return null;
+        if (!(display.get("title") instanceof String title) || title.isBlank()) return null;
+        Map<String, String> wording = new LinkedHashMap<>();
+        wording.put("title", title.trim());
+        if (display.get("reason") instanceof String reason && !reason.isBlank()) wording.put("reason", reason.trim());
+        return wording;
     }
 
     /** A cue an edit can cover: it has a place in the photo, or it is the photo's metadata (removed on re-encoding). */
@@ -498,7 +523,7 @@ public class CumulativeAnalysisService {
         }
     }
 
-    private record CueEvidence(PhotoEvidence photo, String id, String title, double specificity, boolean editable) {}
+    private record CueEvidence(PhotoEvidence photo, String id, String title, Map<String, String> display, double specificity, boolean editable) {}
 
     private record GroupEvidence(UUID groupId, String name, List<PhotoEvidence> photos,
                                  List<PhotoEvidence> uniquePhotos, List<CueEvidence> cues,
@@ -538,10 +563,17 @@ public class CumulativeAnalysisService {
             result.put("riskLevel", CumulativePriority.riskLevel(specificity));
             result.put("centerAssetId", centerAssetId);
             result.put("repeatContribution", Math.round(repeatContribution * 10_000.0) / 10_000.0);
-            result.put("evidence", cues.stream().map(cue -> Map.of(
-                    "assetId", cue.photo().asset().getId(),
-                    "inspectionId", cue.photo().inspection().getInspectionId(),
-                    "cueId", cue.id(), "title", cue.title(), "specificity", cue.specificity())).toList());
+            result.put("evidence", cues.stream().map(cue -> {
+                Map<String, Object> item = new LinkedHashMap<>();
+                item.put("assetId", cue.photo().asset().getId());
+                item.put("inspectionId", cue.photo().inspection().getInspectionId());
+                item.put("cueId", cue.id());
+                item.put("title", cue.title());
+                // The single-photo card wording of the cue, when its inspection has one: shown in place of the title.
+                if (cue.display() != null) item.put("display", cue.display());
+                item.put("specificity", cue.specificity());
+                return item;
+            }).toList());
             return result;
         }
     }
