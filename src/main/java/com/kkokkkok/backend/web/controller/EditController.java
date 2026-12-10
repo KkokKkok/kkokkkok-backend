@@ -24,4 +24,8 @@ public class EditController {
 
     @GetMapping("/{editId}")
     public EditResponse get(@PathVariable UUID editId) { return service.get(editId); }
+
+    /** Runs the re-inspection of a finished edit again after it failed; a running or finished one is returned as it is. */
+    @PostMapping("/{editId}/verification")
+    public EditResponse retryVerification(@PathVariable UUID editId) { return service.retryVerification(editId); }
 }

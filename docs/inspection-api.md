@@ -380,6 +380,14 @@ stub은 즉시 처리하므로 성공 시 `201 Created`를 반환합니다. 요�
 
 수정 자산은 동일한 분석 드라이버로 재검사되고, 최초 응답에는 재검사 ID와 마지막으로 확인된 상태가 포함됩니다. 최신 상태·결과는 `GET /api/inspections/{verificationInspectionId}`에서 조회합니다. `GET /api/edits/{editId}`는 편집 기록을 다시 반환합니다. 같은 idempotency key와 같은 입력은 기존 작업을 반환하고, 다른 입력은 409입니다. 모의 수정본에는 원본과 같은 이미지 바이트가 있을 수 있으므로 `mock: true`인 결과를 보호된 사진으로 사용하면 안 됩니다.
 
+재검사가 실패했거나(`GET /api/inspections/{verificationInspectionId}`의 `status`가 `failed`·`cancelled`) 시작되지 못했을 때는 `POST /api/edits/{editId}/verification`(본문 없음)으로 다시 요청합니다. 새 재검사를 만들어 편집 기록에 연결하고, 응답은 `GET /api/edits/{editId}`와 같은 형식이며 `verificationInspectionId`가 새 ID로 바뀝니다. 재검사가 진행 중이거나 끝났으면 새로 만들지 않고 현재 기록을 그대로 돌려줍니다. 같은 실패 재검사에 대한 요청을 여러 번 보내도 재검사는 한 번만 만들어집니다.
+
+| 상태 | 코드 | 의미 |
+| --- | --- | --- |
+| 404 | `EDIT_NOT_FOUND` | 편집 기록이 없거나 다른 사용자의 기록 |
+| 409 | `EDIT_NOT_COMPLETED` | 편집이 끝나지 않아 재검사할 수정본이 없음 |
+| 503 | `VERIFICATION_UNAVAILABLE` | 분석 서버에 재검사를 맡기지 못함. 잠시 뒤 다시 요청 |
+
 ## 위치 검색 API (카카오 로컬)
 
 장소 추가와 EXIF 없는 사진의 촬영 위치 입력 화면에서 사용자가 입력한 주소·장소 이름을 지도 좌표로 바꿉니다. 서버가 `KAKAO_REST_API_KEY`로 [카카오 로컬 API](https://developers.kakao.com/docs/latest/ko/local/dev-guide)를 호출하며 키는 앱에 전달하지 않습니다. 사진 픽셀이나 분석 결과로 위치를 추정하지 않으며 분석 파이프라인과 연결하지 않습니다.

@@ -379,6 +379,28 @@ paths:
               schema: { $ref: '#/components/schemas/EditResult' }
         '404': { $ref: '#/components/responses/NotFound' }
         '401': { $ref: '#/components/responses/Unauthorized' }
+  /api/edits/{editId}/verification:
+    parameters:
+      - name: editId
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    post:
+      tags: [보호 편집]
+      summary: 실패한 재검사 다시 요청
+      description: 재검사가 failed·cancelled이거나 시작되지 못했을 때 새 재검사를 만들어 편집 기록에 연결합니다. 진행 중이거나 끝난 재검사는 그대로 둡니다.
+      operationId: retryEditVerification
+      responses:
+        '200':
+          description: 편집·재검사 연결 상태 (재검사를 새로 만들었으면 새 verificationInspectionId)
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/EditResult' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '503':
+          description: 분석 서버에 재검사를 맡기지 못함 (VERIFICATION_UNAVAILABLE)
   /api/assets/{assetId}/capture-location:
     parameters:
       - $ref: '#/components/parameters/AssetId'
