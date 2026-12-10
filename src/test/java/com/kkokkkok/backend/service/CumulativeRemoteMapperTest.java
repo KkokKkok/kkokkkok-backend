@@ -286,4 +286,55 @@ class CumulativeRemoteMapperTest {
         assertFalse(json.contains("\"lat\""));
         assertFalse(json.contains("\"lon\""));
     }
+
+    @Test void saysWhichPhotosWereTakenAtTheSameSpot() {
+        Map<String, Object> api = answer("""
+                {"algorithmVersion":"exposure-score-v5","score":70,"grade":"medium","A":0.4,"B":0.5,"m":2,"sentences":[],"edits":[],"residual":{"steps":0,"S":70,"SCross":70,"reopened":[],"left":[]},
+                 "groups":[{"id":"P1","name":"합성 간판","photoIds":["%s","%s"],"photos":[],"L":0.6,"unit":"few","unitKo":"몇 곳","k":2,"w":1,"band":"500m","repeat":0.4,"share":1,"analysed":false,"deciding":[],"cross":[]},
+                           {"id":"P2","name":"장소 2","photoIds":["%s"],"photos":[],"L":0.2,"unit":"city","unitKo":"도시·구","k":1,"w":1,"band":"500m","repeat":0,"share":0,"analysed":false,"deciding":[],"cross":[]}],
+                 "sameSpot":{"state":"partial","version":"same-spot-aliked-lightglue-v1","withinM":50,"threshold":34,"pairsWithin":3,"pairsChecked":2,"pairsLeft":1,"pairsFailed":0,"seconds":20.1,
+                             "pairs":[{"photoIds":["%s","%s"],"metres":4,"score":238,"groupId":"P1"},{"photoIds":["%s","%s"],"metres":41,"score":37,"groupId":null},
+                                      {"photoIds":["%s","unknown-record"],"metres":3,"score":90,"groupId":null}],
+                             "sets":[{"photoIds":["%s","%s","%s"],"groupId":null},{"photoIds":["unknown-record"],"groupId":null}]},
+                 "excluded":{"noClue":0,"noGps":0,"missing":[],"noGpsIds":[],"notJudged":[]}}
+                """.formatted(RUN_1, RUN_2, RUN_3, RUN_1, RUN_2, RUN_2, RUN_3, RUN_1, RUN_1, RUN_2, RUN_3));
+        Map<String, Object> fields = CumulativeRemoteMapper.fields(api, MEMBERS);
+        Map<?, ?> spot = (Map<?, ?>) fields.get("sameSpot");
+        assertEquals("partial", spot.get("status"));
+        assertEquals(50, spot.get("radiusMeters"));
+        assertEquals(List.of(3, 2, 1), List.of(spot.get("pairsWithin"), spot.get("pairsChecked"), spot.get("pairsLeft")));
+        // Photos are named by asset id; a record nobody sent is left out, and with it a set of one.
+        List<?> sets = (List<?>) spot.get("sets");
+        assertEquals(1, sets.size());
+        assertEquals(List.of(ASSET_1, ASSET_2, ASSET_3), ((Map<?, ?>) sets.get(0)).get("assetIds"));
+        assertNull(((Map<?, ?>) sets.get(0)).get("groupId"));
+        List<?> pairs = (List<?>) spot.get("pairs");
+        assertEquals(2, pairs.size());
+        Map<?, ?> first = (Map<?, ?>) pairs.get(0);
+        assertEquals(List.of(ASSET_1, ASSET_2), first.get("assetIds"));
+        assertEquals(4, first.get("distanceMeters"));
+        assertEquals(238, first.get("score"));
+        List<?> groups = (List<?>) fields.get("groups");
+        assertEquals(((Map<?, ?>) groups.get(0)).get("groupId"), first.get("groupId"));
+        assertEquals(3, spot.get("photoCount"));
+        assertEquals("같은 자리에서 찍은 사진 모음 1개(사진 3장)를 찾았어요.", spot.get("text"));
+        // The set lies in two groups, so neither group lists it.
+        assertEquals(List.of(), ((Map<?, ?>) groups.get(0)).get("sameSpotSets"));
+        // The score is what the service gave.
+        assertEquals(70, fields.get("score"));
+
+        // A set inside one group is that group's; a service without the check gives null.
+        Map<String, Object> inside = answer("""
+                {"score":70,"grade":"medium","groups":[{"id":"P1","name":"합성 간판","photoIds":["%s","%s"],"photos":[],"L":0.6,"k":2,"cross":[]}],
+                 "sameSpot":{"state":"done","withinM":50,"pairsWithin":1,"pairsChecked":1,"pairsLeft":0,"pairs":[{"photoIds":["%s","%s"],"metres":4,"score":238,"groupId":"P1"}],"sets":[{"photoIds":["%s","%s"],"groupId":"P1"}]}}
+                """.formatted(RUN_1, RUN_2, RUN_1, RUN_2, RUN_1, RUN_2));
+        Map<?, ?> group = (Map<?, ?>) ((List<?>) CumulativeRemoteMapper.fields(inside, MEMBERS).get("groups")).get(0);
+        assertEquals(List.of(List.of(ASSET_1, ASSET_2)), group.get("sameSpotSets"));
+        Map<String, Object> none = answer("""
+                {"score":70,"grade":"medium","groups":[{"id":"P1","name":"합성 간판","photoIds":["%s"],"photos":[],"L":0.6,"k":1,"cross":[]}],"sameSpot":{"state":"off"}}
+                """.formatted(RUN_1));
+        Map<String, Object> off = CumulativeRemoteMapper.fields(none, MEMBERS);
+        assertNull(off.get("sameSpot"));
+        assertEquals(List.of(), ((Map<?, ?>) ((List<?>) off.get("groups")).get(0)).get("sameSpotSets"));
+    }
 }

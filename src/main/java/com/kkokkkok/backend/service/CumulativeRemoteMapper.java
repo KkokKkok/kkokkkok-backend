@@ -19,7 +19,8 @@ import java.util.UUID;
  * ({@code done}, {@code pending}, {@code failed}, {@code unavailable}, {@code single} for one photo,
  * {@code off}), {@code groups[].crossMapCheck} how far the map check of its combinations went
  * ({@code crossCombinations[].mapCheck} is what it found for one combination), and
- * {@code crossAnalysis} counts the groups by status. A snapshot is what was known when the run was
+ * {@code crossAnalysis} counts the groups by status. {@code sameSpot} and {@code groups[].sameSpotSets} say which
+ * photos were taken at the same spot (see {@code sameSpot} below). A snapshot is what was known when the run was
  * made: a later run of the same photos carries what has been analysed since.
  */
 final class CumulativeRemoteMapper {
@@ -120,6 +121,12 @@ final class CumulativeRemoteMapper {
         fields.put("crossWarnings", warnings(residual, members, groupIds, maps(api.get("groups"))));
         fields.put("accumulation", score == null ? null : accumulation(map(api.get("accumulation")), byInspection, groupIds));
         fields.put("crossAnalysis", crossAnalysis(groups));
+        Map<String, Object> sameSpot = sameSpot(map(api.get("sameSpot")), byInspection, groupIds);
+        fields.put("sameSpot", sameSpot);
+        // Each group also carries its own sets, so a client that draws one group needs nothing else.
+        for (Map<String, Object> group : groups)
+            group.put("sameSpotSets", sameSpot == null ? List.of() : maps(sameSpot.get("sets")).stream()
+                    .filter(set -> Objects.equals(set.get("groupId"), group.get("groupId"))).map(set -> set.get("assetIds")).toList());
         fields.put("protectionPriority", CumulativePriority.view(score, priority(api, byInspection), groups));
         return fields;
     }
@@ -336,6 +343,57 @@ final class CumulativeRemoteMapper {
         out.put("addedReadTogether", (int) number(source.get("cross")));
         out.put("text", source.get("text"));
         return out;
+    }
+
+    /**
+     * Photos taken at the same spot: the service compared, as images and without a language model, the
+     * photos within {@code radiusMeters} of each other by GPS (kkokkkok-multi-research-poc
+     * lib/same-spot.mjs). {@code sets} are the photos tied together, each an {@code assetIds} list and the
+     * {@code groupId} they share (null when they lie in different groups); {@code pairs} are the single
+     * comparisons that reached the threshold, with their {@code distanceMeters} and {@code score}.
+     * {@code status}: {@code done}, {@code partial} (the service ran out of time; a later run has the
+     * rest, {@code pairsLeft}), {@code unavailable} or {@code failed}. It changes no score. Null when the
+     * service does not make the check.
+     */
+    private static Map<String, Object> sameSpot(Map<String, Object> source, Map<String, Member> byInspection, Map<String, UUID> groupIds) {
+        if (!(source.get("state") instanceof String state) || "off".equals(state)) return null;
+        List<Map<String, Object>> sets = new ArrayList<>(), pairs = new ArrayList<>();
+        for (Map<String, Object> set : maps(source.get("sets"))) {
+            List<UUID> assets = assetsOfIds(set.get("photoIds"), byInspection);
+            if (assets.size() < 2) continue;
+            Map<String, Object> item = new LinkedHashMap<>();
+            item.put("assetIds", assets);
+            item.put("groupId", groupIds.get(String.valueOf(set.get("groupId"))));
+            sets.add(item);
+        }
+        for (Map<String, Object> pair : maps(source.get("pairs"))) {
+            List<UUID> assets = assetsOfIds(pair.get("photoIds"), byInspection);
+            if (assets.size() != 2) continue;
+            Map<String, Object> item = new LinkedHashMap<>();
+            item.put("assetIds", assets);
+            item.put("groupId", groupIds.get(String.valueOf(pair.get("groupId"))));
+            item.put("distanceMeters", (int) number(pair.get("metres")));
+            item.put("score", (int) number(pair.get("score")));
+            pairs.add(item);
+        }
+        int photos = (int) sets.stream().mapToLong(set -> ((List<?>) set.get("assetIds")).size()).sum();
+        Map<String, Object> out = new LinkedHashMap<>();
+        out.put("status", state);
+        out.put("method", source.get("version"));
+        out.put("radiusMeters", (int) number(source.get("withinM")));
+        out.put("pairsWithin", (int) number(source.get("pairsWithin")));
+        out.put("pairsChecked", (int) number(source.get("pairsChecked")));
+        out.put("pairsLeft", (int) number(source.get("pairsLeft")));
+        out.put("sets", sets);
+        out.put("pairs", pairs);
+        out.put("photoCount", photos);
+        out.put("text", sets.isEmpty() ? null : "같은 자리에서 찍은 사진 모음 " + sets.size() + "개(사진 " + photos + "장)를 찾았어요.");
+        return out;
+    }
+
+    /** Inspection ids as the service names photos, each as its asset id; an id nobody sent is left out. */
+    private static List<UUID> assetsOfIds(Object ids, Map<String, Member> byInspection) {
+        return strings(ids).stream().map(byInspection::get).filter(Objects::nonNull).map(Member::assetId).distinct().toList();
     }
 
     /** How many groups stand at each status the service can still change or has settled. */
