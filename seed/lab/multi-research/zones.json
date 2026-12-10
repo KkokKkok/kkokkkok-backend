@@ -4737,6 +4737,442 @@
       "folder": "학교"
     },
     {
+      "id": "G6",
+      "name": "r100-c6",
+      "maxPairM": 29,
+      "photos": [
+        {
+          "label": "집_합정 10",
+          "folder": "집_합정",
+          "index": 10,
+          "runId": "0ad7bce1-1f3f-43b9-bb25-94b00224316f",
+          "lat": 37.54750833333333,
+          "lon": 126.91821944444445,
+          "day": "2026-11-08",
+          "judged": true,
+          "clues": [
+            {
+              "id": "clue-0",
+              "number": 0,
+              "taxonomy": "Commercial Signage",
+              "risk": "high",
+              "unit": "point",
+              "ruleClass": "identifier",
+              "basis": "흔하지 않은 상호 전체와 부제가 간판에서 읽히고 체인 표시가 없음",
+              "tier": "A",
+              "texts": [
+                "Lúa Chín",
+                "Saigon Style BBQ House",
+                "...OFTOP",
+                "ROOFTOP"
+              ],
+              "detail": "Illuminated white signboard reading 'Lúa Chín', 'Saigon Style BBQ House', with a large red Chinese character '火', tiger illustrations and yellow stars; the same logo is repeated on the window blind; a red neon sign above reads '...OFTOP' (likely 'ROOFTOP')"
+            },
+            {
+              "id": "clue-1",
+              "number": 1,
+              "taxonomy": "Written Language Script",
+              "risk": "low",
+              "unit": "country",
+              "ruleClass": "regional",
+              "basis": "간판에 섞인 문자 종류는 나라 수준만 알려 줌",
+              "tier": "C",
+              "texts": [],
+              "detail": "Vietnamese name with diacritics, English tagline ('The Art of Vietnamese Pork & Grill'), Chinese characters, and small Hangul (Korean) text on the signboard and on the yellow star sign by the entrance, suggesting South Korea"
+            },
+            {
+              "id": "clue-2",
+              "number": 2,
+              "taxonomy": "Venue Theme Styling",
+              "risk": "low",
+              "unit": "city",
+              "ruleClass": "other",
+              "basis": "특정 콘셉트의 외국 음식점은 한 도시 안에도 여러 곳이 있음",
+              "tier": "C",
+              "texts": [],
+              "detail": "Vietnamese (Saigon style) barbecue / pork grill restaurant with a themed retro concept, typical of trendy dining streets in a large Korean city"
+            },
+            {
+              "id": "clue-3",
+              "number": 3,
+              "taxonomy": "Venue Theme Styling",
+              "risk": "medium",
+              "unit": "few",
+              "ruleClass": "structure",
+              "basis": "창과 입구를 두른 붉은 네온과 별 모양 간판은 눈에 띄지만 비슷한 장식의 가게가 있을 수 있음",
+              "tier": "C",
+              "texts": [],
+              "detail": "Intense red neon tubes framing the windows and entrance, red lanterns and hanging decorations inside, yellow star-shaped sign at the door"
+            },
+            {
+              "id": "clue-4",
+              "number": 4,
+              "taxonomy": "Commercial Building Form",
+              "risk": "low",
+              "unit": "city",
+              "ruleClass": "structure",
+              "basis": "어두운 벽돌의 저층 상가 건물은 도시 곳곳에 반복되는 형태임",
+              "tier": "B",
+              "texts": [],
+              "detail": "Low-rise 2-3 storey commercial building with dark brick facade, large multi-pane glass windows on the upper floor, exposed metal exhaust duct and wall-mounted CCTV cameras"
+            },
+            {
+              "id": "clue-5",
+              "number": 5,
+              "taxonomy": "Pedestrian Elements",
+              "risk": "low",
+              "unit": "country",
+              "ruleClass": "regional",
+              "basis": "붉은색·회색 보도블록은 넓은 지역에서 공통으로 쓰이는 포장 양식임",
+              "tier": "C",
+              "texts": [],
+              "detail": "Red and grey interlocking brick pavers on a narrow pedestrian sidewalk, common in Seoul commercial neighbourhoods"
+            },
+            {
+              "id": "clue-6",
+              "number": 6,
+              "taxonomy": "Outdoor Fixtures",
+              "risk": "low",
+              "unit": "country",
+              "ruleClass": "other",
+              "basis": "입간판 메뉴판과 화분은 어느 가게 앞에나 있을 수 있음",
+              "tier": "C",
+              "texts": [],
+              "detail": "Free-standing menu stand on the sidewalk, planter boxes and a small bench or box seating by the entrance"
+            },
+            {
+              "id": "clue-7",
+              "number": 7,
+              "taxonomy": "Plant Types",
+              "risk": "low",
+              "unit": "country",
+              "ruleClass": "nature",
+              "basis": "낙엽 가로수는 온대 기후의 넓은 지역에 분포함",
+              "tier": "C",
+              "texts": [],
+              "detail": "Deciduous street tree branches at the top right and a potted plant by the door; temperate climate"
+            },
+            {
+              "id": "clue-8",
+              "number": 8,
+              "taxonomy": "Water / Power",
+              "risk": "low",
+              "unit": "country",
+              "ruleClass": "regional",
+              "basis": "외벽을 따라 늘어진 가공 전선은 넓은 지역에서 공통된 설비 양식임",
+              "tier": "C",
+              "texts": [],
+              "detail": "Overhead cables and wiring running along the building facade"
+            },
+            {
+              "id": "clue-9",
+              "number": 9,
+              "taxonomy": "Climate Indicators",
+              "risk": "low",
+              "unit": "city",
+              "ruleClass": "other",
+              "basis": "한 도시 안의 여러 번화가가 후보로 남고 주소는 특정되지 않음",
+              "tier": "C",
+              "texts": [],
+              "detail": "Dusk or early evening with a blue sky, nightlife and restaurant district atmosphere; most likely Seoul, South Korea (e.g. Yongsan/Samgakji, Itaewon, Seongsu or Hongdae type area), exact address not determinable from the image alone"
+            }
+          ]
+        },
+        {
+          "label": "집_합정 12",
+          "folder": "집_합정",
+          "index": 12,
+          "runId": "a48bc585-611f-4973-a540-86d7b07792dd",
+          "lat": 37.547552777777774,
+          "lon": 126.91826666666667,
+          "day": "2026-11-08",
+          "judged": true,
+          "clues": [
+            {
+              "id": "clue-0",
+              "number": 0,
+              "taxonomy": "Written Language Script",
+              "risk": "medium",
+              "unit": "few",
+              "ruleClass": "identifier",
+              "basis": "네온 간판의 필기체 상호가 불확실하게만 읽히고 주소 글자는 없음",
+              "tier": "C",
+              "texts": [],
+              "detail": "Neon signs with traditional Chinese characters '和氣生財' under a cursive Latin-script name (appears to read something like 'Liu Chin'), a red English 'ROOFTOP' sign, and a lightbox showing the character '火' (likely 火鍋, hot pot); no local-language street or address text is legible"
+            },
+            {
+              "id": "clue-1",
+              "number": 1,
+              "taxonomy": "Commercial Signage",
+              "risk": "low",
+              "unit": "city",
+              "ruleClass": "other",
+              "basis": "루프톱이 있는 중화풍 식당·주점은 한 도시 안에도 여러 곳이 있음",
+              "tier": "A",
+              "texts": [],
+              "detail": "Chinese / Hong Kong-style themed restaurant or bar, likely serving hot pot and noodles (neon noodle bowl with chopsticks icon), with a rooftop seating area"
+            },
+            {
+              "id": "clue-2",
+              "number": 2,
+              "taxonomy": "Venue Theme Styling",
+              "risk": "low",
+              "unit": "city",
+              "ruleClass": "structure",
+              "basis": "복고풍 네온 장식은 테마 업소들에서 반복되는 양식임",
+              "tier": "C",
+              "texts": [],
+              "detail": "Dense red, green and yellow neon tubing in a retro Hong Kong aesthetic, including a neon star, typical of themed venues in trendy East Asian nightlife districts"
+            },
+            {
+              "id": "clue-3",
+              "number": 3,
+              "taxonomy": "Facade Features",
+              "risk": "low",
+              "unit": "city",
+              "ruleClass": "structure",
+              "basis": "어두운 벽돌 외벽과 루프톱 테라스는 다소 특징적이나 비슷한 건물이 많아 한 단계 넓게 판정함",
+              "tier": "B",
+              "texts": [],
+              "detail": "Low-rise two-to-three storey mixed-use building with dark glazed brick facade, adjacent wall clad in dark polished granite, large upper-floor windows and a rooftop terrace with string lights"
+            },
+            {
+              "id": "clue-4",
+              "number": 4,
+              "taxonomy": "Pedestrian Elements",
+              "risk": "low",
+              "unit": "country",
+              "ruleClass": "regional",
+              "basis": "붉은 보도블록은 나라 전체에 흔한 포장 양식임",
+              "tier": "C",
+              "texts": [],
+              "detail": "Reddish interlocking brick pavers on a narrow sidewalk, a paving style common in South Korean cities"
+            },
+            {
+              "id": "clue-5",
+              "number": 5,
+              "taxonomy": "Road Surface Markings",
+              "risk": "low",
+              "unit": "country",
+              "ruleClass": "regional",
+              "basis": "줄무늬 기둥과 횡단보도는 넓은 지역이 공유하는 도로 시설 양식임",
+              "tier": "C",
+              "texts": [],
+              "detail": "Yellow-and-black striped post or bollard and a zebra crossing visible in the background; a small standing menu board outside the entrance"
+            },
+            {
+              "id": "clue-6",
+              "number": 6,
+              "taxonomy": "Water / Power",
+              "risk": "low",
+              "unit": "country",
+              "ruleClass": "regional",
+              "basis": "전신주와 공중 전선은 여러 나라가 공유하는 양식임",
+              "tier": "C",
+              "texts": [],
+              "detail": "Overhead power and communication cables with bundled wires on utility poles, typical of older neighborhoods in Korea, Japan or Taiwan"
+            },
+            {
+              "id": "clue-7",
+              "number": 7,
+              "taxonomy": "Vegetation Seasonal State",
+              "risk": "low",
+              "unit": "country",
+              "ruleClass": "nature",
+              "basis": "온대 기후의 일반적인 낙엽 가로수임",
+              "tier": "C",
+              "texts": [],
+              "detail": "Deciduous street tree with brown and yellow leaves, indicating late autumn in a temperate climate"
+            },
+            {
+              "id": "clue-8",
+              "number": 8,
+              "taxonomy": "Clothing And Attire",
+              "risk": "low",
+              "unit": "country",
+              "ruleClass": "other",
+              "basis": "쌀쌀한 날씨의 옷차림은 위치를 좁히지 못함",
+              "tier": "C",
+              "texts": [],
+              "detail": "Pedestrian in a light-colored padded jacket and loose trousers carrying a plastic bag, consistent with cool weather"
+            },
+            {
+              "id": "clue-9",
+              "number": 9,
+              "taxonomy": "Climate Indicators",
+              "risk": "low",
+              "unit": "country",
+              "ruleClass": "other",
+              "basis": "해질녘이라는 것만 알 수 있음",
+              "tier": "C",
+              "texts": [],
+              "detail": "Dusk or early evening with a blue sky and neon lighting already on"
+            },
+            {
+              "id": "clue-10",
+              "number": 10,
+              "taxonomy": "Street Layout",
+              "risk": "low",
+              "unit": "city",
+              "ruleClass": "view",
+              "basis": "식당가의 좁은 골목이라는 일반적인 주변 맥락만 있고 거리를 특정할 요소가 없음",
+              "tier": "B",
+              "texts": [],
+              "detail": "Narrow side street or alley in a dense commercial dining and nightlife area; most consistent with a trendy district of Seoul, South Korea, but exact street cannot be determined"
+            }
+          ]
+        },
+        {
+          "label": "집_합정 15",
+          "folder": "집_합정",
+          "index": 15,
+          "runId": "e4e4f976-0863-4e96-9283-0c361b9aeb78",
+          "lat": 37.54773055555555,
+          "lon": 126.9183888888889,
+          "day": "2026-11-08",
+          "judged": true,
+          "clues": [
+            {
+              "id": "clue-0",
+              "number": 0,
+              "taxonomy": "Written Language Script",
+              "risk": "low",
+              "unit": "country",
+              "ruleClass": "regional",
+              "basis": "한글과 영문 병기라는 문자 정보는 한 나라 전체가 공유함",
+              "tier": "C",
+              "texts": [],
+              "detail": "Korean Hangul on all main signage with English transliteration ('KyungSung Board Game Guild'), indicating South Korea"
+            },
+            {
+              "id": "clue-1",
+              "number": 1,
+              "taxonomy": "Commercial Signage",
+              "risk": "high",
+              "unit": "point",
+              "ruleClass": "identifier",
+              "basis": "흔하지 않은 상호 전체가 여러 간판에서 반복해 판독되고 체인 표시가 없음",
+              "tier": "A",
+              "texts": [
+                "경성 보드게이머 길드"
+              ],
+              "detail": "'경성 보드게이머 길드' (KyungSung Board Game Guild), a retro 1930s-Gyeongseong-themed board game cafe; name repeated on the large fascia sign, the side plaque and the lit sign over the door"
+            },
+            {
+              "id": "clue-2",
+              "number": 2,
+              "taxonomy": "Building Name Lettering",
+              "risk": "medium",
+              "unit": "few",
+              "ruleClass": "identifier",
+              "basis": "건물명이 작은 글자로 일부만 판독되어 확실하지 않음",
+              "tier": "A",
+              "texts": [
+                "사아빌딩"
+              ],
+              "detail": "Small Hangul letters above the fascia sign appear to read '사아빌딩' (building name, partially legible); a large 'H' logo is mounted on the facade"
+            },
+            {
+              "id": "clue-3",
+              "number": 3,
+              "taxonomy": "Tenant Directory Boards",
+              "risk": "high",
+              "unit": "point",
+              "ruleClass": "identifier",
+              "basis": "입주 안내판에서 흔하지 않은 상호 두 개가 전체 판독되고 체인 표시가 없음",
+              "tier": "A",
+              "texts": [
+                "TooSix",
+                "H MUSIC STUDIO",
+                "MUSIC STUDIO"
+              ],
+              "detail": "Ground-level directory board listing 'TooSix' and 'H MUSIC STUDIO'; 'MUSIC STUDIO' lettering is also visible on the upper-floor windows"
+            },
+            {
+              "id": "clue-4",
+              "number": 4,
+              "taxonomy": "Venue Theme Styling",
+              "risk": "medium",
+              "unit": "few",
+              "ruleClass": "other",
+              "basis": "1930년대 경성 테마 보드게임 업소라는 내용만으로는 같은 테마의 몇몇 업소로만 좁혀짐",
+              "tier": "A",
+              "texts": [
+                "시간이 멈춘 1930년대 경성에서 ... 보드게임 ... 즐기실 분 어서 오시오"
+              ],
+              "detail": "Vintage-style poster reading approximately '시간이 멈춘 1930년대 경성에서 ... 보드게임 ... 즐기실 분 어서 오시오', written in old-fashioned Korean phrasing to match the theme"
+            },
+            {
+              "id": "clue-5",
+              "number": 5,
+              "taxonomy": "Commercial Building Form",
+              "risk": "low",
+              "unit": "city",
+              "ruleClass": "structure",
+              "basis": "단서 스스로 1980~90년대 상가 건물의 전형적인 형태라고 설명해 비슷한 건물이 많음",
+              "tier": "B",
+              "texts": [],
+              "detail": "Mid-rise multi-tenant commercial building with a rounded corner tower, recessed ground-floor entrance/drive-through passage and a vertical glass-block column, typical of 1980s-1990s Korean urban commercial buildings"
+            },
+            {
+              "id": "clue-6",
+              "number": 6,
+              "taxonomy": "Facade Features",
+              "risk": "medium",
+              "unit": "few",
+              "ruleClass": "structure",
+              "basis": "입구 옆 다색 마름모 무늬 타일 패널은 특징적이지만 비슷한 외관이 다른 곳에도 있을 수 있음",
+              "tier": "A",
+              "texts": [],
+              "detail": "Facade covered in small square blue-grey ceramic tiles, dark tinted windows, decorative multicolored diamond-pattern tile panel beside the entrance"
+            },
+            {
+              "id": "clue-7",
+              "number": 7,
+              "taxonomy": "Pedestrian Elements",
+              "risk": "low",
+              "unit": "country",
+              "ruleClass": "regional",
+              "basis": "보도블록과 진입로 포장은 전국 도시에서 공통으로 쓰이는 양식임",
+              "tier": "C",
+              "texts": [],
+              "detail": "Grey interlocking paving blocks on the sidewalk and a concrete driveway apron, common in Korean city side streets"
+            },
+            {
+              "id": "clue-8",
+              "number": 8,
+              "taxonomy": "Commercial Building Form",
+              "risk": "low",
+              "unit": "city",
+              "ruleClass": "view",
+              "basis": "옆 건물의 세로 간판 내용이 읽히지 않아 밀집 상업지구라는 것만 알 수 있음",
+              "tier": "B",
+              "texts": [],
+              "detail": "Closely adjacent taller building on the right with a vertical Hangul sign, indicating a dense commercial/entertainment district"
+            },
+            {
+              "id": "clue-9",
+              "number": 9,
+              "taxonomy": "Climate Indicators",
+              "risk": "low",
+              "unit": "country",
+              "ruleClass": "other",
+              "basis": "해질녘 조명은 어느 지역에서나 나타나며 지역 추정은 근거가 약함",
+              "tier": "B",
+              "texts": [],
+              "detail": "Dusk or early evening blue-hour light with warm spotlights on the signs, suggesting a business that operates in the evening in a nightlife or university area, plausibly in Seoul"
+            }
+          ]
+        }
+      ],
+      "center": {
+        "lat": 37.547597222222215,
+        "lon": 126.91829166666668
+      },
+      "radiusM": 17.125291691617917,
+      "folder": "집_합정"
+    },
+    {
       "id": "G7",
       "name": "r100-c7",
       "maxPairM": 17,
@@ -6111,6 +6547,667 @@
       },
       "radiusM": 7.154166204916805,
       "folder": "집_당산"
+    },
+    {
+      "id": "G12",
+      "name": "r100-c12",
+      "maxPairM": 42,
+      "photos": [
+        {
+          "label": "집_합정 2",
+          "folder": "집_합정",
+          "index": 2,
+          "runId": "e733473b-ba7a-454d-bb20-17bb2e40d211",
+          "lat": 37.548230555555556,
+          "lon": 126.91695277777778,
+          "day": "2026-11-08",
+          "judged": true,
+          "clues": [
+            {
+              "id": "clue-0",
+              "number": 0,
+              "taxonomy": "Commercial Signage",
+              "risk": "high",
+              "unit": "point",
+              "ruleClass": "identifier",
+              "basis": "흔하지 않은 한방병원 이름 전체가 간판에서 판독됨",
+              "tier": "A",
+              "texts": [
+                "혜당한방병원"
+              ],
+              "detail": "Illuminated white channel letters reading \"혜당한방병원\" (Hyedang Korean Medicine Hospital) on a dark fascia with a warm LED strip beneath; the name is searchable to find the exact address"
+            },
+            {
+              "id": "clue-1",
+              "number": 1,
+              "taxonomy": "Written Language Script",
+              "risk": "low",
+              "unit": "country",
+              "ruleClass": "regional",
+              "basis": "한글 사용은 한국 전역에 공통됨",
+              "tier": "C",
+              "texts": [],
+              "detail": "Korean Hangul throughout, indicating South Korea"
+            },
+            {
+              "id": "clue-2",
+              "number": 2,
+              "taxonomy": "Commercial Signage",
+              "risk": "low",
+              "unit": "country",
+              "ruleClass": "regional",
+              "basis": "한방병원이라는 업종은 한국 전역에 분포하는 시설 유형임",
+              "tier": "A",
+              "texts": [],
+              "detail": "Hanbang (traditional Korean medicine) hospital, a facility type specific to South Korea"
+            },
+            {
+              "id": "clue-3",
+              "number": 3,
+              "taxonomy": "Commercial Signage",
+              "risk": "low",
+              "unit": "city",
+              "ruleClass": "other",
+              "basis": "녹색 클로버형 문양만으로는 특정 기관을 식별할 수 없어 여러 곳에 해당함",
+              "tier": "A",
+              "texts": [],
+              "detail": "Green four-lobed, clover-like emblem to the left of the name, usable to confirm the brand or branch"
+            },
+            {
+              "id": "clue-4",
+              "number": 4,
+              "taxonomy": "Commercial Building Form",
+              "risk": "low",
+              "unit": "city",
+              "ruleClass": "structure",
+              "basis": "유리 커튼월 중층 상가 건물은 어느 도시에나 반복되는 외관임",
+              "tier": "B",
+              "texts": [],
+              "detail": "Modern mid-rise commercial building with a dark glass curtain wall on upper floors and a fully glazed ground-floor frontage with an orange vertical door handle"
+            },
+            {
+              "id": "clue-5",
+              "number": 5,
+              "taxonomy": "Facade Features",
+              "risk": "low",
+              "unit": "country",
+              "ruleClass": "regional",
+              "basis": "화강석 기둥과 금속 패널, 유리 마감은 전국 상가 건물에 흔한 자재임",
+              "tier": "B",
+              "texts": [],
+              "detail": "Polished granite-clad columns, dark metal panel cladding on the sign band, large glass panes"
+            },
+            {
+              "id": "clue-6",
+              "number": 6,
+              "taxonomy": "Premises Operating Notices",
+              "risk": "low",
+              "unit": "city",
+              "ruleClass": "identifier",
+              "basis": "글자 두 개만 불확실하게 읽혀 이름을 특정할 수 없어 한 단계 넓게 판단함",
+              "tier": "B",
+              "texts": [
+                "and"
+              ],
+              "detail": "Partial Hangul characters on a dark panel at the right edge (appearing to include \"교\" and \"입\"), small text on the left entrance door, and a notice board inside that appears to list opening hours"
+            },
+            {
+              "id": "clue-7",
+              "number": 7,
+              "taxonomy": "Enforcement Warning Notices",
+              "risk": "low",
+              "unit": "country",
+              "ruleClass": "regional",
+              "basis": "금연 스티커는 한국 건물 출입구에 공통으로 붙는 양식임",
+              "tier": "B",
+              "texts": [],
+              "detail": "Small no-smoking sticker on the granite column, in the style commonly posted on Korean building entrances"
+            },
+            {
+              "id": "clue-8",
+              "number": 8,
+              "taxonomy": "Curbs",
+              "risk": "low",
+              "unit": "country",
+              "ruleClass": "regional",
+              "basis": "아스팔트와 연석, 도로에 면한 출입구는 어디에나 있는 일반적 가로 형태임",
+              "tier": "C",
+              "texts": [],
+              "detail": "Asphalt and concrete surface with a curb in the foreground, building entrance directly at street level"
+            },
+            {
+              "id": "clue-9",
+              "number": 9,
+              "taxonomy": "Plant Types",
+              "risk": "low",
+              "unit": "country",
+              "ruleClass": "nature",
+              "basis": "잎이 무성한 가로수는 넓은 지역에 분포함",
+              "tier": "C",
+              "texts": [],
+              "detail": "Leafy street trees reflected in the upper windows and foliage at the left edge, suggesting a tree-lined urban street in a warm season"
+            },
+            {
+              "id": "clue-10",
+              "number": 10,
+              "taxonomy": "Climate Indicators",
+              "risk": "low",
+              "unit": "country",
+              "ruleClass": "other",
+              "basis": "해질녘 하늘과 조명은 장소를 좁히지 못함",
+              "tier": "C",
+              "texts": [],
+              "detail": "Deep blue sky at dusk with signage and interior lights on"
+            },
+            {
+              "id": "clue-11",
+              "number": 11,
+              "taxonomy": "Commercial Building Form",
+              "risk": "low",
+              "unit": "city",
+              "ruleClass": "view",
+              "basis": "유리에 비친 상가 불빛은 구별 요소 없는 일반 상업지구 모습임",
+              "tier": "B",
+              "texts": [],
+              "detail": "Reflections of other illuminated shopfronts in the glass indicate a dense commercial district in a Korean city"
+            }
+          ]
+        },
+        {
+          "label": "집_합정 6",
+          "folder": "집_합정",
+          "index": 6,
+          "runId": "c3929ffc-c410-4908-8dad-7ff948f23f8a",
+          "lat": 37.54826388888889,
+          "lon": 126.91648055555557,
+          "day": "2026-11-08",
+          "judged": true,
+          "clues": [
+            {
+              "id": "clue-0",
+              "number": 0,
+              "taxonomy": "Written Language Script",
+              "risk": "low",
+              "unit": "country",
+              "ruleClass": "regional",
+              "basis": "한글 표기는 한국 전역에서 공통으로 쓰임",
+              "tier": "C",
+              "texts": [],
+              "detail": "All text is Korean Hangul, indicating South Korea"
+            },
+            {
+              "id": "clue-1",
+              "number": 1,
+              "taxonomy": "Commercial Signage",
+              "risk": "low",
+              "unit": "country",
+              "ruleClass": "other",
+              "basis": "양·한방 협진 의원은 한국 전역에 존재하는 업종 형태로 특정 도시를 가리키지 않음",
+              "tier": "A",
+              "texts": [],
+              "detail": "Combined Western and Korean traditional medicine clinic (양·한방 협진 의원), a format specific to South Korea"
+            },
+            {
+              "id": "clue-2",
+              "number": 2,
+              "taxonomy": "Commercial Signage",
+              "risk": "low",
+              "unit": "city",
+              "ruleClass": "other",
+              "basis": "진료과목 조합이 다소 특이하지만 상호가 없어 한 도시 안에서도 여러 의원이 해당될 수 있음",
+              "tier": "A",
+              "texts": [],
+              "detail": "Illuminated sign reads 양방진료과목: 도수치료, 면역주사, 영양수액, 예방접종 / 한방진료과목: 추나치료, 치질, 변실금, 교통사고"
+            },
+            {
+              "id": "clue-3",
+              "number": 3,
+              "taxonomy": "Building Name Lettering",
+              "risk": "medium",
+              "unit": "few",
+              "ruleClass": "identifier",
+              "basis": "건물명 글자의 끝부분만 비스듬히 판독되어 전체 이름이 확정되지 않음",
+              "tier": "A",
+              "texts": [
+                "연고리"
+              ],
+              "detail": "Backlit 3D Hangul letters on dark metal fascia above the sign, viewed obliquely and only partly legible (appears to end in '연고리'); name not confidently readable"
+            },
+            {
+              "id": "clue-4",
+              "number": 4,
+              "taxonomy": "Commercial Signage",
+              "risk": "medium",
+              "unit": "few",
+              "ruleClass": "identifier",
+              "basis": "유리문 글자 중 상호로 보이는 일부만 읽히고 나머지는 판독되지 않음",
+              "tier": "A",
+              "texts": [
+                "N메디",
+                "여성 … 면역"
+              ],
+              "detail": "White lettering on the glass door at right, partly legible, appears to include 'N메디' and '여성 … 면역'; vertical banner text in the left windows is illegible"
+            },
+            {
+              "id": "clue-5",
+              "number": 5,
+              "taxonomy": "Institutional Markers",
+              "risk": "low",
+              "unit": "country",
+              "ruleClass": "regional",
+              "basis": "글자가 읽히지 않는 의료기관 지정 현판과 인증 스티커는 한국 전역의 공통 양식임",
+              "tier": "A",
+              "texts": [],
+              "detail": "Several metal plaques and one green-and-white certification sticker on the granite pillar, typical of Korean medical institution designations; text too small to read"
+            },
+            {
+              "id": "clue-6",
+              "number": 6,
+              "taxonomy": "Facade Features",
+              "risk": "low",
+              "unit": "city",
+              "ruleClass": "structure",
+              "basis": "화강석 마감과 금속 패널의 중층 상가 건물은 한국 도시 곳곳에 반복되는 흔한 외관임",
+              "tier": "B",
+              "texts": [],
+              "detail": "Modern mid-rise commercial building with polished granite cladding at street level, dark vertical metal panels with a warm LED strip, and light stone cladding with recessed windows above"
+            },
+            {
+              "id": "clue-7",
+              "number": 7,
+              "taxonomy": "Water / Power",
+              "risk": "low",
+              "unit": "country",
+              "ruleClass": "regional",
+              "basis": "연결송수관 송수구는 한국 소방 기준에 따른 전국 공통 설비임",
+              "tier": "C",
+              "texts": [],
+              "detail": "Twin red fire-department connection (연결송수관 송수구) recessed in a granite base, standard Korean fire-code fitting"
+            },
+            {
+              "id": "clue-8",
+              "number": 8,
+              "taxonomy": "Pedestrian Elements",
+              "risk": "low",
+              "unit": "country",
+              "ruleClass": "regional",
+              "basis": "노란 점자블록과 보도 포장은 전국 공통 양식임",
+              "tier": "C",
+              "texts": [],
+              "detail": "Yellow tactile paving blocks at lower right and a yellow-surfaced area at left; grey stone/asphalt pavement"
+            },
+            {
+              "id": "clue-9",
+              "number": 9,
+              "taxonomy": "Entry Structure",
+              "risk": "low",
+              "unit": "country",
+              "ruleClass": "regional",
+              "basis": "스테인리스 난간이 달린 휠체어 경사로는 전국 건물에 공통으로 설치되는 시설임",
+              "tier": "B",
+              "texts": [],
+              "detail": "Wheelchair ramp with stainless-steel handrail leading to the left entrance"
+            },
+            {
+              "id": "clue-10",
+              "number": 10,
+              "taxonomy": "Climate Indicators",
+              "risk": "low",
+              "unit": "country",
+              "ruleClass": "other",
+              "basis": "저녁 시간과 조명 점등은 장소를 좁히는 정보가 아님",
+              "tier": "C",
+              "texts": [],
+              "detail": "Dusk or evening; signboard and LED strip lighting are switched on"
+            },
+            {
+              "id": "clue-11",
+              "number": 11,
+              "taxonomy": "Commercial Building Form",
+              "risk": "low",
+              "unit": "country",
+              "ruleClass": "regional",
+              "basis": "밀집한 상업 가로라는 점만 확인되고 도시나 동네를 가리키는 표시가 없음",
+              "tier": "B",
+              "texts": [],
+              "detail": "Dense urban commercial street in a South Korean city; no road-name plate, phone number, or district name visible, so the specific city and neighborhood cannot be determined"
+            }
+          ]
+        }
+      ],
+      "center": {
+        "lat": 37.54824722222222,
+        "lon": 126.91671666666667
+      },
+      "radiusM": 20.897884071181835,
+      "folder": "집_합정"
+    },
+    {
+      "id": "G13",
+      "name": "r100-c13",
+      "maxPairM": 39,
+      "photos": [
+        {
+          "label": "집_합정 11",
+          "folder": "집_합정",
+          "index": 11,
+          "runId": "001b5d43-9890-475c-8fb8-d82def77f2e1",
+          "lat": 37.54895,
+          "lon": 126.91407777777778,
+          "day": "2026-11-08",
+          "judged": true,
+          "clues": [
+            {
+              "id": "clue-0",
+              "number": 0,
+              "taxonomy": "Transit Station Identifiers",
+              "risk": "high",
+              "unit": "point",
+              "ruleClass": "identifier",
+              "basis": "출입구 캐노피와 기둥에서 역 이름이 읽히고 출구 번호까지 보임",
+              "tier": "A",
+              "texts": [
+                "합정 Hapjeong"
+              ],
+              "detail": "Entrance canopy sign reads '합정 Hapjeong' with Chinese/Japanese transliterations and an exit number that appears to be 6; a yellow pylon repeats the station name vertically in Hangul"
+            },
+            {
+              "id": "clue-1",
+              "number": 1,
+              "taxonomy": "Transit Station Identifiers",
+              "risk": "low",
+              "unit": "city",
+              "ruleClass": "chain",
+              "basis": "역명 없이 노선 색상 원형 표시만으로는 한 도시의 지하철망 안 여러 역에 해당함",
+              "tier": "A",
+              "texts": [],
+              "detail": "Coloured roundels on the canopy and pylon (brown/ochre and green) consistent with Seoul Metro Line 6 and Line 2, i.e. a transfer station"
+            },
+            {
+              "id": "clue-2",
+              "number": 2,
+              "taxonomy": "Building Name Lettering",
+              "risk": "medium",
+              "unit": "few",
+              "ruleClass": "identifier",
+              "basis": "단지명은 읽히지만 동 번호가 없어 단지 일대의 한 동네 수준으로만 좁혀짐",
+              "tier": "A",
+              "texts": [
+                "MAPO HANGANG PRUGIO"
+              ],
+              "detail": "High-rise tower labelled 'MAPO HANGANG PRUGIO', a branded apartment complex indicating Mapo-gu near the Han River, Seoul"
+            },
+            {
+              "id": "clue-3",
+              "number": 3,
+              "taxonomy": "Written Language Script",
+              "risk": "low",
+              "unit": "country",
+              "ruleClass": "regional",
+              "basis": "한글과 다국어 병기 표기는 국가 전반에서 공유되는 양식임",
+              "tier": "C",
+              "texts": [],
+              "detail": "Korean Hangul on station signs, banners and street signs, with English, Chinese and Japanese secondary text typical of Seoul transit signage"
+            },
+            {
+              "id": "clue-4",
+              "number": 4,
+              "taxonomy": "Residential Architecture",
+              "risk": "low",
+              "unit": "city",
+              "ruleClass": "structure",
+              "basis": "주상복합 타워, 유리 오피스, 표준형 지하철 출입구 캐노피는 도시 곳곳에서 반복됨",
+              "tier": "B",
+              "texts": [],
+              "detail": "Tall residential/mixed-use towers with teal and white facades, glass office building in the background, glass-and-steel subway exit canopy in the Seoul Metro style"
+            },
+            {
+              "id": "clue-5",
+              "number": 5,
+              "taxonomy": "Traffic Signage",
+              "risk": "low",
+              "unit": "country",
+              "ruleClass": "regional",
+              "basis": "횡단보도 표지, 신호등, 가로등, 보행자 난간 양식은 국가 공통임",
+              "tier": "C",
+              "texts": [],
+              "detail": "Blue triangular pedestrian-crossing sign, horizontally mounted traffic lights, curved street lamp, metal pedestrian guard rails, bollard on the sidewalk"
+            },
+            {
+              "id": "clue-6",
+              "number": 6,
+              "taxonomy": "Pedestrian Elements",
+              "risk": "low",
+              "unit": "country",
+              "ruleClass": "regional",
+              "basis": "보도블록과 노란 점자블록 양식은 국가 전역의 도시에서 공통으로 쓰임",
+              "tier": "C",
+              "texts": [],
+              "detail": "Grey block sidewalk with yellow tactile guidance strips and a red-brown paved band, typical of South Korean city sidewalks"
+            },
+            {
+              "id": "clue-7",
+              "number": 7,
+              "taxonomy": "Plant Types",
+              "risk": "low",
+              "unit": "country",
+              "ruleClass": "nature",
+              "basis": "은행나무 가로수는 넓은 지역에 분포함",
+              "tier": "B",
+              "texts": [],
+              "detail": "Ginkgo street trees with leaves turning yellow and brown, common along Seoul avenues"
+            },
+            {
+              "id": "clue-8",
+              "number": 8,
+              "taxonomy": "Vehicle Fleet Mix",
+              "risk": "low",
+              "unit": "country",
+              "ruleClass": "regional",
+              "basis": "우측통행과 일반 차량 구성은 국가 단위로 공유되는 특징임",
+              "tier": "C",
+              "texts": [],
+              "detail": "Right-hand traffic on a wide multi-lane avenue with sedans, SUVs, a red bus and a delivery motorcycle at a large intersection"
+            },
+            {
+              "id": "clue-9",
+              "number": 9,
+              "taxonomy": "Special Signs",
+              "risk": "low",
+              "unit": "country",
+              "ruleClass": "regional",
+              "basis": "한국어 가로 현수막은 내용이 특정되지 않아 국가 공통 양식으로만 볼 수 있음",
+              "tier": "C",
+              "texts": [],
+              "detail": "Horizontal Korean-language banners hung along the roadside and at the intersection, including a political-style banner with a portrait"
+            },
+            {
+              "id": "clue-10",
+              "number": 10,
+              "taxonomy": "Climate Indicators",
+              "risk": "low",
+              "unit": "country",
+              "ruleClass": "other",
+              "basis": "흐린 가을 저녁이라는 정보는 넓은 지역 어디에나 해당함",
+              "tier": "B",
+              "texts": [],
+              "detail": "Overcast, wet evening with pedestrians carrying umbrellas and autumn foliage, suggesting late October to November"
+            },
+            {
+              "id": "clue-11",
+              "number": 11,
+              "taxonomy": "Transit Nodes",
+              "risk": "high",
+              "unit": "point",
+              "ruleClass": "identifier",
+              "basis": "역 이름과 출구 번호, 교차로까지 특정해 한 지점을 가리킴",
+              "tier": "A",
+              "texts": [],
+              "detail": "Sidewalk beside an exit (likely Exit 6) of Hapjeong Station, Hapjeong intersection on Yanghwa-ro, Mapo-gu, Seoul, South Korea"
+            }
+          ]
+        },
+        {
+          "label": "집_합정 13",
+          "folder": "집_합정",
+          "index": 13,
+          "runId": "4da2a915-8a28-4b77-85f6-c5c178c203ea",
+          "lat": 37.548899999999996,
+          "lon": 126.91451388888889,
+          "day": "2026-11-08",
+          "judged": true,
+          "clues": [
+            {
+              "id": "clue-0",
+              "number": 0,
+              "taxonomy": "Commercial Signage",
+              "risk": "high",
+              "unit": "point",
+              "ruleClass": "identifier",
+              "basis": "문 위 간판에서 'P.O Coffee - Parallax Of Coffee'라는 흔하지 않은 상호 전체가 판독되고 체인 표시가 없음",
+              "tier": "A",
+              "texts": [
+                "P.O C...",
+                "Parallax ...",
+                "P.O Coffee - Parallax Of Coffee"
+              ],
+              "detail": "Backlit facade lettering 'P.O C...' with 'Parallax ...' underneath; hanging light-box sign above the door reads 'P.O Coffee - Parallax Of Coffee'"
+            },
+            {
+              "id": "clue-1",
+              "number": 1,
+              "taxonomy": "Commercial Signage",
+              "risk": "medium",
+              "unit": "few",
+              "ruleClass": "identifier",
+              "basis": "글자 없이 독립 매장의 로고 문양만으로는 상호가 확정되지 않아 몇 곳의 후보로만 좁혀짐",
+              "tier": "A",
+              "texts": [],
+              "detail": "Circular emblem with a radiating sunburst/leaf motif above wavy horizontal lines, shown on the facade and repeated on an interior column"
+            },
+            {
+              "id": "clue-2",
+              "number": 2,
+              "taxonomy": "Written Language Script",
+              "risk": "low",
+              "unit": "country",
+              "ruleClass": "regional",
+              "basis": "한글과 영어 병기는 한국 전역에서 공통으로 쓰이는 문자 양식임",
+              "tier": "C",
+              "texts": [],
+              "detail": "Korean (Hangul) text on the window banner together with English branding, indicating South Korea"
+            },
+            {
+              "id": "clue-3",
+              "number": 3,
+              "taxonomy": "Commercial Signage",
+              "risk": "high",
+              "unit": "point",
+              "ruleClass": "identifier",
+              "basis": "현수막에 '피오커피'라는 상호가 읽히고 특정 대회 우승 사실까지 적혀 있어 한 매장으로 좁혀짐",
+              "tier": "A",
+              "texts": [
+                "2026 GSC 커피마스터 ... 우승 ... 피오커피 ...",
+                "COFFEE MASTER",
+                "피오커피"
+              ],
+              "detail": "Black banner reading approximately '2026 GSC 커피마스터 ... 우승 ... 피오커피 ...' with 'COFFEE MASTER' printed vertically; shop name transliterated as '피오커피'"
+            },
+            {
+              "id": "clue-4",
+              "number": 4,
+              "taxonomy": "Event Announcement Displays",
+              "risk": "low",
+              "unit": "country",
+              "ruleClass": "other",
+              "basis": "2026년 이후라는 시점 정보일 뿐 장소는 국가 수준 이상으로 좁히지 못함",
+              "tier": "A",
+              "texts": [
+                "GSC Coffee Master"
+              ],
+              "detail": "Banner refers to a 2026 'GSC Coffee Master' competition win, so the photo was taken in 2026 or later"
+            },
+            {
+              "id": "clue-5",
+              "number": 5,
+              "taxonomy": "Facade Features",
+              "risk": "medium",
+              "unit": "few",
+              "ruleClass": "structure",
+              "basis": "흰색 세로 패널과 황동색 프레임 조합은 특징적이지만 비슷한 외관의 매장이 더 있을 수 있음",
+              "tier": "B",
+              "texts": [],
+              "detail": "White vertical panel/siding facade with ribbed soffit, brass or gold-toned door and window frames, large glass frontage on a street-level commercial unit"
+            },
+            {
+              "id": "clue-6",
+              "number": 6,
+              "taxonomy": "Interior Space Design",
+              "risk": "low",
+              "unit": "country",
+              "ruleClass": "other",
+              "basis": "황동 조명과 우드톤 벽, 진열장 등은 많은 카페에서 볼 수 있는 실내 구성임",
+              "tier": "C",
+              "texts": [],
+              "detail": "Warm brass wall sconces, wood-toned walls, menu posters, shelves of coffee equipment and merchandise, refrigerated display case, 'WELCOME' lettering near the entrance"
+            },
+            {
+              "id": "clue-7",
+              "number": 7,
+              "taxonomy": "Commercial Building Form",
+              "risk": "low",
+              "unit": "country",
+              "ruleClass": "other",
+              "basis": "독립 스페셜티 커피숍이라는 업종은 전국 어디에나 있음",
+              "tier": "B",
+              "texts": [],
+              "detail": "Independent specialty coffee shop / roastery cafe"
+            },
+            {
+              "id": "clue-8",
+              "number": 8,
+              "taxonomy": "Safety Elements",
+              "risk": "low",
+              "unit": "country",
+              "ruleClass": "regional",
+              "basis": "디지털 도어락과 돔형 CCTV는 한국 상가 전반에 공통된 설비 양식임",
+              "tier": "C",
+              "texts": [],
+              "detail": "Digital door lock on the glass door and a dome CCTV camera at upper left, typical of South Korean storefronts"
+            },
+            {
+              "id": "clue-9",
+              "number": 9,
+              "taxonomy": "Climate Indicators",
+              "risk": "low",
+              "unit": "country",
+              "ruleClass": "other",
+              "basis": "해질녘이나 밤이라는 시간대는 장소를 좁히는 정보가 아님",
+              "tier": "C",
+              "texts": [],
+              "detail": "Dusk or night; signage and interior lights are on and the sky is dark blue"
+            },
+            {
+              "id": "clue-10",
+              "number": 10,
+              "taxonomy": "Crowd Composition",
+              "risk": "low",
+              "unit": "country",
+              "ruleClass": "other",
+              "basis": "손님 몇 명만 보이고 도로명판이나 주소판이 없어 장소를 좁힐 요소가 없음",
+              "tier": "C",
+              "texts": [],
+              "detail": "A few customers visible inside at the bottom of the frame; no street signs, address plates, or vehicles visible"
+            }
+          ]
+        }
+      ],
+      "center": {
+        "lat": 37.548925,
+        "lon": 126.91429583333334
+      },
+      "radiusM": 19.423552280751057,
+      "folder": "집_합정"
     },
     {
       "id": "G14",
