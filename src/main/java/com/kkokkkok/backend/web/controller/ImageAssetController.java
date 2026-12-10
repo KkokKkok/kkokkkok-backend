@@ -20,7 +20,10 @@ import org.springframework.web.multipart.MultipartFile;
 @RequestMapping("/api/assets")
 public class ImageAssetController {
     private final ImageAssetService service;
-    public ImageAssetController(ImageAssetService service) { this.service = service; }
+    private final com.kkokkkok.backend.service.RecordDeletionService deletion;
+    public ImageAssetController(ImageAssetService service, com.kkokkkok.backend.service.RecordDeletionService deletion) {
+        this.service = service; this.deletion = deletion;
+    }
 
     @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<AssetResponse> upload(@RequestPart("photo") MultipartFile photo,
@@ -63,9 +66,10 @@ public class ImageAssetController {
         return service.setManualCapturedDate(id, request.capturedDate());
     }
 
+    /** Also deletes the photo's inspections, protection edits and place links, so nothing points at a missing photo. */
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> delete(@PathVariable UUID id) {
-        service.delete(id);
+        deletion.deleteAsset(id);
         return ResponseEntity.noContent().build();
     }
 }

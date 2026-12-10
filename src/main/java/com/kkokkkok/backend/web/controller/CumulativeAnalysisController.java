@@ -8,6 +8,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -34,6 +35,13 @@ public class CumulativeAnalysisController {
     public Map<String, Object> get(@RequestHeader("X-Installation-Id") UUID installationId,
                                    @PathVariable UUID runId) {
         return service.getRun(installationId, runId);
+    }
+
+    @DeleteMapping("/{runId}")
+    public ResponseEntity<Void> delete(@RequestHeader("X-Installation-Id") UUID installationId,
+                                       @PathVariable UUID runId) {
+        service.deleteRun(installationId, runId);
+        return ResponseEntity.noContent().build();
     }
 
     @GetMapping("/place/{placeId}")

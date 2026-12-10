@@ -310,6 +310,15 @@ public class CumulativeAnalysisService {
         return withMap(decode(run.getResultJson()), requirePlace(installationId, run.getPlaceId()));
     }
 
+    /** Deletes only this result snapshot; the place and its photos stay. */
+    @Transactional
+    public void deleteRun(UUID installationId, UUID runId) {
+        CumulativeRun run = runs.findById(runId)
+                .orElseThrow(() -> new ApiFailure(404, "CUMULATIVE_RUN_NOT_FOUND", "누적 분석 결과를 찾을 수 없습니다."));
+        requirePlace(installationId, run.getPlaceId());
+        runs.delete(run);
+    }
+
     @Transactional(readOnly = true)
     public List<Map<String, Object>> listRuns(UUID installationId, UUID placeId) {
         SensitivePlace place = requirePlace(installationId, placeId);

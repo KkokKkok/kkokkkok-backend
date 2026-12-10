@@ -14,7 +14,10 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/api/inspections")
 public class InspectionController {
     private final InspectionService service;
-    public InspectionController(InspectionService service) {this.service=service;}
+    private final com.kkokkkok.backend.service.RecordDeletionService deletion;
+    public InspectionController(InspectionService service, com.kkokkkok.backend.service.RecordDeletionService deletion) {
+        this.service=service; this.deletion=deletion;
+    }
     @PostMapping(consumes=MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<InspectionResponse> create(@Valid @RequestBody InspectionRequest request,
             @RequestHeader("Idempotency-Key") UUID requestId) {
@@ -26,6 +29,10 @@ public class InspectionController {
 
     @PostMapping("/{id}/cancel")
     public ResponseEntity<Void> cancel(@PathVariable UUID id) { service.cancel(id); return ResponseEntity.noContent().build(); }
+
+    /** Deletes this record; when it was the photo's last one, the photo goes too. */
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> delete(@PathVariable UUID id) { deletion.deleteInspection(id); return ResponseEntity.noContent().build(); }
 
     @GetMapping(params = "assetId")
     public List<InspectionHistoryItem> history(@RequestParam UUID assetId) { return service.history(assetId); }
