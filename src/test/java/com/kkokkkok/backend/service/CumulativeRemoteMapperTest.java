@@ -47,7 +47,9 @@ class CumulativeRemoteMapperTest {
                                       {"id":"%s","clues":[{"clueId":"clue-2","key":"text|합성간판","label":"'합성 간판' 글자","text":"합성 간판","s":1,"unit":"point","combination":null},
                                                            {"clueId":"clue-7","key":"%s|clue-7","label":"시각 단서(wall)","text":null,"s":0.6,"unit":"few","combination":"A2"}]}],
                             "repeat":0.5,"share":1,"analysed":true,"deciding":["'합성 간판' 글자"],
-                            "cross":[{"type":"A8","unit":"point","unitByModel":"few","capped":false,"unitSource":"map","photos":[1,2],"members":["'합성 간판' 글자","gate appearance"],"reason":"r"}]},
+                            "cross":[{"type":"A8","unit":"point","unitByModel":"few","capped":false,"unitSource":"map","photos":[1,2],"members":["'합성 간판' 글자","gate appearance"],"reason":"r",
+                                      "map":{"verdict":"raised","decided":true,"count":1,"area":"합성시","areaAssumed":false,"upperBound":true,
+                                             "steps":[{"label":"합성 체인","count":3,"skipped":false},{"label":"합성 가게","count":null,"skipped":true}],"note":"합성시 안에서 1곳입니다."}}]},
                            {"id":"P2","name":"장소 2","photoIds":["%s"],"photos":[{"id":"%s","clues":[]}],"L":0,"unit":null,"unitKo":"단서 없음","k":0,"w":0,"band":null,"repeat":0,"share":0,"analysed":false,"deciding":[],"cross":[]}],
                  "excluded":{"noClue":1,"noGps":0,"missing":[],"noGpsIds":[],"notJudged":["%s"]}}
                 """.formatted(RUN_1, RUN_2, RUN_1, RUN_1, RUN_2, RUN_1, RUN_1, RUN_2, RUN_2, RUN_3, RUN_3, RUN_3));
@@ -97,6 +99,21 @@ class CumulativeRemoteMapperTest {
         Map<?, ?> combination = (Map<?, ?>) ((List<?>) group.get("crossCombinations")).get(0);
         assertEquals(List.of(ASSET_1, ASSET_2), combination.get("assetIds"));
         assertEquals("map", combination.get("unitSource"));
+        // What the map count of the combination found: no place and no position.
+        Map<String, Object> check = new java.util.LinkedHashMap<>();
+        check.put("verdict", "raised");
+        check.put("decided", true);
+        check.put("count", 1);
+        check.put("area", "합성시");
+        check.put("areaAssumed", false);
+        check.put("upperBound", true);
+        Map<String, Object> skipped = new java.util.LinkedHashMap<>();
+        skipped.put("label", "합성 가게");
+        skipped.put("count", null);
+        skipped.put("skipped", true);
+        check.put("steps", List.of(Map.of("label", "합성 체인", "count", 3, "skipped", false), skipped));
+        check.put("text", "합성시 안에서 1곳입니다.");
+        assertEquals(check, combination.get("mapCheck"));
         assertEquals("over_3km", ((Map<?, ?>) ((List<?>) fields.get("groups")).get(1)).get("placeDistanceBand"));
 
         Map<?, ?> edit = (Map<?, ?>) ((List<?>) fields.get("edits")).get(0);

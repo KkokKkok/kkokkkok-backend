@@ -92,6 +92,7 @@ Content-Type: application/json
 - 보호 편집을 한 사진은 그 편집이 가린 단서 ID도 함께 보냅니다(`edited`). 지금 보내는 검사에서 만든 편집 가운데 가장 최근에 완료된 것 하나를 쓰고, 모의 편집, 끝나지 않은 편집, 그 사진의 다른 검사에서 만든 편집은 쓰지 않습니다(단서 ID는 검사마다 따로 매겨집니다). 이 값은 아래 `personCheck`에만 쓰이고 점수는 바꾸지 않습니다. 앱이 보내는 요청(`placeId`, `assetIds`)은 그대로입니다.
 - 사진 간 조합은 서비스가 뒤에서 분석합니다. 처음 보는 사진 묶음(2장 이상)은 응답을 먼저 보내고 그 뒤에 분석하므로, 그 실행의 스냅샷에는 조합이 없습니다(`crossStatus: pending`). 같은 사진으로 다시 실행하면 그동안 분석된 조합이 들어갑니다. 이미 분석된 묶음은 다시 묻지 않습니다.
   - `groups[].crossStatus`: `done`(분석됨), `pending`(분석 중이거나 곧 시작), `failed`(지난 시도가 실패, 잠시 뒤 다시 시도), `unavailable`(서비스에 모델 키가 없어 새로 분석하지 않음), `single`(사진 한 장), `off`(이 기능이 없는 서비스).
+  - `groups[].crossCombinations[].mapCheck`: 그 조합을 지도에서 센 결과입니다(세지 않았으면 없음). `verdict`(`raised`, `kept`, `lowered`, `unverifiable`, `missed`, `budget`), `decided`(지도 개수로 단위를 정했는지. `false`면 개수는 있지만 단위는 모델 판정이고 `unitSource`가 `model`입니다), `count`(조합이 함께 있는 곳의 수), `area`(찾은 범위의 이름), `areaAssumed`(사진에 지역 단서가 없어 가정한 범위인지), `upperBound`(모양처럼 지도가 가리지 못하는 조건이 있어 실제로 맞는 곳은 더 적을 수 있는지), `steps[{label, count, skipped}]`(조건을 하나씩 겹칠 때마다 남은 곳), `text`(한 문장 설명). 후보 장소와 좌표는 없습니다.
   - `groups[].crossMapCheck`: 조합을 지도로 센 정도입니다. `checked`(모두 셈), `budget`(호출 상한에 닿아 일부를 세지 못함), `not_checked`(지도 키 없음 등), 조합이 없으면 `null`. 세지 못한 조합은 모델 판정을 유지하고, 규칙표 밖 조합은 지점 하나로 올리지 않습니다.
   - `crossAnalysis`: 상태별 그룹 수(`done`, `pending`, `failed`, `unavailable`). `pending`이 0보다 크면 다시 실행했을 때 결과가 달라질 수 있습니다.
 - 이때 `algorithmVersion`은 `exposure-score-v4`입니다. 묶기는 "모든 사진 쌍이 100m 이내"이고, 단서의 위치 특정도는 단독 분석의 규칙 판정(지점 하나 1.0, 몇 곳 0.6, 도시·구 0.2)과 사진 한 장 안의 조합을 씁니다.

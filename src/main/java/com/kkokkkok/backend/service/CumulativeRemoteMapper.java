@@ -17,7 +17,8 @@ import java.util.UUID;
  * <p>The service analyses a group of photos it has not seen before in the background, so a run can
  * be answered before that is done. {@code groups[].crossStatus} says where a group stands
  * ({@code done}, {@code pending}, {@code failed}, {@code unavailable}, {@code single} for one photo,
- * {@code off}), {@code groups[].crossMapCheck} how far the map check of its combinations went, and
+ * {@code off}), {@code groups[].crossMapCheck} how far the map check of its combinations went
+ * ({@code crossCombinations[].mapCheck} is what it found for one combination), and
  * {@code crossAnalysis} counts the groups by status. A snapshot is what was known when the run was
  * made: a later run of the same photos carries what has been analysed since.
  *
@@ -94,6 +95,8 @@ final class CumulativeRemoteMapper {
                 item.put("heldUntilVerified", Boolean.TRUE.equals(combination.get("capped")));
                 item.put("members", strings(combination.get("members")));
                 item.put("assetIds", assetsOf(combination.get("photos"), members));
+                Map<String, Object> check = mapCheck(combination.get("map"));
+                if (check != null) item.put("mapCheck", check);
                 return item;
             }).toList());
             groups.add(view);
@@ -382,6 +385,33 @@ final class CumulativeRemoteMapper {
         for (String status : List.of("done", "pending", "failed", "unavailable"))
             counts.put(status, (int) groups.stream().filter(group -> status.equals(group.get("crossStatus"))).count());
         return counts;
+    }
+
+    /**
+     * What the map count of a combination found: in how many spots its members stand together, in which
+     * area, and what was left after each member. {@code decided} false: counted, but the unit is still the
+     * model's (the area was only assumed and the count is an upper bound). No place and no position; null
+     * when the service counted nothing for the combination.
+     */
+    private static Map<String, Object> mapCheck(Object value) {
+        Map<String, Object> map = map(value);
+        if (map.isEmpty()) return null;
+        Map<String, Object> out = new LinkedHashMap<>();
+        out.put("verdict", map.get("verdict"));
+        out.put("decided", Boolean.TRUE.equals(map.get("decided")));
+        out.put("count", map.get("count") instanceof Number count ? count.intValue() : null);
+        out.put("area", map.get("area") instanceof String area ? area : null);
+        out.put("areaAssumed", map.get("areaAssumed") instanceof Boolean assumed ? assumed : null);
+        out.put("upperBound", map.get("upperBound") instanceof Boolean bound ? bound : null);
+        out.put("steps", maps(map.get("steps")).stream().map(step -> {
+            Map<String, Object> item = new LinkedHashMap<>();
+            item.put("label", step.get("label"));
+            item.put("count", step.get("count") instanceof Number count ? count.intValue() : null);
+            item.put("skipped", Boolean.TRUE.equals(step.get("skipped")));
+            return item;
+        }).toList());
+        out.put("text", map.get("note") instanceof String note ? note : null);
+        return out;
     }
 
     private static List<UUID> assetsOf(Object indexes, List<Member> members) {

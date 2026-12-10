@@ -1196,6 +1196,8 @@ components:
             pending이 0보다 크면 같은 사진으로 다시 실행했을 때 조합과 경고가 더해질 수 있습니다. 그룹마다의 상태는
             groups[].crossStatus(done, pending, failed, unavailable, single, off)와 groups[].crossMapCheck(checked, budget,
             not_checked, null)에 있습니다.
+            groups[].crossCombinations[].mapCheck{verdict, decided, count, area, areaAssumed, upperBound, steps[{label, count, skipped}], text}는
+            조합 하나를 지도에서 센 결과입니다(장소와 좌표는 없음).
           properties:
             done: { type: integer }
             pending: { type: integer }
