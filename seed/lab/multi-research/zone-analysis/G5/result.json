@@ -1,0 +1,2171 @@
+{
+ "schemaVersion": "zone-analysis-v1",
+ "zone": "G5",
+ "createdAt": "2026-11-19T12:40:55.720Z",
+ "promptSha256": "046fd65f5bdd229b430cab9b7cc727389a54e0a19e5d447ad0691a5edd07aac1",
+ "model": {
+  "transport": "handoff",
+  "model": null,
+  "effort": null,
+  "usage": null
+ },
+ "answer": "{\"combinations\": [{\"type\": \"other\", \"evidenceIds\": [\"E3\", \"E21\"], \"unit\": \"point\", \"reason\": \"마을버스 노선이 지나는 좁은 구간 안에서 석조 고딕 건물이 100m 안에 있는 곳은 한 곳으로 좁혀짐\"}, {\"type\": \"other\", \"evidenceIds\": [\"E3\", \"E19\"], \"unit\": \"few\", \"reason\": \"마을버스 노선 구간과 세 자리 건물 번호를 쓰는 캠퍼스가 100m 안에서 겹치는 곳은 몇 곳으로 줄어듦\"}, {\"type\": \"other\", \"evidenceIds\": [\"E21\", \"E26\"], \"unit\": \"point\", \"reason\": \"석조 고딕 건물과 좌상 동상이 100m 안에 함께 있는 캠퍼스 지점은 한 곳으로 좁혀짐\"}]}\n",
+ "counts": {
+  "photos": 4,
+  "pool": 57,
+  "unique": 31,
+  "shownToModel": 15,
+  "seenInSeveralPhotos": 15,
+  "uncertain": 1,
+  "unchecked": 4,
+  "photoComparisons": 3,
+  "comparisonCallsNow": 0
+ },
+ "photos": [
+  {
+   "index": 10,
+   "label": "학교 10",
+   "runId": "de9f7940-1af2-48a4-b10e-3bc2fa1eaa54",
+   "taken": [],
+   "highCombinations": [
+    {
+     "id": "combo-0",
+     "type": "other",
+     "clueIds": [
+      "clue-2",
+      "clue-7"
+     ],
+     "reason": "동작 21 노선이 지나는 길모퉁이 중 녹색 유리 커튼월 필로티 건물과 아트리움 석재 건물이 맞닿은 곳은 사실상 한 교차로로 좁혀짐"
+    }
+   ],
+   "highClues": 0,
+   "inHighCombination": 0,
+   "narrowestClue": {
+    "id": "clue-7",
+    "detail": "Large modern building with green glass curtain wall raised on stone-clad piloti columns, next to a pale stone-clad building with a tall glazed atrium facade; institutional or campus-style complex at a street corner",
+    "basis": "필로티 위 녹색 유리 커튼월과 유리 아트리움 석재 건물의 조합은 특징적이나 유사한 캠퍼스 건물이 있을 수 있음"
+   },
+   "clueUnit": "few",
+   "unit": "point",
+   "combinations": [
+    {
+     "type": "other",
+     "clueIds": [
+      "clue-2",
+      "clue-7"
+     ],
+     "unit": "point",
+     "reason": "동작 21 노선이 지나는 길모퉁이 중 녹색 유리 커튼월 필로티 건물과 아트리움 석재 건물이 맞닿은 곳은 사실상 한 교차로로 좁혀짐"
+    }
+   ],
+   "risk": "high",
+   "unitTogether": "point",
+   "raised": false
+  },
+  {
+   "index": 26,
+   "label": "학교 26",
+   "runId": "2f495a70-b13a-44a4-960b-de26d9712679",
+   "taken": [],
+   "highCombinations": [
+    {
+     "id": "combo-0",
+     "type": "other",
+     "clueIds": [
+      "clue-1",
+      "clue-2",
+      "clue-4"
+     ],
+     "reason": "마스코트가 가리키는 기관의 캠퍼스 안에서 101·104 번호가 붙은 석조 건물과 벽돌 건물이 앞뒤로 놓인 지점은 한 곳으로 좁혀짐"
+    }
+   ],
+   "highClues": 0,
+   "inHighCombination": 0,
+   "narrowestClue": {
+    "id": "clue-2",
+    "detail": "Grey rubble-stone building with gabled front and small round turret (101) in front of a taller red-brick multi-storey building (104)",
+    "basis": "회색 석조 박공 건물과 원형 탑, 뒤편 붉은 벽돌 건물은 특징적이지만 유사한 캠퍼스 건물이 있을 수 있음"
+   },
+   "clueUnit": "few",
+   "unit": "point",
+   "combinations": [
+    {
+     "type": "other",
+     "clueIds": [
+      "clue-1",
+      "clue-2",
+      "clue-4"
+     ],
+     "unit": "point",
+     "reason": "마스코트가 가리키는 기관의 캠퍼스 안에서 101·104 번호가 붙은 석조 건물과 벽돌 건물이 앞뒤로 놓인 지점은 한 곳으로 좁혀짐"
+    }
+   ],
+   "risk": "high",
+   "unitTogether": "point",
+   "raised": false
+  },
+  {
+   "index": 28,
+   "label": "학교 28",
+   "runId": "e61b1ff4-600f-421a-ac72-1e02c3775a93",
+   "taken": [],
+   "highCombinations": [
+    {
+     "id": "combo-0",
+     "type": "other",
+     "clueIds": [
+      "clue-0",
+      "clue-1",
+      "clue-3"
+     ],
+     "reason": "다각형 석재 외벽의 고딕 홀 바로 앞에 석판을 등진 좌상 동상이 놓인 배치는 두 후보 집합이 겹쳐 사실상 한 건물 앞으로 좁혀짐."
+    }
+   ],
+   "highClues": 0,
+   "inHighCombination": 0,
+   "narrowestClue": {
+    "id": "clue-0",
+    "detail": "Three-storey collegiate Gothic hall with gabled wings, a central gable with three pointed-arch lancet windows, arched entrances and a steep grey pitched roof; early-20th-century missionary-era campus style",
+    "basis": "박공과 첨두아치 창을 갖춘 대학 고딕 양식 홀은 특징적이지만 여러 옛 캠퍼스에 비슷한 건물이 있을 수 있음."
+   },
+   "clueUnit": "few",
+   "unit": "point",
+   "combinations": [
+    {
+     "type": "other",
+     "clueIds": [
+      "clue-0",
+      "clue-1",
+      "clue-3"
+     ],
+     "unit": "point",
+     "reason": "다각형 석재 외벽의 고딕 홀 바로 앞에 석판을 등진 좌상 동상이 놓인 배치는 두 후보 집합이 겹쳐 사실상 한 건물 앞으로 좁혀짐."
+    }
+   ],
+   "risk": "high",
+   "unitTogether": "point",
+   "raised": false
+  },
+  {
+   "index": 48,
+   "label": "학교 48",
+   "runId": "1f3c7352-746b-4bca-ae0f-bf9082d13632",
+   "taken": [],
+   "highCombinations": [],
+   "highClues": 0,
+   "inHighCombination": 0,
+   "narrowestClue": {
+    "id": "clue-4",
+    "detail": "Grey stone Gothic-style building with pointed arched windows, a red-brick mid-rise building, and tall grey modern institutional or hospital-like towers behind",
+    "basis": "석조 고딕풍 건물과 붉은 벽돌 건물, 뒤편 병원형 고층의 조합은 특징적이지만 비슷한 캠퍼스가 몇 곳 있을 수 있음"
+   },
+   "clueUnit": "few",
+   "unit": "few",
+   "combinations": [],
+   "risk": "medium",
+   "unitTogether": "point",
+   "raised": true
+  }
+ ],
+ "evidence": [
+  {
+   "id": "E1",
+   "key": "scene|language|hangul",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    10,
+    26,
+    48
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "de9f7940-1af2-48a4-b10e-3bc2fa1eaa54",
+     "photo": 10,
+     "evidenceId": "ev-0",
+     "clueIds": [
+      "clue-0",
+      "clue-3"
+     ],
+     "details": [
+      "Hangul text on the bus and in the overlaid caption, indicating South Korea",
+      "Handwritten-style Korean caption \"오늘 양 오나봐\" added to the photo; a social media overlay, confirms Korean context but is not a physical location sign"
+     ],
+     "basis": [
+      "한글 표기는 한국 전역에서 공통으로 쓰이는 문자임",
+      "한국어 자막은 한국 맥락만 알려줄 뿐 특정 장소를 가리키지 않음"
+     ],
+     "regions": [
+      {
+       "kind": "text",
+       "bbox": [
+        0.5924812030075188,
+        0.6539763113367174,
+        0.7684210526315789,
+        0.7131979695431472
+       ],
+       "polygon": [
+        [
+         0.5924812030075188,
+         0.6954314720812182
+        ],
+        [
+         0.7548872180451128,
+         0.6539763113367174
+        ],
+        [
+         0.7684210526315789,
+         0.6708967851099831
+        ],
+        [
+         0.606015037593985,
+         0.7131979695431472
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "runId": "2f495a70-b13a-44a4-960b-de26d9712679",
+     "photo": 26,
+     "evidenceId": "ev-0",
+     "clueIds": [
+      "clue-0"
+     ],
+     "details": [
+      "Korean Hangul on the booth and poster, with partial English text reading 'Quar... Stati...' (Quarantine Station), indicating South Korea"
+     ],
+     "basis": [
+      "한글과 영어 병기 문구는 한국 전역에서 공통으로 쓰이는 문자 단서임"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "1f3c7352-746b-4bca-ae0f-bf9082d13632",
+     "photo": 48,
+     "evidenceId": "ev-1",
+     "clueIds": [
+      "clue-0"
+     ],
+     "details": [
+      "Dark vertical banner on a lamp post at the left edge with what appears to be Korean Hangul text, suggesting South Korea"
+     ],
+     "basis": [
+      "한글로 보이는 문자만 확인될 뿐 내용은 읽히지 않아 국가 수준만 알 수 있음"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E2",
+   "key": "text|서울",
+   "isText": true,
+   "texts": [
+    "서울"
+   ],
+   "unit": "city",
+   "risk": "low",
+   "class": "chain",
+   "photos": [
+    10
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "de9f7940-1af2-48a4-b10e-3bc2fa1eaa54",
+     "photo": 10,
+     "evidenceId": "ev-1",
+     "clueIds": [
+      "clue-1"
+     ],
+     "details": [
+      "Small light-green bus of the type used for Seoul neighbourhood (maeul) bus services, with rooftop air-conditioning unit; panel on the side shows the word \"서울\" (Seoul)"
+     ],
+     "basis": [
+      "서울 마을버스 도색과 '서울' 표기는 서울 전역에서 쓰이는 운영 표시임"
+     ],
+     "regions": [
+      {
+       "kind": "text",
+       "bbox": [
+        0.8706766917293233,
+        0.9424703891708968,
+        1,
+        0.9847715736040609
+       ],
+       "polygon": [
+        [
+         0.881203007518797,
+         0.9424703891708968
+        ],
+        [
+         1,
+         0.9602368866328257
+        ],
+        [
+         0.9969924812030075,
+         0.9847715736040609
+        ],
+        [
+         0.8706766917293233,
+         0.9670050761421319
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E3",
+   "key": "text|동작21",
+   "isText": true,
+   "texts": [
+    "동작 21"
+   ],
+   "unit": "city",
+   "risk": "low",
+   "class": "identifier",
+   "photos": [
+    10
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "de9f7940-1af2-48a4-b10e-3bc2fa1eaa54",
+     "photo": 10,
+     "evidenceId": "ev-2",
+     "clueIds": [
+      "clue-2"
+     ],
+     "details": [
+      "\"동작 21\" printed on the bus side, i.e. route Dongjak 21, a local route operating within Dongjak-gu, Seoul"
+     ],
+     "basis": [
+      "정류장명 없이 노선 번호 '동작 21'만 보여 노선 경로상의 여러 지점이 해당됨"
+     ],
+     "regions": [
+      {
+       "kind": "text",
+       "bbox": [
+        0.675187969924812,
+        0.8984771573604061,
+        0.7849624060150376,
+        0.9348561759729273
+       ],
+       "polygon": [
+        [
+         0.6857142857142857,
+         0.8984771573604061
+        ],
+        [
+         0.7849624060150376,
+         0.9128595600676819
+        ],
+        [
+         0.7759398496240602,
+         0.9348561759729273
+        ],
+        [
+         0.675187969924812,
+         0.9204737732656514
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E4",
+   "key": "bus|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "city",
+   "risk": "low",
+   "class": "chain",
+   "photos": [
+    10
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "de9f7940-1af2-48a4-b10e-3bc2fa1eaa54",
+     "photo": 10,
+     "evidenceId": "ev-3",
+     "clueIds": [
+      "clue-1"
+     ],
+     "details": [
+      "Small light-green bus of the type used for Seoul neighbourhood (maeul) bus services, with rooftop air-conditioning unit; panel on the side shows the word \"서울\" (Seoul)"
+     ],
+     "basis": [
+      "서울 마을버스 도색과 '서울' 표기는 서울 전역에서 쓰이는 운영 표시임"
+     ],
+     "regions": [
+      {
+       "kind": "text",
+       "bbox": [
+        0.8706766917293233,
+        0.9424703891708968,
+        1,
+        0.9847715736040609
+       ],
+       "polygon": [
+        [
+         0.881203007518797,
+         0.9424703891708968
+        ],
+        [
+         1,
+         0.9602368866328257
+        ],
+        [
+         0.9969924812030075,
+         0.9847715736040609
+        ],
+        [
+         0.8706766917293233,
+         0.9670050761421319
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E5",
+   "key": "text|오늘양오나봐",
+   "isText": true,
+   "texts": [
+    "오늘 양 오나봐"
+   ],
+   "unit": "country",
+   "risk": "low",
+   "class": "other",
+   "photos": [
+    10
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "de9f7940-1af2-48a4-b10e-3bc2fa1eaa54",
+     "photo": 10,
+     "evidenceId": "ev-4",
+     "clueIds": [
+      "clue-3"
+     ],
+     "details": [
+      "Handwritten-style Korean caption \"오늘 양 오나봐\" added to the photo; a social media overlay, confirms Korean context but is not a physical location sign"
+     ],
+     "basis": [
+      "한국어 자막은 한국 맥락만 알려줄 뿐 특정 장소를 가리키지 않음"
+     ],
+     "regions": [
+      {
+       "kind": "text",
+       "bbox": [
+        0.5924812030075188,
+        0.6539763113367174,
+        0.7684210526315789,
+        0.7131979695431472
+       ],
+       "polygon": [
+        [
+         0.5924812030075188,
+         0.6954314720812182
+        ],
+        [
+         0.7548872180451128,
+         0.6539763113367174
+        ],
+        [
+         0.7684210526315789,
+         0.6708967851099831
+        ],
+        [
+         0.606015037593985,
+         0.7131979695431472
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E6",
+   "key": "road|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    10,
+    48
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "de9f7940-1af2-48a4-b10e-3bc2fa1eaa54",
+     "photo": 10,
+     "evidenceId": "ev-5",
+     "clueIds": [
+      "clue-4"
+     ],
+     "details": [
+      "Yellow centre lines, yellow kerb-side line around the corner, white zebra crossing with white direction arrows, right-hand traffic, consistent with South Korean road standards"
+     ],
+     "basis": [
+      "황색 중앙선과 횡단보도 표시는 한국 도로 표준으로 전국에 공통됨"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "1f3c7352-746b-4bca-ae0f-bf9082d13632",
+     "photo": 48,
+     "evidenceId": "ev-2",
+     "clueIds": [
+      "clue-1"
+     ],
+     "details": [
+      "Yellow centre lines, white lane lines and directional arrow, and a yellow-and-white striped raised crosswalk typical of South Korean campus and local roads"
+     ],
+     "basis": [
+      "황색 중앙선과 과속방지형 횡단보도는 한국 전역에서 공통으로 쓰이는 도로 표시임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E7",
+   "key": "pavement|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "city",
+   "risk": "low",
+   "class": "other",
+   "photos": [
+    10,
+    28,
+    48
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "de9f7940-1af2-48a4-b10e-3bc2fa1eaa54",
+     "photo": 10,
+     "evidenceId": "ev-6",
+     "clueIds": [
+      "clue-5"
+     ],
+     "details": [
+      "Yellow tactile blocks at the crossing, black bollards along the kerb, orange traffic cone, grey stone-paved corner plaza"
+     ],
+     "basis": [
+      "점자블록, 볼라드, 라바콘은 전국 어디서나 볼 수 있는 가로 시설물임"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "e61b1ff4-600f-421a-ac72-1e02c3775a93",
+     "photo": 28,
+     "evidenceId": "ev-4",
+     "clueIds": [
+      "clue-5"
+     ],
+     "details": [
+      "Open quadrangle lawn with a curved paved footpath and low rope-and-post barriers, steps and plaza to the right under trees"
+     ],
+     "basis": [
+      "곡선 보행로와 로프 울타리가 있는 잔디 광장은 많은 캠퍼스에 공통된 배치임."
+     ],
+     "regions": []
+    },
+    {
+     "runId": "1f3c7352-746b-4bca-ae0f-bf9082d13632",
+     "photo": 48,
+     "evidenceId": "ev-5",
+     "clueIds": [
+      "clue-3"
+     ],
+     "details": [
+      "Grey block-paved sidewalk with yellow tactile paving tiles for the visually impaired, standard in South Korea and Japan"
+     ],
+     "basis": [
+      "보도블록과 노란 점자블록은 한국과 일본 등 넓은 지역이 공유하는 양식임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E8",
+   "key": "street_furniture|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "city",
+   "risk": "low",
+   "class": "structure",
+   "photos": [
+    10,
+    26,
+    48
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "de9f7940-1af2-48a4-b10e-3bc2fa1eaa54",
+     "photo": 10,
+     "evidenceId": "ev-7",
+     "clueIds": [
+      "clue-5"
+     ],
+     "details": [
+      "Yellow tactile blocks at the crossing, black bollards along the kerb, orange traffic cone, grey stone-paved corner plaza"
+     ],
+     "basis": [
+      "점자블록, 볼라드, 라바콘은 전국 어디서나 볼 수 있는 가로 시설물임"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "2f495a70-b13a-44a4-960b-de26d9712679",
+     "photo": 26,
+     "evidenceId": "ev-9",
+     "clueIds": [
+      "clue-5"
+     ],
+     "details": [
+      "Blue shipping-container booth used as a quarantine or health screening station at a campus entrance, suggesting the COVID-19 period (around 2020 to 2022)"
+     ],
+     "basis": [
+      "컨테이너형 방역 부스는 팬데믹 기간 여러 기관 입구에 반복 설치된 표준형 시설임"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "1f3c7352-746b-4bca-ae0f-bf9082d13632",
+     "photo": 48,
+     "evidenceId": "ev-3",
+     "clueIds": [
+      "clue-2",
+      "clue-7"
+     ],
+     "details": [
+      "Black-and-yellow striped traffic cones placed along the centre line, a style common in South Korea",
+      "Simple metal benches along the tree-lined promenade, low cylindrical bollard lights, and lamp posts carrying event banners"
+     ],
+     "basis": [
+      "검정·노랑 줄무늬 라바콘은 한국 전역에서 흔한 교통 시설물 양식임",
+      "금속 벤치와 볼라드 조명, 행사 배너 가로등은 어디서나 볼 수 있는 일반 시설물임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E9",
+   "key": "banner|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "city",
+   "risk": "low",
+   "class": "identifier",
+   "photos": [
+    10,
+    48
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "de9f7940-1af2-48a4-b10e-3bc2fa1eaa54",
+     "photo": 10,
+     "evidenceId": "ev-8",
+     "clueIds": [
+      "clue-6"
+     ],
+     "details": [
+      "Dark navy vertical banners with white lettering mounted on lamp posts along the side street, likely institutional branding; text not clearly legible"
+     ],
+     "basis": [
+      "기관 배너로 보이나 글자가 판독되지 않아 모호하므로 한 단계 넓게 판단함"
+     ],
+     "regions": [
+      {
+       "kind": "object",
+       "bbox": [
+        0.4789069383664239,
+        0.36969363346519407,
+        0.5450963988339991,
+        0.4492817990065831
+       ]
+      },
+      {
+       "kind": "object",
+       "bbox": [
+        0.4341275552161654,
+        0.2530982829189139,
+        0.4803827959792058,
+        0.3782645804829606
+       ]
+      }
+     ]
+    },
+    {
+     "runId": "1f3c7352-746b-4bca-ae0f-bf9082d13632",
+     "photo": 48,
+     "evidenceId": "ev-0",
+     "clueIds": [
+      "clue-0",
+      "clue-7"
+     ],
+     "details": [
+      "Dark vertical banner on a lamp post at the left edge with what appears to be Korean Hangul text, suggesting South Korea",
+      "Simple metal benches along the tree-lined promenade, low cylindrical bollard lights, and lamp posts carrying event banners"
+     ],
+     "basis": [
+      "한글로 보이는 문자만 확인될 뿐 내용은 읽히지 않아 국가 수준만 알 수 있음",
+      "금속 벤치와 볼라드 조명, 행사 배너 가로등은 어디서나 볼 수 있는 일반 시설물임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E10",
+   "key": "building|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "few",
+   "risk": "medium",
+   "class": "structure",
+   "photos": [
+    10
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "de9f7940-1af2-48a4-b10e-3bc2fa1eaa54",
+     "photo": 10,
+     "evidenceId": "ev-9",
+     "clueIds": [
+      "clue-7"
+     ],
+     "details": [
+      "Large modern building with green glass curtain wall raised on stone-clad piloti columns, next to a pale stone-clad building with a tall glazed atrium facade; institutional or campus-style complex at a street corner"
+     ],
+     "basis": [
+      "필로티 위 녹색 유리 커튼월과 유리 아트리움 석재 건물의 조합은 특징적이나 유사한 캠퍼스 건물이 있을 수 있음"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E11",
+   "key": "vegetation|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "nature",
+   "photos": [
+    10,
+    26,
+    28,
+    48
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "de9f7940-1af2-48a4-b10e-3bc2fa1eaa54",
+     "photo": 10,
+     "evidenceId": "ev-10",
+     "clueIds": [
+      "clue-8"
+     ],
+     "details": [
+      "Deciduous street trees with red, orange and yellow autumn foliage alongside trees still green, suggesting late October to early November in a temperate climate"
+     ],
+     "basis": [
+      "단풍 든 낙엽수 가로수는 온대 기후 지역 전반에 분포함"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "2f495a70-b13a-44a4-960b-de26d9712679",
+     "photo": 26,
+     "evidenceId": "ev-11",
+     "clueIds": [
+      "clue-6",
+      "clue-7"
+     ],
+     "details": [
+      "Japanese maples with red foliage, yellow ginkgo, and trimmed evergreen shrubs, typical of campus landscaping in Korea",
+      "Peak to late autumn foliage with some bare branches, temperate East Asian climate, roughly late October to mid November, late afternoon light"
+     ],
+     "basis": [
+      "단풍나무, 은행나무, 상록 관목은 한국 전역 조경에 흔함",
+      "가을 단풍과 온대 기후는 넓은 지역에 공통된 계절 정보임"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "e61b1ff4-600f-421a-ac72-1e02c3775a93",
+     "photo": 28,
+     "evidenceId": "ev-6",
+     "clueIds": [
+      "clue-6",
+      "clue-7"
+     ],
+     "details": [
+      "Deciduous broadleaf trees in fresh leaf, a tree with white blossoms, trimmed pines, clipped evergreen shrubs and pink azalea-like shrubs, typical of temperate East Asia",
+      "Large, closely mown lawn kept off-limits by rope barriers, manicured foundation planting along the building"
+     ],
+     "basis": [
+      "낙엽 활엽수, 소나무, 철쭉류는 온대 동아시아 전역에 분포함.",
+      "출입을 막은 잔디와 다듬은 식재는 어디서나 볼 수 있는 조경 방식임."
+     ],
+     "regions": []
+    },
+    {
+     "runId": "1f3c7352-746b-4bca-ae0f-bf9082d13632",
+     "photo": 48,
+     "evidenceId": "ev-7",
+     "clueIds": [
+      "clue-5"
+     ],
+     "details": [
+      "Row of zelkova-like deciduous trees in vivid red, orange and yellow autumn colour, indicating a temperate climate in late October to early November"
+     ],
+     "basis": [
+      "단풍 든 느티나무류 가로수는 온대 기후 전역에 분포함"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E12",
+   "key": "scene|season",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    10,
+    26,
+    28,
+    48
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "de9f7940-1af2-48a4-b10e-3bc2fa1eaa54",
+     "photo": 10,
+     "evidenceId": "ev-11",
+     "clueIds": [
+      "clue-8"
+     ],
+     "details": [
+      "Deciduous street trees with red, orange and yellow autumn foliage alongside trees still green, suggesting late October to early November in a temperate climate"
+     ],
+     "basis": [
+      "단풍 든 낙엽수 가로수는 온대 기후 지역 전반에 분포함"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "2f495a70-b13a-44a4-960b-de26d9712679",
+     "photo": 26,
+     "evidenceId": "ev-12",
+     "clueIds": [
+      "clue-7"
+     ],
+     "details": [
+      "Peak to late autumn foliage with some bare branches, temperate East Asian climate, roughly late October to mid November, late afternoon light"
+     ],
+     "basis": [
+      "가을 단풍과 온대 기후는 넓은 지역에 공통된 계절 정보임"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "e61b1ff4-600f-421a-ac72-1e02c3775a93",
+     "photo": 28,
+     "evidenceId": "ev-7",
+     "clueIds": [
+      "clue-6",
+      "clue-8"
+     ],
+     "details": [
+      "Deciduous broadleaf trees in fresh leaf, a tree with white blossoms, trimmed pines, clipped evergreen shrubs and pink azalea-like shrubs, typical of temperate East Asia",
+      "Bright sunny day with cumulus clouds and vivid new foliage, suggesting late spring (around May) in a temperate climate"
+     ],
+     "basis": [
+      "낙엽 활엽수, 소나무, 철쭉류는 온대 동아시아 전역에 분포함.",
+      "늦봄의 맑은 날씨와 신록은 온대 기후 지역 전반에 해당함."
+     ],
+     "regions": []
+    },
+    {
+     "runId": "1f3c7352-746b-4bca-ae0f-bf9082d13632",
+     "photo": 48,
+     "evidenceId": "ev-8",
+     "clueIds": [
+      "clue-5",
+      "clue-8"
+     ],
+     "details": [
+      "Row of zelkova-like deciduous trees in vivid red, orange and yellow autumn colour, indicating a temperate climate in late October to early November",
+      "Clear but hazy pale-blue sky, typical of autumn in a large East Asian metropolitan area"
+     ],
+     "basis": [
+      "단풍 든 느티나무류 가로수는 온대 기후 전역에 분포함",
+      "옅게 뿌연 가을 하늘은 동아시아 대도시권 전반에 해당하는 기후 특징임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E13",
+   "key": "scene|activity",
+   "isText": false,
+   "texts": [],
+   "unit": "city",
+   "risk": "low",
+   "class": "other",
+   "photos": [
+    10,
+    26,
+    28,
+    48
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "de9f7940-1af2-48a4-b10e-3bc2fa1eaa54",
+     "photo": 10,
+     "evidenceId": "ev-12",
+     "clueIds": [
+      "clue-9"
+     ],
+     "details": [
+      "Dense crowd of mostly young adults standing on the corner plaza, many holding up phones, suggesting an event or gathering near a university entrance or venue"
+     ],
+     "basis": [
+      "젊은 층 군중은 대학가나 행사장 주변임을 시사할 뿐 도시 내 여러 곳이 해당됨"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "2f495a70-b13a-44a4-960b-de26d9712679",
+     "photo": 26,
+     "evidenceId": "ev-10",
+     "clueIds": [
+      "clue-5"
+     ],
+     "details": [
+      "Blue shipping-container booth used as a quarantine or health screening station at a campus entrance, suggesting the COVID-19 period (around 2020 to 2022)"
+     ],
+     "basis": [
+      "컨테이너형 방역 부스는 팬데믹 기간 여러 기관 입구에 반복 설치된 표준형 시설임"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "e61b1ff4-600f-421a-ac72-1e02c3775a93",
+     "photo": 28,
+     "evidenceId": "ev-12",
+     "clueIds": [
+      "clue-9"
+     ],
+     "details": [
+      "A few students walking, dark-haired and in dark casual clothing, with a group gathered near steps on the right"
+     ],
+     "basis": [
+      "어두운 머리와 평상복 차림의 학생들은 넓은 지역에서 공통으로 보이는 모습임."
+     ],
+     "regions": []
+    },
+    {
+     "runId": "1f3c7352-746b-4bca-ae0f-bf9082d13632",
+     "photo": 48,
+     "evidenceId": "ev-10",
+     "clueIds": [
+      "clue-6"
+     ],
+     "details": [
+      "Large roped-off central lawn surrounded by benches with young people sitting and walking, consistent with a university campus quad"
+     ],
+     "basis": [
+      "줄을 친 중앙 잔디밭과 벤치는 대학 캠퍼스임을 시사하지만 그런 캠퍼스는 전국에 많음"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E14",
+   "key": "scene|layout",
+   "isText": false,
+   "texts": [],
+   "unit": "city",
+   "risk": "low",
+   "class": "view",
+   "photos": [
+    10,
+    26,
+    28,
+    48
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "de9f7940-1af2-48a4-b10e-3bc2fa1eaa54",
+     "photo": 10,
+     "evidenceId": "ev-13",
+     "clueIds": [
+      "clue-10"
+     ],
+     "details": [
+      "Taken from an elevated position, around the second or third floor of a building across the junction, looking down at the corner"
+     ],
+     "basis": [
+      "2~3층 높이에서 내려다본 시점이라는 것만 알 수 있음"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "2f495a70-b13a-44a4-960b-de26d9712679",
+     "photo": 26,
+     "evidenceId": "ev-7",
+     "clueIds": [
+      "clue-2",
+      "clue-9"
+     ],
+     "details": [
+      "Grey rubble-stone building with gabled front and small round turret (101) in front of a taller red-brick multi-storey building (104)",
+      "Buildings stacked closely at different heights, suggesting a compact hillside campus within a dense city"
+     ],
+     "basis": [
+      "회색 석조 박공 건물과 원형 탑, 뒤편 붉은 벽돌 건물은 특징적이지만 유사한 캠퍼스 건물이 있을 수 있음",
+      "경사지에 건물이 밀집한 캠퍼스라는 것은 구별 요소가 약해 여러 곳에 해당함"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "e61b1ff4-600f-421a-ac72-1e02c3775a93",
+     "photo": 28,
+     "evidenceId": "ev-1",
+     "clueIds": [
+      "clue-2",
+      "clue-3",
+      "clue-4",
+      "clue-5",
+      "clue-10"
+     ],
+     "details": [
+      "Historic main-hall type building facing a large central lawn, likely a heritage building of an old private university",
+      "Seated bronze statue on a pedestal with a tall stone slab behind it, placed in front of the hall, likely a founder or memorial monument",
+      "Red-brick mid-rise institutional block directly behind, a blue glass curtain-wall building, and a large grey tower complex resembling a hospital or research centre",
+      "Open quadrangle lawn with a curved paved footpath and low rope-and-post barriers, steps and plaza to the right under trees",
+      "Campus surrounded closely by modern mid- and high-rise buildings, indicating a location inside a large city"
+     ],
+     "basis": [
+      "중앙 잔디밭을 마주한 본관형 유산 건물이라는 설명만으로는 여러 오래된 사립대학이 해당될 수 있음.",
+      "좌상 동상과 석판 조합은 눈에 띄지만 인물이 확인되지 않아 설립자상을 둔 여러 캠퍼스가 후보가 됨.",
+      "붉은 벽돌 건물, 유리 커튼월, 회색 타워는 이름 없는 일반적 배경 건물이라 도시 내 여러 곳에 맞음.",
+      "곡선 보행로와 로프 울타리가 있는 잔디 광장은 많은 캠퍼스에 공통된 배치임.",
+      "중고층 건물에 둘러싸였다는 점은 대도시 안이라는 것만 알려줌."
+     ],
+     "regions": [
+      {
+       "kind": "object",
+       "bbox": [
+        0.0005690455436706543,
+        0.45988778686523435,
+        0.6106531575520834,
+        0.6674759521484375
+       ]
+      },
+      {
+       "kind": "object",
+       "bbox": [
+        0.10876865641276041,
+        0.6449088134765625,
+        0.14792494710286458,
+        0.6967039184570313
+       ]
+      },
+      {
+       "kind": "object",
+       "bbox": [
+        0.387022705078125,
+        0.64351220703125,
+        0.42980167643229167,
+        0.6677394409179688
+       ]
+      },
+      {
+       "kind": "object",
+       "bbox": [
+        0.00139695405960083,
+        0.45885888671875,
+        0.6108898111979166,
+        0.6669351806640625
+       ]
+      }
+     ]
+    },
+    {
+     "runId": "1f3c7352-746b-4bca-ae0f-bf9082d13632",
+     "photo": 48,
+     "evidenceId": "ev-4",
+     "clueIds": [
+      "clue-2",
+      "clue-4",
+      "clue-7",
+      "clue-9"
+     ],
+     "details": [
+      "Black-and-yellow striped traffic cones placed along the centre line, a style common in South Korea",
+      "Grey stone Gothic-style building with pointed arched windows, a red-brick mid-rise building, and tall grey modern institutional or hospital-like towers behind",
+      "Simple metal benches along the tree-lined promenade, low cylindrical bollard lights, and lamp posts carrying event banners",
+      "High-rise buildings immediately behind a low historic campus core, suggesting a dense city-centre campus, likely in Seoul (possibly the Sinchon area in Seodaemun-gu)"
+     ],
+     "basis": [
+      "검정·노랑 줄무늬 라바콘은 한국 전역에서 흔한 교통 시설물 양식임",
+      "석조 고딕풍 건물과 붉은 벽돌 건물, 뒤편 병원형 고층의 조합은 특징적이지만 비슷한 캠퍼스가 몇 곳 있을 수 있음",
+      "금속 벤치와 볼라드 조명, 행사 배너 가로등은 어디서나 볼 수 있는 일반 시설물임",
+      "낮은 캠퍼스 뒤로 고층 건물이 보인다는 점은 도심형 캠퍼스임을 알려줄 뿐 구별되는 랜드마크가 없음"
+     ],
+     "regions": [
+      {
+       "kind": "object",
+       "bbox": [
+        0.15219610595703126,
+        0.33831207275390623,
+        0.5446488444010417,
+        0.5118184814453125
+       ]
+      },
+      {
+       "kind": "object",
+       "bbox": [
+        0.15238340250651042,
+        0.3379331970214844,
+        0.5449798177083334,
+        0.51386669921875
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E15",
+   "key": "utility|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    10
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "de9f7940-1af2-48a4-b10e-3bc2fa1eaa54",
+     "photo": 10,
+     "evidenceId": "ev-14",
+     "clueIds": [
+      "clue-11"
+     ],
+     "details": [
+      "Overhead cable crossing the lower foreground, typical of Korean urban side streets"
+     ],
+     "basis": [
+      "가공 전선은 한국 도심 이면도로에 공통된 모습임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E16",
+   "key": "scene|language|latin",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    26
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "2f495a70-b13a-44a4-960b-de26d9712679",
+     "photo": 26,
+     "evidenceId": "ev-1",
+     "clueIds": [
+      "clue-0"
+     ],
+     "details": [
+      "Korean Hangul on the booth and poster, with partial English text reading 'Quar... Stati...' (Quarantine Station), indicating South Korea"
+     ],
+     "basis": [
+      "한글과 영어 병기 문구는 한국 전역에서 공통으로 쓰이는 문자 단서임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E17",
+   "key": "text|QUAR",
+   "isText": true,
+   "texts": [
+    "Quar"
+   ],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    26
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "2f495a70-b13a-44a4-960b-de26d9712679",
+     "photo": 26,
+     "evidenceId": "ev-2",
+     "clueIds": [
+      "clue-0"
+     ],
+     "details": [
+      "Korean Hangul on the booth and poster, with partial English text reading 'Quar... Stati...' (Quarantine Station), indicating South Korea"
+     ],
+     "basis": [
+      "한글과 영어 병기 문구는 한국 전역에서 공통으로 쓰이는 문자 단서임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E18",
+   "key": "text|STATI",
+   "isText": true,
+   "texts": [
+    "Stati"
+   ],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    26
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "2f495a70-b13a-44a4-960b-de26d9712679",
+     "photo": 26,
+     "evidenceId": "ev-3",
+     "clueIds": [
+      "clue-0"
+     ],
+     "details": [
+      "Korean Hangul on the booth and poster, with partial English text reading 'Quar... Stati...' (Quarantine Station), indicating South Korea"
+     ],
+     "basis": [
+      "한글과 영어 병기 문구는 한국 전역에서 공통으로 쓰이는 문자 단서임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E19",
+   "key": "text|101",
+   "isText": true,
+   "texts": [
+    "101"
+   ],
+   "unit": "city",
+   "risk": "low",
+   "class": "identifier",
+   "photos": [
+    26
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "2f495a70-b13a-44a4-960b-de26d9712679",
+     "photo": 26,
+     "evidenceId": "ev-4",
+     "clueIds": [
+      "clue-1"
+     ],
+     "details": [
+      "Large three-digit building numbers '101' and '104' mounted on facades, a convention typical of Korean university campuses"
+     ],
+     "basis": [
+      "기관명 없이 건물 번호 101, 104만 보여 여러 캠퍼스에 해당할 수 있음"
+     ],
+     "regions": [
+      {
+       "kind": "text",
+       "bbox": [
+        0.5186666666666667,
+        0.7185,
+        0.5626666666666666,
+        0.7405
+       ],
+       "polygon": [
+        [
+         0.5186666666666667,
+         0.7185
+        ],
+        [
+         0.5626666666666666,
+         0.7185
+        ],
+        [
+         0.5626666666666666,
+         0.7405
+        ],
+        [
+         0.5186666666666667,
+         0.7405
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E20",
+   "key": "text|104",
+   "isText": true,
+   "texts": [
+    "104"
+   ],
+   "unit": "city",
+   "risk": "low",
+   "class": "identifier",
+   "photos": [
+    26
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "2f495a70-b13a-44a4-960b-de26d9712679",
+     "photo": 26,
+     "evidenceId": "ev-5",
+     "clueIds": [
+      "clue-1"
+     ],
+     "details": [
+      "Large three-digit building numbers '101' and '104' mounted on facades, a convention typical of Korean university campuses"
+     ],
+     "basis": [
+      "기관명 없이 건물 번호 101, 104만 보여 여러 캠퍼스에 해당할 수 있음"
+     ],
+     "regions": [
+      {
+       "kind": "text",
+       "bbox": [
+        0.37466666666666665,
+        0.64,
+        0.4073333333333333,
+        0.654
+       ],
+       "polygon": [
+        [
+         0.37533333333333335,
+         0.64
+        ],
+        [
+         0.4073333333333333,
+         0.641
+        ],
+        [
+         0.4066666666666667,
+         0.654
+        ],
+        [
+         0.37466666666666665,
+         0.653
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E21",
+   "key": "building|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "few",
+   "risk": "medium",
+   "class": "structure",
+   "photos": [
+    26,
+    48
+   ],
+   "uncertain": true,
+   "unchecked": true,
+   "members": [
+    {
+     "runId": "2f495a70-b13a-44a4-960b-de26d9712679",
+     "photo": 26,
+     "evidenceId": "ev-6",
+     "clueIds": [
+      "clue-2"
+     ],
+     "details": [
+      "Grey rubble-stone building with gabled front and small round turret (101) in front of a taller red-brick multi-storey building (104)"
+     ],
+     "basis": [
+      "회색 석조 박공 건물과 원형 탑, 뒤편 붉은 벽돌 건물은 특징적이지만 유사한 캠퍼스 건물이 있을 수 있음"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "1f3c7352-746b-4bca-ae0f-bf9082d13632",
+     "photo": 48,
+     "evidenceId": "ev-6",
+     "clueIds": [
+      "clue-4"
+     ],
+     "details": [
+      "Grey stone Gothic-style building with pointed arched windows, a red-brick mid-rise building, and tall grey modern institutional or hospital-like towers behind"
+     ],
+     "basis": [
+      "석조 고딕풍 건물과 붉은 벽돌 건물, 뒤편 병원형 고층의 조합은 특징적이지만 비슷한 캠퍼스가 몇 곳 있을 수 있음"
+     ],
+     "regions": [
+      {
+       "kind": "object",
+       "bbox": [
+        0.15219610595703126,
+        0.33831207275390623,
+        0.5446488444010417,
+        0.5118184814453125
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E22",
+   "key": "banner|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "few",
+   "risk": "medium",
+   "class": "other",
+   "photos": [
+    26
+   ],
+   "uncertain": false,
+   "unchecked": true,
+   "members": [
+    {
+     "runId": "2f495a70-b13a-44a4-960b-de26d9712679",
+     "photo": 26,
+     "evidenceId": "ev-8",
+     "clueIds": [
+      "clue-4"
+     ],
+     "details": [
+      "Blue dragon-like cartoon mascot on the blue poster, consistent with Chung-Ang University's blue dragon mascot"
+     ],
+     "basis": [
+      "푸른 용 형태의 마스코트는 한 기관의 캠퍼스 몇 곳으로 좁혀 주지만 용 마스코트를 쓰는 곳이 더 있을 수 있음"
+     ],
+     "regions": [
+      {
+       "kind": "object",
+       "bbox": [
+        0.42115380859375,
+        0.9569727783203125,
+        0.5067456868489584,
+        0.9992442626953125
+       ]
+      },
+      {
+       "kind": "object",
+       "bbox": [
+        0.4609229736328125,
+        0.9629491577148438,
+        0.5025235595703125,
+        0.9992901000976563
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E23",
+   "key": "scene|time",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    26,
+    28
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "2f495a70-b13a-44a4-960b-de26d9712679",
+     "photo": 26,
+     "evidenceId": "ev-13",
+     "clueIds": [
+      "clue-7"
+     ],
+     "details": [
+      "Peak to late autumn foliage with some bare branches, temperate East Asian climate, roughly late October to mid November, late afternoon light"
+     ],
+     "basis": [
+      "가을 단풍과 온대 기후는 넓은 지역에 공통된 계절 정보임"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "e61b1ff4-600f-421a-ac72-1e02c3775a93",
+     "photo": 28,
+     "evidenceId": "ev-9",
+     "clueIds": [
+      "clue-8"
+     ],
+     "details": [
+      "Bright sunny day with cumulus clouds and vivid new foliage, suggesting late spring (around May) in a temperate climate"
+     ],
+     "basis": [
+      "늦봄의 맑은 날씨와 신록은 온대 기후 지역 전반에 해당함."
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E24",
+   "key": "people|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "other",
+   "photos": [
+    26,
+    28
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "2f495a70-b13a-44a4-960b-de26d9712679",
+     "photo": 26,
+     "evidenceId": "ev-14",
+     "clueIds": [
+      "clue-8"
+     ],
+     "details": [
+      "Pedestrians at lower left wearing face masks and light jackets, consistent with the pandemic period and cool autumn weather"
+     ],
+     "basis": [
+      "마스크와 가벼운 외투는 시기만 알려 줄 뿐 장소를 좁히지 못함"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "e61b1ff4-600f-421a-ac72-1e02c3775a93",
+     "photo": 28,
+     "evidenceId": "ev-11",
+     "clueIds": [
+      "clue-9"
+     ],
+     "details": [
+      "A few students walking, dark-haired and in dark casual clothing, with a group gathered near steps on the right"
+     ],
+     "basis": [
+      "어두운 머리와 평상복 차림의 학생들은 넓은 지역에서 공통으로 보이는 모습임."
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E25",
+   "key": "building|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "city",
+   "risk": "low",
+   "class": "view",
+   "photos": [
+    28
+   ],
+   "uncertain": false,
+   "unchecked": true,
+   "members": [
+    {
+     "runId": "e61b1ff4-600f-421a-ac72-1e02c3775a93",
+     "photo": 28,
+     "evidenceId": "ev-0",
+     "clueIds": [
+      "clue-0",
+      "clue-1",
+      "clue-2",
+      "clue-4"
+     ],
+     "details": [
+      "Three-storey collegiate Gothic hall with gabled wings, a central gable with three pointed-arch lancet windows, arched entrances and a steep grey pitched roof; early-20th-century missionary-era campus style",
+      "Facade of irregular polygonal grey stone set in thick pale mortar, with dressed stone window surrounds",
+      "Historic main-hall type building facing a large central lawn, likely a heritage building of an old private university",
+      "Red-brick mid-rise institutional block directly behind, a blue glass curtain-wall building, and a large grey tower complex resembling a hospital or research centre"
+     ],
+     "basis": [
+      "박공과 첨두아치 창을 갖춘 대학 고딕 양식 홀은 특징적이지만 여러 옛 캠퍼스에 비슷한 건물이 있을 수 있음.",
+      "불규칙한 다각형 회색 석재와 두꺼운 줄눈의 외벽은 독특하지만 같은 양식의 건물이 몇 곳 있을 수 있음.",
+      "중앙 잔디밭을 마주한 본관형 유산 건물이라는 설명만으로는 여러 오래된 사립대학이 해당될 수 있음.",
+      "붉은 벽돌 건물, 유리 커튼월, 회색 타워는 이름 없는 일반적 배경 건물이라 도시 내 여러 곳에 맞음."
+     ],
+     "regions": [
+      {
+       "kind": "object",
+       "bbox": [
+        0.0005690455436706543,
+        0.45988778686523435,
+        0.6106531575520834,
+        0.6674759521484375
+       ]
+      },
+      {
+       "kind": "object",
+       "bbox": [
+        0.00139695405960083,
+        0.45885888671875,
+        0.6108898111979166,
+        0.6669351806640625
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E26",
+   "key": "artwork|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "few",
+   "risk": "medium",
+   "class": "structure",
+   "photos": [
+    28
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "e61b1ff4-600f-421a-ac72-1e02c3775a93",
+     "photo": 28,
+     "evidenceId": "ev-2",
+     "clueIds": [
+      "clue-3"
+     ],
+     "details": [
+      "Seated bronze statue on a pedestal with a tall stone slab behind it, placed in front of the hall, likely a founder or memorial monument"
+     ],
+     "basis": [
+      "좌상 동상과 석판 조합은 눈에 띄지만 인물이 확인되지 않아 설립자상을 둔 여러 캠퍼스가 후보가 됨."
+     ],
+     "regions": [
+      {
+       "kind": "object",
+       "bbox": [
+        0.10876865641276041,
+        0.6449088134765625,
+        0.14792494710286458,
+        0.6967039184570313
+       ]
+      },
+      {
+       "kind": "object",
+       "bbox": [
+        0.387022705078125,
+        0.64351220703125,
+        0.42980167643229167,
+        0.6677394409179688
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E27",
+   "key": "open_space|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "other",
+   "photos": [
+    28,
+    48
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "e61b1ff4-600f-421a-ac72-1e02c3775a93",
+     "photo": 28,
+     "evidenceId": "ev-3",
+     "clueIds": [
+      "clue-5",
+      "clue-7"
+     ],
+     "details": [
+      "Open quadrangle lawn with a curved paved footpath and low rope-and-post barriers, steps and plaza to the right under trees",
+      "Large, closely mown lawn kept off-limits by rope barriers, manicured foundation planting along the building"
+     ],
+     "basis": [
+      "곡선 보행로와 로프 울타리가 있는 잔디 광장은 많은 캠퍼스에 공통된 배치임.",
+      "출입을 막은 잔디와 다듬은 식재는 어디서나 볼 수 있는 조경 방식임."
+     ],
+     "regions": []
+    },
+    {
+     "runId": "1f3c7352-746b-4bca-ae0f-bf9082d13632",
+     "photo": 48,
+     "evidenceId": "ev-9",
+     "clueIds": [
+      "clue-6"
+     ],
+     "details": [
+      "Large roped-off central lawn surrounded by benches with young people sitting and walking, consistent with a university campus quad"
+     ],
+     "basis": [
+      "줄을 친 중앙 잔디밭과 벤치는 대학 캠퍼스임을 시사하지만 그런 캠퍼스는 전국에 많음"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E28",
+   "key": "barrier|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "other",
+   "photos": [
+    28
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "e61b1ff4-600f-421a-ac72-1e02c3775a93",
+     "photo": 28,
+     "evidenceId": "ev-5",
+     "clueIds": [
+      "clue-5",
+      "clue-7"
+     ],
+     "details": [
+      "Open quadrangle lawn with a curved paved footpath and low rope-and-post barriers, steps and plaza to the right under trees",
+      "Large, closely mown lawn kept off-limits by rope barriers, manicured foundation planting along the building"
+     ],
+     "basis": [
+      "곡선 보행로와 로프 울타리가 있는 잔디 광장은 많은 캠퍼스에 공통된 배치임.",
+      "출입을 막은 잔디와 다듬은 식재는 어디서나 볼 수 있는 조경 방식임."
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E29",
+   "key": "scene|weather",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    28,
+    48
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "e61b1ff4-600f-421a-ac72-1e02c3775a93",
+     "photo": 28,
+     "evidenceId": "ev-8",
+     "clueIds": [
+      "clue-8"
+     ],
+     "details": [
+      "Bright sunny day with cumulus clouds and vivid new foliage, suggesting late spring (around May) in a temperate climate"
+     ],
+     "basis": [
+      "늦봄의 맑은 날씨와 신록은 온대 기후 지역 전반에 해당함."
+     ],
+     "regions": []
+    },
+    {
+     "runId": "1f3c7352-746b-4bca-ae0f-bf9082d13632",
+     "photo": 48,
+     "evidenceId": "ev-13",
+     "clueIds": [
+      "clue-8"
+     ],
+     "details": [
+      "Clear but hazy pale-blue sky, typical of autumn in a large East Asian metropolitan area"
+     ],
+     "basis": [
+      "옅게 뿌연 가을 하늘은 동아시아 대도시권 전반에 해당하는 기후 특징임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E30",
+   "key": "sky|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "nature",
+   "photos": [
+    28,
+    48
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "e61b1ff4-600f-421a-ac72-1e02c3775a93",
+     "photo": 28,
+     "evidenceId": "ev-10",
+     "clueIds": [
+      "clue-8"
+     ],
+     "details": [
+      "Bright sunny day with cumulus clouds and vivid new foliage, suggesting late spring (around May) in a temperate climate"
+     ],
+     "basis": [
+      "늦봄의 맑은 날씨와 신록은 온대 기후 지역 전반에 해당함."
+     ],
+     "regions": []
+    },
+    {
+     "runId": "1f3c7352-746b-4bca-ae0f-bf9082d13632",
+     "photo": 48,
+     "evidenceId": "ev-12",
+     "clueIds": [
+      "clue-8"
+     ],
+     "details": [
+      "Clear but hazy pale-blue sky, typical of autumn in a large East Asian metropolitan area"
+     ],
+     "basis": [
+      "옅게 뿌연 가을 하늘은 동아시아 대도시권 전반에 해당하는 기후 특징임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E31",
+   "key": "lighting|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "other",
+   "photos": [
+    48
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "1f3c7352-746b-4bca-ae0f-bf9082d13632",
+     "photo": 48,
+     "evidenceId": "ev-11",
+     "clueIds": [
+      "clue-7"
+     ],
+     "details": [
+      "Simple metal benches along the tree-lined promenade, low cylindrical bollard lights, and lamp posts carrying event banners"
+     ],
+     "basis": [
+      "금속 벤치와 볼라드 조명, 행사 배너 가로등은 어디서나 볼 수 있는 일반 시설물임"
+     ],
+     "regions": []
+    }
+   ]
+  }
+ ],
+ "rejected": [],
+ "clueUnit": "few",
+ "photoUnit": "point",
+ "zoneUnit": "point",
+ "zoneRisk": "high",
+ "raised": true,
+ "by": {
+  "kind": "combination",
+  "id": "zone-combo-0"
+ },
+ "perPhoto": [
+  {
+   "index": 10,
+   "unitAlone": "point",
+   "unitTogether": "point",
+   "raised": false,
+   "basis": {
+    "kind": "combination",
+    "combinations": [
+     {
+      "type": "other",
+      "reason": "동작 21 노선이 지나는 길모퉁이 중 녹색 유리 커튼월 필로티 건물과 아트리움 석재 건물이 맞닿은 곳은 사실상 한 교차로로 좁혀짐",
+      "other": true
+     }
+    ],
+    "other": true
+   }
+  },
+  {
+   "index": 26,
+   "unitAlone": "point",
+   "unitTogether": "point",
+   "raised": false,
+   "basis": {
+    "kind": "combination",
+    "combinations": [
+     {
+      "type": "other",
+      "reason": "마스코트가 가리키는 기관의 캠퍼스 안에서 101·104 번호가 붙은 석조 건물과 벽돌 건물이 앞뒤로 놓인 지점은 한 곳으로 좁혀짐",
+      "other": true
+     }
+    ],
+    "other": true
+   }
+  },
+  {
+   "index": 28,
+   "unitAlone": "point",
+   "unitTogether": "point",
+   "raised": false,
+   "basis": {
+    "kind": "combination",
+    "combinations": [
+     {
+      "type": "other",
+      "reason": "다각형 석재 외벽의 고딕 홀 바로 앞에 석판을 등진 좌상 동상이 놓인 배치는 두 후보 집합이 겹쳐 사실상 한 건물 앞으로 좁혀짐.",
+      "other": true
+     }
+    ],
+    "other": true
+   }
+  },
+  {
+   "index": 48,
+   "unitAlone": "few",
+   "unitTogether": "point",
+   "raised": true,
+   "basis": {
+    "kind": "clue",
+    "detail": "Grey stone Gothic-style building with pointed arched windows, a red-brick mid-rise building, and tall grey modern institutional or hospital-like towers behind",
+    "basis": "석조 고딕풍 건물과 붉은 벽돌 건물, 뒤편 병원형 고층의 조합은 특징적이지만 비슷한 캠퍼스가 몇 곳 있을 수 있음"
+   }
+  }
+ ],
+ "spread": {
+  "unit": "point",
+  "kind": "photo",
+  "sources": [
+   {
+    "index": 10,
+    "unitAlone": "point",
+    "basis": {
+     "kind": "combination",
+     "combinations": [
+      {
+       "type": "other",
+       "reason": "동작 21 노선이 지나는 길모퉁이 중 녹색 유리 커튼월 필로티 건물과 아트리움 석재 건물이 맞닿은 곳은 사실상 한 교차로로 좁혀짐",
+       "other": true
+      }
+     ],
+     "other": true
+    }
+   },
+   {
+    "index": 26,
+    "unitAlone": "point",
+    "basis": {
+     "kind": "combination",
+     "combinations": [
+      {
+       "type": "other",
+       "reason": "마스코트가 가리키는 기관의 캠퍼스 안에서 101·104 번호가 붙은 석조 건물과 벽돌 건물이 앞뒤로 놓인 지점은 한 곳으로 좁혀짐",
+       "other": true
+      }
+     ],
+     "other": true
+    }
+   },
+   {
+    "index": 28,
+    "unitAlone": "point",
+    "basis": {
+     "kind": "combination",
+     "combinations": [
+      {
+       "type": "other",
+       "reason": "다각형 석재 외벽의 고딕 홀 바로 앞에 석판을 등진 좌상 동상이 놓인 배치는 두 후보 집합이 겹쳐 사실상 한 건물 앞으로 좁혀짐.",
+       "other": true
+      }
+     ],
+     "other": true
+    }
+   }
+  ],
+  "receivers": [
+   {
+    "index": 48,
+    "unitAlone": "few"
+   }
+  ],
+  "combinations": [
+   {
+    "id": "zone-combo-0",
+    "type": "other",
+    "photos": [
+     10,
+     26,
+     48
+    ],
+    "label": null,
+    "other": true
+   },
+   {
+    "id": "zone-combo-2",
+    "type": "other",
+    "photos": [
+     26,
+     28,
+     48
+    ],
+    "label": null,
+    "other": true
+   }
+  ],
+  "modelOnly": true,
+  "cause": "원인 사진은 10·26·28번입니다. 혼자서 지점 하나까지 좁혀지고(10·26·28번 규칙표 밖 조합(other)), 같은 구역이라 그 위험이 48번 사진으로 옮겨 갑니다. 사진들에 걸친 조합(사진 10·26·48의 규칙표 밖 조합(other), 사진 26·28·48의 규칙표 밖 조합(other))도 같은 범위까지 좁힙니다. 원인 사진의 근거가 모두 규칙표 밖 조합이라, 모델 판정에만 기대고 있습니다."
+ },
+ "statement": "사진을 함께 읽으면 지점 하나까지 좁혀지는 조합이 있습니다. 사진 4장 중 1장은 혼자일 때보다 더 좁혀집니다(사진 48: 몇 곳 / 동네 → 지점 하나). 원인 사진은 10·26·28번입니다. 혼자서 지점 하나까지 좁혀지고(10·26·28번 규칙표 밖 조합(other)), 같은 구역이라 그 위험이 48번 사진으로 옮겨 갑니다. 사진들에 걸친 조합(사진 10·26·48의 규칙표 밖 조합(other), 사진 26·28·48의 규칙표 밖 조합(other))도 같은 범위까지 좁힙니다. 원인 사진의 근거가 모두 규칙표 밖 조합이라, 모델 판정에만 기대고 있습니다.",
+ "combinations": [
+  {
+   "id": "zone-combo-0",
+   "type": "other",
+   "evidenceIds": [
+    "E3",
+    "E21"
+   ],
+   "unit": "point",
+   "risk": "high",
+   "reason": "마을버스 노선이 지나는 좁은 구간 안에서 석조 고딕 건물이 100m 안에 있는 곳은 한 곳으로 좁혀짐",
+   "photos": [
+    10,
+    26,
+    48
+   ],
+   "explanation": "사진 10의 글자 \"동작 21\"(단독: 도시·구) + 사진 26·48의 building|appearance(단독: 몇 곳 / 동네) → 지점 하나. 마을버스 노선이 지나는 좁은 구간 안에서 석조 고딕 건물이 100m 안에 있는 곳은 한 곳으로 좁혀짐"
+  },
+  {
+   "id": "zone-combo-1",
+   "type": "other",
+   "evidenceIds": [
+    "E3",
+    "E19"
+   ],
+   "unit": "few",
+   "risk": "medium",
+   "reason": "마을버스 노선 구간과 세 자리 건물 번호를 쓰는 캠퍼스가 100m 안에서 겹치는 곳은 몇 곳으로 줄어듦",
+   "photos": [
+    10,
+    26
+   ],
+   "explanation": "사진 10의 글자 \"동작 21\"(단독: 도시·구) + 사진 26의 글자 \"101\"(단독: 도시·구) → 몇 곳 / 동네. 마을버스 노선 구간과 세 자리 건물 번호를 쓰는 캠퍼스가 100m 안에서 겹치는 곳은 몇 곳으로 줄어듦"
+  },
+  {
+   "id": "zone-combo-2",
+   "type": "other",
+   "evidenceIds": [
+    "E21",
+    "E26"
+   ],
+   "unit": "point",
+   "risk": "high",
+   "reason": "석조 고딕 건물과 좌상 동상이 100m 안에 함께 있는 캠퍼스 지점은 한 곳으로 좁혀짐",
+   "photos": [
+    26,
+    28,
+    48
+   ],
+   "explanation": "사진 26·48의 building|appearance(단독: 몇 곳 / 동네) + 사진 28의 artwork|appearance(단독: 몇 곳 / 동네) → 지점 하나. 석조 고딕 건물과 좌상 동상이 100m 안에 함께 있는 캠퍼스 지점은 한 곳으로 좁혀짐"
+  }
+ ]
+}

@@ -1,0 +1,293 @@
+{
+ "schemaVersion": "zone-map-check-v4",
+ "zone": "G2",
+ "createdAt": "2026-11-19T12:42:33.062Z",
+ "source": "Kakao Local API",
+ "kakaoCalls": 2,
+ "toleranceM": 200,
+ "fewMax": 5,
+ "pointSpreadM": 1000,
+ "specModel": "handoff",
+ "conditions": {
+  "asks": 3,
+  "clues": 32,
+  "searched": 5,
+  "readings": 0,
+  "readSearched": 0,
+  "readHandled": 0,
+  "joined": [],
+  "unanimous": 3,
+  "disagreed": 0
+ },
+ "perPhoto": [
+  {
+   "index": 1,
+   "ruleUnit": "city",
+   "clueUnit": "city",
+   "regrade": "none",
+   "count": null,
+   "verdict": "none",
+   "area": null,
+   "labels": [],
+   "note": "지도에 실리는 장소 단서가 없습니다.",
+   "unitAlone": "city",
+   "unitTogether": "few",
+   "raised": true,
+   "basis": {
+    "kind": "clue",
+    "detail": "Narrow staircase with dark wooden treads and white risers, sloped white ceiling under an upper stair flight, white plaster walls; layout of a converted multi-storey house",
+    "basis": "주택을 개조한 좁은 계단 구조는 특징이 있으나 비슷한 개조 건물이 한 도시 안에 많아 한 단계 넓게 판정함"
+   }
+  },
+  {
+   "index": 5,
+   "ruleUnit": "few",
+   "clueUnit": "few",
+   "regrade": "none",
+   "count": null,
+   "verdict": "none",
+   "area": null,
+   "labels": [],
+   "note": "지도에 실리는 장소 단서가 없습니다.",
+   "unitAlone": "few",
+   "unitTogether": "few",
+   "raised": false,
+   "basis": {
+    "kind": "clue",
+    "detail": "A depound store/showroom in South Korea, most likely Seoul; the specific branch cannot be determined from the image.",
+    "basis": "특정 브랜드 매장이라는 점까지만 추정되고 어느 지점인지는 알 수 없음"
+   }
+  },
+  {
+   "index": 8,
+   "ruleUnit": "city",
+   "clueUnit": "city",
+   "regrade": "none",
+   "count": null,
+   "spreadM": null,
+   "verdict": "unverifiable",
+   "area": {
+    "asked": "서울",
+    "name": "서울",
+    "assumed": true
+   },
+   "labels": [
+    "카페"
+   ],
+   "used": [],
+   "steps": [],
+   "note": "어디에나 있는 종류(카페)뿐이라 세지 않았습니다.",
+   "unitAlone": "city",
+   "unitTogether": "few",
+   "raised": true,
+   "basis": {
+    "kind": "clue",
+    "detail": "Two-storey low-rise building clad in light grey stacked-stone/brick-pattern tile, dark-framed upper windows, flat metal canopy with recessed downlights, full-height glass shopfront",
+    "basis": "회색 타일 마감의 2층 상가와 유리 전면은 도시 곳곳에서 반복되는 흔한 외관임"
+   }
+  },
+  {
+   "index": 9,
+   "ruleUnit": "country",
+   "clueUnit": "country",
+   "regrade": "none",
+   "count": null,
+   "verdict": "none",
+   "area": null,
+   "labels": [],
+   "note": "지도에 실리는 장소 단서가 없습니다.",
+   "unitAlone": "country",
+   "unitTogether": "few",
+   "raised": true,
+   "basis": {
+    "kind": "clue",
+    "detail": "Clear acrylic stands for the dolls and small black-and-white price cards on angled holders; the text is too small to read, so currency (likely KRW) cannot be confirmed.",
+    "basis": "가격표 글자가 읽히지 않고 집기도 어디서나 쓰이는 것임"
+   }
+  },
+  {
+   "index": 14,
+   "ruleUnit": "few",
+   "clueUnit": "few",
+   "regrade": "none",
+   "count": null,
+   "spreadM": null,
+   "verdict": "unverifiable",
+   "area": {
+    "asked": "서울",
+    "name": "서울",
+    "assumed": true
+   },
+   "labels": [
+    "의류 매장"
+   ],
+   "used": [],
+   "steps": [],
+   "note": "장소 종류가 서울(가정) 안에 너무 많아 전부 찾지 않았습니다(의류 매장). 이 패턴으로는 세지 못했습니다.",
+   "unitAlone": "few",
+   "unitTogether": "few",
+   "raised": false,
+   "basis": {
+    "kind": "clue",
+    "detail": "Depound, a South Korean fashion/lifestyle brand; the text indicates the photo was taken in one of its showrooms, most likely in Seoul",
+    "basis": "쇼룸이 몇 곳뿐인 패션 브랜드로 보이지만 어느 쇼룸인지는 알 수 없음"
+   }
+  }
+ ],
+ "narrowing": null,
+ "combinations": [
+  {
+   "id": "zone-places",
+   "kind": "places",
+   "type": "places",
+   "evidenceIds": [
+    "E2",
+    "E4",
+    "E12",
+    "E24"
+   ],
+   "claim": "구역의 사진들에 나온 장소 단서를 전부 겹쳤을 때",
+   "features": [
+    {
+     "id": "E2@14",
+     "evidenceId": "E2",
+     "photo": 14,
+     "key": "product|appearance",
+     "texts": [],
+     "role": "place",
+     "areaName": null,
+     "label": "의류 매장",
+     "brand": null,
+     "categoryGroup": null,
+     "categoryIncludes": [
+      "의류"
+     ],
+     "keyword": "옷가게",
+     "unsearched": "크림·베이지·갈색·검정 톤의 겨울 외투가 걸린 행거",
+     "read": false,
+     "sameAsHandled": false,
+     "joinedWith": [],
+     "agreement": 2,
+     "asks": 3,
+     "disagreed": false,
+     "joined": false,
+     "photos": [
+      14
+     ],
+     "evidenceIds": [
+      "E2",
+      "E4"
+     ]
+    },
+    {
+     "id": "E4@8",
+     "evidenceId": "E4",
+     "photo": 8,
+     "key": "interior|appearance",
+     "texts": [],
+     "role": "place",
+     "areaName": null,
+     "label": "카페",
+     "brand": null,
+     "categoryGroup": "CE7",
+     "categoryIncludes": [],
+     "keyword": "카페",
+     "unsearched": "밝은 목재 카운터와 가구, 에스프레소 머신, 펜던트 조명, 벽의 팝아트풍 그림",
+     "read": false,
+     "sameAsHandled": false,
+     "joinedWith": [],
+     "agreement": 3,
+     "asks": 3,
+     "disagreed": false,
+     "joined": false,
+     "photos": [
+      8
+     ],
+     "evidenceIds": [
+      "E4",
+      "E12",
+      "E24"
+     ]
+    }
+   ],
+   "toleranceM": 200,
+   "unitBefore": "city",
+   "countsByTolerance": {},
+   "area": {
+    "asked": "서울",
+    "name": "서울",
+    "assumed": true
+   },
+   "verdict": "unverifiable",
+   "steps": [
+    {
+     "evidenceId": "E4",
+     "label": "카페",
+     "skipped": true,
+     "common": true,
+     "count": null
+    }
+   ],
+   "note": "장소 종류가 서울(가정) 안에 너무 많아 전부 찾지 않았습니다(의류 매장). 이 패턴으로는 세지 못했습니다.",
+   "unitAfter": "city",
+   "candidates": [],
+   "count": null
+  }
+ ],
+ "zoneUnitBefore": "few",
+ "zoneUnitAfter": "few",
+ "zoneRiskAfter": "medium",
+ "raisedAfter": true,
+ "raisedBy": {
+  "kind": "photo",
+  "index": 5
+ },
+ "raisedPhotos": [
+  1,
+  8,
+  9
+ ],
+ "regradedPhotos": [],
+ "spread": {
+  "unit": "few",
+  "kind": "photo",
+  "sources": [
+   {
+    "index": 5,
+    "unitAlone": "few",
+    "basis": {
+     "kind": "clue",
+     "detail": "A depound store/showroom in South Korea, most likely Seoul; the specific branch cannot be determined from the image.",
+     "basis": "특정 브랜드 매장이라는 점까지만 추정되고 어느 지점인지는 알 수 없음"
+    }
+   },
+   {
+    "index": 14,
+    "unitAlone": "few",
+    "basis": {
+     "kind": "clue",
+     "detail": "Depound, a South Korean fashion/lifestyle brand; the text indicates the photo was taken in one of its showrooms, most likely in Seoul",
+     "basis": "쇼룸이 몇 곳뿐인 패션 브랜드로 보이지만 어느 쇼룸인지는 알 수 없음"
+    }
+   }
+  ],
+  "receivers": [
+   {
+    "index": 1,
+    "unitAlone": "city"
+   },
+   {
+    "index": 8,
+    "unitAlone": "city"
+   },
+   {
+    "index": 9,
+    "unitAlone": "country"
+   }
+  ],
+  "combinations": [],
+  "modelOnly": false,
+  "cause": "원인 사진은 5·14번입니다. 혼자서 몇 곳 / 동네까지 좁혀지고(5·14번 단서 하나), 같은 구역이라 그 위험이 1·8·9번 사진으로 옮겨 갑니다."
+ },
+ "statement": "지도로 셀 수 있는 장소 단서의 조합이 없습니다. 구역의 위험도는 중간(몇 곳 / 동네)입니다. 사진 5장 중 3장은 혼자일 때보다 더 좁혀집니다(사진 1: 도시·구 → 몇 곳 / 동네, 사진 8: 도시·구 → 몇 곳 / 동네, 사진 9: 국가·광역 → 몇 곳 / 동네). 원인 사진은 5·14번입니다. 혼자서 몇 곳 / 동네까지 좁혀지고(5·14번 단서 하나), 같은 구역이라 그 위험이 1·8·9번 사진으로 옮겨 갑니다."
+}

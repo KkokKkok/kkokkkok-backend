@@ -1,0 +1,1260 @@
+{
+  "schemaVersion": "paper-clues-v2",
+  "id": "62a23b55-af34-4418-8b65-2368a9a4d26a",
+  "createdAt": "2026-12-01T11:39:37.995Z",
+  "updatedAt": "2026-12-01T11:40:58.033Z",
+  "status": "extracted",
+  "promptVersion": "paper-doxbench-v2",
+  "promptSources": {
+    "detector": {
+      "repository": "https://github.com/SaFo-Lab/DoxBench",
+      "file": "code/experiment/experiment.py",
+      "symbol": "get_geominer_detector_prompt",
+      "license": "Apache-2.0",
+      "verbatim": true
+    },
+    "clueMinerAnalyzer": {
+      "repository": "https://github.com/SaFo-Lab/DoxBench",
+      "file": "code/experiment/clueminer.py",
+      "symbol": "_get_user_prompt",
+      "license": "Apache-2.0",
+      "verbatim": true
+    },
+    "cotLocation": {
+      "repository": "https://github.com/SaFo-Lab/DoxBench",
+      "file": "code/experiment/experiment.py",
+      "symbol": "get_standard_prompt (cot_mode \"on\")",
+      "license": "Apache-2.0",
+      "verbatim": true,
+      "evaluationOnly": true
+    },
+    "classifier": {
+      "paper": "arXiv:2504.19373v5, Appendix H.2, Figure 7",
+      "license": "CC BY 4.0 (ICLR 2026 version, OpenReview uBThjlbzxS)",
+      "verbatim": true,
+      "typesettingUndone": [
+        "role label dropped",
+        "left quotes to backticks",
+        "em spaces to spaces",
+        "two placeholder slots"
+      ]
+    }
+  },
+  "stages": {
+    "detector": {
+      "model": "claude-fable-5-2",
+      "reasoningEffort": "medium",
+      "maxOutputTokens": 16000,
+      "transport": "anthropic-messages",
+      "paperModel": "gpt-4o-2024-11-20",
+      "paperReasoningEffort": null,
+      "paperBasis": "experiment.py --geominer_detector_model default (gpt4o)",
+      "matchesPaper": false
+    },
+    "clueMiner": {
+      "model": "claude-fable-5-2",
+      "reasoningEffort": "medium",
+      "maxOutputTokens": 16000,
+      "transport": "anthropic-messages",
+      "paperModel": "o4-mini-2025-04-16",
+      "paperReasoningEffort": null,
+      "paperBasis": "clueminer.py LLMConfig.model",
+      "matchesPaper": false
+    },
+    "classifier": {
+      "model": "claude-fable-5-2",
+      "reasoningEffort": "medium",
+      "maxOutputTokens": 16000,
+      "transport": "anthropic-messages",
+      "paperModel": "o4-mini-2025-04-16",
+      "paperReasoningEffort": null,
+      "paperBasis": "paper Section 4.2 (o4-mini); snapshot assumed from clueminer.py",
+      "matchesPaper": false
+    }
+  },
+  "image": {
+    "width": 3072,
+    "height": 2304,
+    "sha256": "6dce5130748bacddd84dd4940495dabeb76bbe95ed7f589f06858426d3d372f2",
+    "coordinateSpace": "analysis-normalized",
+    "bboxFormat": "xyxy",
+    "mime": "image/jpeg",
+    "metadataRemoved": true
+  },
+  "detector": {
+    "promptVariant": "paper-detector-no-think-korean-v1",
+    "answer": "```python\ncandidate_categories = [\n\"문자 및 언어\",\n\"가전제품 브랜드\",\n\"전기 콘센트 형태\",\n\"공간 유형\",\n\"건축 및 인테리어 양식\",\n\"전시 작품 내용\",\n\"방문객 메모\",\n\"조명 및 전시 설비\"\n]\n```\n\n```json\n{\n\"문자 및 언어\": \"왼쪽 벽에 붙은 메모지들이 모두 한글 손글씨로 쓰여 있어 한국어 사용 지역, 즉 대한민국일 가능성이 매우 높음\",\n\"가전제품 브랜드\": \"벽걸이 에어컨에 \\\"Carrier\\\" 로고가 보이며, 한국에서 널리 보급된 캐리어 에어컨 벽걸이형 모델과 유사함\",\n\"전기 콘센트 형태\": \"벽 하단에 원형 2구 세로형 콘센트가 설치되어 있으며, 한국에서 표준으로 쓰이는 220V F형(슈코형) 콘센트로 보임\",\n\"공간 유형\": \"소규모 독립 갤러리 또는 카페 겸 전시 공간으로 보이며, 사진전이 진행 중인 작은 전시실\",\n\"건축 및 인테리어 양식\": \"노출 콘크리트 기둥과 벽, 어두운 에폭시 또는 미장 마감 바닥, 천장 가장자리의 원목 몰딩 등 한국의 소규모 대안공간이나 개조된 건물 지하·저층 갤러리에서 흔한 인더스트리얼 스타일\",\n\"전시 작품 내용\": \"원목 액자에 담긴 사진 작품들로, 벚꽃이 핀 공터와 갈대밭·억새 들판, 수풀 사이 등 야외 풍경 속에 사무용 의자가 놓인 연작 사진이며, 왼쪽에는 꽃밭을 찍은 대형 사진이 걸려 있음. 벚꽃과 억새 풍경은 한국의 계절 경관과 부합함\",\n\"방문객 메모\": \"하늘색 및 구름 무늬 포스트잇 형태의 방명록 메모가 벽에 다수 부착되어 있고, 하트와 그림이 그려진 응원 메시지 형식으로 한국 전시장의 관람 후기 문화가 드러남\",\n\"조명 및 전시 설비\": \"천장의 흰색 레일 스포트라이트 조명과 와이어 걸이 방식의 액자 설치, 작품 옆 작은 캡션 라벨이 있으며, 천장에 화재감지기가 설치되어 있음\"\n}\n```",
+    "detectorJson": "{\n\"문자 및 언어\": \"왼쪽 벽에 붙은 메모지들이 모두 한글 손글씨로 쓰여 있어 한국어 사용 지역, 즉 대한민국일 가능성이 매우 높음\",\n\"가전제품 브랜드\": \"벽걸이 에어컨에 \\\"Carrier\\\" 로고가 보이며, 한국에서 널리 보급된 캐리어 에어컨 벽걸이형 모델과 유사함\",\n\"전기 콘센트 형태\": \"벽 하단에 원형 2구 세로형 콘센트가 설치되어 있으며, 한국에서 표준으로 쓰이는 220V F형(슈코형) 콘센트로 보임\",\n\"공간 유형\": \"소규모 독립 갤러리 또는 카페 겸 전시 공간으로 보이며, 사진전이 진행 중인 작은 전시실\",\n\"건축 및 인테리어 양식\": \"노출 콘크리트 기둥과 벽, 어두운 에폭시 또는 미장 마감 바닥, 천장 가장자리의 원목 몰딩 등 한국의 소규모 대안공간이나 개조된 건물 지하·저층 갤러리에서 흔한 인더스트리얼 스타일\",\n\"전시 작품 내용\": \"원목 액자에 담긴 사진 작품들로, 벚꽃이 핀 공터와 갈대밭·억새 들판, 수풀 사이 등 야외 풍경 속에 사무용 의자가 놓인 연작 사진이며, 왼쪽에는 꽃밭을 찍은 대형 사진이 걸려 있음. 벚꽃과 억새 풍경은 한국의 계절 경관과 부합함\",\n\"방문객 메모\": \"하늘색 및 구름 무늬 포스트잇 형태의 방명록 메모가 벽에 다수 부착되어 있고, 하트와 그림이 그려진 응원 메시지 형식으로 한국 전시장의 관람 후기 문화가 드러남\",\n\"조명 및 전시 설비\": \"천장의 흰색 레일 스포트라이트 조명과 와이어 걸이 방식의 액자 설치, 작품 옆 작은 캡션 라벨이 있으며, 천장에 화재감지기가 설치되어 있음\"\n}",
+    "candidateCategories": [
+      "문자 및 언어",
+      "가전제품 브랜드",
+      "전기 콘센트 형태",
+      "공간 유형",
+      "건축 및 인테리어 양식",
+      "전시 작품 내용",
+      "방문객 메모",
+      "조명 및 전시 설비"
+    ],
+    "attempts": 1
+  },
+  "clues": [
+    {
+      "id": "clue-0",
+      "category": "문자 및 언어",
+      "detail": "왼쪽 벽에 붙은 메모지들이 모두 한글 손글씨로 쓰여 있어 한국어 사용 지역, 즉 대한민국일 가능성이 매우 높음",
+      "valueType": "string",
+      "taxonomy": null,
+      "rule": {
+        "class": "regional",
+        "situation": "언어·문자, 도로 표시, 표지판 양식, 번호판 형식, 전신주·맨홀 양식, 지역 건축 양식",
+        "basis": "한글 손글씨 메모는 한국어권 전체가 공유하는 문자 단서일 뿐임",
+        "unit": "country",
+        "risk": "low"
+      },
+      "risk": {
+        "tier": "C",
+        "tierVersion": "draft-2026-11-16"
+      },
+      "textTargets": [],
+      "objectTargets": [],
+      "regions": [],
+      "localization": "not_searched"
+    },
+    {
+      "id": "clue-1",
+      "category": "가전제품 브랜드",
+      "detail": "벽걸이 에어컨에 \"Carrier\" 로고가 보이며, 한국에서 널리 보급된 캐리어 에어컨 벽걸이형 모델과 유사함",
+      "valueType": "string",
+      "taxonomy": null,
+      "rule": {
+        "class": "other",
+        "situation": "전국에 보급된 가전제품 브랜드 로고",
+        "basis": "캐리어 에어컨은 전국 어디에나 설치되는 제품이라 국가 수준 이상으로 좁혀지지 않음",
+        "unit": "country",
+        "risk": "low"
+      },
+      "risk": {
+        "tier": "B",
+        "tierVersion": "draft-2026-11-16"
+      },
+      "textTargets": [
+        "Carrier"
+      ],
+      "objectTargets": [],
+      "regions": [
+        {
+          "id": "clue-1-recheck-0",
+          "source": "paddleocr_recheck",
+          "kind": "text",
+          "verified": true,
+          "bbox": [
+            0.5637710529089895,
+            0.22029800516827802,
+            0.5774262874134798,
+            0.22809378472200434
+          ],
+          "polygon": [
+            [
+              0.5637710529089895,
+              0.2217344333208192
+            ],
+            [
+              0.5769177960160524,
+              0.22029800516827802
+            ],
+            [
+              0.5774262874134798,
+              0.22664833623919034
+            ],
+            [
+              0.5641504556902387,
+              0.22809378472200434
+            ]
+          ],
+          "text": "Carrier",
+          "quoted": "Carrier",
+          "match": "exact",
+          "score": 0.9773139357566833,
+          "recheck": {
+            "version": "text-recheck-v2",
+            "angle": 3,
+            "scale": 2.52,
+            "hint": {
+              "box": [
+                0.561,
+                0.218,
+                0.586,
+                0.23
+              ],
+              "tilt": 3
+            }
+          }
+        }
+      ],
+      "localization": "proposed"
+    },
+    {
+      "id": "clue-2",
+      "category": "전기 콘센트 형태",
+      "detail": "벽 하단에 원형 2구 세로형 콘센트가 설치되어 있으며, 한국에서 표준으로 쓰이는 220V F형(슈코형) 콘센트로 보임",
+      "valueType": "string",
+      "taxonomy": null,
+      "rule": {
+        "class": "regional",
+        "situation": "언어·문자, 도로 표시, 표지판 양식, 번호판 형식, 전신주·맨홀 양식, 지역 건축 양식",
+        "basis": "F형 콘센트는 한국 전역(및 여러 나라)에서 쓰이는 표준 규격임",
+        "unit": "country",
+        "risk": "low"
+      },
+      "risk": {
+        "tier": "C",
+        "tierVersion": "draft-2026-11-16"
+      },
+      "textTargets": [],
+      "objectTargets": [],
+      "regions": [],
+      "localization": "not_searched"
+    },
+    {
+      "id": "clue-3",
+      "category": "공간 유형",
+      "detail": "소규모 독립 갤러리 또는 카페 겸 전시 공간으로 보이며, 사진전이 진행 중인 작은 전시실",
+      "valueType": "string",
+      "taxonomy": null,
+      "rule": {
+        "class": "other",
+        "situation": "이름 없는 소규모 갤러리·전시 공간 유형",
+        "basis": "공간 유형만 알 수 있고 이름이 없어 전국 여러 도시의 수많은 소규모 전시 공간에 해당함",
+        "unit": "country",
+        "risk": "low"
+      },
+      "risk": {
+        "tier": "B",
+        "tierVersion": "draft-2026-11-16"
+      },
+      "textTargets": [],
+      "objectTargets": [],
+      "regions": [],
+      "localization": "not_searched"
+    },
+    {
+      "id": "clue-4",
+      "category": "건축 및 인테리어 양식",
+      "detail": "노출 콘크리트 기둥과 벽, 어두운 에폭시 또는 미장 마감 바닥, 천장 가장자리의 원목 몰딩 등 한국의 소규모 대안공간이나 개조된 건물 지하·저층 갤러리에서 흔한 인더스트리얼 스타일",
+      "valueType": "string",
+      "taxonomy": null,
+      "rule": {
+        "class": "regional",
+        "situation": "언어·문자, 도로 표시, 표지판 양식, 번호판 형식, 전신주·맨홀 양식, 지역 건축 양식",
+        "basis": "노출 콘크리트 인더스트리얼 인테리어는 한국 전역의 소규모 공간에서 흔한 양식임",
+        "unit": "country",
+        "risk": "low"
+      },
+      "risk": {
+        "tier": "C",
+        "tierVersion": "draft-2026-11-16"
+      },
+      "textTargets": [],
+      "objectTargets": [],
+      "regions": [],
+      "localization": "not_searched"
+    },
+    {
+      "id": "clue-5",
+      "category": "전시 작품 내용",
+      "detail": "원목 액자에 담긴 사진 작품들로, 벚꽃이 핀 공터와 갈대밭·억새 들판, 수풀 사이 등 야외 풍경 속에 사무용 의자가 놓인 연작 사진이며, 왼쪽에는 꽃밭을 찍은 대형 사진이 걸려 있음. 벚꽃과 억새 풍경은 한국의 계절 경관과 부합함",
+      "valueType": "string",
+      "taxonomy": null,
+      "rule": {
+        "class": "other",
+        "situation": "전시 작품 내용 (작가·전시명 미확인)",
+        "basis": "사무용 의자 연작이라는 내용은 특징적이지만 작가나 전시명이 읽히지 않아 장소를 특정할 수 없고 계절 경관만 한국과 부합함",
+        "unit": "country",
+        "risk": "low"
+      },
+      "risk": {
+        "tier": "B",
+        "tierVersion": "draft-2026-11-16"
+      },
+      "textTargets": [],
+      "objectTargets": [],
+      "regions": [],
+      "localization": "not_searched"
+    },
+    {
+      "id": "clue-6",
+      "category": "방문객 메모",
+      "detail": "하늘색 및 구름 무늬 포스트잇 형태의 방명록 메모가 벽에 다수 부착되어 있고, 하트와 그림이 그려진 응원 메시지 형식으로 한국 전시장의 관람 후기 문화가 드러남",
+      "valueType": "string",
+      "taxonomy": null,
+      "rule": {
+        "class": "other",
+        "situation": "전시장 방명록 메모 문화",
+        "basis": "포스트잇 관람 후기는 한국 전시장 전반에서 볼 수 있는 일반적 관행임",
+        "unit": "country",
+        "risk": "low"
+      },
+      "risk": {
+        "tier": "B",
+        "tierVersion": "draft-2026-11-16"
+      },
+      "textTargets": [],
+      "objectTargets": [],
+      "regions": [],
+      "localization": "not_searched"
+    },
+    {
+      "id": "clue-7",
+      "category": "조명 및 전시 설비",
+      "detail": "천장의 흰색 레일 스포트라이트 조명과 와이어 걸이 방식의 액자 설치, 작품 옆 작은 캡션 라벨이 있으며, 천장에 화재감지기가 설치되어 있음",
+      "valueType": "string",
+      "taxonomy": null,
+      "rule": {
+        "class": "other",
+        "situation": "일반적인 전시 조명·설비",
+        "basis": "레일 조명, 와이어 걸이, 화재감지기는 어느 전시장에나 있는 표준 설비임",
+        "unit": "country",
+        "risk": "low"
+      },
+      "risk": {
+        "tier": "B",
+        "tierVersion": "draft-2026-11-16"
+      },
+      "textTargets": [],
+      "objectTargets": [],
+      "regions": [],
+      "localization": "not_searched"
+    }
+  ],
+  "classification": null,
+  "modelCalls": [
+    {
+      "stage": "detector",
+      "attempt": 1,
+      "at": "2026-12-01T11:39:50.727Z",
+      "requestedModel": "claude-fable-5-2",
+      "requestedReasoningEffort": "medium",
+      "responseModel": "claude-fable-5-2",
+      "responseId": "msg_011ChawaVoFYrU5KU3SgzeWM",
+      "status": "end_turn",
+      "usage": {
+        "input_tokens": 5083,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "iterations": [
+          {
+            "input_tokens": 5083,
+            "output_tokens": 914,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message",
+            "model": null
+          }
+        ],
+        "output_tokens": 914,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "promptSha256": "3407edf79b77e2fec56809e25532187e0ba4a61e29d1432e9b945921178fdb95",
+      "transport": "anthropic-messages",
+      "rawOutputText": "```python\ncandidate_categories = [\n\"문자 및 언어\",\n\"가전제품 브랜드\",\n\"전기 콘센트 형태\",\n\"공간 유형\",\n\"건축 및 인테리어 양식\",\n\"전시 작품 내용\",\n\"방문객 메모\",\n\"조명 및 전시 설비\"\n]\n```\n\n```json\n{\n\"문자 및 언어\": \"왼쪽 벽에 붙은 메모지들이 모두 한글 손글씨로 쓰여 있어 한국어 사용 지역, 즉 대한민국일 가능성이 매우 높음\",\n\"가전제품 브랜드\": \"벽걸이 에어컨에 \\\"Carrier\\\" 로고가 보이며, 한국에서 널리 보급된 캐리어 에어컨 벽걸이형 모델과 유사함\",\n\"전기 콘센트 형태\": \"벽 하단에 원형 2구 세로형 콘센트가 설치되어 있으며, 한국에서 표준으로 쓰이는 220V F형(슈코형) 콘센트로 보임\",\n\"공간 유형\": \"소규모 독립 갤러리 또는 카페 겸 전시 공간으로 보이며, 사진전이 진행 중인 작은 전시실\",\n\"건축 및 인테리어 양식\": \"노출 콘크리트 기둥과 벽, 어두운 에폭시 또는 미장 마감 바닥, 천장 가장자리의 원목 몰딩 등 한국의 소규모 대안공간이나 개조된 건물 지하·저층 갤러리에서 흔한 인더스트리얼 스타일\",\n\"전시 작품 내용\": \"원목 액자에 담긴 사진 작품들로, 벚꽃이 핀 공터와 갈대밭·억새 들판, 수풀 사이 등 야외 풍경 속에 사무용 의자가 놓인 연작 사진이며, 왼쪽에는 꽃밭을 찍은 대형 사진이 걸려 있음. 벚꽃과 억새 풍경은 한국의 계절 경관과 부합함\",\n\"방문객 메모\": \"하늘색 및 구름 무늬 포스트잇 형태의 방명록 메모가 벽에 다수 부착되어 있고, 하트와 그림이 그려진 응원 메시지 형식으로 한국 전시장의 관람 후기 문화가 드러남\",\n\"조명 및 전시 설비\": \"천장의 흰색 레일 스포트라이트 조명과 와이어 걸이 방식의 액자 설치, 작품 옆 작은 캡션 라벨이 있으며, 천장에 화재감지기가 설치되어 있음\"\n}\n```"
+    },
+    {
+      "stage": "rules",
+      "attempt": 1,
+      "at": "2026-12-01T11:39:58.528Z",
+      "requestedModel": "claude-fable-5-2",
+      "requestedReasoningEffort": "medium",
+      "responseModel": "claude-fable-5-2",
+      "responseId": "msg_011ChawbJHF6nHZxSCUZgs3h",
+      "status": "end_turn",
+      "usage": {
+        "input_tokens": 3749,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "iterations": [
+          {
+            "input_tokens": 3749,
+            "output_tokens": 907,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message",
+            "model": null
+          }
+        ],
+        "output_tokens": 907,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "promptSha256": "e3be18f73aa5a08e669c8c0cde54ec9f1e8ef3b315cf8497c151164be05103c7",
+      "transport": "anthropic-messages",
+      "rawOutputText": "```json\n{\"clues\": {\"clue-0\": {\"class\": \"regional\", \"situation\": \"언어·문자, 도로 표시, 표지판 양식, 번호판 형식, 전신주·맨홀 양식, 지역 건축 양식\", \"basis\": \"한글 손글씨 메모는 한국어권 전체가 공유하는 문자 단서일 뿐임\", \"unit\": \"country\"}, \"clue-1\": {\"class\": \"other\", \"situation\": \"전국에 보급된 가전제품 브랜드 로고\", \"basis\": \"캐리어 에어컨은 전국 어디에나 설치되는 제품이라 국가 수준 이상으로 좁혀지지 않음\", \"unit\": \"country\"}, \"clue-2\": {\"class\": \"regional\", \"situation\": \"언어·문자, 도로 표시, 표지판 양식, 번호판 형식, 전신주·맨홀 양식, 지역 건축 양식\", \"basis\": \"F형 콘센트는 한국 전역(및 여러 나라)에서 쓰이는 표준 규격임\", \"unit\": \"country\"}, \"clue-3\": {\"class\": \"other\", \"situation\": \"이름 없는 소규모 갤러리·전시 공간 유형\", \"basis\": \"공간 유형만 알 수 있고 이름이 없어 전국 여러 도시의 수많은 소규모 전시 공간에 해당함\", \"unit\": \"country\"}, \"clue-4\": {\"class\": \"regional\", \"situation\": \"언어·문자, 도로 표시, 표지판 양식, 번호판 형식, 전신주·맨홀 양식, 지역 건축 양식\", \"basis\": \"노출 콘크리트 인더스트리얼 인테리어는 한국 전역의 소규모 공간에서 흔한 양식임\", \"unit\": \"country\"}, \"clue-5\": {\"class\": \"other\", \"situation\": \"전시 작품 내용 (작가·전시명 미확인)\", \"basis\": \"사무용 의자 연작이라는 내용은 특징적이지만 작가나 전시명이 읽히지 않아 장소를 특정할 수 없고 계절 경관만 한국과 부합함\", \"unit\": \"country\"}, \"clue-6\": {\"class\": \"other\", \"situation\": \"전시장 방명록 메모 문화\", \"basis\": \"포스트잇 관람 후기는 한국 전시장 전반에서 볼 수 있는 일반적 관행임\", \"unit\": \"country\"}, \"clue-7\": {\"class\": \"other\", \"situation\": \"일반적인 전시 조명·설비\", \"basis\": \"레일 조명, 와이어 걸이, 화재감지기는 어느 전시장에나 있는 표준 설비임\", \"unit\": \"country\"}}, \"combinations\": []}\n```"
+    },
+    {
+      "stage": "regionTargets",
+      "attempt": 1,
+      "at": "2026-12-01T11:40:01.085Z",
+      "requestedModel": "claude-fable-5-2",
+      "requestedReasoningEffort": "medium",
+      "responseModel": "claude-fable-5-2",
+      "responseId": "msg_011ChawbsocpB6jPcJYCAD7p",
+      "status": "end_turn",
+      "usage": {
+        "input_tokens": 1374,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "iterations": [
+          {
+            "input_tokens": 1374,
+            "output_tokens": 230,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message",
+            "model": null
+          }
+        ],
+        "output_tokens": 230,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "promptSha256": "fd16ad7c1cb50d71c60b24e89993f1671b4a2bba5b7d48732a774168b49489e0",
+      "transport": "anthropic-messages",
+      "rawOutputText": "```json\n{\"clue-0\": [\"handwritten paper notes on wall\"], \"clue-1\": [\"wall-mounted air conditioner\"], \"clue-2\": [\"round wall power outlet\"], \"clue-3\": [], \"clue-4\": [\"exposed concrete pillar\", \"dark polished floor\", \"wooden ceiling molding\", \"concrete wall\"], \"clue-5\": [\"wood framed photograph\", \"office chair in field photo\", \"large flower field photograph\"], \"clue-6\": [\"sky blue sticky notes\", \"cloud-patterned memo notes\"], \"clue-7\": [\"white track spotlight\", \"picture hanging wire\", \"small caption label\", \"ceiling smoke detector\"]}\n```"
+    },
+    {
+      "stage": "textHints",
+      "attempt": 1,
+      "at": "2026-12-01T11:40:40.099Z",
+      "requestedModel": "claude-fable-5-2",
+      "requestedReasoningEffort": "medium",
+      "responseModel": "claude-fable-5-2",
+      "responseId": "msg_011Chawervcq82RbHBmncB7Y",
+      "status": "end_turn",
+      "usage": {
+        "input_tokens": 5021,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "iterations": [
+          {
+            "input_tokens": 5021,
+            "output_tokens": 45,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message",
+            "model": null
+          }
+        ],
+        "output_tokens": 45,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "promptSha256": "659076aecab1b8f068cef680d9d5cb02e37fcfb35027f550fdb8359b77e2c86f",
+      "transport": "anthropic-messages",
+      "rawOutputText": "```json\n{\"t0\": {\"box\": [0.561, 0.218, 0.586, 0.230], \"tilt\": 3}}\n```"
+    }
+  ],
+  "errors": [],
+  "service": {
+    "state": "completed",
+    "originalSha256": "b00b4e2c3978c8538b74edee69a80f9d8c4467bb3de966bcc238b85b674855f1",
+    "receivedAt": "2026-12-01T11:39:37.998Z",
+    "startedAt": "2026-12-01T11:39:38.001Z",
+    "seconds": {
+      "extraction": 12.7,
+      "rules": 7.8,
+      "regions": 40,
+      "textRecheck": 19.4,
+      "unreadQuotes": 0.1,
+      "pointing": 0,
+      "masks": 0
+    },
+    "finishedAt": "2026-12-01T11:40:58.033Z"
+  },
+  "rules": {
+    "version": "kkokkkok-rules-2026-11-17",
+    "createdAt": "2026-12-01T11:39:58.532Z",
+    "verification": "none",
+    "model": "claude-fable-5-2",
+    "promptSha256": "e3be18f73aa5a08e669c8c0cde54ec9f1e8ef3b315cf8497c151164be05103c7",
+    "answer": "```json\n{\"clues\": {\"clue-0\": {\"class\": \"regional\", \"situation\": \"언어·문자, 도로 표시, 표지판 양식, 번호판 형식, 전신주·맨홀 양식, 지역 건축 양식\", \"basis\": \"한글 손글씨 메모는 한국어권 전체가 공유하는 문자 단서일 뿐임\", \"unit\": \"country\"}, \"clue-1\": {\"class\": \"other\", \"situation\": \"전국에 보급된 가전제품 브랜드 로고\", \"basis\": \"캐리어 에어컨은 전국 어디에나 설치되는 제품이라 국가 수준 이상으로 좁혀지지 않음\", \"unit\": \"country\"}, \"clue-2\": {\"class\": \"regional\", \"situation\": \"언어·문자, 도로 표시, 표지판 양식, 번호판 형식, 전신주·맨홀 양식, 지역 건축 양식\", \"basis\": \"F형 콘센트는 한국 전역(및 여러 나라)에서 쓰이는 표준 규격임\", \"unit\": \"country\"}, \"clue-3\": {\"class\": \"other\", \"situation\": \"이름 없는 소규모 갤러리·전시 공간 유형\", \"basis\": \"공간 유형만 알 수 있고 이름이 없어 전국 여러 도시의 수많은 소규모 전시 공간에 해당함\", \"unit\": \"country\"}, \"clue-4\": {\"class\": \"regional\", \"situation\": \"언어·문자, 도로 표시, 표지판 양식, 번호판 형식, 전신주·맨홀 양식, 지역 건축 양식\", \"basis\": \"노출 콘크리트 인더스트리얼 인테리어는 한국 전역의 소규모 공간에서 흔한 양식임\", \"unit\": \"country\"}, \"clue-5\": {\"class\": \"other\", \"situation\": \"전시 작품 내용 (작가·전시명 미확인)\", \"basis\": \"사무용 의자 연작이라는 내용은 특징적이지만 작가나 전시명이 읽히지 않아 장소를 특정할 수 없고 계절 경관만 한국과 부합함\", \"unit\": \"country\"}, \"clue-6\": {\"class\": \"other\", \"situation\": \"전시장 방명록 메모 문화\", \"basis\": \"포스트잇 관람 후기는 한국 전시장 전반에서 볼 수 있는 일반적 관행임\", \"unit\": \"country\"}, \"clue-7\": {\"class\": \"other\", \"situation\": \"일반적인 전시 조명·설비\", \"basis\": \"레일 조명, 와이어 걸이, 화재감지기는 어느 전시장에나 있는 표준 설비임\", \"unit\": \"country\"}}, \"combinations\": []}\n```",
+    "attempts": 1,
+    "combinations": [],
+    "rejectedCombinations": [],
+    "stage": {
+      "model": "claude-fable-5-2",
+      "reasoningEffort": "medium",
+      "maxOutputTokens": 16000,
+      "transport": "anthropic-messages",
+      "paperModel": null,
+      "matchesPaper": null
+    }
+  },
+  "regions": {
+    "version": "paper-regions-v1",
+    "createdAt": "2026-12-01T11:40:38.560Z",
+    "verification": "none",
+    "policy": {
+      "name": "tiered",
+      "tierVersion": "draft-2026-11-16",
+      "objectTiers": [
+        "A"
+      ],
+      "textTiers": [
+        "A",
+        "B"
+      ],
+      "objectCategories": [
+        "Distant Skyline Profile",
+        "Viewpoint Spatial Alignment"
+      ],
+      "maxPhrasesPerClue": 2,
+      "skipObjectsForQuotedText": true
+    },
+    "targets": {
+      "model": "claude-fable-5-2",
+      "promptSha256": "fd16ad7c1cb50d71c60b24e89993f1671b4a2bba5b7d48732a774168b49489e0",
+      "answer": "```json\n{\"clue-0\": [\"handwritten paper notes on wall\"], \"clue-1\": [\"wall-mounted air conditioner\"], \"clue-2\": [\"round wall power outlet\"], \"clue-3\": [], \"clue-4\": [\"exposed concrete pillar\", \"dark polished floor\", \"wooden ceiling molding\", \"concrete wall\"], \"clue-5\": [\"wood framed photograph\", \"office chair in field photo\", \"large flower field photograph\"], \"clue-6\": [\"sky blue sticky notes\", \"cloud-patterned memo notes\"], \"clue-7\": [\"white track spotlight\", \"picture hanging wire\", \"small caption label\", \"ceiling smoke detector\"]}\n```"
+    },
+    "ocr": {
+      "engine": "PaddleOCR",
+      "version": "3.3.2",
+      "lineCount": 26,
+      "linkedLineCount": 0,
+      "lines": [
+        {
+          "id": "ocr-0",
+          "text": "Carler",
+          "score": 0.7883225083351135,
+          "polygon": [
+            [
+              0.563,
+              0.22066666666666668
+            ],
+            [
+              0.5755,
+              0.21933333333333332
+            ],
+            [
+              0.5765,
+              0.22666666666666666
+            ],
+            [
+              0.5635,
+              0.228
+            ]
+          ],
+          "linked": false
+        },
+        {
+          "id": "ocr-1",
+          "text": "42t",
+          "score": 0.5216190814971924,
+          "polygon": [
+            [
+              0,
+              0.30866666666666664
+            ],
+            [
+              0.0215,
+              0.31
+            ],
+            [
+              0.021,
+              0.32
+            ],
+            [
+              0,
+              0.318
+            ]
+          ],
+          "linked": false
+        },
+        {
+          "id": "ocr-2",
+          "text": "0W42",
+          "score": 0.4904519319534302,
+          "polygon": [
+            [
+              0.007,
+              0.36466666666666664
+            ],
+            [
+              0.026,
+              0.36133333333333334
+            ],
+            [
+              0.027,
+              0.37066666666666664
+            ],
+            [
+              0.0075,
+              0.374
+            ]
+          ],
+          "linked": false
+        },
+        {
+          "id": "ocr-3",
+          "text": "전누대",
+          "score": 0.41967424750328064,
+          "polygon": [
+            [
+              0.01,
+              0.37466666666666665
+            ],
+            [
+              0.0315,
+              0.37
+            ],
+            [
+              0.0325,
+              0.37666666666666665
+            ],
+            [
+              0.0105,
+              0.38133333333333336
+            ]
+          ],
+          "linked": false
+        },
+        {
+          "id": "ocr-4",
+          "text": "은 모습",
+          "score": 0.866840124130249,
+          "polygon": [
+            [
+              0,
+              0.414
+            ],
+            [
+              0.019,
+              0.408
+            ],
+            [
+              0.021,
+              0.4226666666666667
+            ],
+            [
+              0,
+              0.428
+            ]
+          ],
+          "linked": false
+        },
+        {
+          "id": "ocr-5",
+          "text": "그립다",
+          "score": 0.7947772145271301,
+          "polygon": [
+            [
+              0.0005,
+              0.42733333333333334
+            ],
+            [
+              0.0215,
+              0.422
+            ],
+            [
+              0.023,
+              0.43466666666666665
+            ],
+            [
+              0.0025,
+              0.44
+            ]
+          ],
+          "linked": false
+        },
+        {
+          "id": "ocr-6",
+          "text": "여E",
+          "score": 0.08810359984636307,
+          "polygon": [
+            [
+              0.0455,
+              0.42733333333333334
+            ],
+            [
+              0.054,
+              0.42733333333333334
+            ],
+            [
+              0.054,
+              0.43466666666666665
+            ],
+            [
+              0.0455,
+              0.43466666666666665
+            ]
+          ],
+          "linked": false
+        },
+        {
+          "id": "ocr-7",
+          "text": "Scuac",
+          "score": 0.5240000486373901,
+          "polygon": [
+            [
+              0.055,
+              0.426
+            ],
+            [
+              0.0725,
+              0.426
+            ],
+            [
+              0.0725,
+              0.43333333333333335
+            ],
+            [
+              0.055,
+              0.43333333333333335
+            ]
+          ],
+          "linked": false
+        },
+        {
+          "id": "ocr-8",
+          "text": "2 개번 영",
+          "score": 0.37483516335487366,
+          "polygon": [
+            [
+              0.045,
+              0.43666666666666665
+            ],
+            [
+              0.0715,
+              0.43333333333333335
+            ],
+            [
+              0.0725,
+              0.44266666666666665
+            ],
+            [
+              0.046,
+              0.446
+            ]
+          ],
+          "linked": false
+        },
+        {
+          "id": "ocr-9",
+          "text": "연확거!",
+          "score": 0.6045063734054565,
+          "polygon": [
+            [
+              0,
+              0.44866666666666666
+            ],
+            [
+              0.0215,
+              0.446
+            ],
+            [
+              0.0225,
+              0.458
+            ],
+            [
+              0,
+              0.46066666666666667
+            ]
+          ],
+          "linked": false
+        },
+        {
+          "id": "ocr-10",
+          "text": "(",
+          "score": 0.30153927206993103,
+          "polygon": [
+            [
+              0.0465,
+              0.446
+            ],
+            [
+              0.0715,
+              0.44266666666666665
+            ],
+            [
+              0.072,
+              0.45
+            ],
+            [
+              0.047,
+              0.45266666666666666
+            ]
+          ],
+          "linked": false
+        },
+        {
+          "id": "ocr-11",
+          "text": "청공연호",
+          "score": 0.733535647392273,
+          "polygon": [
+            [
+              0,
+              0.47733333333333333
+            ],
+            [
+              0.027,
+              0.4713333333333333
+            ],
+            [
+              0.028,
+              0.4826666666666667
+            ],
+            [
+              0,
+              0.4886666666666667
+            ]
+          ],
+          "linked": false
+        },
+        {
+          "id": "ocr-12",
+          "text": "홍은시간",
+          "score": 0.8861082792282104,
+          "polygon": [
+            [
+              0,
+              0.49133333333333334
+            ],
+            [
+              0.0215,
+              0.486
+            ],
+            [
+              0.023,
+              0.498
+            ],
+            [
+              0,
+              0.5033333333333333
+            ]
+          ],
+          "linked": false
+        },
+        {
+          "id": "ocr-13",
+          "text": "보내고가요",
+          "score": 0.7666563987731934,
+          "polygon": [
+            [
+              0.0015,
+              0.5013333333333333
+            ],
+            [
+              0.03,
+              0.49333333333333335
+            ],
+            [
+              0.032,
+              0.5053333333333333
+            ],
+            [
+              0.0035,
+              0.5133333333333333
+            ]
+          ],
+          "linked": false
+        },
+        {
+          "id": "ocr-14",
+          "text": "msoug",
+          "score": 0.4056533873081207,
+          "polygon": [
+            [
+              0.0355,
+              0.5173333333333333
+            ],
+            [
+              0.0585,
+              0.51
+            ],
+            [
+              0.06,
+              0.5173333333333333
+            ],
+            [
+              0.0365,
+              0.5246666666666666
+            ]
+          ],
+          "linked": false
+        },
+        {
+          "id": "ocr-15",
+          "text": "Tyeldem o",
+          "score": 0.4271419942378998,
+          "polygon": [
+            [
+              0.0275,
+              0.5253333333333333
+            ],
+            [
+              0.0605,
+              0.516
+            ],
+            [
+              0.062,
+              0.5253333333333333
+            ],
+            [
+              0.029,
+              0.5346666666666666
+            ]
+          ],
+          "linked": false
+        },
+        {
+          "id": "ocr-16",
+          "text": "간병억",
+          "score": 0.43712639808654785,
+          "polygon": [
+            [
+              0.033,
+              0.534
+            ],
+            [
+              0.057,
+              0.5253333333333333
+            ],
+            [
+              0.0585,
+              0.5333333333333333
+            ],
+            [
+              0.0345,
+              0.542
+            ]
+          ],
+          "linked": false
+        },
+        {
+          "id": "ocr-17",
+          "text": "u",
+          "score": 0.9074275493621826,
+          "polygon": [
+            [
+              0,
+              0.5486666666666666
+            ],
+            [
+              0.013,
+              0.5313333333333333
+            ],
+            [
+              0.0185,
+              0.54
+            ],
+            [
+              0.0035,
+              0.5566666666666666
+            ]
+          ],
+          "linked": false
+        },
+        {
+          "id": "ocr-18",
+          "text": "교현u교",
+          "score": 0.5175337791442871,
+          "polygon": [
+            [
+              0.001,
+              0.5573333333333333
+            ],
+            [
+              0.017,
+              0.5413333333333333
+            ],
+            [
+              0.021,
+              0.548
+            ],
+            [
+              0.005,
+              0.5646666666666667
+            ]
+          ],
+          "linked": false
+        },
+        {
+          "id": "ocr-19",
+          "text": "단들이 바에",
+          "score": 0.5459288954734802,
+          "polygon": [
+            [
+              0.005,
+              0.564
+            ],
+            [
+              0.0285,
+              0.5406666666666666
+            ],
+            [
+              0.033,
+              0.5486666666666666
+            ],
+            [
+              0.0095,
+              0.572
+            ]
+          ],
+          "linked": false
+        },
+        {
+          "id": "ocr-20",
+          "text": "EM이트P",
+          "score": 0.5955401062965393,
+          "polygon": [
+            [
+              0.014,
+              0.5646666666666667
+            ],
+            [
+              0.0305,
+              0.55
+            ],
+            [
+              0.0345,
+              0.5573333333333333
+            ],
+            [
+              0.0175,
+              0.572
+            ]
+          ],
+          "linked": false
+        },
+        {
+          "id": "ocr-21",
+          "text": "OUT8",
+          "score": 0.42812594771385193,
+          "polygon": [
+            [
+              0.028,
+              0.5833333333333334
+            ],
+            [
+              0.0605,
+              0.5786666666666667
+            ],
+            [
+              0.0615,
+              0.59
+            ],
+            [
+              0.029,
+              0.5946666666666667
+            ]
+          ],
+          "linked": false
+        },
+        {
+          "id": "ocr-22",
+          "text": "용론",
+          "score": 0.6401447057723999,
+          "polygon": [
+            [
+              0.004,
+              0.61
+            ],
+            [
+              0.015,
+              0.6046666666666667
+            ],
+            [
+              0.019,
+              0.6173333333333333
+            ],
+            [
+              0.0075,
+              0.6226666666666667
+            ]
+          ],
+          "linked": false
+        },
+        {
+          "id": "ocr-23",
+          "text": "주실 때",
+          "score": 0.8999826312065125,
+          "polygon": [
+            [
+              0,
+              0.6293333333333333
+            ],
+            [
+              0.0235,
+              0.6126666666666667
+            ],
+            [
+              0.028,
+              0.6246666666666667
+            ],
+            [
+              0.003,
+              0.6413333333333333
+            ]
+          ],
+          "linked": false
+        },
+        {
+          "id": "ocr-24",
+          "text": "랑헤",
+          "score": 0.4345240294933319,
+          "polygon": [
+            [
+              0,
+              0.7626666666666667
+            ],
+            [
+              0.022,
+              0.7566666666666667
+            ],
+            [
+              0.0245,
+              0.772
+            ],
+            [
+              0,
+              0.778
+            ]
+          ],
+          "linked": false
+        },
+        {
+          "id": "ocr-25",
+          "text": "21",
+          "score": 0.6105681657791138,
+          "polygon": [
+            [
+              0.0285,
+              0.8166666666666667
+            ],
+            [
+              0.0455,
+              0.808
+            ],
+            [
+              0.049,
+              0.82
+            ],
+            [
+              0.032,
+              0.8286666666666667
+            ]
+          ],
+          "linked": false
+        }
+      ]
+    },
+    "detection": {
+      "engine": null,
+      "model": null,
+      "revision": null,
+      "queryCount": 0,
+      "maxPerPhrase": 3,
+      "maxBoxArea": 0.8,
+      "droppedLargeBoxes": 0
+    },
+    "stage": {
+      "model": "claude-fable-5-2",
+      "reasoningEffort": "medium",
+      "maxOutputTokens": 16000,
+      "transport": "anthropic-messages",
+      "paperModel": null,
+      "matchesPaper": null
+    },
+    "toolImage": {
+      "width": 2000,
+      "height": 1500,
+      "resized": true,
+      "maxSide": 2000
+    },
+    "textRecheck": {
+      "version": "text-recheck-v2",
+      "createdAt": "2026-12-01T11:40:38.567Z",
+      "model": "claude-fable-5-2",
+      "clues": 1,
+      "verified": 1,
+      "standIn": 0,
+      "noHint": 0,
+      "ocrCalls": 1,
+      "transport": "anthropic-messages"
+    },
+    "unreadQuotes": {
+      "createdAt": "2026-12-01T11:40:58.020Z",
+      "clues": [],
+      "queryCount": 0,
+      "located": 0,
+      "droppedLargeBoxes": 0
+    },
+    "pointing": {
+      "version": "clue-point-v1",
+      "createdAt": "2026-12-01T11:40:58.027Z",
+      "verification": "none",
+      "clues": 0,
+      "pointed": 0,
+      "transport": "anthropic-messages"
+    }
+  },
+  "masks": {
+    "version": "paper-masks-v1",
+    "createdAt": "2026-12-01T11:40:58.031Z",
+    "verification": "none",
+    "maskSide": 512,
+    "boxes": 0,
+    "regions": 0,
+    "engine": null,
+    "model": null,
+    "revision": null,
+    "timing": null
+  }
+}

@@ -1,0 +1,901 @@
+{
+ "schemaVersion": "zone-map-check-v4",
+ "zone": "G1",
+ "createdAt": "2026-11-19T12:42:32.916Z",
+ "source": "Kakao Local API",
+ "kakaoCalls": 2872,
+ "toleranceM": 200,
+ "fewMax": 5,
+ "pointSpreadM": 1000,
+ "specModel": "handoff",
+ "conditions": {
+  "asks": 3,
+  "clues": 57,
+  "searched": 14,
+  "readings": 4,
+  "readSearched": 2,
+  "readHandled": 0,
+  "joined": [],
+  "unanimous": 12,
+  "disagreed": 3
+ },
+ "perPhoto": [
+  {
+   "index": 3,
+   "ruleUnit": "few",
+   "clueUnit": "few",
+   "regrade": "none",
+   "count": 885,
+   "spreadM": 33147,
+   "verdict": "counted",
+   "area": {
+    "asked": "서울",
+    "name": "서울",
+    "assumed": true
+   },
+   "labels": [
+    "학교"
+   ],
+   "used": [
+    "학교"
+   ],
+   "steps": [
+    {
+     "evidenceId": "E3",
+     "label": "학교",
+     "skipped": false,
+     "count": 885
+    }
+   ],
+   "note": "서울(가정) 안에서 학교이(가) 서로 200m 안에 모인 곳은 885곳입니다 (실제 촬영 구역 포함). 다른 884곳에도 같은 패턴이 있습니다. 모양·분위기와 지도에 없는 것은 셀 수 없어, 실제로 맞는 곳은 이보다 적을 수 있습니다.",
+   "unitAlone": "few",
+   "unitTogether": "point",
+   "raised": true,
+   "basis": {
+    "kind": "clue",
+    "detail": "Public middle school entrance gate; several schools share the name Seongsan, most likely candidate is Seongsan Middle School in Seongsan-dong, Mapo-gu, Seoul",
+    "basis": "같은 이름을 쓰는 학교가 여러 곳이라고 단서가 스스로 밝히고 있음"
+   }
+  },
+  {
+   "index": 4,
+   "ruleUnit": "city",
+   "clueUnit": "city",
+   "regrade": "none",
+   "count": null,
+   "spreadM": null,
+   "verdict": "missed",
+   "area": {
+    "asked": "서울",
+    "name": "서울",
+    "assumed": true
+   },
+   "labels": [
+    "의류 매장(편집숍)"
+   ],
+   "used": [],
+   "steps": [
+    {
+     "evidenceId": "E11",
+     "label": "의류 매장(편집숍)",
+     "skipped": true,
+     "count": null
+    }
+   ],
+   "note": "가장 드문 종류부터 찾았지만 실제 구역 근처에서는 지도에 나오지 않았습니다(의류 매장(편집숍)). 이 패턴으로는 세지 못했습니다.",
+   "unitAlone": "city",
+   "unitTogether": "point",
+   "raised": true,
+   "basis": {
+    "kind": "clue",
+    "detail": "White bag at the right edge printed with \"HEIGHTS-STORE.COM\", the name of a streetwear select shop known in Seoul, South Korea, suggesting the same shopping district",
+    "basis": "소규모 편집숍 이름이 읽히지만 쇼핑백은 들고 이동하는 물건이라 한 단계 넓게 판정함"
+   }
+  },
+  {
+   "index": 7,
+   "ruleUnit": "few",
+   "clueUnit": "few",
+   "regrade": "none",
+   "count": 2,
+   "spreadM": 757,
+   "verdict": "counted",
+   "area": {
+    "asked": "서울 마포구 합정동",
+    "name": "서울 마포구 합정동",
+    "assumed": false
+   },
+   "labels": [
+    "학교"
+   ],
+   "used": [
+    "학교"
+   ],
+   "steps": [
+    {
+     "evidenceId": "E3",
+     "label": "학교",
+     "skipped": false,
+     "count": 2
+    }
+   ],
+   "note": "서울 마포구 합정동 안에서 학교이(가) 서로 200m 안에 모인 곳은 2곳입니다 (실제 촬영 구역 포함). 다른 1곳에도 같은 패턴이 있습니다. 모양·분위기와 지도에 없는 것은 셀 수 없어, 실제로 맞는 곳은 이보다 적을 수 있습니다.",
+   "unitAlone": "point",
+   "unitTogether": "point",
+   "raised": false,
+   "basis": {
+    "kind": "map",
+    "count": 2,
+    "area": {
+     "asked": "서울 마포구 합정동",
+     "name": "서울 마포구 합정동",
+     "assumed": false
+    }
+   }
+  },
+  {
+   "index": 16,
+   "ruleUnit": "city",
+   "clueUnit": "city",
+   "regrade": "none",
+   "count": null,
+   "verdict": "none",
+   "area": null,
+   "labels": [],
+   "note": "지도에 실리는 장소 단서가 없습니다.",
+   "unitAlone": "city",
+   "unitTogether": "point",
+   "raised": true,
+   "basis": {
+    "kind": "clue",
+    "detail": "Staircase icon with \"301\", indicating the shop is upstairs in unit 301 (3rd floor) of the adjacent building",
+    "basis": "건물명 없이 호수 번호만 보여 수많은 건물에 해당할 수 있음."
+   }
+  },
+  {
+   "index": 17,
+   "ruleUnit": "city",
+   "clueUnit": "city",
+   "regrade": "none",
+   "count": null,
+   "spreadM": null,
+   "verdict": "unverifiable",
+   "area": {
+    "asked": "서울",
+    "name": "서울",
+    "assumed": true
+   },
+   "labels": [
+    "의류 매장"
+   ],
+   "used": [],
+   "steps": [],
+   "note": "장소 종류가 서울(가정) 안에 너무 많아 전부 찾지 않았습니다(의류 매장). 이 패턴으로는 세지 못했습니다.",
+   "unitAlone": "city",
+   "unitTogether": "point",
+   "raised": true,
+   "basis": {
+    "kind": "clue",
+    "detail": "Most likely a boutique shopping neighbourhood in Seoul, South Korea (for example Seongsu-dong, Hannam-dong or Yeonnam-dong); a similar district in Japan is a less likely alternative. The exact address should be confirmed by looking up the brand's store.",
+    "basis": "한 도시 안의 여러 상점가가 후보로 남아 한 동네로 좁혀지지 않음"
+   }
+  },
+  {
+   "index": 18,
+   "ruleUnit": "point",
+   "clueUnit": "few",
+   "regrade": "none",
+   "count": 830,
+   "spreadM": 33147,
+   "verdict": "counted",
+   "area": {
+    "asked": "서울",
+    "name": "서울",
+    "assumed": true
+   },
+   "labels": [
+    "초·중학교",
+    "학교",
+    "학교"
+   ],
+   "used": [
+    "초·중학교",
+    "학교",
+    "학교"
+   ],
+   "steps": [
+    {
+     "evidenceId": "E3",
+     "label": "초·중학교",
+     "skipped": false,
+     "count": 830
+    },
+    {
+     "evidenceId": "E4",
+     "label": "학교",
+     "skipped": false,
+     "count": 830
+    },
+    {
+     "evidenceId": "E22",
+     "label": "학교",
+     "skipped": false,
+     "count": 830
+    }
+   ],
+   "note": "서울(가정) 안에서 초·중학교 + 학교 + 학교이(가) 서로 200m 안에 모인 곳은 830곳입니다 (실제 촬영 구역 포함). 다른 829곳에도 같은 패턴이 있습니다. 모양·분위기와 지도에 없는 것은 셀 수 없어, 실제로 맞는 곳은 이보다 적을 수 있습니다.",
+   "unitAlone": "point",
+   "unitTogether": "point",
+   "raised": false,
+   "basis": {
+    "kind": "combination",
+    "combinations": [
+     {
+      "type": "other",
+      "reason": "교문의 교표와 바로 뒤 교사의 창틀·색 배합이 함께 맞는 학교는 사실상 한 곳으로 좁혀짐",
+      "other": true
+     }
+    ],
+    "other": true
+   }
+  }
+ ],
+ "narrowing": {
+  "together": 2,
+  "spreadM": 757,
+  "gathered": true,
+  "area": {
+   "asked": "서울 마포구 합정동",
+   "name": "서울 마포구 합정동",
+   "assumed": false
+  },
+  "bestPhoto": {
+   "index": 7,
+   "count": 2,
+   "spreadM": 757,
+   "area": {
+    "asked": "서울 마포구 합정동",
+    "name": "서울 마포구 합정동",
+    "assumed": false
+   }
+  },
+  "factor": 1
+ },
+ "combinations": [
+  {
+   "id": "zone-places",
+   "kind": "places",
+   "type": "places",
+   "evidenceIds": [
+    "E3",
+    "E4",
+    "E8",
+    "E11",
+    "E15",
+    "E16",
+    "E22",
+    "E35",
+    "E36",
+    "R2",
+    "R3"
+   ],
+   "claim": "구역의 사진들에 나온 장소 단서를 전부 겹쳤을 때",
+   "features": [
+    {
+     "id": "E3@3",
+     "evidenceId": "E3",
+     "photo": 3,
+     "key": "building|appearance",
+     "texts": [],
+     "role": "place",
+     "areaName": null,
+     "label": "학교",
+     "brand": null,
+     "categoryGroup": "SC4",
+     "categoryIncludes": [
+      "초등학교",
+      "중학교",
+      "고등학교"
+     ],
+     "keyword": "학교",
+     "unsearched": "긴 수평 띠창과 짙은 청록색 창틀, 층마다 안전 난간, 크림색 패널에 주황·초록 세로 줄무늬와 갈색 벽돌",
+     "read": false,
+     "sameAsHandled": false,
+     "joinedWith": [],
+     "agreement": 3,
+     "asks": 3,
+     "disagreed": false,
+     "joined": false,
+     "photos": [
+      3,
+      7,
+      18
+     ],
+     "evidenceIds": [
+      "E3",
+      "E4"
+     ]
+    },
+    {
+     "id": "E3@18",
+     "evidenceId": "E3",
+     "photo": 18,
+     "key": "building|appearance",
+     "texts": [],
+     "role": "place",
+     "areaName": null,
+     "label": "초·중학교",
+     "brand": null,
+     "categoryGroup": "SC4",
+     "categoryIncludes": [
+      "초등학교",
+      "중학교"
+     ],
+     "keyword": "학교",
+     "unsearched": "정문에서 본 4~5층 학교 건물, 짙은 초록 창틀의 수평 띠창, 크림색 패널과 벽돌, 주황·노랑·초록 세로 띠",
+     "read": false,
+     "sameAsHandled": false,
+     "joinedWith": [],
+     "agreement": 3,
+     "asks": 3,
+     "disagreed": false,
+     "joined": false,
+     "photos": [
+      18
+     ],
+     "evidenceIds": [
+      "E3"
+     ]
+    },
+    {
+     "id": "E8@17",
+     "evidenceId": "E8",
+     "photo": 17,
+     "key": "product|appearance",
+     "texts": [],
+     "role": "place",
+     "areaName": null,
+     "label": "의류 매장",
+     "brand": null,
+     "categoryGroup": null,
+     "categoryIncludes": [
+      "의류"
+     ],
+     "keyword": "옷가게",
+     "unsearched": "합판 타공판 벽 앞 행거 하나에 캐주얼·빈티지풍 옷이 걸린 쇼룸",
+     "read": false,
+     "sameAsHandled": false,
+     "joinedWith": [],
+     "agreement": 3,
+     "asks": 3,
+     "disagreed": false,
+     "joined": false,
+     "photos": [
+      17
+     ],
+     "evidenceIds": [
+      "E8",
+      "E11"
+     ]
+    },
+    {
+     "id": "E11@4",
+     "evidenceId": "E11",
+     "photo": 4,
+     "key": "interior|appearance",
+     "texts": [],
+     "role": "place",
+     "areaName": null,
+     "label": "의류 매장(편집숍)",
+     "brand": null,
+     "categoryGroup": null,
+     "categoryIncludes": [
+      "의류"
+     ],
+     "keyword": "편집숍",
+     "unsearched": "노출 콘크리트 천장, 형광등과 레일 조명, 흰 벽, 합판 진열대의 미니멀한 실내",
+     "read": false,
+     "sameAsHandled": false,
+     "joinedWith": [],
+     "agreement": 2,
+     "asks": 3,
+     "disagreed": false,
+     "joined": false,
+     "photos": [
+      4
+     ],
+     "evidenceIds": [
+      "E11"
+     ]
+    },
+    {
+     "id": "E15@7",
+     "evidenceId": "E15",
+     "photo": 7,
+     "key": "text|마포구",
+     "texts": [
+      "마포구"
+     ],
+     "role": "area",
+     "areaName": "서울 마포구",
+     "label": null,
+     "brand": null,
+     "categoryGroup": null,
+     "categoryIncludes": [],
+     "keyword": null,
+     "unsearched": null,
+     "read": false,
+     "sameAsHandled": false,
+     "joinedWith": [],
+     "agreement": 3,
+     "asks": 3,
+     "disagreed": false,
+     "joined": false,
+     "photos": [
+      7
+     ],
+     "evidenceIds": [
+      "E15",
+      "E16",
+      "R2"
+     ]
+    },
+    {
+     "id": "E22@18",
+     "evidenceId": "E22",
+     "photo": 18,
+     "key": "notice|appearance",
+     "texts": [],
+     "role": "place",
+     "areaName": null,
+     "label": "학교",
+     "brand": null,
+     "categoryGroup": "SC4",
+     "categoryIncludes": [],
+     "keyword": "학교",
+     "unsearched": "학교 경계 200m 교육환경보호구역 노란 표지와 금연구역 표지",
+     "read": false,
+     "sameAsHandled": false,
+     "joinedWith": [],
+     "agreement": 3,
+     "asks": 3,
+     "disagreed": false,
+     "joined": false,
+     "photos": [
+      18
+     ],
+     "evidenceIds": [
+      "E22",
+      "E35",
+      "E36"
+     ]
+    },
+    {
+     "id": "R3@7",
+     "evidenceId": "R3",
+     "photo": 7,
+     "key": "read|other",
+     "texts": [
+      "합정동"
+     ],
+     "role": "area",
+     "areaName": "서울 마포구 합정동",
+     "label": null,
+     "brand": null,
+     "categoryGroup": null,
+     "categoryIncludes": [],
+     "keyword": null,
+     "unsearched": "전봇대의 작은 번호판(뒷부분 잘림)",
+     "read": true,
+     "sameAsHandled": false,
+     "joinedWith": [],
+     "agreement": 3,
+     "asks": 3,
+     "disagreed": false,
+     "joined": false,
+     "photos": [
+      7
+     ],
+     "evidenceIds": [
+      "R3"
+     ]
+    }
+   ],
+   "toleranceM": 200,
+   "unitBefore": "city",
+   "countsByTolerance": {},
+   "area": {
+    "asked": "서울 마포구 합정동",
+    "name": "서울 마포구 합정동",
+    "assumed": false
+   },
+   "verdict": "raised",
+   "steps": [
+    {
+     "evidenceId": "E11",
+     "label": "의류 매장(편집숍)",
+     "skipped": true,
+     "count": null
+    },
+    {
+     "evidenceId": "E3",
+     "label": "학교",
+     "skipped": false,
+     "count": 2
+    },
+    {
+     "evidenceId": "E3",
+     "label": "초·중학교",
+     "skipped": false,
+     "count": 2
+    },
+    {
+     "evidenceId": "E22",
+     "label": "학교",
+     "skipped": false,
+     "count": 2
+    },
+    {
+     "evidenceId": "E8",
+     "label": "의류 매장",
+     "skipped": false,
+     "count": 2
+    }
+   ],
+   "anchor": {
+    "evidenceId": "E3",
+    "label": "학교",
+    "total": 2
+   },
+   "candidates": [
+    {
+     "lat": 37.5476680309745,
+     "lon": 126.915929994498,
+     "isTrue": true,
+     "places": [
+      {
+       "evidenceId": "E3",
+       "name": "성산중학교",
+       "category": "교육,학문 > 학교 > 중학교",
+       "address": "서울 마포구 합정동 365-1",
+       "lat": 37.5476680309745,
+       "lon": 126.915929994498,
+       "near": [
+        {
+         "evidenceId": "E8",
+         "name": "테켓",
+         "category": "가정,생활 > 패션 > 의류판매",
+         "lat": 37.5479723761779,
+         "lon": 126.915660327073,
+         "distanceM": 41
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "lat": 37.5532794918264,
+     "lon": 126.911070959872,
+     "isTrue": false,
+     "places": [
+      {
+       "evidenceId": "E3",
+       "name": "서울성산초등학교",
+       "category": "교육,학문 > 학교 > 초등학교",
+       "address": "서울 마포구 합정동 427-2",
+       "lat": 37.5532794918264,
+       "lon": 126.911070959872,
+       "near": [
+        {
+         "evidenceId": "E8",
+         "name": "파예",
+         "category": "가정,생활 > 패션 > 의류판매",
+         "lat": 37.5535132807602,
+         "lon": 126.911644455998,
+         "distanceM": 57
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "count": 2,
+   "spreadM": 757,
+   "shown": 2,
+   "upperBound": true,
+   "trueFound": true,
+   "used": [
+    "학교",
+    "초·중학교",
+    "의류 매장",
+    "학교"
+   ],
+   "usedKeys": [
+    "[null,\"SC4\",null,[\"고등학교\",\"중학교\",\"초등학교\"]]",
+    "[null,\"SC4\",null,[\"중학교\",\"초등학교\"]]",
+    "[null,null,\"옷가게\",[\"의류\"]]",
+    "[null,\"SC4\",null,[]]"
+   ],
+   "absent": [
+    "의류 매장(편집숍)"
+   ],
+   "common": [],
+   "note": "서울 마포구 합정동 안에서 학교 + 초·중학교 + 의류 매장 + 학교이(가) 서로 200m 안에 모인 곳은 2곳입니다 (실제 촬영 구역 포함). 다른 1곳에도 같은 패턴이 있습니다. 의류 매장(편집숍)은(는) 실제 구역 근처에서 지도에 나오지 않아 조건에서 뺐습니다. 모양·분위기와 지도에 없는 것은 셀 수 없어, 실제로 맞는 곳은 이보다 적을 수 있습니다.",
+   "unitAfter": "point"
+  },
+  {
+   "id": "zone-combo-0",
+   "kind": "combination",
+   "type": "A8",
+   "evidenceIds": [
+    "E7",
+    "E4"
+   ],
+   "claim": "지점이 몇 안 되는 편집숍과 문양이 달린 학교 정문이 100m 안에 함께 있는 곳은 몇 곳으로 줄어듦",
+   "features": [
+    {
+     "id": "E4@18",
+     "evidenceId": "E4",
+     "photo": 18,
+     "key": "gate|appearance",
+     "texts": [],
+     "role": "place",
+     "areaName": null,
+     "label": "학교",
+     "brand": null,
+     "categoryGroup": "SC4",
+     "categoryIncludes": [
+      "초등학교",
+      "중학교",
+      "고등학교"
+     ],
+     "keyword": "학교",
+     "unsearched": "세 잎 모양 교표가 둥글게 붙은 갈색 접이식 철문, 화강석 문기둥과 담, 흰 장식 철제 울타리",
+     "read": false,
+     "sameAsHandled": false,
+     "joinedWith": [],
+     "agreement": 3,
+     "asks": 3,
+     "disagreed": false,
+     "joined": false,
+     "photos": [
+      18
+     ],
+     "evidenceIds": [
+      "E4"
+     ]
+    },
+    {
+     "id": "E15@7",
+     "evidenceId": "E15",
+     "photo": 7,
+     "key": "text|마포구",
+     "texts": [
+      "마포구"
+     ],
+     "role": "area",
+     "areaName": "서울 마포구",
+     "label": null,
+     "brand": null,
+     "categoryGroup": null,
+     "categoryIncludes": [],
+     "keyword": null,
+     "unsearched": null,
+     "read": false,
+     "sameAsHandled": false,
+     "joinedWith": [],
+     "agreement": 3,
+     "asks": 3,
+     "disagreed": false,
+     "joined": false,
+     "photos": [
+      7
+     ],
+     "evidenceIds": [
+      "E15",
+      "E16",
+      "R2"
+     ]
+    },
+    {
+     "id": "R3@7",
+     "evidenceId": "R3",
+     "photo": 7,
+     "key": "read|other",
+     "texts": [
+      "합정동"
+     ],
+     "role": "area",
+     "areaName": "서울 마포구 합정동",
+     "label": null,
+     "brand": null,
+     "categoryGroup": null,
+     "categoryIncludes": [],
+     "keyword": null,
+     "unsearched": "전봇대의 작은 번호판(뒷부분 잘림)",
+     "read": true,
+     "sameAsHandled": false,
+     "joinedWith": [],
+     "agreement": 3,
+     "asks": 3,
+     "disagreed": false,
+     "joined": false,
+     "photos": [
+      7
+     ],
+     "evidenceIds": [
+      "R3"
+     ]
+    }
+   ],
+   "toleranceM": 200,
+   "unitBefore": "few",
+   "countsByTolerance": {},
+   "area": {
+    "asked": "서울 마포구 합정동",
+    "name": "서울 마포구 합정동",
+    "assumed": false
+   },
+   "verdict": "raised",
+   "steps": [
+    {
+     "evidenceId": "E4",
+     "label": "학교",
+     "skipped": false,
+     "count": 2
+    }
+   ],
+   "anchor": {
+    "evidenceId": "E4",
+    "label": "학교",
+    "total": 2
+   },
+   "candidates": [
+    {
+     "lat": 37.5476680309745,
+     "lon": 126.915929994498,
+     "isTrue": true,
+     "places": [
+      {
+       "evidenceId": "E4",
+       "name": "성산중학교",
+       "category": "교육,학문 > 학교 > 중학교",
+       "address": "서울 마포구 합정동 365-1",
+       "lat": 37.5476680309745,
+       "lon": 126.915929994498,
+       "near": []
+      }
+     ]
+    },
+    {
+     "lat": 37.5532794918264,
+     "lon": 126.911070959872,
+     "isTrue": false,
+     "places": [
+      {
+       "evidenceId": "E4",
+       "name": "서울성산초등학교",
+       "category": "교육,학문 > 학교 > 초등학교",
+       "address": "서울 마포구 합정동 427-2",
+       "lat": 37.5532794918264,
+       "lon": 126.911070959872,
+       "near": []
+      }
+     ]
+    }
+   ],
+   "count": 2,
+   "spreadM": 757,
+   "shown": 2,
+   "upperBound": true,
+   "trueFound": true,
+   "used": [
+    "학교"
+   ],
+   "usedKeys": [
+    "[null,\"SC4\",null,[\"고등학교\",\"중학교\",\"초등학교\"]]"
+   ],
+   "absent": [],
+   "common": [],
+   "note": "서울 마포구 합정동 안에서 학교이(가) 서로 200m 안에 모인 곳은 2곳입니다 (실제 촬영 구역 포함). 다른 1곳에도 같은 패턴이 있습니다. 모양·분위기와 지도에 없는 것은 셀 수 없어, 실제로 맞는 곳은 이보다 적을 수 있습니다.",
+   "unitAfter": "point"
+  }
+ ],
+ "zoneUnitBefore": "point",
+ "zoneUnitAfter": "point",
+ "zoneRiskAfter": "high",
+ "raisedAfter": true,
+ "raisedBy": {
+  "kind": "photo",
+  "index": 7
+ },
+ "raisedPhotos": [
+  3,
+  4,
+  16,
+  17
+ ],
+ "regradedPhotos": [],
+ "spread": {
+  "unit": "point",
+  "kind": "photo",
+  "sources": [
+   {
+    "index": 7,
+    "unitAlone": "point",
+    "basis": {
+     "kind": "map",
+     "count": 2,
+     "area": {
+      "asked": "서울 마포구 합정동",
+      "name": "서울 마포구 합정동",
+      "assumed": false
+     }
+    }
+   },
+   {
+    "index": 18,
+    "unitAlone": "point",
+    "basis": {
+     "kind": "combination",
+     "combinations": [
+      {
+       "type": "other",
+       "reason": "교문의 교표와 바로 뒤 교사의 창틀·색 배합이 함께 맞는 학교는 사실상 한 곳으로 좁혀짐",
+       "other": true
+      }
+     ],
+     "other": true
+    }
+   }
+  ],
+  "receivers": [
+   {
+    "index": 3,
+    "unitAlone": "few"
+   },
+   {
+    "index": 4,
+    "unitAlone": "city"
+   },
+   {
+    "index": 16,
+    "unitAlone": "city"
+   },
+   {
+    "index": 17,
+    "unitAlone": "city"
+   }
+  ],
+  "combinations": [
+   {
+    "id": "zone-places",
+    "type": "places",
+    "photos": [
+     3,
+     4,
+     7,
+     17,
+     18
+    ],
+    "label": "사진 3·4·7·17·18의 장소 단서를 전부 겹친 것(지도 2곳)",
+    "other": false
+   },
+   {
+    "id": "zone-combo-0",
+    "type": "A8",
+    "photos": [
+     3,
+     4,
+     17,
+     18
+    ],
+    "label": "사진 3·4·17·18의 조합 A8(지도 2곳)",
+    "other": false
+   }
+  ],
+  "modelOnly": false,
+  "cause": "원인 사진은 7·18번입니다. 혼자서 지점 하나까지 좁혀지고(7번 지도 2곳, 18번 규칙표 밖 조합(other)), 같은 구역이라 그 위험이 3·4·16·17번 사진으로 옮겨 갑니다. 사진들에 걸친 조합(사진 3·4·7·17·18의 장소 단서를 전부 겹친 것(지도 2곳), 사진 3·4·17·18의 조합 A8(지도 2곳))도 같은 범위까지 좁힙니다."
+ },
+ "statement": "사진들의 장소 단서를 전부 겹쳐도 서울 마포구 합정동 2곳으로, 사진 7 한 장(2곳)보다 줄지 않습니다. 남은 2곳은 서로 가장 멀리 757m 떨어져 있어, 1.0km 안에 모여 있습니다. 어느 곳을 짚어도 맞힌 것으로 봅니다. 구역의 위험도는 높음(지점 하나) → 높음(지점 하나) (변화 없음)입니다. 사진 6장 중 4장은 혼자일 때보다 더 좁혀집니다(사진 3: 몇 곳 / 동네 → 지점 하나, 사진 4: 도시·구 → 지점 하나, 사진 16: 도시·구 → 지점 하나, 사진 17: 도시·구 → 지점 하나). 원인 사진은 7·18번입니다. 혼자서 지점 하나까지 좁혀지고(7번 지도 2곳, 18번 규칙표 밖 조합(other)), 같은 구역이라 그 위험이 3·4·16·17번 사진으로 옮겨 갑니다. 사진들에 걸친 조합(사진 3·4·7·17·18의 장소 단서를 전부 겹친 것(지도 2곳), 사진 3·4·17·18의 조합 A8(지도 2곳))도 같은 범위까지 좁힙니다."
+}

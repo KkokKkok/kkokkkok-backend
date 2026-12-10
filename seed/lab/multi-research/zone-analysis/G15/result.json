@@ -1,0 +1,871 @@
+{
+ "schemaVersion": "zone-analysis-v1",
+ "zone": "G15",
+ "createdAt": "2026-11-19T12:40:59.922Z",
+ "promptSha256": "f7b5b12f1fb1561bce8220121b10c65a3765981017e91706a868480fe1c20899",
+ "model": {
+  "transport": "handoff",
+  "model": null,
+  "effort": null,
+  "usage": null
+ },
+ "answer": "{\"combinations\": []}\n",
+ "counts": {
+  "photos": 2,
+  "pool": 11,
+  "unique": 10,
+  "shownToModel": 0,
+  "seenInSeveralPhotos": 1,
+  "uncertain": 0,
+  "unchecked": 0,
+  "photoComparisons": 0,
+  "comparisonCallsNow": 0
+ },
+ "photos": [
+  {
+   "index": 3,
+   "label": "회사_충무로 3",
+   "runId": "9c084909-39de-4592-a5e4-9cdee7318d9e",
+   "taken": [
+    {
+     "clueId": "clue-1",
+     "number": 1,
+     "why": "alone",
+     "sameAs": null,
+     "unit": "point",
+     "basis": "DJ 카운터에 인쇄된 흔하지 않은 상호로 보이는 글자가 전체 판독되고 체인 표시가 없음",
+     "texts": [
+      "objktt",
+      "POLAR",
+      "Fantasia"
+     ],
+     "detail": "Lowercase text \"objktt\" printed on the white DJ counter, likely the venue or brand name; also a small \"POLAR\" labelled item on the wooden counter and \"Fantasia\" on one record sleeve",
+     "regions": [
+      {
+       "kind": "text",
+       "bbox": [
+        0.3333333333333333,
+        0.7841796875,
+        0.4270833333333333,
+        0.8173828125
+       ],
+       "polygon": [
+        [
+         0.3333333333333333,
+         0.7841796875
+        ],
+        [
+         0.4270833333333333,
+         0.7841796875
+        ],
+        [
+         0.4270833333333333,
+         0.8173828125
+        ],
+        [
+         0.3333333333333333,
+         0.8173828125
+        ]
+       ]
+      },
+      {
+       "kind": "object",
+       "bbox": [
+        0.25196415185928345,
+        0.7396286725997925,
+        0.9968918959299723,
+        0.9970881938934326
+       ]
+      }
+     ],
+     "combinations": []
+    }
+   ],
+   "highCombinations": [],
+   "highClues": 1,
+   "inHighCombination": 0,
+   "narrowestClue": {
+    "id": "clue-0",
+    "detail": "Indoor vinyl listening bar / music cafe with a DJ booth, record wall and drinks shelf",
+    "basis": "리스닝 바라는 업종은 여러 나라 대도시에 널리 퍼져 있어 넓은 지역만 가리킴"
+   },
+   "clueUnit": "country",
+   "unit": "country",
+   "combinations": [],
+   "risk": "low",
+   "unitTogether": "country",
+   "raised": false
+  },
+  {
+   "index": 5,
+   "label": "회사_충무로 5",
+   "runId": "aa24cf65-a555-4eba-9c59-3e838a518e52",
+   "taken": [
+    {
+     "clueId": "clue-0",
+     "number": 0,
+     "why": "text",
+     "sameAs": {
+      "text": "오브젝트",
+      "photo": 5
+     },
+     "unit": "country",
+     "basis": "한글과 영어 병기는 한국 전역에서 공통으로 쓰이는 문자 양식임",
+     "texts": [],
+     "detail": "Korean Hangul text ('오브젝트', '레코드바') combined with English, indicating South Korea",
+     "regions": [],
+     "combinations": []
+    },
+    {
+     "clueId": "clue-1",
+     "number": 1,
+     "why": "alone",
+     "sameAs": null,
+     "unit": "point",
+     "basis": "독특한 철자의 상호 전체가 판독되고 체인 표시가 없음",
+     "texts": [],
+     "detail": "objktt (오브젝트) Record Bar",
+     "regions": [],
+     "combinations": []
+    },
+    {
+     "clueId": "clue-3",
+     "number": 3,
+     "why": "alone",
+     "sameAs": null,
+     "unit": "point",
+     "basis": "간판 문구에 독특한 상호 전체와 고유 태그라인이 함께 읽힘",
+     "texts": [
+      "Drinks, Coffee, Foods, Plants and Music",
+      "We have Time, Air and Objects.",
+      "objktt | Record Bar"
+     ],
+     "detail": "'Drinks, Coffee, Foods, Plants and Music'; vertical tagline approximately 'We have Time, Air and Objects.'; 'objktt | Record Bar'",
+     "regions": [
+      {
+       "kind": "text",
+       "bbox": [
+        0.81640625,
+        0.45703125,
+        0.8359375,
+        0.5859375
+       ],
+       "polygon": [
+        [
+         0.81640625,
+         0.45703125
+        ],
+        [
+         0.8333333333333334,
+         0.45703125
+        ],
+        [
+         0.8359375,
+         0.5859375
+        ],
+        [
+         0.8190104166666666,
+         0.5859375
+        ]
+       ]
+      },
+      {
+       "kind": "text",
+       "bbox": [
+        0.40234375,
+        0.2763671875,
+        0.4856770833333333,
+        0.3046875
+       ],
+       "polygon": [
+        [
+         0.40234375,
+         0.28125
+        ],
+        [
+         0.4830729166666667,
+         0.2763671875
+        ],
+        [
+         0.4856770833333333,
+         0.2998046875
+        ],
+        [
+         0.4049479166666667,
+         0.3046875
+        ]
+       ]
+      },
+      {
+       "kind": "text",
+       "bbox": [
+        0.4049479166666667,
+        0.2978515625,
+        0.4908854166666667,
+        0.3232421875
+       ],
+       "polygon": [
+        [
+         0.4049479166666667,
+         0.3017578125
+        ],
+        [
+         0.4895833333333333,
+         0.2978515625
+        ],
+        [
+         0.4908854166666667,
+         0.3193359375
+        ],
+        [
+         0.40625,
+         0.3232421875
+        ]
+       ]
+      },
+      {
+       "kind": "text",
+       "bbox": [
+        0.4036458333333333,
+        0.318359375,
+        0.4869791666666667,
+        0.345703125
+       ],
+       "polygon": [
+        [
+         0.4036458333333333,
+         0.3232421875
+        ],
+        [
+         0.484375,
+         0.318359375
+        ],
+        [
+         0.4869791666666667,
+         0.3408203125
+        ],
+        [
+         0.40625,
+         0.345703125
+        ]
+       ]
+      },
+      {
+       "kind": "text",
+       "bbox": [
+        0.4036458333333333,
+        0.3388671875,
+        0.4856770833333333,
+        0.3662109375
+       ],
+       "polygon": [
+        [
+         0.4036458333333333,
+         0.34375
+        ],
+        [
+         0.4830729166666667,
+         0.3388671875
+        ],
+        [
+         0.4856770833333333,
+         0.361328125
+        ],
+        [
+         0.40625,
+         0.3662109375
+        ]
+       ]
+      },
+      {
+       "kind": "text",
+       "bbox": [
+        0.4049479166666667,
+        0.357421875,
+        0.5390625,
+        0.38671875
+       ],
+       "polygon": [
+        [
+         0.4049479166666667,
+         0.365234375
+        ],
+        [
+         0.5364583333333334,
+         0.357421875
+        ],
+        [
+         0.5390625,
+         0.37890625
+        ],
+        [
+         0.4075520833333333,
+         0.38671875
+        ]
+       ]
+      },
+      {
+       "kind": "text",
+       "bbox": [
+        0.4127604166666667,
+        0.7490234375,
+        0.4973958333333333,
+        0.78125
+       ],
+       "polygon": [
+        [
+         0.4140625,
+         0.7490234375
+        ],
+        [
+         0.4973958333333333,
+         0.7509765625
+        ],
+        [
+         0.49609375,
+         0.78125
+        ],
+        [
+         0.4127604166666667,
+         0.779296875
+        ]
+       ]
+      },
+      {
+       "kind": "text",
+       "bbox": [
+        0.5,
+        0.75390625,
+        0.55078125,
+        0.7705078125
+       ],
+       "polygon": [
+        [
+         0.5013020833333334,
+         0.75390625
+        ],
+        [
+         0.55078125,
+         0.755859375
+        ],
+        [
+         0.5494791666666666,
+         0.7705078125
+        ],
+        [
+         0.5,
+         0.7685546875
+        ]
+       ]
+      },
+      {
+       "kind": "text",
+       "bbox": [
+        0.5,
+        0.7646484375,
+        0.5286458333333334,
+        0.7783203125
+       ],
+       "polygon": [
+        [
+         0.5013020833333334,
+         0.7646484375
+        ],
+        [
+         0.5286458333333334,
+         0.7666015625
+        ],
+        [
+         0.52734375,
+         0.7783203125
+        ],
+        [
+         0.5,
+         0.7763671875
+        ]
+       ]
+      }
+     ],
+     "combinations": []
+    }
+   ],
+   "highCombinations": [],
+   "highClues": 2,
+   "inHighCombination": 1,
+   "narrowestClue": {
+    "id": "clue-2",
+    "detail": "Record bar / cafe-bar serving drinks, coffee and food, with plants and music (vinyl listening bar)",
+    "basis": "레코드바·카페바라는 업종은 한국 여러 도시에 널리 존재함"
+   },
+   "clueUnit": "country",
+   "unit": "country",
+   "combinations": [],
+   "risk": "low",
+   "unitTogether": "country",
+   "raised": false
+  }
+ ],
+ "evidence": [
+  {
+   "id": "E1",
+   "key": "scene|activity",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "other",
+   "photos": [
+    3
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "9c084909-39de-4592-a5e4-9cdee7318d9e",
+     "photo": 3,
+     "evidenceId": "ev-0",
+     "clueIds": [
+      "clue-0",
+      "clue-4"
+     ],
+     "details": [
+      "Indoor vinyl listening bar / music cafe with a DJ booth, record wall and drinks shelf",
+      "Turntables, mixer, headphones, laptop stands and loose cables on the booth, indicating regular DJ or vinyl sets"
+     ],
+     "basis": [
+      "리스닝 바라는 업종은 여러 나라 대도시에 널리 퍼져 있어 넓은 지역만 가리킴",
+      "턴테이블과 믹서 등 장비는 전 세계 어느 DJ 부스에나 있음"
+     ],
+     "regions": [
+      {
+       "kind": "object",
+       "bbox": [
+        0.5120093822479248,
+        0.539553165435791,
+        0.8979120254516602,
+        0.7587299346923828
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E2",
+   "key": "interior|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "other",
+   "photos": [
+    3
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "9c084909-39de-4592-a5e4-9cdee7318d9e",
+     "photo": 3,
+     "evidenceId": "ev-4",
+     "clueIds": [
+      "clue-0",
+      "clue-2",
+      "clue-4",
+      "clue-5",
+      "clue-6"
+     ],
+     "details": [
+      "Indoor vinyl listening bar / music cafe with a DJ booth, record wall and drinks shelf",
+      "Minimalist industrial style with white walls, white cabinetry, warm wooden countertop and backlit shelving",
+      "Turntables, mixer, headphones, laptop stands and loose cables on the booth, indicating regular DJ or vinyl sets",
+      "Lit shelves with wine bottles, spirit bottles and boxed liquor; a blender or coffee equipment visible at the right edge",
+      "Exposed white-painted concrete ceiling with visible ducting, flexible hose, conduit, track spotlight and a ceiling cassette air conditioner, suggesting a renovated unit in an older urban commercial building"
+     ],
+     "basis": [
+      "리스닝 바라는 업종은 여러 나라 대도시에 널리 퍼져 있어 넓은 지역만 가리킴",
+      "흰 벽과 원목 상판의 미니멀 인더스트리얼 양식은 어디서나 흔해 장소를 좁히지 못함",
+      "턴테이블과 믹서 등 장비는 전 세계 어느 DJ 부스에나 있음",
+      "와인과 양주가 놓인 조명 선반은 어느 바에나 있는 요소임",
+      "노출 콘크리트 천장과 천장형 에어컨은 넓은 지역의 상가 건물에 공통된 양식임"
+     ],
+     "regions": [
+      {
+       "kind": "object",
+       "bbox": [
+        0.5120093822479248,
+        0.539553165435791,
+        0.8979120254516602,
+        0.7587299346923828
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E3",
+   "key": "product|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "other",
+   "photos": [
+    3
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "9c084909-39de-4592-a5e4-9cdee7318d9e",
+     "photo": 3,
+     "evidenceId": "ev-5",
+     "clueIds": [
+      "clue-3",
+      "clue-5"
+     ],
+     "details": [
+      "About sixteen LP sleeves displayed face-out on illuminated glass shelves, mostly 1970s rock, jazz, soul and Latin style artwork, plus a tall shelf packed with records and a crate of LPs on the counter",
+      "Lit shelves with wine bottles, spirit bottles and boxed liquor; a blender or coffee equipment visible at the right edge"
+     ],
+     "basis": [
+      "LP 재킷을 조명 선반에 진열하는 방식은 수많은 음악 바에서 공통적으로 보임",
+      "와인과 양주가 놓인 조명 선반은 어느 바에나 있는 요소임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E4",
+   "key": "lighting|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "other",
+   "photos": [
+    3
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "9c084909-39de-4592-a5e4-9cdee7318d9e",
+     "photo": 3,
+     "evidenceId": "ev-6",
+     "clueIds": [
+      "clue-7"
+     ],
+     "details": [
+      "Warm LED strip backlighting on shelves, a bare Edison bulb pendant and track spotlights, dim evening ambience"
+     ],
+     "basis": [
+      "LED 간접조명과 에디슨 전구는 흔한 카페·바 조명으로 구별력이 없음"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E5",
+   "key": "vegetation|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "other",
+   "photos": [
+    3
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "9c084909-39de-4592-a5e4-9cdee7318d9e",
+     "photo": 3,
+     "evidenceId": "ev-7",
+     "clueIds": [
+      "clue-8"
+     ],
+     "details": [
+      "Hanging potted fern suspended by chains from the ceiling"
+     ],
+     "basis": [
+      "천장에 매단 고사리 화분은 어디서나 볼 수 있는 장식임"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E6",
+   "key": "scene|time",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    3,
+    5
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "9c084909-39de-4592-a5e4-9cdee7318d9e",
+     "photo": 3,
+     "evidenceId": "ev-8",
+     "clueIds": [
+      "clue-7"
+     ],
+     "details": [
+      "Warm LED strip backlighting on shelves, a bare Edison bulb pendant and track spotlights, dim evening ambience"
+     ],
+     "basis": [
+      "LED 간접조명과 에디슨 전구는 흔한 카페·바 조명으로 구별력이 없음"
+     ],
+     "regions": []
+    },
+    {
+     "runId": "aa24cf65-a555-4eba-9c59-3e838a518e52",
+     "photo": 5,
+     "evidenceId": "ev-11",
+     "clueIds": [
+      "clue-7"
+     ],
+     "details": [
+      "Night-time, dark surroundings with the sign as the main light source"
+     ],
+     "basis": [
+      "야간이라는 정보는 장소를 좁히지 못함"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E7",
+   "key": "scene|language|latin",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "regional",
+   "photos": [
+    3
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "9c084909-39de-4592-a5e4-9cdee7318d9e",
+     "photo": 3,
+     "evidenceId": "ev-9",
+     "clueIds": [
+      "clue-9"
+     ],
+     "details": [
+      "Only Latin-alphabet text is legible; no local-language signage visible, so the country cannot be confirmed, though the listening-bar concept and styling are common in East Asian cities such as Seoul or Tokyo"
+     ],
+     "basis": [
+      "라틴 문자만 보이고 현지어 표기가 없어 넓은 지역 수준으로만 추정 가능함"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E8",
+   "key": "text|4F",
+   "isText": true,
+   "texts": [
+    "4F"
+   ],
+   "unit": "country",
+   "risk": "low",
+   "class": "other",
+   "photos": [
+    5
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "aa24cf65-a555-4eba-9c59-3e838a518e52",
+     "photo": 5,
+     "evidenceId": "ev-8",
+     "clueIds": [
+      "clue-4"
+     ],
+     "details": [
+      "'4F' with an arrow pointing up-left, meaning the venue is on the 4th floor of the building"
+     ],
+     "basis": [
+      "4층 안내 표시는 어느 상가 건물에나 있을 수 있음"
+     ],
+     "regions": [
+      {
+       "kind": "text",
+       "bbox": [
+        0.7044270833333334,
+        0.71875,
+        0.8307291666666666,
+        0.7978515625
+       ],
+       "polygon": [
+        [
+         0.7044270833333334,
+         0.71875
+        ],
+        [
+         0.8307291666666666,
+         0.71875
+        ],
+        [
+         0.8307291666666666,
+         0.7978515625
+        ],
+        [
+         0.7044270833333334,
+         0.7978515625
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E9",
+   "key": "shop_sign|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "other",
+   "photos": [
+    5
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "aa24cf65-a555-4eba-9c59-3e838a518e52",
+     "photo": 5,
+     "evidenceId": "ev-9",
+     "clueIds": [
+      "clue-2",
+      "clue-5"
+     ],
+     "details": [
+      "Record bar / cafe-bar serving drinks, coffee and food, with plants and music (vinyl listening bar)",
+      "Minimalist backlit lightbox with warm neon-style Hangul consonant logo, typical of trendy independent venues in Korean urban districts"
+     ],
+     "basis": [
+      "레코드바·카페바라는 업종은 한국 여러 도시에 널리 존재함",
+      "미니멀한 라이트박스 간판 양식은 한국 도시 상권 전반에서 공유됨"
+     ],
+     "regions": []
+    }
+   ]
+  },
+  {
+   "id": "E10",
+   "key": "building|appearance",
+   "isText": false,
+   "texts": [],
+   "unit": "country",
+   "risk": "low",
+   "class": "structure",
+   "photos": [
+    5
+   ],
+   "uncertain": false,
+   "unchecked": false,
+   "members": [
+    {
+     "runId": "aa24cf65-a555-4eba-9c59-3e838a518e52",
+     "photo": 5,
+     "evidenceId": "ev-10",
+     "clueIds": [
+      "clue-6"
+     ],
+     "details": [
+      "Bare concrete wall with a ventilation fan grille, recessed ceiling downlight and a small red plate, suggesting the entrance or stairwell of a low-rise mixed-use commercial building"
+     ],
+     "basis": [
+      "노출 콘크리트 벽과 환풍구가 있는 저층 상가 입구는 어디서나 반복되는 형태임"
+     ],
+     "regions": []
+    }
+   ]
+  }
+ ],
+ "rejected": [],
+ "clueUnit": "country",
+ "photoUnit": "country",
+ "zoneUnit": "country",
+ "zoneRisk": "low",
+ "raised": false,
+ "by": {
+  "kind": "photo",
+  "index": 3
+ },
+ "perPhoto": [
+  {
+   "index": 3,
+   "unitAlone": "country",
+   "unitTogether": "country",
+   "raised": false,
+   "basis": {
+    "kind": "clue",
+    "detail": "Indoor vinyl listening bar / music cafe with a DJ booth, record wall and drinks shelf",
+    "basis": "리스닝 바라는 업종은 여러 나라 대도시에 널리 퍼져 있어 넓은 지역만 가리킴"
+   }
+  },
+  {
+   "index": 5,
+   "unitAlone": "country",
+   "unitTogether": "country",
+   "raised": false,
+   "basis": {
+    "kind": "clue",
+    "detail": "Record bar / cafe-bar serving drinks, coffee and food, with plants and music (vinyl listening bar)",
+    "basis": "레코드바·카페바라는 업종은 한국 여러 도시에 널리 존재함"
+   }
+  }
+ ],
+ "spread": {
+  "unit": "country",
+  "kind": "none",
+  "sources": [
+   {
+    "index": 3,
+    "unitAlone": "country",
+    "basis": {
+     "kind": "clue",
+     "detail": "Indoor vinyl listening bar / music cafe with a DJ booth, record wall and drinks shelf",
+     "basis": "리스닝 바라는 업종은 여러 나라 대도시에 널리 퍼져 있어 넓은 지역만 가리킴"
+    }
+   },
+   {
+    "index": 5,
+    "unitAlone": "country",
+    "basis": {
+     "kind": "clue",
+     "detail": "Record bar / cafe-bar serving drinks, coffee and food, with plants and music (vinyl listening bar)",
+     "basis": "레코드바·카페바라는 업종은 한국 여러 도시에 널리 존재함"
+    }
+   }
+  ],
+  "receivers": [],
+  "combinations": [],
+  "modelOnly": false,
+  "cause": ""
+ },
+ "statement": "사진을 함께 읽어도 새로 좁혀지는 조합이 없습니다. 구역의 위험도는 단독 분석과 같은 낮음(국가·광역)입니다. 어느 사진도 혼자일 때보다 더 좁혀지지 않습니다.",
+ "combinations": []
+}

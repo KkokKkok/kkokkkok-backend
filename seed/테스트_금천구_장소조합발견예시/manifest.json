@@ -1,0 +1,66 @@
+{
+ "version": 1,
+ "source": "kkokkkok-multi-research-poc",
+ "zone": "G3",
+ "places": [
+  {
+   "name": "테스트_금천구_장소조합발견예시",
+   "category": "other",
+   "latitude": 37.45926527777778,
+   "longitude": 126.89657847222225,
+   "radiusMeters": 100,
+   "inspectionIds": [
+    "5c050360-2c7a-44c2-a90e-389443f07759",
+    "6d1dfce2-f955-4257-9ae7-ba84a39a94d6",
+    "9fc8973a-9084-4394-99cf-1ad651c7e334",
+    "2d2d9808-ceeb-4e22-89ca-35b559ec6f25"
+   ]
+  }
+ ],
+ "photos": [
+  {
+   "file": "photos/5c050360-2c7a-44c2-a90e-389443f07759.jpg",
+   "contentType": "image/jpeg",
+   "latitude": 37.45928611111111,
+   "longitude": 126.89663611111112,
+   "capturedAt": "2026-11-01T12:00:00",
+   "labels": [
+    "테스트_금천구_장소조합발견예시"
+   ],
+   "inspectionId": "5c050360-2c7a-44c2-a90e-389443f07759"
+  },
+  {
+   "file": "photos/6d1dfce2-f955-4257-9ae7-ba84a39a94d6.jpg",
+   "contentType": "image/jpeg",
+   "latitude": 37.45923611111112,
+   "longitude": 126.8965388888889,
+   "capturedAt": "2026-11-01T12:00:00",
+   "labels": [
+    "테스트_금천구_장소조합발견예시"
+   ],
+   "inspectionId": "6d1dfce2-f955-4257-9ae7-ba84a39a94d6"
+  },
+  {
+   "file": "photos/9fc8973a-9084-4394-99cf-1ad651c7e334.jpg",
+   "contentType": "image/jpeg",
+   "latitude": 37.45923888888889,
+   "longitude": 126.8965388888889,
+   "capturedAt": "2026-11-01T12:00:00",
+   "labels": [
+    "테스트_금천구_장소조합발견예시"
+   ],
+   "inspectionId": "9fc8973a-9084-4394-99cf-1ad651c7e334"
+  },
+  {
+   "file": "photos/2d2d9808-ceeb-4e22-89ca-35b559ec6f25.jpg",
+   "contentType": "image/jpeg",
+   "latitude": 37.459300000000006,
+   "longitude": 126.8966,
+   "capturedAt": "2026-11-01T12:00:00",
+   "labels": [
+    "테스트_금천구_장소조합발견예시"
+   ],
+   "inspectionId": "2d2d9808-ceeb-4e22-89ca-35b559ec6f25"
+  }
+ ]
+}

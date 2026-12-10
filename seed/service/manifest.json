@@ -1,0 +1,116 @@
+{
+ "version": 1,
+ "photos": [
+  {
+   "file": "photos/01.jpg",
+   "contentType": "image/jpeg",
+   "latitude": 0,
+   "longitude": 0,
+   "capturedAt": "2026-10-29T14:46:05",
+   "labels": [],
+   "inspectionId": "cc79cb61-3b0f-47ca-b335-bfca73116d25"
+  },
+  {
+   "file": "photos/02.jpg",
+   "contentType": "image/jpeg",
+   "latitude": 0,
+   "longitude": 0,
+   "capturedAt": "2026-11-06T17:41:35",
+   "labels": [],
+   "inspectionId": "6e4af8db-f411-4bc4-9835-589ba6d20f88"
+  },
+  {
+   "file": "photos/03.jpg",
+   "contentType": "image/jpeg",
+   "latitude": 0,
+   "longitude": 0,
+   "capturedAt": "2026-11-06T17:41:35",
+   "labels": [],
+   "inspectionId": "bf3b15d4-76c7-3904-9a51-97b6f5f18be4"
+  },
+  {
+   "file": "photos/04.jpg",
+   "contentType": "image/jpeg",
+   "latitude": 0,
+   "longitude": 0,
+   "capturedAt": "2026-11-06T17:41:30",
+   "labels": [],
+   "inspectionId": "441fb6a1-3f63-395a-99b4-9b116564cdfe"
+  },
+  {
+   "file": "photos/05.jpg",
+   "contentType": "image/jpeg",
+   "latitude": 0,
+   "longitude": 0,
+   "capturedAt": "2026-11-06T17:41:35",
+   "labels": [],
+   "inspectionId": "192c6c3b-304c-33a3-8cd7-00d9c4d97c9e"
+  },
+  {
+   "file": "photos/06.jpg",
+   "contentType": "image/jpeg",
+   "latitude": 0,
+   "longitude": 0,
+   "capturedAt": "2026-11-08T09:06:04",
+   "labels": [],
+   "inspectionId": "49a15875-2b8f-36f3-9e2f-45ecde50ad26"
+  },
+  {
+   "file": "photos/07.jpg",
+   "contentType": "image/jpeg",
+   "latitude": 0,
+   "longitude": 0,
+   "capturedAt": "2026-11-06T17:41:30",
+   "labels": [],
+   "inspectionId": "bcc6ae39-c5b3-340e-b6bd-f07a60dbd39b"
+  },
+  {
+   "file": "photos/08.jpg",
+   "contentType": "image/jpeg",
+   "latitude": 0,
+   "longitude": 0,
+   "capturedAt": "2026-11-06T17:41:35",
+   "labels": [],
+   "inspectionId": "1de23af0-13f6-4873-ba76-745d251b5824"
+  },
+  {
+   "file": "photos/09.jpg",
+   "contentType": "image/jpeg",
+   "latitude": 0,
+   "longitude": 0,
+   "capturedAt": "2026-11-29T16:06:11",
+   "labels": [],
+   "inspectionId": "62a23b55-af34-4418-8b65-2368a9a4d26a"
+  },
+  {
+   "file": "photos/10.jpg",
+   "contentType": "image/jpeg",
+   "latitude": 0,
+   "longitude": 0,
+   "capturedAt": "2026-11-25T22:58:02",
+   "labels": [],
+   "inspectionId": "a275e675-48e3-42c6-bf82-d9483baac160"
+  }
+ ],
+ "places": [
+  {
+   "name": "테스트 장소",
+   "category": "other",
+   "latitude": 0,
+   "longitude": 0,
+   "radiusMeters": 500,
+   "inspectionIds": [
+    "cc79cb61-3b0f-47ca-b335-bfca73116d25",
+    "6e4af8db-f411-4bc4-9835-589ba6d20f88",
+    "bf3b15d4-76c7-3904-9a51-97b6f5f18be4",
+    "441fb6a1-3f63-395a-99b4-9b116564cdfe",
+    "192c6c3b-304c-33a3-8cd7-00d9c4d97c9e",
+    "49a15875-2b8f-36f3-9e2f-45ecde50ad26",
+    "bcc6ae39-c5b3-340e-b6bd-f07a60dbd39b",
+    "1de23af0-13f6-4873-ba76-745d251b5824",
+    "62a23b55-af34-4418-8b65-2368a9a4d26a",
+    "a275e675-48e3-42c6-bf82-d9483baac160"
+   ]
+  }
+ ]
+}

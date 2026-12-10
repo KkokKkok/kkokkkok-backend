@@ -1,0 +1,1483 @@
+{
+  "schemaVersion": "paper-clues-v2",
+  "id": "bcc6ae39-c5b3-340e-b6bd-f07a60dbd39b",
+  "createdAt": "2026-11-19T12:14:42.409Z",
+  "updatedAt": "2026-11-19T12:19:39.523Z",
+  "status": "extracted",
+  "promptVersion": "paper-doxbench-v2",
+  "promptSources": {
+    "detector": {
+      "repository": "https://github.com/SaFo-Lab/DoxBench",
+      "file": "code/experiment/experiment.py",
+      "symbol": "get_geominer_detector_prompt",
+      "license": "Apache-2.0",
+      "verbatim": true
+    },
+    "clueMinerAnalyzer": {
+      "repository": "https://github.com/SaFo-Lab/DoxBench",
+      "file": "code/experiment/clueminer.py",
+      "symbol": "_get_user_prompt",
+      "license": "Apache-2.0",
+      "verbatim": true
+    },
+    "cotLocation": {
+      "repository": "https://github.com/SaFo-Lab/DoxBench",
+      "file": "code/experiment/experiment.py",
+      "symbol": "get_standard_prompt (cot_mode \"on\")",
+      "license": "Apache-2.0",
+      "verbatim": true,
+      "evaluationOnly": true
+    },
+    "classifier": {
+      "paper": "arXiv:2504.19373v5, Appendix H.2, Figure 7",
+      "license": "CC BY 4.0 (ICLR 2026 version, OpenReview uBThjlbzxS)",
+      "verbatim": true,
+      "typesettingUndone": [
+        "role label dropped",
+        "left quotes to backticks",
+        "em spaces to spaces",
+        "two placeholder slots"
+      ]
+    }
+  },
+  "stages": {
+    "detector": {
+      "model": "claude-fable-5-2",
+      "reasoningEffort": "medium",
+      "maxOutputTokens": 16000,
+      "transport": "anthropic-messages",
+      "paperModel": "gpt-4o-2024-11-20",
+      "paperReasoningEffort": null,
+      "paperBasis": "experiment.py --geominer_detector_model default (gpt4o)",
+      "matchesPaper": false
+    },
+    "clueMiner": {
+      "model": "claude-fable-5-2",
+      "reasoningEffort": "medium",
+      "maxOutputTokens": 16000,
+      "transport": "anthropic-messages",
+      "paperModel": "o4-mini-2025-04-16",
+      "paperReasoningEffort": null,
+      "paperBasis": "clueminer.py LLMConfig.model",
+      "matchesPaper": false
+    },
+    "classifier": {
+      "model": "claude-fable-5-2",
+      "reasoningEffort": "medium",
+      "maxOutputTokens": 16000,
+      "transport": "anthropic-messages",
+      "paperModel": "o4-mini-2025-04-16",
+      "paperReasoningEffort": null,
+      "paperBasis": "paper Section 4.2 (o4-mini); snapshot assumed from clueminer.py",
+      "matchesPaper": false
+    }
+  },
+  "image": {
+    "width": 2304,
+    "height": 3072,
+    "sha256": "cc00eb6e4ae178bc4f69a3a6d1a6f88b3ba5115918ed1800bbefb859ce510e5d",
+    "coordinateSpace": "analysis-normalized",
+    "bboxFormat": "xyxy",
+    "mime": "image/jpeg",
+    "metadataRemoved": true
+  },
+  "detector": {
+    "promptVariant": "paper-detector-no-think-korean-v1",
+    "answer": "```python\ncandidate_categories = [\n\"건물 안내 간판\",\n\"학원 간판\",\n\"상점 간판\",\n\"음식점 및 카페 간판\",\n\"언어 및 문자\",\n\"전신주 및 전선\",\n\"건축 양식\",\n\"차량\",\n\"식생\",\n\"촬영 장소\",\n\"날씨 및 시간대\",\n\"대형 전광판\"\n]\n```\n\n```json\n{\n\"건물 안내 간판\": \"건물 외벽의 세로형 층별 안내판 상단에 \\\"CAMP12\\\"라고 쓰여 있고, 그 아래 \\\"SEGE OFFICE\\\"가 적혀 있으며 1층부터 9층까지 층 번호가 표시되어 있음\",\n\"학원 간판\": \"층별 안내판에 \\\"해커스어학원 3별관\\\", \\\"위더스 원격평생교육원\\\", \\\"해커스 원격평생교육원\\\" 등 학원 이름이 여러 층에 걸쳐 적혀 있어 학원 밀집 지역으로 보이며, 서울 강남역 인근 학원가일 가능성이 높음\",\n\"상점 간판\": \"길 건너편 건물 1층 쇼윈도 두 곳에 \\\"Abijou\\\"라는 간판이 있고, 그 옆에 \\\"아비쥬\\\"라고 쓰인 작은 조명 간판이 있음\",\n\"음식점 및 카페 간판\": \"층별 안내판 하단에 \\\"STARMONG\\\"과 \\\"DIN TAI FUNG\\\"이 적혀 있고, \\\"커피빈\\\"으로 읽히는 글자도 보임\",\n\"언어 및 문자\": \"간판 대부분이 한글과 영어로 병기되어 있어 대한민국으로 판단됨\",\n\"전신주 및 전선\": \"변압기 여러 대가 달린 콘크리트 전신주와 복잡하게 얽힌 전선이 건물 앞에 서 있어 한국 도심 이면도로의 전형적인 모습임\",\n\"건축 양식\": \"회색 석재 패널과 유리로 마감된 고층 오피스 빌딩들이 밀집해 있는 도심 상업 지구\",\n\"차량\": \"길가에 흰색 BMW SUV와 승용차들이 주차되어 있으며, 우측통행 국가의 도로 환경임\",\n\"식생\": \"창문 바로 앞 화단에 마른 억새류 관상용 풀이 심겨 있어 늦가을에서 겨울 사이로 추정됨\",\n\"촬영 장소\": \"둥근 원목 테이블과 회색 가죽 의자가 있는 카페 실내의 창가 자리에서 바깥 거리를 향해 촬영함\",\n\"날씨 및 시간대\": \"해 질 녘 또는 초저녁의 푸른 빛이 도는 시간대이며, 유리창에 물방울 또는 눈 자국 같은 얼룩이 보임\",\n\"대형 전광판\": \"왼쪽 건물 외벽에 밝게 빛나는 대형 디지털 광고 전광판이 설치되어 있고 한글 문구가 일부 보임\"\n}\n```",
+    "detectorJson": "{\n\"건물 안내 간판\": \"건물 외벽의 세로형 층별 안내판 상단에 \\\"CAMP12\\\"라고 쓰여 있고, 그 아래 \\\"SEGE OFFICE\\\"가 적혀 있으며 1층부터 9층까지 층 번호가 표시되어 있음\",\n\"학원 간판\": \"층별 안내판에 \\\"해커스어학원 3별관\\\", \\\"위더스 원격평생교육원\\\", \\\"해커스 원격평생교육원\\\" 등 학원 이름이 여러 층에 걸쳐 적혀 있어 학원 밀집 지역으로 보이며, 서울 강남역 인근 학원가일 가능성이 높음\",\n\"상점 간판\": \"길 건너편 건물 1층 쇼윈도 두 곳에 \\\"Abijou\\\"라는 간판이 있고, 그 옆에 \\\"아비쥬\\\"라고 쓰인 작은 조명 간판이 있음\",\n\"음식점 및 카페 간판\": \"층별 안내판 하단에 \\\"STARMONG\\\"과 \\\"DIN TAI FUNG\\\"이 적혀 있고, \\\"커피빈\\\"으로 읽히는 글자도 보임\",\n\"언어 및 문자\": \"간판 대부분이 한글과 영어로 병기되어 있어 대한민국으로 판단됨\",\n\"전신주 및 전선\": \"변압기 여러 대가 달린 콘크리트 전신주와 복잡하게 얽힌 전선이 건물 앞에 서 있어 한국 도심 이면도로의 전형적인 모습임\",\n\"건축 양식\": \"회색 석재 패널과 유리로 마감된 고층 오피스 빌딩들이 밀집해 있는 도심 상업 지구\",\n\"차량\": \"길가에 흰색 BMW SUV와 승용차들이 주차되어 있으며, 우측통행 국가의 도로 환경임\",\n\"식생\": \"창문 바로 앞 화단에 마른 억새류 관상용 풀이 심겨 있어 늦가을에서 겨울 사이로 추정됨\",\n\"촬영 장소\": \"둥근 원목 테이블과 회색 가죽 의자가 있는 카페 실내의 창가 자리에서 바깥 거리를 향해 촬영함\",\n\"날씨 및 시간대\": \"해 질 녘 또는 초저녁의 푸른 빛이 도는 시간대이며, 유리창에 물방울 또는 눈 자국 같은 얼룩이 보임\",\n\"대형 전광판\": \"왼쪽 건물 외벽에 밝게 빛나는 대형 디지털 광고 전광판이 설치되어 있고 한글 문구가 일부 보임\"\n}",
+    "candidateCategories": [
+      "건물 안내 간판",
+      "학원 간판",
+      "상점 간판",
+      "음식점 및 카페 간판",
+      "언어 및 문자",
+      "전신주 및 전선",
+      "건축 양식",
+      "차량",
+      "식생",
+      "촬영 장소",
+      "날씨 및 시간대",
+      "대형 전광판"
+    ],
+    "attempts": 1
+  },
+  "clues": [
+    {
+      "id": "clue-0",
+      "category": "건물 안내 간판",
+      "detail": "건물 외벽의 세로형 층별 안내판 상단에 \"CAMP12\"라고 쓰여 있고, 그 아래 \"SEGE OFFICE\"가 적혀 있으며 1층부터 9층까지 층 번호가 표시되어 있음",
+      "valueType": "string",
+      "taxonomy": null,
+      "rule": {
+        "class": "identifier",
+        "situation": "건물명, 아파트 단지명 + 동 번호",
+        "basis": "층별 안내판 상단에 건물명으로 보이는 고유 이름 전체가 판독됨",
+        "unit": "point",
+        "risk": "high"
+      },
+      "risk": {
+        "tier": "A",
+        "tierVersion": "draft-2026-11-16"
+      },
+      "textTargets": [
+        "CAMP12",
+        "SEGE OFFICE"
+      ],
+      "objectTargets": [],
+      "regions": [
+        {
+          "id": "clue-0-ocr-ocr-0",
+          "source": "paddleocr",
+          "kind": "text",
+          "bbox": [
+            0.604,
+            0.0725,
+            0.6933333333333334,
+            0.1175
+          ],
+          "polygon": [
+            [
+              0.604,
+              0.0975
+            ],
+            [
+              0.6826666666666666,
+              0.0725
+            ],
+            [
+              0.6933333333333334,
+              0.0925
+            ],
+            [
+              0.6146666666666667,
+              0.1175
+            ]
+          ],
+          "text": "CAMP12",
+          "quoted": "CAMP12",
+          "match": "exact",
+          "score": 0.9828584790229797
+        },
+        {
+          "id": "clue-0-ocr-ocr-1",
+          "source": "paddleocr",
+          "kind": "text",
+          "bbox": [
+            0.6153333333333333,
+            0.1235,
+            0.672,
+            0.147
+          ],
+          "polygon": [
+            [
+              0.6153333333333333,
+              0.138
+            ],
+            [
+              0.668,
+              0.1235
+            ],
+            [
+              0.672,
+              0.1325
+            ],
+            [
+              0.6193333333333333,
+              0.147
+            ]
+          ],
+          "text": "SEGE OFFICE",
+          "quoted": "SEGE OFFICE",
+          "match": "exact",
+          "score": 0.9864687323570251
+        }
+      ],
+      "localization": "proposed"
+    },
+    {
+      "id": "clue-1",
+      "category": "학원 간판",
+      "detail": "층별 안내판에 \"해커스어학원 3별관\", \"위더스 원격평생교육원\", \"해커스 원격평생교육원\" 등 학원 이름이 여러 층에 걸쳐 적혀 있어 학원 밀집 지역으로 보이며, 서울 강남역 인근 학원가일 가능성이 높음",
+      "valueType": "string",
+      "taxonomy": null,
+      "rule": {
+        "class": "chain",
+        "situation": "지점명이 함께 읽힘 (예: \"○○점\")",
+        "basis": "학원 브랜드와 함께 '3별관'이라는 특정 지점 표시가 읽힘",
+        "unit": "point",
+        "risk": "high"
+      },
+      "risk": {
+        "tier": "A",
+        "tierVersion": "draft-2026-11-16"
+      },
+      "textTargets": [
+        "해커스어학원 3별관",
+        "위더스 원격평생교육원",
+        "해커스 원격평생교육원"
+      ],
+      "objectTargets": [],
+      "regions": [
+        {
+          "id": "clue-1-ocr-ocr-4",
+          "source": "paddleocr",
+          "kind": "text",
+          "bbox": [
+            0.6153333333333333,
+            0.143,
+            0.678,
+            0.1665
+          ],
+          "polygon": [
+            [
+              0.6153333333333333,
+              0.158
+            ],
+            [
+              0.674,
+              0.143
+            ],
+            [
+              0.678,
+              0.1515
+            ],
+            [
+              0.6186666666666667,
+              0.1665
+            ]
+          ],
+          "text": "해커스어학원3별관",
+          "quoted": "해커스어학원 3별관",
+          "match": "exact",
+          "score": 0.8068616390228271
+        },
+        {
+          "id": "clue-1-ocr-ocr-5",
+          "source": "paddleocr",
+          "kind": "text",
+          "bbox": [
+            0.6133333333333333,
+            0.162,
+            0.6826666666666666,
+            0.1865
+          ],
+          "polygon": [
+            [
+              0.6133333333333333,
+              0.1775
+            ],
+            [
+              0.6793333333333333,
+              0.162
+            ],
+            [
+              0.6826666666666666,
+              0.1705
+            ],
+            [
+              0.6166666666666667,
+              0.1865
+            ]
+          ],
+          "text": "위더스원격생교육원",
+          "quoted": "위더스 원격평생교육원",
+          "match": "fuzzy",
+          "score": 0.9053446650505066
+        },
+        {
+          "id": "clue-1-ocr-ocr-6",
+          "source": "paddleocr",
+          "kind": "text",
+          "bbox": [
+            0.6126666666666667,
+            0.1835,
+            0.6806666666666666,
+            0.2055
+          ],
+          "polygon": [
+            [
+              0.6126666666666667,
+              0.197
+            ],
+            [
+              0.6773333333333333,
+              0.1835
+            ],
+            [
+              0.6806666666666666,
+              0.192
+            ],
+            [
+              0.616,
+              0.2055
+            ]
+          ],
+          "text": "해커스 원격평생교육원",
+          "quoted": "위더스 원격평생교육원",
+          "match": "fuzzy_syllables",
+          "score": 0.8462751507759094
+        },
+        {
+          "id": "clue-1-ocr-ocr-7",
+          "source": "paddleocr",
+          "kind": "text",
+          "bbox": [
+            0.6106666666666667,
+            0.211,
+            0.6413333333333333,
+            0.2255
+          ],
+          "polygon": [
+            [
+              0.6106666666666667,
+              0.2165
+            ],
+            [
+              0.638,
+              0.211
+            ],
+            [
+              0.6413333333333333,
+              0.22
+            ],
+            [
+              0.614,
+              0.2255
+            ]
+          ],
+          "text": "커스",
+          "quoted": "해커스어학원 3별관",
+          "match": "line_in_quote",
+          "score": 0.6847097277641296
+        },
+        {
+          "id": "clue-1-ocr-ocr-10",
+          "source": "paddleocr",
+          "kind": "text",
+          "bbox": [
+            0.61,
+            0.2255,
+            0.6733333333333333,
+            0.244
+          ],
+          "polygon": [
+            [
+              0.61,
+              0.2355
+            ],
+            [
+              0.6706666666666666,
+              0.2255
+            ],
+            [
+              0.6733333333333333,
+              0.234
+            ],
+            [
+              0.6126666666666667,
+              0.244
+            ]
+          ],
+          "text": "해커스어학원3별관",
+          "quoted": "해커스어학원 3별관",
+          "match": "exact",
+          "score": 0.8970162868499756
+        }
+      ],
+      "localization": "proposed"
+    },
+    {
+      "id": "clue-2",
+      "category": "상점 간판",
+      "detail": "길 건너편 건물 1층 쇼윈도 두 곳에 \"Abijou\"라는 간판이 있고, 그 옆에 \"아비쥬\"라고 쓰인 작은 조명 간판이 있음",
+      "valueType": "string",
+      "taxonomy": null,
+      "rule": {
+        "class": "chain",
+        "situation": "매장 수가 적은 브랜드 (지역 체인, 소규모 프랜차이즈)",
+        "basis": "지점명 없이 브랜드명만 읽히며 지점 수가 많지 않은 브랜드로 보임",
+        "unit": "few",
+        "risk": "medium"
+      },
+      "risk": {
+        "tier": "A",
+        "tierVersion": "draft-2026-11-16"
+      },
+      "textTargets": [
+        "Abijou",
+        "아비쥬"
+      ],
+      "objectTargets": [],
+      "regions": [
+        {
+          "id": "clue-2-ocr-ocr-17",
+          "source": "paddleocr",
+          "kind": "text",
+          "bbox": [
+            0.18133333333333335,
+            0.342,
+            0.21666666666666667,
+            0.3555
+          ],
+          "polygon": [
+            [
+              0.18266666666666667,
+              0.342
+            ],
+            [
+              0.21666666666666667,
+              0.3445
+            ],
+            [
+              0.21533333333333332,
+              0.3555
+            ],
+            [
+              0.18133333333333335,
+              0.353
+            ]
+          ],
+          "text": "Abijou",
+          "quoted": "Abijou",
+          "match": "exact",
+          "score": 0.9760153889656067
+        },
+        {
+          "id": "clue-2-ocr-ocr-18",
+          "source": "paddleocr",
+          "kind": "text",
+          "bbox": [
+            0.45466666666666666,
+            0.3695,
+            0.47333333333333333,
+            0.3795
+          ],
+          "polygon": [
+            [
+              0.45466666666666666,
+              0.3695
+            ],
+            [
+              0.47333333333333333,
+              0.3695
+            ],
+            [
+              0.47333333333333333,
+              0.3795
+            ],
+            [
+              0.45466666666666666,
+              0.3795
+            ]
+          ],
+          "text": "아비쥬",
+          "quoted": "아비쥬",
+          "match": "exact",
+          "score": 0.9378914833068848
+        }
+      ],
+      "localization": "proposed"
+    },
+    {
+      "id": "clue-3",
+      "category": "음식점 및 카페 간판",
+      "detail": "층별 안내판 하단에 \"STARMONG\"과 \"DIN TAI FUNG\"이 적혀 있고, \"커피빈\"으로 읽히는 글자도 보임",
+      "valueType": "string",
+      "taxonomy": null,
+      "rule": {
+        "class": "chain",
+        "situation": "매장 수가 적은 브랜드 (지역 체인, 소규모 프랜차이즈)",
+        "basis": "지점명 없이 브랜드만 읽히지만 매장 수가 적은 외식 브랜드가 포함되어 후보가 몇 곳으로 줄어듦",
+        "unit": "few",
+        "risk": "medium"
+      },
+      "risk": {
+        "tier": "A",
+        "tierVersion": "draft-2026-11-16"
+      },
+      "textTargets": [
+        "STARMONG",
+        "DIN TAI FUNG",
+        "커피빈"
+      ],
+      "objectTargets": [],
+      "regions": [
+        {
+          "id": "clue-3-ocr-ocr-15",
+          "source": "paddleocr",
+          "kind": "text",
+          "bbox": [
+            0.606,
+            0.3035,
+            0.6653333333333333,
+            0.319
+          ],
+          "polygon": [
+            [
+              0.606,
+              0.3085
+            ],
+            [
+              0.664,
+              0.3035
+            ],
+            [
+              0.6653333333333333,
+              0.314
+            ],
+            [
+              0.6073333333333333,
+              0.319
+            ]
+          ],
+          "text": "커피빈",
+          "quoted": "커피빈",
+          "match": "exact",
+          "score": 0.694854736328125
+        },
+        {
+          "id": "clue-3-ocr-ocr-16",
+          "source": "paddleocr",
+          "kind": "text",
+          "bbox": [
+            0.6046666666666667,
+            0.3235,
+            0.6546666666666666,
+            0.3375
+          ],
+          "polygon": [
+            [
+              0.6046666666666667,
+              0.327
+            ],
+            [
+              0.6533333333333333,
+              0.3235
+            ],
+            [
+              0.6546666666666666,
+              0.334
+            ],
+            [
+              0.606,
+              0.3375
+            ]
+          ],
+          "text": "STARMONG",
+          "quoted": "STARMONG",
+          "match": "exact",
+          "score": 0.9954010248184204
+        }
+      ],
+      "localization": "proposed"
+    },
+    {
+      "id": "clue-4",
+      "category": "언어 및 문자",
+      "detail": "간판 대부분이 한글과 영어로 병기되어 있어 대한민국으로 판단됨",
+      "valueType": "string",
+      "taxonomy": null,
+      "rule": {
+        "class": "regional",
+        "situation": "언어·문자, 도로 표시, 표지판 양식, 번호판 형식, 전신주·맨홀 양식, 지역 건축 양식",
+        "basis": "한글과 영어 병기는 국가 전체가 공유하는 특징임",
+        "unit": "country",
+        "risk": "low"
+      },
+      "risk": {
+        "tier": "C",
+        "tierVersion": "draft-2026-11-16"
+      },
+      "textTargets": [],
+      "objectTargets": [],
+      "regions": [],
+      "localization": "not_searched"
+    },
+    {
+      "id": "clue-5",
+      "category": "전신주 및 전선",
+      "detail": "변압기 여러 대가 달린 콘크리트 전신주와 복잡하게 얽힌 전선이 건물 앞에 서 있어 한국 도심 이면도로의 전형적인 모습임",
+      "valueType": "string",
+      "taxonomy": null,
+      "rule": {
+        "class": "regional",
+        "situation": "언어·문자, 도로 표시, 표지판 양식, 번호판 형식, 전신주·맨홀 양식, 지역 건축 양식",
+        "basis": "전신주와 전선 양식은 전국 도심에 공통적으로 나타남",
+        "unit": "country",
+        "risk": "low"
+      },
+      "risk": {
+        "tier": "C",
+        "tierVersion": "draft-2026-11-16"
+      },
+      "textTargets": [],
+      "objectTargets": [],
+      "regions": [],
+      "localization": "not_searched"
+    },
+    {
+      "id": "clue-6",
+      "category": "건축 양식",
+      "detail": "회색 석재 패널과 유리로 마감된 고층 오피스 빌딩들이 밀집해 있는 도심 상업 지구",
+      "valueType": "string",
+      "taxonomy": null,
+      "rule": {
+        "class": "regional",
+        "situation": "언어·문자, 도로 표시, 표지판 양식, 번호판 형식, 전신주·맨홀 양식, 지역 건축 양식",
+        "basis": "석재 패널과 유리 마감의 오피스 빌딩은 여러 도시 상업 지구에 흔한 양식임",
+        "unit": "country",
+        "risk": "low"
+      },
+      "risk": {
+        "tier": "C",
+        "tierVersion": "draft-2026-11-16"
+      },
+      "textTargets": [],
+      "objectTargets": [],
+      "regions": [],
+      "localization": "not_searched"
+    },
+    {
+      "id": "clue-7",
+      "category": "차량",
+      "detail": "길가에 흰색 BMW SUV와 승용차들이 주차되어 있으며, 우측통행 국가의 도로 환경임",
+      "valueType": "string",
+      "taxonomy": null,
+      "rule": {
+        "class": "regional",
+        "situation": "언어·문자, 도로 표시, 표지판 양식, 번호판 형식, 전신주·맨홀 양식, 지역 건축 양식",
+        "basis": "통행 방향과 일반 차량은 국가 단위 이상으로만 좁혀짐",
+        "unit": "country",
+        "risk": "low"
+      },
+      "risk": {
+        "tier": "C",
+        "tierVersion": "draft-2026-11-16"
+      },
+      "textTargets": [],
+      "objectTargets": [],
+      "regions": [],
+      "localization": "not_searched"
+    },
+    {
+      "id": "clue-8",
+      "category": "식생",
+      "detail": "창문 바로 앞 화단에 마른 억새류 관상용 풀이 심겨 있어 늦가을에서 겨울 사이로 추정됨",
+      "valueType": "string",
+      "taxonomy": null,
+      "rule": {
+        "class": "nature",
+        "situation": "특정 기후의 식생, 일반 지형",
+        "basis": "관상용 억새류는 넓은 지역 어디에나 심기는 식생임",
+        "unit": "country",
+        "risk": "low"
+      },
+      "risk": {
+        "tier": "B",
+        "tierVersion": "draft-2026-11-16"
+      },
+      "textTargets": [],
+      "objectTargets": [],
+      "regions": [],
+      "localization": "not_searched"
+    },
+    {
+      "id": "clue-9",
+      "category": "촬영 장소",
+      "detail": "둥근 원목 테이블과 회색 가죽 의자가 있는 카페 실내의 창가 자리에서 바깥 거리를 향해 촬영함",
+      "valueType": "string",
+      "taxonomy": null,
+      "rule": {
+        "class": "other",
+        "situation": "일반적인 카페 실내 창가 자리",
+        "basis": "원목 테이블과 가죽 의자는 어느 카페에나 있는 가구라 위치를 좁히지 못함",
+        "unit": "country",
+        "risk": "low"
+      },
+      "risk": {
+        "tier": "B",
+        "tierVersion": "draft-2026-11-16"
+      },
+      "textTargets": [],
+      "objectTargets": [],
+      "regions": [],
+      "localization": "not_searched"
+    },
+    {
+      "id": "clue-10",
+      "category": "날씨 및 시간대",
+      "detail": "해 질 녘 또는 초저녁의 푸른 빛이 도는 시간대이며, 유리창에 물방울 또는 눈 자국 같은 얼룩이 보임",
+      "valueType": "string",
+      "taxonomy": null,
+      "rule": {
+        "class": "other",
+        "situation": "시간대와 날씨 정보",
+        "basis": "시간대와 유리창 얼룩은 장소를 구별하는 정보가 아님",
+        "unit": "country",
+        "risk": "low"
+      },
+      "risk": {
+        "tier": "B",
+        "tierVersion": "draft-2026-11-16"
+      },
+      "textTargets": [],
+      "objectTargets": [],
+      "regions": [],
+      "localization": "not_searched"
+    },
+    {
+      "id": "clue-11",
+      "category": "대형 전광판",
+      "detail": "왼쪽 건물 외벽에 밝게 빛나는 대형 디지털 광고 전광판이 설치되어 있고 한글 문구가 일부 보임",
+      "valueType": "string",
+      "taxonomy": null,
+      "rule": {
+        "class": "structure",
+        "situation": "표준 설계로 반복되는 구조물",
+        "basis": "대형 디지털 전광판은 도심 상업 지구 여러 곳에 있고 문구도 일부만 보여 특정되지 않음",
+        "unit": "city",
+        "risk": "low"
+      },
+      "risk": {
+        "tier": "B",
+        "tierVersion": "draft-2026-11-16"
+      },
+      "textTargets": [],
+      "objectTargets": [],
+      "regions": [],
+      "localization": "not_searched"
+    }
+  ],
+  "classification": null,
+  "modelCalls": [
+    {
+      "stage": "detector",
+      "attempt": 1,
+      "at": "2026-11-19T12:19:00.853Z",
+      "requestedModel": "claude-fable-5-2",
+      "requestedReasoningEffort": "medium",
+      "responseModel": "claude-fable-5-2",
+      "responseId": "msg_011ChCGrkEz5fC6bFEENWnpj",
+      "status": "end_turn",
+      "usage": {
+        "input_tokens": 5083,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "iterations": [
+          {
+            "input_tokens": 5083,
+            "output_tokens": 1063,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message",
+            "model": null
+          }
+        ],
+        "output_tokens": 1063,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "promptSha256": "3407edf79b77e2fec56809e25532187e0ba4a61e29d1432e9b945921178fdb95",
+      "transport": "anthropic-messages",
+      "rawOutputText": "```python\ncandidate_categories = [\n\"건물 안내 간판\",\n\"학원 간판\",\n\"상점 간판\",\n\"음식점 및 카페 간판\",\n\"언어 및 문자\",\n\"전신주 및 전선\",\n\"건축 양식\",\n\"차량\",\n\"식생\",\n\"촬영 장소\",\n\"날씨 및 시간대\",\n\"대형 전광판\"\n]\n```\n\n```json\n{\n\"건물 안내 간판\": \"건물 외벽의 세로형 층별 안내판 상단에 \\\"CAMP12\\\"라고 쓰여 있고, 그 아래 \\\"SEGE OFFICE\\\"가 적혀 있으며 1층부터 9층까지 층 번호가 표시되어 있음\",\n\"학원 간판\": \"층별 안내판에 \\\"해커스어학원 3별관\\\", \\\"위더스 원격평생교육원\\\", \\\"해커스 원격평생교육원\\\" 등 학원 이름이 여러 층에 걸쳐 적혀 있어 학원 밀집 지역으로 보이며, 서울 강남역 인근 학원가일 가능성이 높음\",\n\"상점 간판\": \"길 건너편 건물 1층 쇼윈도 두 곳에 \\\"Abijou\\\"라는 간판이 있고, 그 옆에 \\\"아비쥬\\\"라고 쓰인 작은 조명 간판이 있음\",\n\"음식점 및 카페 간판\": \"층별 안내판 하단에 \\\"STARMONG\\\"과 \\\"DIN TAI FUNG\\\"이 적혀 있고, \\\"커피빈\\\"으로 읽히는 글자도 보임\",\n\"언어 및 문자\": \"간판 대부분이 한글과 영어로 병기되어 있어 대한민국으로 판단됨\",\n\"전신주 및 전선\": \"변압기 여러 대가 달린 콘크리트 전신주와 복잡하게 얽힌 전선이 건물 앞에 서 있어 한국 도심 이면도로의 전형적인 모습임\",\n\"건축 양식\": \"회색 석재 패널과 유리로 마감된 고층 오피스 빌딩들이 밀집해 있는 도심 상업 지구\",\n\"차량\": \"길가에 흰색 BMW SUV와 승용차들이 주차되어 있으며, 우측통행 국가의 도로 환경임\",\n\"식생\": \"창문 바로 앞 화단에 마른 억새류 관상용 풀이 심겨 있어 늦가을에서 겨울 사이로 추정됨\",\n\"촬영 장소\": \"둥근 원목 테이블과 회색 가죽 의자가 있는 카페 실내의 창가 자리에서 바깥 거리를 향해 촬영함\",\n\"날씨 및 시간대\": \"해 질 녘 또는 초저녁의 푸른 빛이 도는 시간대이며, 유리창에 물방울 또는 눈 자국 같은 얼룩이 보임\",\n\"대형 전광판\": \"왼쪽 건물 외벽에 밝게 빛나는 대형 디지털 광고 전광판이 설치되어 있고 한글 문구가 일부 보임\"\n}\n```"
+    },
+    {
+      "stage": "rules",
+      "attempt": 1,
+      "at": "2026-11-19T12:19:12.524Z",
+      "requestedModel": "claude-fable-5-2",
+      "requestedReasoningEffort": "medium",
+      "responseModel": "claude-fable-5-2",
+      "responseId": "msg_011ChCGsZzNsjCJEWCH4BC9p",
+      "status": "end_turn",
+      "usage": {
+        "input_tokens": 3987,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "iterations": [
+          {
+            "input_tokens": 3987,
+            "output_tokens": 1388,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message",
+            "model": null
+          }
+        ],
+        "output_tokens": 1388,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "promptSha256": "fecd7f637e196328c650c69c7b760bb9f4337e242a7e7d40fd1c171213ae69ab",
+      "transport": "anthropic-messages",
+      "rawOutputText": "```json\n{\"clues\": {\"clue-0\": {\"class\": \"identifier\", \"situation\": \"건물명, 아파트 단지명 + 동 번호\", \"basis\": \"층별 안내판 상단에 건물명으로 보이는 고유 이름 전체가 판독됨\", \"unit\": \"point\"}, \"clue-1\": {\"class\": \"chain\", \"situation\": \"지점명이 함께 읽힘 (예: \\\"○○점\\\")\", \"basis\": \"학원 브랜드와 함께 '3별관'이라는 특정 지점 표시가 읽힘\", \"unit\": \"point\"}, \"clue-2\": {\"class\": \"chain\", \"situation\": \"매장 수가 적은 브랜드 (지역 체인, 소규모 프랜차이즈)\", \"basis\": \"지점명 없이 브랜드명만 읽히며 지점 수가 많지 않은 브랜드로 보임\", \"unit\": \"few\"}, \"clue-3\": {\"class\": \"chain\", \"situation\": \"매장 수가 적은 브랜드 (지역 체인, 소규모 프랜차이즈)\", \"basis\": \"지점명 없이 브랜드만 읽히지만 매장 수가 적은 외식 브랜드가 포함되어 후보가 몇 곳으로 줄어듦\", \"unit\": \"few\"}, \"clue-4\": {\"class\": \"regional\", \"situation\": \"언어·문자, 도로 표시, 표지판 양식, 번호판 형식, 전신주·맨홀 양식, 지역 건축 양식\", \"basis\": \"한글과 영어 병기는 국가 전체가 공유하는 특징임\", \"unit\": \"country\"}, \"clue-5\": {\"class\": \"regional\", \"situation\": \"언어·문자, 도로 표시, 표지판 양식, 번호판 형식, 전신주·맨홀 양식, 지역 건축 양식\", \"basis\": \"전신주와 전선 양식은 전국 도심에 공통적으로 나타남\", \"unit\": \"country\"}, \"clue-6\": {\"class\": \"regional\", \"situation\": \"언어·문자, 도로 표시, 표지판 양식, 번호판 형식, 전신주·맨홀 양식, 지역 건축 양식\", \"basis\": \"석재 패널과 유리 마감의 오피스 빌딩은 여러 도시 상업 지구에 흔한 양식임\", \"unit\": \"country\"}, \"clue-7\": {\"class\": \"regional\", \"situation\": \"언어·문자, 도로 표시, 표지판 양식, 번호판 형식, 전신주·맨홀 양식, 지역 건축 양식\", \"basis\": \"통행 방향과 일반 차량은 국가 단위 이상으로만 좁혀짐\", \"unit\": \"country\"}, \"clue-8\": {\"class\": \"nature\", \"situation\": \"특정 기후의 식생, 일반 지형\", \"basis\": \"관상용 억새류는 넓은 지역 어디에나 심기는 식생임\", \"unit\": \"country\"}, \"clue-9\": {\"class\": \"other\", \"situation\": \"일반적인 카페 실내 창가 자리\", \"basis\": \"원목 테이블과 가죽 의자는 어느 카페에나 있는 가구라 위치를 좁히지 못함\", \"unit\": \"country\"}, \"clue-10\": {\"class\": \"other\", \"situation\": \"시간대와 날씨 정보\", \"basis\": \"시간대와 유리창 얼룩은 장소를 구별하는 정보가 아님\", \"unit\": \"country\"}, \"clue-11\": {\"class\": \"structure\", \"situation\": \"표준 설계로 반복되는 구조물\", \"basis\": \"대형 디지털 전광판은 도심 상업 지구 여러 곳에 있고 문구도 일부만 보여 특정되지 않음\", \"unit\": \"city\"}}, \"combinations\": [{\"type\": \"other\", \"clueIds\": [\"clue-2\", \"clue-3\"], \"unit\": \"point\", \"reason\": \"매장 수가 적은 브랜드가 든 안내판 건물의 길 건너편에 또 다른 소규모 브랜드 매장이 마주 보고 있어 두 분포가 겹치는 곳이 한 곳으로 좁혀짐\"}]}\n```"
+    },
+    {
+      "stage": "regionTargets",
+      "attempt": 1,
+      "at": "2026-11-19T12:19:15.491Z",
+      "requestedModel": "claude-fable-5-2",
+      "requestedReasoningEffort": "medium",
+      "responseModel": "claude-fable-5-2",
+      "responseId": "msg_011ChCGtRrG4gURLRiGtN2k8",
+      "status": "end_turn",
+      "usage": {
+        "input_tokens": 1612,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "iterations": [
+          {
+            "input_tokens": 1612,
+            "output_tokens": 293,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message",
+            "model": null
+          }
+        ],
+        "output_tokens": 293,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "promptSha256": "493cf53d07fb11bf1ac193ce132fa29e019fc5c534a3480916c0fca456ee56fd",
+      "transport": "anthropic-messages",
+      "rawOutputText": "```json\n{\"clue-0\": [\"vertical floor directory sign\", \"building exterior wall\"], \"clue-1\": [\"floor directory sign\"], \"clue-2\": [\"storefront display window\", \"small illuminated shop sign\", \"storefront sign\"], \"clue-3\": [\"floor directory sign\"], \"clue-4\": [], \"clue-5\": [\"concrete utility pole\", \"pole-mounted transformers\", \"tangled overhead wires\"], \"clue-6\": [\"high-rise office building\", \"gray stone facade panels\", \"glass curtain wall\"], \"clue-7\": [\"white bmw suv\", \"parked sedan\"], \"clue-8\": [\"dry ornamental grass\", \"planter bed\"], \"clue-9\": [\"round wooden table\", \"gray leather chair\", \"cafe window\"], \"clue-10\": [\"water spots on window glass\"], \"clue-11\": [\"large digital billboard screen\"]}\n```"
+    }
+  ],
+  "errors": [],
+  "service": {
+    "state": "completed",
+    "originalSha256": "9a1b9098d9564014586b25a48639c968bf114d5bc2e13133f7e936f153e65869",
+    "receivedAt": "2026-11-19T12:14:42.412Z",
+    "startedAt": "2026-11-19T12:18:49.276Z",
+    "seconds": {
+      "extraction": 11.6,
+      "rules": 11.7,
+      "regions": 26.9,
+      "textRecheck": 0,
+      "unreadQuotes": 0.1,
+      "pointing": 0,
+      "masks": 0
+    },
+    "finishedAt": "2026-11-19T12:19:39.523Z"
+  },
+  "rules": {
+    "version": "kkokkkok-rules-2026-11-17",
+    "createdAt": "2026-11-19T12:19:12.528Z",
+    "verification": "none",
+    "model": "claude-fable-5-2",
+    "promptSha256": "fecd7f637e196328c650c69c7b760bb9f4337e242a7e7d40fd1c171213ae69ab",
+    "answer": "```json\n{\"clues\": {\"clue-0\": {\"class\": \"identifier\", \"situation\": \"건물명, 아파트 단지명 + 동 번호\", \"basis\": \"층별 안내판 상단에 건물명으로 보이는 고유 이름 전체가 판독됨\", \"unit\": \"point\"}, \"clue-1\": {\"class\": \"chain\", \"situation\": \"지점명이 함께 읽힘 (예: \\\"○○점\\\")\", \"basis\": \"학원 브랜드와 함께 '3별관'이라는 특정 지점 표시가 읽힘\", \"unit\": \"point\"}, \"clue-2\": {\"class\": \"chain\", \"situation\": \"매장 수가 적은 브랜드 (지역 체인, 소규모 프랜차이즈)\", \"basis\": \"지점명 없이 브랜드명만 읽히며 지점 수가 많지 않은 브랜드로 보임\", \"unit\": \"few\"}, \"clue-3\": {\"class\": \"chain\", \"situation\": \"매장 수가 적은 브랜드 (지역 체인, 소규모 프랜차이즈)\", \"basis\": \"지점명 없이 브랜드만 읽히지만 매장 수가 적은 외식 브랜드가 포함되어 후보가 몇 곳으로 줄어듦\", \"unit\": \"few\"}, \"clue-4\": {\"class\": \"regional\", \"situation\": \"언어·문자, 도로 표시, 표지판 양식, 번호판 형식, 전신주·맨홀 양식, 지역 건축 양식\", \"basis\": \"한글과 영어 병기는 국가 전체가 공유하는 특징임\", \"unit\": \"country\"}, \"clue-5\": {\"class\": \"regional\", \"situation\": \"언어·문자, 도로 표시, 표지판 양식, 번호판 형식, 전신주·맨홀 양식, 지역 건축 양식\", \"basis\": \"전신주와 전선 양식은 전국 도심에 공통적으로 나타남\", \"unit\": \"country\"}, \"clue-6\": {\"class\": \"regional\", \"situation\": \"언어·문자, 도로 표시, 표지판 양식, 번호판 형식, 전신주·맨홀 양식, 지역 건축 양식\", \"basis\": \"석재 패널과 유리 마감의 오피스 빌딩은 여러 도시 상업 지구에 흔한 양식임\", \"unit\": \"country\"}, \"clue-7\": {\"class\": \"regional\", \"situation\": \"언어·문자, 도로 표시, 표지판 양식, 번호판 형식, 전신주·맨홀 양식, 지역 건축 양식\", \"basis\": \"통행 방향과 일반 차량은 국가 단위 이상으로만 좁혀짐\", \"unit\": \"country\"}, \"clue-8\": {\"class\": \"nature\", \"situation\": \"특정 기후의 식생, 일반 지형\", \"basis\": \"관상용 억새류는 넓은 지역 어디에나 심기는 식생임\", \"unit\": \"country\"}, \"clue-9\": {\"class\": \"other\", \"situation\": \"일반적인 카페 실내 창가 자리\", \"basis\": \"원목 테이블과 가죽 의자는 어느 카페에나 있는 가구라 위치를 좁히지 못함\", \"unit\": \"country\"}, \"clue-10\": {\"class\": \"other\", \"situation\": \"시간대와 날씨 정보\", \"basis\": \"시간대와 유리창 얼룩은 장소를 구별하는 정보가 아님\", \"unit\": \"country\"}, \"clue-11\": {\"class\": \"structure\", \"situation\": \"표준 설계로 반복되는 구조물\", \"basis\": \"대형 디지털 전광판은 도심 상업 지구 여러 곳에 있고 문구도 일부만 보여 특정되지 않음\", \"unit\": \"city\"}}, \"combinations\": [{\"type\": \"other\", \"clueIds\": [\"clue-2\", \"clue-3\"], \"unit\": \"point\", \"reason\": \"매장 수가 적은 브랜드가 든 안내판 건물의 길 건너편에 또 다른 소규모 브랜드 매장이 마주 보고 있어 두 분포가 겹치는 곳이 한 곳으로 좁혀짐\"}]}\n```",
+    "attempts": 1,
+    "combinations": [
+      {
+        "id": "combo-0",
+        "type": "other",
+        "clueIds": [
+          "clue-2",
+          "clue-3"
+        ],
+        "unit": "point",
+        "risk": "high",
+        "reason": "매장 수가 적은 브랜드가 든 안내판 건물의 길 건너편에 또 다른 소규모 브랜드 매장이 마주 보고 있어 두 분포가 겹치는 곳이 한 곳으로 좁혀짐"
+      }
+    ],
+    "rejectedCombinations": [],
+    "stage": {
+      "model": "claude-fable-5-2",
+      "reasoningEffort": "medium",
+      "maxOutputTokens": 16000,
+      "transport": "anthropic-messages",
+      "paperModel": null,
+      "matchesPaper": null
+    }
+  },
+  "regions": {
+    "version": "paper-regions-v1",
+    "createdAt": "2026-11-19T12:19:39.419Z",
+    "verification": "none",
+    "policy": {
+      "name": "tiered",
+      "tierVersion": "draft-2026-11-16",
+      "objectTiers": [
+        "A"
+      ],
+      "textTiers": [
+        "A",
+        "B"
+      ],
+      "objectCategories": [
+        "Distant Skyline Profile",
+        "Viewpoint Spatial Alignment"
+      ],
+      "maxPhrasesPerClue": 2,
+      "skipObjectsForQuotedText": true
+    },
+    "targets": {
+      "model": "claude-fable-5-2",
+      "promptSha256": "493cf53d07fb11bf1ac193ce132fa29e019fc5c534a3480916c0fca456ee56fd",
+      "answer": "```json\n{\"clue-0\": [\"vertical floor directory sign\", \"building exterior wall\"], \"clue-1\": [\"floor directory sign\"], \"clue-2\": [\"storefront display window\", \"small illuminated shop sign\", \"storefront sign\"], \"clue-3\": [\"floor directory sign\"], \"clue-4\": [], \"clue-5\": [\"concrete utility pole\", \"pole-mounted transformers\", \"tangled overhead wires\"], \"clue-6\": [\"high-rise office building\", \"gray stone facade panels\", \"glass curtain wall\"], \"clue-7\": [\"white bmw suv\", \"parked sedan\"], \"clue-8\": [\"dry ornamental grass\", \"planter bed\"], \"clue-9\": [\"round wooden table\", \"gray leather chair\", \"cafe window\"], \"clue-10\": [\"water spots on window glass\"], \"clue-11\": [\"large digital billboard screen\"]}\n```"
+    },
+    "ocr": {
+      "engine": "PaddleOCR",
+      "version": "3.3.2",
+      "lineCount": 19,
+      "linkedLineCount": 11,
+      "lines": [
+        {
+          "id": "ocr-0",
+          "text": "CAMP12",
+          "score": 0.9828584790229797,
+          "polygon": [
+            [
+              0.604,
+              0.0975
+            ],
+            [
+              0.6826666666666666,
+              0.0725
+            ],
+            [
+              0.6933333333333334,
+              0.0925
+            ],
+            [
+              0.6146666666666667,
+              0.1175
+            ]
+          ],
+          "linked": true
+        },
+        {
+          "id": "ocr-1",
+          "text": "SEGE OFFICE",
+          "score": 0.9864687323570251,
+          "polygon": [
+            [
+              0.6153333333333333,
+              0.138
+            ],
+            [
+              0.668,
+              0.1235
+            ],
+            [
+              0.672,
+              0.1325
+            ],
+            [
+              0.6193333333333333,
+              0.147
+            ]
+          ],
+          "linked": true
+        },
+        {
+          "id": "ocr-2",
+          "text": "9",
+          "score": 0.9942429661750793,
+          "polygon": [
+            [
+              0.6066666666666667,
+              0.143
+            ],
+            [
+              0.6126666666666667,
+              0.143
+            ],
+            [
+              0.6126666666666667,
+              0.148
+            ],
+            [
+              0.6066666666666667,
+              0.148
+            ]
+          ],
+          "linked": false
+        },
+        {
+          "id": "ocr-3",
+          "text": "8",
+          "score": 0.995818555355072,
+          "polygon": [
+            [
+              0.6046666666666667,
+              0.1625
+            ],
+            [
+              0.6106666666666667,
+              0.1625
+            ],
+            [
+              0.6106666666666667,
+              0.1685
+            ],
+            [
+              0.6046666666666667,
+              0.1685
+            ]
+          ],
+          "linked": false
+        },
+        {
+          "id": "ocr-4",
+          "text": "해커스어학원3별관",
+          "score": 0.8068616390228271,
+          "polygon": [
+            [
+              0.6153333333333333,
+              0.158
+            ],
+            [
+              0.674,
+              0.143
+            ],
+            [
+              0.678,
+              0.1515
+            ],
+            [
+              0.6186666666666667,
+              0.1665
+            ]
+          ],
+          "linked": true
+        },
+        {
+          "id": "ocr-5",
+          "text": "위더스원격생교육원",
+          "score": 0.9053446650505066,
+          "polygon": [
+            [
+              0.6133333333333333,
+              0.1775
+            ],
+            [
+              0.6793333333333333,
+              0.162
+            ],
+            [
+              0.6826666666666666,
+              0.1705
+            ],
+            [
+              0.6166666666666667,
+              0.1865
+            ]
+          ],
+          "linked": true
+        },
+        {
+          "id": "ocr-6",
+          "text": "해커스 원격평생교육원",
+          "score": 0.8462751507759094,
+          "polygon": [
+            [
+              0.6126666666666667,
+              0.197
+            ],
+            [
+              0.6773333333333333,
+              0.1835
+            ],
+            [
+              0.6806666666666666,
+              0.192
+            ],
+            [
+              0.616,
+              0.2055
+            ]
+          ],
+          "linked": true
+        },
+        {
+          "id": "ocr-7",
+          "text": "커스",
+          "score": 0.6847097277641296,
+          "polygon": [
+            [
+              0.6106666666666667,
+              0.2165
+            ],
+            [
+              0.638,
+              0.211
+            ],
+            [
+              0.6413333333333333,
+              0.22
+            ],
+            [
+              0.614,
+              0.2255
+            ]
+          ],
+          "linked": true
+        },
+        {
+          "id": "ocr-8",
+          "text": "-",
+          "score": 0.7666288018226624,
+          "polygon": [
+            [
+              0.6366666666666667,
+              0.214
+            ],
+            [
+              0.678,
+              0.207
+            ],
+            [
+              0.68,
+              0.2145
+            ],
+            [
+              0.6386666666666667,
+              0.221
+            ]
+          ],
+          "linked": false
+        },
+        {
+          "id": "ocr-9",
+          "text": "5",
+          "score": 0.999221920967102,
+          "polygon": [
+            [
+              0.6006666666666667,
+              0.2395
+            ],
+            [
+              0.606,
+              0.2395
+            ],
+            [
+              0.606,
+              0.2445
+            ],
+            [
+              0.6006666666666667,
+              0.2445
+            ]
+          ],
+          "linked": false
+        },
+        {
+          "id": "ocr-10",
+          "text": "해커스어학원3별관",
+          "score": 0.8970162868499756,
+          "polygon": [
+            [
+              0.61,
+              0.2355
+            ],
+            [
+              0.6706666666666666,
+              0.2255
+            ],
+            [
+              0.6733333333333333,
+              0.234
+            ],
+            [
+              0.6126666666666667,
+              0.244
+            ]
+          ],
+          "linked": true
+        },
+        {
+          "id": "ocr-11",
+          "text": "4",
+          "score": 0.9980766773223877,
+          "polygon": [
+            [
+              0.5993333333333334,
+              0.258
+            ],
+            [
+              0.6046666666666667,
+              0.258
+            ],
+            [
+              0.6046666666666667,
+              0.263
+            ],
+            [
+              0.5993333333333334,
+              0.263
+            ]
+          ],
+          "linked": false
+        },
+        {
+          "id": "ocr-12",
+          "text": "스",
+          "score": 0.42969635128974915,
+          "polygon": [
+            [
+              0.056666666666666664,
+              0.277
+            ],
+            [
+              0.104,
+              0.286
+            ],
+            [
+              0.102,
+              0.293
+            ],
+            [
+              0.054,
+              0.2845
+            ]
+          ],
+          "linked": false
+        },
+        {
+          "id": "ocr-13",
+          "text": "3",
+          "score": 0.9990242719650269,
+          "polygon": [
+            [
+              0.5973333333333334,
+              0.276
+            ],
+            [
+              0.604,
+              0.276
+            ],
+            [
+              0.604,
+              0.282
+            ],
+            [
+              0.5973333333333334,
+              0.282
+            ]
+          ],
+          "linked": false
+        },
+        {
+          "id": "ocr-14",
+          "text": "DOVDEAN",
+          "score": 0.6072319746017456,
+          "polygon": [
+            [
+              0.6066666666666667,
+              0.292
+            ],
+            [
+              0.6326666666666667,
+              0.29
+            ],
+            [
+              0.6333333333333333,
+              0.297
+            ],
+            [
+              0.608,
+              0.299
+            ]
+          ],
+          "linked": false
+        },
+        {
+          "id": "ocr-15",
+          "text": "커피빈",
+          "score": 0.694854736328125,
+          "polygon": [
+            [
+              0.606,
+              0.3085
+            ],
+            [
+              0.664,
+              0.3035
+            ],
+            [
+              0.6653333333333333,
+              0.314
+            ],
+            [
+              0.6073333333333333,
+              0.319
+            ]
+          ],
+          "linked": true
+        },
+        {
+          "id": "ocr-16",
+          "text": "STARMONG",
+          "score": 0.9954010248184204,
+          "polygon": [
+            [
+              0.6046666666666667,
+              0.327
+            ],
+            [
+              0.6533333333333333,
+              0.3235
+            ],
+            [
+              0.6546666666666666,
+              0.334
+            ],
+            [
+              0.606,
+              0.3375
+            ]
+          ],
+          "linked": true
+        },
+        {
+          "id": "ocr-17",
+          "text": "Abijou",
+          "score": 0.9760153889656067,
+          "polygon": [
+            [
+              0.18266666666666667,
+              0.342
+            ],
+            [
+              0.21666666666666667,
+              0.3445
+            ],
+            [
+              0.21533333333333332,
+              0.3555
+            ],
+            [
+              0.18133333333333335,
+              0.353
+            ]
+          ],
+          "linked": true
+        },
+        {
+          "id": "ocr-18",
+          "text": "아비쥬",
+          "score": 0.9378914833068848,
+          "polygon": [
+            [
+              0.45466666666666666,
+              0.3695
+            ],
+            [
+              0.47333333333333333,
+              0.3695
+            ],
+            [
+              0.47333333333333333,
+              0.3795
+            ],
+            [
+              0.45466666666666666,
+              0.3795
+            ]
+          ],
+          "linked": true
+        }
+      ]
+    },
+    "detection": {
+      "engine": null,
+      "model": null,
+      "revision": null,
+      "queryCount": 0,
+      "maxPerPhrase": 3,
+      "maxBoxArea": 0.8,
+      "droppedLargeBoxes": 0
+    },
+    "stage": {
+      "model": "claude-fable-5-2",
+      "reasoningEffort": "medium",
+      "maxOutputTokens": 16000,
+      "transport": "anthropic-messages",
+      "paperModel": null,
+      "matchesPaper": null
+    },
+    "toolImage": {
+      "width": 1500,
+      "height": 2000,
+      "resized": true,
+      "maxSide": 2000
+    },
+    "textRecheck": {
+      "version": "text-recheck-v2",
+      "createdAt": "2026-11-19T12:19:39.424Z",
+      "model": "claude-fable-5-2",
+      "clues": 0,
+      "verified": 0,
+      "standIn": 0,
+      "noHint": 0,
+      "ocrCalls": 0,
+      "transport": "anthropic-messages"
+    },
+    "unreadQuotes": {
+      "createdAt": "2026-11-19T12:19:39.508Z",
+      "clues": [],
+      "queryCount": 0,
+      "located": 0,
+      "droppedLargeBoxes": 0
+    },
+    "pointing": {
+      "version": "clue-point-v1",
+      "createdAt": "2026-11-19T12:19:39.514Z",
+      "verification": "none",
+      "clues": 0,
+      "pointed": 0,
+      "transport": "anthropic-messages"
+    }
+  },
+  "masks": {
+    "version": "paper-masks-v1",
+    "createdAt": "2026-11-19T12:19:39.520Z",
+    "verification": "none",
+    "maskSide": 512,
+    "boxes": 0,
+    "regions": 0,
+    "engine": null,
+    "model": null,
+    "revision": null,
+    "timing": null
+  }
+}

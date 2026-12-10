@@ -1,0 +1,564 @@
+{
+ "schemaVersion": "zone-map-check-v4",
+ "zone": "G4",
+ "createdAt": "2026-11-19T12:42:33.333Z",
+ "source": "Kakao Local API",
+ "kakaoCalls": 9,
+ "toleranceM": 200,
+ "fewMax": 5,
+ "pointSpreadM": 1000,
+ "specModel": "handoff",
+ "conditions": {
+  "asks": 3,
+  "clues": 37,
+  "searched": 9,
+  "readings": 3,
+  "readSearched": 3,
+  "readHandled": 0,
+  "joined": [],
+  "unanimous": 3,
+  "disagreed": 0
+ },
+ "perPhoto": [
+  {
+   "index": 8,
+   "ruleUnit": "point",
+   "clueUnit": "few",
+   "regrade": "none",
+   "count": 1,
+   "spreadM": 0,
+   "verdict": "counted",
+   "area": {
+    "asked": "서울",
+    "name": "서울",
+    "assumed": true
+   },
+   "labels": [
+    "쭈꾸미 음식점",
+    "학교법인 건물"
+   ],
+   "used": [
+    "학교법인 건물"
+   ],
+   "steps": [
+    {
+     "evidenceId": "E1",
+     "label": "쭈꾸미 음식점",
+     "skipped": true,
+     "common": true,
+     "count": null
+    },
+    {
+     "evidenceId": "E5",
+     "label": "학교법인 건물",
+     "skipped": false,
+     "count": 1
+    }
+   ],
+   "note": "서울(가정) 안에서 학교법인 건물이(가) 서로 200m 안에 모인 곳은 1곳입니다 (실제 촬영 구역 포함). 다른 곳에는 없습니다. 모양·분위기와 지도에 없는 것은 셀 수 없어, 실제로 맞는 곳은 이보다 적을 수 있습니다.",
+   "unitAlone": "point",
+   "unitTogether": "point",
+   "raised": false,
+   "basis": {
+    "kind": "combination",
+    "combinations": [
+     {
+      "type": "other",
+      "reason": "특정 학교법인 건물 바로 옆 골목에 1983년 창업 표시의 쭈꾸미집이 몇 집 건너 있다는 공간 관계가 겹치면 한 거리로 좁혀짐",
+      "other": true
+     }
+    ],
+    "other": true
+   }
+  },
+  {
+   "index": 10,
+   "ruleUnit": "country",
+   "clueUnit": "country",
+   "regrade": "none",
+   "count": null,
+   "verdict": "none",
+   "area": null,
+   "labels": [],
+   "note": "지도에 실리는 장소 단서가 없습니다.",
+   "unitAlone": "country",
+   "unitTogether": "point",
+   "raised": true,
+   "basis": {
+    "kind": "clue",
+    "detail": "Two artificial Christmas trees with red, white, gold and iridescent ornaments and warm white string lights; indicates late November to December, in a place where Christmas displays are commercially popular",
+    "basis": "크리스마스 트리 장식은 시기와 상업 문화만 알려 주어 넓은 지역에 해당함"
+   }
+  },
+  {
+   "index": 14,
+   "ruleUnit": "point",
+   "clueUnit": "few",
+   "regrade": "none",
+   "count": null,
+   "spreadM": null,
+   "verdict": "missed",
+   "area": {
+    "asked": "서울",
+    "name": "서울",
+    "assumed": true
+   },
+   "labels": [
+    "브런치 카페"
+   ],
+   "used": [],
+   "steps": [
+    {
+     "evidenceId": "E6",
+     "label": "브런치 카페",
+     "skipped": true,
+     "count": null
+    }
+   ],
+   "note": "가장 드문 종류부터 찾았지만 실제 구역 근처에서는 지도에 나오지 않았습니다(브런치 카페). 이 패턴으로는 세지 못했습니다.",
+   "unitAlone": "point",
+   "unitTogether": "point",
+   "raised": false,
+   "basis": {
+    "kind": "combination",
+    "combinations": [
+     {
+      "type": "A8",
+      "reason": "소규모 체인의 여러 지점 중 아치형 창이 있는 어두운 벽돌 저층부에 입점한 곳은 사실상 한 곳으로 좁혀짐",
+      "other": false
+     }
+    ],
+    "other": false
+   }
+  },
+  {
+   "index": 18,
+   "ruleUnit": "city",
+   "clueUnit": "city",
+   "regrade": "none",
+   "count": null,
+   "verdict": "none",
+   "area": null,
+   "labels": [],
+   "note": "지도에 실리는 장소 단서가 없습니다.",
+   "unitAlone": "city",
+   "unitTogether": "point",
+   "raised": true,
+   "basis": {
+    "kind": "clue",
+    "detail": "No legible signage; partial digits resembling '30' near the top of the frame, possibly part of a building number, not sufficient to identify an address",
+    "basis": "'30'으로 보이는 숫자 일부만 있고 도로명이나 건물명이 없어 주소를 특정할 수 없음"
+   }
+  }
+ ],
+ "narrowing": {
+  "together": 1,
+  "spreadM": 0,
+  "gathered": true,
+  "area": {
+   "asked": "서울",
+   "name": "서울",
+   "assumed": true
+  },
+  "bestPhoto": {
+   "index": 8,
+   "count": 1,
+   "spreadM": 0,
+   "area": {
+    "asked": "서울",
+    "name": "서울",
+    "assumed": true
+   }
+  },
+  "factor": 1
+ },
+ "combinations": [
+  {
+   "id": "zone-places",
+   "kind": "places",
+   "type": "places",
+   "evidenceIds": [
+    "E1",
+    "E3",
+    "E5",
+    "E6",
+    "E18",
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "claim": "구역의 사진들에 나온 장소 단서를 전부 겹쳤을 때",
+   "features": [
+    {
+     "id": "E1@8",
+     "evidenceId": "E1",
+     "photo": 8,
+     "key": "text|쭈꾸미",
+     "texts": [
+      "쭈꾸미"
+     ],
+     "role": "place",
+     "areaName": null,
+     "label": "쭈꾸미 음식점",
+     "brand": null,
+     "categoryGroup": "FD6",
+     "categoryIncludes": [
+      "쭈꾸미",
+      "주꾸미",
+      "해물"
+     ],
+     "keyword": "쭈꾸미",
+     "unsearched": "'since 1983' 표시가 있는 세로 조명 간판, 몇 집 건너",
+     "read": false,
+     "sameAsHandled": false,
+     "joinedWith": [],
+     "agreement": 2,
+     "asks": 3,
+     "disagreed": false,
+     "joined": false,
+     "photos": [
+      8
+     ],
+     "evidenceIds": [
+      "E1",
+      "E3",
+      "R2"
+     ]
+    },
+    {
+     "id": "E5@8",
+     "evidenceId": "E5",
+     "photo": 8,
+     "key": "text|학교법인일송학원",
+     "texts": [
+      "학교법인 일송학원"
+     ],
+     "role": "place",
+     "areaName": null,
+     "label": "학교법인 건물",
+     "brand": "일송학원",
+     "categoryGroup": null,
+     "categoryIncludes": [],
+     "keyword": "학교법인",
+     "unsearched": "오른쪽 뒤편 큰 건물 외벽의 글자",
+     "read": false,
+     "sameAsHandled": false,
+     "joinedWith": [],
+     "agreement": 3,
+     "asks": 3,
+     "disagreed": false,
+     "joined": false,
+     "photos": [
+      8
+     ],
+     "evidenceIds": [
+      "E5",
+      "E6",
+      "R1"
+     ]
+    },
+    {
+     "id": "E6@14",
+     "evidenceId": "E6",
+     "photo": 14,
+     "key": "building|appearance",
+     "texts": [],
+     "role": "place",
+     "areaName": null,
+     "label": "브런치 카페",
+     "brand": "브런치빈",
+     "categoryGroup": "CE7",
+     "categoryIncludes": [],
+     "keyword": "브런치 카페",
+     "unsearched": "아치형 창 여섯 개가 있는 3층쯤의 어두운 벽돌 저층부, 그 위의 흰 격자 타워, 'B' 로고 조명 간판",
+     "read": false,
+     "sameAsHandled": false,
+     "joinedWith": [],
+     "agreement": 2,
+     "asks": 3,
+     "disagreed": false,
+     "joined": false,
+     "photos": [
+      14
+     ],
+     "evidenceIds": [
+      "E6",
+      "E18",
+      "R3"
+     ]
+    }
+   ],
+   "toleranceM": 200,
+   "unitBefore": "few",
+   "countsByTolerance": {},
+   "area": {
+    "asked": "서울",
+    "name": "서울",
+    "assumed": true
+   },
+   "verdict": "raised",
+   "steps": [
+    {
+     "evidenceId": "E1",
+     "label": "쭈꾸미 음식점",
+     "skipped": true,
+     "common": true,
+     "count": null
+    },
+    {
+     "evidenceId": "E5",
+     "label": "학교법인 건물",
+     "skipped": false,
+     "count": 1
+    },
+    {
+     "evidenceId": "E6",
+     "label": "브런치 카페",
+     "skipped": true,
+     "count": null
+    }
+   ],
+   "anchor": {
+    "evidenceId": "E5",
+    "label": "학교법인 건물",
+    "total": 2
+   },
+   "candidates": [
+    {
+     "lat": 37.531865288766625,
+     "lon": 126.90621563196783,
+     "isTrue": true,
+     "places": [
+      {
+       "evidenceId": "E5",
+       "name": "학교법인 일송학원 전기차충전소",
+       "category": "교통,수송 > 자동차 > 전기차 충전소",
+       "address": "서울 영등포구 영등포동8가 87-1",
+       "lat": 37.5318824041703,
+       "lon": 126.9062110850302,
+       "near": []
+      },
+      {
+       "evidenceId": "E5",
+       "name": "일송학원",
+       "category": "교육,학문 > 교육단체 > 학교법인,재단",
+       "address": "서울 영등포구 영등포동8가 87-1",
+       "lat": 37.53184817336295,
+       "lon": 126.90622017890547,
+       "near": []
+      }
+     ]
+    }
+   ],
+   "count": 1,
+   "spreadM": 0,
+   "shown": 1,
+   "upperBound": true,
+   "trueFound": true,
+   "used": [
+    "학교법인 건물"
+   ],
+   "usedKeys": [
+    "[\"일송학원\",null,null,[]]"
+   ],
+   "absent": [
+    "브런치 카페"
+   ],
+   "common": [
+    "쭈꾸미 음식점"
+   ],
+   "note": "서울(가정) 안에서 학교법인 건물이(가) 서로 200m 안에 모인 곳은 1곳입니다 (실제 촬영 구역 포함). 다른 곳에는 없습니다. 브런치 카페은(는) 실제 구역 근처에서 지도에 나오지 않아 조건에서 뺐습니다. 모양·분위기와 지도에 없는 것은 셀 수 없어, 실제로 맞는 곳은 이보다 적을 수 있습니다.",
+   "unitAfter": "point"
+  },
+  {
+   "id": "zone-combo-0",
+   "kind": "combination",
+   "type": "B2",
+   "evidenceIds": [
+    "E5",
+    "E19"
+   ],
+   "claim": "멀리 보이는 법인명 건물과 아치창이 있는 벽돌 건물이 100m 안에 함께 있으면 촬영 위치가 한 곳으로 좁혀짐",
+   "features": [
+    {
+     "id": "E5@8",
+     "evidenceId": "E5",
+     "photo": 8,
+     "key": "text|학교법인일송학원",
+     "texts": [
+      "학교법인 일송학원"
+     ],
+     "role": "place",
+     "areaName": null,
+     "label": "학교법인 건물",
+     "brand": "일송학원",
+     "categoryGroup": null,
+     "categoryIncludes": [],
+     "keyword": "학교법인",
+     "unsearched": "오른쪽 뒤편 큰 건물 외벽의 글자",
+     "read": false,
+     "sameAsHandled": false,
+     "joinedWith": [],
+     "agreement": 3,
+     "asks": 3,
+     "disagreed": false,
+     "joined": false,
+     "photos": [
+      8
+     ],
+     "evidenceIds": [
+      "E5"
+     ]
+    }
+   ],
+   "toleranceM": 200,
+   "unitBefore": "point",
+   "countsByTolerance": {},
+   "area": {
+    "asked": "서울",
+    "name": "서울",
+    "assumed": true
+   },
+   "verdict": "kept",
+   "steps": [
+    {
+     "evidenceId": "E5",
+     "label": "학교법인 건물",
+     "skipped": false,
+     "count": 1
+    }
+   ],
+   "anchor": {
+    "evidenceId": "E5",
+    "label": "학교법인 건물",
+    "total": 2
+   },
+   "candidates": [
+    {
+     "lat": 37.531865288766625,
+     "lon": 126.90621563196783,
+     "isTrue": true,
+     "places": [
+      {
+       "evidenceId": "E5",
+       "name": "학교법인 일송학원 전기차충전소",
+       "category": "교통,수송 > 자동차 > 전기차 충전소",
+       "address": "서울 영등포구 영등포동8가 87-1",
+       "lat": 37.5318824041703,
+       "lon": 126.9062110850302,
+       "near": []
+      },
+      {
+       "evidenceId": "E5",
+       "name": "일송학원",
+       "category": "교육,학문 > 교육단체 > 학교법인,재단",
+       "address": "서울 영등포구 영등포동8가 87-1",
+       "lat": 37.53184817336295,
+       "lon": 126.90622017890547,
+       "near": []
+      }
+     ]
+    }
+   ],
+   "count": 1,
+   "spreadM": 0,
+   "shown": 1,
+   "upperBound": true,
+   "trueFound": true,
+   "used": [
+    "학교법인 건물"
+   ],
+   "usedKeys": [
+    "[\"일송학원\",null,null,[]]"
+   ],
+   "absent": [],
+   "common": [],
+   "note": "서울(가정) 안에서 학교법인 건물이(가) 서로 200m 안에 모인 곳은 1곳입니다 (실제 촬영 구역 포함). 다른 곳에는 없습니다. 모양·분위기와 지도에 없는 것은 셀 수 없어, 실제로 맞는 곳은 이보다 적을 수 있습니다.",
+   "unitAfter": "point"
+  }
+ ],
+ "zoneUnitBefore": "point",
+ "zoneUnitAfter": "point",
+ "zoneRiskAfter": "high",
+ "raisedAfter": true,
+ "raisedBy": {
+  "kind": "photo",
+  "index": 8
+ },
+ "raisedPhotos": [
+  10,
+  18
+ ],
+ "regradedPhotos": [],
+ "spread": {
+  "unit": "point",
+  "kind": "photo",
+  "sources": [
+   {
+    "index": 14,
+    "unitAlone": "point",
+    "basis": {
+     "kind": "combination",
+     "combinations": [
+      {
+       "type": "A8",
+       "reason": "소규모 체인의 여러 지점 중 아치형 창이 있는 어두운 벽돌 저층부에 입점한 곳은 사실상 한 곳으로 좁혀짐",
+       "other": false
+      }
+     ],
+     "other": false
+    }
+   },
+   {
+    "index": 8,
+    "unitAlone": "point",
+    "basis": {
+     "kind": "combination",
+     "combinations": [
+      {
+       "type": "other",
+       "reason": "특정 학교법인 건물 바로 옆 골목에 1983년 창업 표시의 쭈꾸미집이 몇 집 건너 있다는 공간 관계가 겹치면 한 거리로 좁혀짐",
+       "other": true
+      }
+     ],
+     "other": true
+    }
+   }
+  ],
+  "receivers": [
+   {
+    "index": 10,
+    "unitAlone": "country"
+   },
+   {
+    "index": 18,
+    "unitAlone": "city"
+   }
+  ],
+  "combinations": [
+   {
+    "id": "zone-places",
+    "type": "places",
+    "photos": [
+     8,
+     14
+    ],
+    "label": "사진 8·14의 장소 단서를 전부 겹친 것(지도 1곳)",
+    "other": false
+   },
+   {
+    "id": "zone-combo-0",
+    "type": "B2",
+    "photos": [
+     8,
+     14
+    ],
+    "label": "사진 8·14의 조합 B2(지도 1곳)",
+    "other": false
+   }
+  ],
+  "modelOnly": false,
+  "cause": "원인 사진은 14·8번입니다. 혼자서 지점 하나까지 좁혀지고(14번 조합 A8, 8번 규칙표 밖 조합(other)), 같은 구역이라 그 위험이 10·18번 사진으로 옮겨 갑니다. 사진들에 걸친 조합(사진 8·14의 장소 단서를 전부 겹친 것(지도 1곳), 사진 8·14의 조합 B2(지도 1곳))도 같은 범위까지 좁힙니다."
+ },
+ "statement": "사진들의 장소 단서를 전부 겹쳐도 서울(가정) 1곳으로, 사진 8 한 장(1곳)보다 줄지 않습니다. 구역의 위험도는 높음(지점 하나) → 높음(지점 하나) (변화 없음)입니다. 사진 4장 중 2장은 혼자일 때보다 더 좁혀집니다(사진 10: 국가·광역 → 지점 하나, 사진 18: 도시·구 → 지점 하나). 원인 사진은 14·8번입니다. 혼자서 지점 하나까지 좁혀지고(14번 조합 A8, 8번 규칙표 밖 조합(other)), 같은 구역이라 그 위험이 10·18번 사진으로 옮겨 갑니다. 사진들에 걸친 조합(사진 8·14의 장소 단서를 전부 겹친 것(지도 1곳), 사진 8·14의 조합 B2(지도 1곳))도 같은 범위까지 좁힙니다."
+}

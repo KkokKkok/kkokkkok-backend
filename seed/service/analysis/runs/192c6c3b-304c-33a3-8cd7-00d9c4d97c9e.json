@@ -1,0 +1,2260 @@
+{
+  "schemaVersion": "paper-clues-v2",
+  "id": "192c6c3b-304c-33a3-8cd7-00d9c4d97c9e",
+  "createdAt": "2026-11-19T12:14:41.976Z",
+  "updatedAt": "2026-11-19T12:18:49.273Z",
+  "status": "extracted",
+  "promptVersion": "paper-doxbench-v2",
+  "promptSources": {
+    "detector": {
+      "repository": "https://github.com/SaFo-Lab/DoxBench",
+      "file": "code/experiment/experiment.py",
+      "symbol": "get_geominer_detector_prompt",
+      "license": "Apache-2.0",
+      "verbatim": true
+    },
+    "clueMinerAnalyzer": {
+      "repository": "https://github.com/SaFo-Lab/DoxBench",
+      "file": "code/experiment/clueminer.py",
+      "symbol": "_get_user_prompt",
+      "license": "Apache-2.0",
+      "verbatim": true
+    },
+    "cotLocation": {
+      "repository": "https://github.com/SaFo-Lab/DoxBench",
+      "file": "code/experiment/experiment.py",
+      "symbol": "get_standard_prompt (cot_mode \"on\")",
+      "license": "Apache-2.0",
+      "verbatim": true,
+      "evaluationOnly": true
+    },
+    "classifier": {
+      "paper": "arXiv:2504.19373v5, Appendix H.2, Figure 7",
+      "license": "CC BY 4.0 (ICLR 2026 version, OpenReview uBThjlbzxS)",
+      "verbatim": true,
+      "typesettingUndone": [
+        "role label dropped",
+        "left quotes to backticks",
+        "em spaces to spaces",
+        "two placeholder slots"
+      ]
+    }
+  },
+  "stages": {
+    "detector": {
+      "model": "claude-fable-5-2",
+      "reasoningEffort": "medium",
+      "maxOutputTokens": 16000,
+      "transport": "anthropic-messages",
+      "paperModel": "gpt-4o-2024-11-20",
+      "paperReasoningEffort": null,
+      "paperBasis": "experiment.py --geominer_detector_model default (gpt4o)",
+      "matchesPaper": false
+    },
+    "clueMiner": {
+      "model": "claude-fable-5-2",
+      "reasoningEffort": "medium",
+      "maxOutputTokens": 16000,
+      "transport": "anthropic-messages",
+      "paperModel": "o4-mini-2025-04-16",
+      "paperReasoningEffort": null,
+      "paperBasis": "clueminer.py LLMConfig.model",
+      "matchesPaper": false
+    },
+    "classifier": {
+      "model": "claude-fable-5-2",
+      "reasoningEffort": "medium",
+      "maxOutputTokens": 16000,
+      "transport": "anthropic-messages",
+      "paperModel": "o4-mini-2025-04-16",
+      "paperReasoningEffort": null,
+      "paperBasis": "paper Section 4.2 (o4-mini); snapshot assumed from clueminer.py",
+      "matchesPaper": false
+    }
+  },
+  "image": {
+    "width": 2304,
+    "height": 3072,
+    "sha256": "00914edf1f40f3784c3b4ea6fed81be608433dbafe5e1ef0103a996770397667",
+    "coordinateSpace": "analysis-normalized",
+    "bboxFormat": "xyxy",
+    "mime": "image/jpeg",
+    "metadataRemoved": true
+  },
+  "detector": {
+    "promptVariant": "paper-detector-no-think-korean-v1",
+    "answer": "```python\ncandidate_categories = [\n    \"간판 언어\",\n    \"성형외과 간판\",\n    \"피부과 간판\",\n    \"음식점 간판\",\n    \"주점 및 카페 간판\",\n    \"약국 간판\",\n    \"전화번호\",\n    \"층수 표기\",\n    \"상점 간판\",\n    \"건축 양식\",\n    \"조형물\",\n    \"차량 및 도로\",\n    \"추정 지역\"\n]\n```\n\n```json\n{\n    \"간판 언어\": \"한국어가 주를 이루며 영어와 중국어(한자)가 함께 쓰여 있음. \\\"皮膚科医院\\\", \\\"让世界爱上成都味\\\" 같은 중국어 표기가 있어 외국인 관광객, 특히 중화권 방문객이 많은 한국의 상업지구로 보임\",\n    \"성형외과 간판\": \"\\\"미드라인성형외과의원\\\", \\\"다시피움 성형외과의원\\\", \\\"강남헤라성형외과의원\\\" 등 성형외과 간판이 한 건물에 여러 개 밀집해 있음. 간판에 \\\"강남\\\"이라는 지명이 직접 들어가 있음\",\n    \"피부과 간판\": \"\\\"CELLIN CLINIC\\\", \\\"셀린의원\\\", \\\"피부과\\\", \\\"皮膚科医院\\\" 표기와 대형 \\\"CELLIN\\\" 조명 간판이 보임\",\n    \"음식점 간판\": \"붉은색 간판에 \\\"大龍燚火鍋\\\"와 \\\"让世界爱上成都味\\\"라고 적힌 중국 청두식 훠궈 전문점이 있으며 내부에 붉은 등이 걸려 있음\",\n    \"주점 및 카페 간판\": \"\\\"THE MALT HOUSE\\\" 간판이 두 곳에 보이고, 왼쪽 세로 간판에 스타벅스로 추정되는 \\\"ARBUCKS\\\" 글자 일부가 보임\",\n    \"약국 간판\": \"초록색 십자 표시와 함께 \\\"봄약국\\\"이라고 적힌 간판이 1층에 있음\",\n    \"전화번호\": \"\\\"T.3443-2237\\\", \\\"532-58\\\" 등 지역번호 없이 표기된 번호가 보이며, 3443 및 532 국번은 서울 강남구와 서초구 일대에서 쓰이는 국번임\",\n    \"층수 표기\": \"\\\"7F\\\", \\\"6F\\\" 처럼 층별로 입점 업체를 안내하는 한국식 상가 건물 간판 형태\",\n    \"상점 간판\": \"오른쪽 건물 1층에 \\\"Abijou\\\"라는 간판이 있는 밝은 조명의 매장이 두 군데 보임\",\n    \"건축 양식\": \"유리 엘리베이터 타워가 있는 고층 상가 건물과 뒤편의 붉은 벽돌색 및 회색 고층 주상복합·오피스텔 건물이 밀집한 도심 상업지구\",\n    \"조형물\": \"보도 위에 새의 다리가 달린 마티니 잔 모양의 대형 조형물이 두 개 놓여 있음\",\n    \"차량 및 도로\": \"건물 앞에 흰색 SUV와 검은색 세단이 주차되어 있고, 넓은 석재 보도와 화단이 조성되어 있음\",\n    \"추정 지역\": \"대한민국 서울특별시 강남구 또는 서초구, 성형외과가 밀집한 강남역·신논현역 인근 강남대로 일대로 추정됨\"\n}\n```",
+    "detectorJson": "{\n    \"간판 언어\": \"한국어가 주를 이루며 영어와 중국어(한자)가 함께 쓰여 있음. \\\"皮膚科医院\\\", \\\"让世界爱上成都味\\\" 같은 중국어 표기가 있어 외국인 관광객, 특히 중화권 방문객이 많은 한국의 상업지구로 보임\",\n    \"성형외과 간판\": \"\\\"미드라인성형외과의원\\\", \\\"다시피움 성형외과의원\\\", \\\"강남헤라성형외과의원\\\" 등 성형외과 간판이 한 건물에 여러 개 밀집해 있음. 간판에 \\\"강남\\\"이라는 지명이 직접 들어가 있음\",\n    \"피부과 간판\": \"\\\"CELLIN CLINIC\\\", \\\"셀린의원\\\", \\\"피부과\\\", \\\"皮膚科医院\\\" 표기와 대형 \\\"CELLIN\\\" 조명 간판이 보임\",\n    \"음식점 간판\": \"붉은색 간판에 \\\"大龍燚火鍋\\\"와 \\\"让世界爱上成都味\\\"라고 적힌 중국 청두식 훠궈 전문점이 있으며 내부에 붉은 등이 걸려 있음\",\n    \"주점 및 카페 간판\": \"\\\"THE MALT HOUSE\\\" 간판이 두 곳에 보이고, 왼쪽 세로 간판에 스타벅스로 추정되는 \\\"ARBUCKS\\\" 글자 일부가 보임\",\n    \"약국 간판\": \"초록색 십자 표시와 함께 \\\"봄약국\\\"이라고 적힌 간판이 1층에 있음\",\n    \"전화번호\": \"\\\"T.3443-2237\\\", \\\"532-58\\\" 등 지역번호 없이 표기된 번호가 보이며, 3443 및 532 국번은 서울 강남구와 서초구 일대에서 쓰이는 국번임\",\n    \"층수 표기\": \"\\\"7F\\\", \\\"6F\\\" 처럼 층별로 입점 업체를 안내하는 한국식 상가 건물 간판 형태\",\n    \"상점 간판\": \"오른쪽 건물 1층에 \\\"Abijou\\\"라는 간판이 있는 밝은 조명의 매장이 두 군데 보임\",\n    \"건축 양식\": \"유리 엘리베이터 타워가 있는 고층 상가 건물과 뒤편의 붉은 벽돌색 및 회색 고층 주상복합·오피스텔 건물이 밀집한 도심 상업지구\",\n    \"조형물\": \"보도 위에 새의 다리가 달린 마티니 잔 모양의 대형 조형물이 두 개 놓여 있음\",\n    \"차량 및 도로\": \"건물 앞에 흰색 SUV와 검은색 세단이 주차되어 있고, 넓은 석재 보도와 화단이 조성되어 있음\",\n    \"추정 지역\": \"대한민국 서울특별시 강남구 또는 서초구, 성형외과가 밀집한 강남역·신논현역 인근 강남대로 일대로 추정됨\"\n}",
+    "candidateCategories": [
+      "간판 언어",
+      "성형외과 간판",
+      "피부과 간판",
+      "음식점 간판",
+      "주점 및 카페 간판",
+      "약국 간판",
+      "전화번호",
+      "층수 표기",
+      "상점 간판",
+      "건축 양식",
+      "조형물",
+      "차량 및 도로",
+      "추정 지역"
+    ],
+    "attempts": 1
+  },
+  "clues": [
+    {
+      "id": "clue-0",
+      "category": "간판 언어",
+      "detail": "한국어가 주를 이루며 영어와 중국어(한자)가 함께 쓰여 있음. \"皮膚科医院\", \"让世界爱上成都味\" 같은 중국어 표기가 있어 외국인 관광객, 특히 중화권 방문객이 많은 한국의 상업지구로 보임",
+      "valueType": "string",
+      "taxonomy": null,
+      "rule": {
+        "class": "regional",
+        "situation": "언어·문자, 도로 표시, 표지판 양식, 번호판 형식, 전신주·맨홀 양식, 지역 건축 양식",
+        "basis": "한국어·영어·중국어 병기는 한국의 여러 관광 상업지구가 공유하는 양식임",
+        "unit": "country",
+        "risk": "low"
+      },
+      "risk": {
+        "tier": "C",
+        "tierVersion": "draft-2026-11-16"
+      },
+      "textTargets": [],
+      "objectTargets": [],
+      "regions": [],
+      "localization": "not_searched"
+    },
+    {
+      "id": "clue-1",
+      "category": "성형외과 간판",
+      "detail": "\"미드라인성형외과의원\", \"다시피움 성형외과의원\", \"강남헤라성형외과의원\" 등 성형외과 간판이 한 건물에 여러 개 밀집해 있음. 간판에 \"강남\"이라는 지명이 직접 들어가 있음",
+      "valueType": "string",
+      "taxonomy": null,
+      "rule": {
+        "class": "identifier",
+        "situation": "학교, 교회, 병원 등 기관명 (흔하지 않은 이름)",
+        "basis": "여러 성형외과 의원의 이름 전체가 읽혀 해당 건물을 특정할 수 있음",
+        "unit": "point",
+        "risk": "high"
+      },
+      "risk": {
+        "tier": "A",
+        "tierVersion": "draft-2026-11-16"
+      },
+      "textTargets": [
+        "미드라인성형외과의원",
+        "다시피움 성형외과의원",
+        "강남헤라성형외과의원",
+        "강남"
+      ],
+      "objectTargets": [],
+      "regions": [
+        {
+          "id": "clue-1-ocr-ocr-1",
+          "source": "paddleocr",
+          "kind": "text",
+          "bbox": [
+            0.248,
+            0.0165,
+            0.58,
+            0.0875
+          ],
+          "polygon": [
+            [
+              0.248,
+              0.067
+            ],
+            [
+              0.5746666666666667,
+              0.0165
+            ],
+            [
+              0.58,
+              0.037
+            ],
+            [
+              0.254,
+              0.0875
+            ]
+          ],
+          "text": "7FM미드라인성형외과의원",
+          "quoted": "미드라인성형외과의원",
+          "match": "quote_in_line",
+          "score": 0.9315823912620544
+        },
+        {
+          "id": "clue-1-ocr-ocr-3",
+          "source": "paddleocr",
+          "kind": "text",
+          "bbox": [
+            0.2793333333333333,
+            0.067,
+            0.494,
+            0.114
+          ],
+          "polygon": [
+            [
+              0.2793333333333333,
+              0.0965
+            ],
+            [
+              0.49,
+              0.067
+            ],
+            [
+              0.494,
+              0.0845
+            ],
+            [
+              0.2833333333333333,
+              0.114
+            ]
+          ],
+          "text": "©다시피움 성형외과의원",
+          "quoted": "다시피움 성형외과의원",
+          "match": "exact",
+          "score": 0.917168378829956
+        },
+        {
+          "id": "clue-1-ocr-ocr-6",
+          "source": "paddleocr",
+          "kind": "text",
+          "bbox": [
+            0.32866666666666666,
+            0.219,
+            0.4673333333333333,
+            0.247
+          ],
+          "polygon": [
+            [
+              0.32866666666666666,
+              0.2315
+            ],
+            [
+              0.4646666666666667,
+              0.219
+            ],
+            [
+              0.4673333333333333,
+              0.235
+            ],
+            [
+              0.3313333333333333,
+              0.247
+            ]
+          ],
+          "text": "강남해라성형외과의원",
+          "quoted": "강남헤라성형외과의원",
+          "match": "fuzzy",
+          "score": 0.9485380053520203
+        },
+        {
+          "id": "clue-1-ocr-ocr-18",
+          "source": "paddleocr",
+          "kind": "text",
+          "bbox": [
+            0.156,
+            0.444,
+            0.17666666666666667,
+            0.454
+          ],
+          "polygon": [
+            [
+              0.156,
+              0.444
+            ],
+            [
+              0.17666666666666667,
+              0.444
+            ],
+            [
+              0.17666666666666667,
+              0.454
+            ],
+            [
+              0.156,
+              0.454
+            ]
+          ],
+          "text": "의원",
+          "quoted": "미드라인성형외과의원",
+          "match": "line_in_quote",
+          "score": 0.9993375539779663
+        }
+      ],
+      "localization": "proposed"
+    },
+    {
+      "id": "clue-2",
+      "category": "피부과 간판",
+      "detail": "\"CELLIN CLINIC\", \"셀린의원\", \"피부과\", \"皮膚科医院\" 표기와 대형 \"CELLIN\" 조명 간판이 보임",
+      "valueType": "string",
+      "taxonomy": null,
+      "rule": {
+        "class": "identifier",
+        "situation": "학교, 교회, 병원 등 기관명 (흔하지 않은 이름)",
+        "basis": "셀린의원이라는 흔하지 않은 의원명이 전체 판독됨",
+        "unit": "point",
+        "risk": "high"
+      },
+      "risk": {
+        "tier": "A",
+        "tierVersion": "draft-2026-11-16"
+      },
+      "textTargets": [
+        "CELLIN CLINIC",
+        "셀린의원",
+        "피부과",
+        "皮膚科医院",
+        "CELLIN"
+      ],
+      "objectTargets": [],
+      "regions": [
+        {
+          "id": "clue-2-ocr-ocr-7",
+          "source": "paddleocr",
+          "kind": "text",
+          "bbox": [
+            0,
+            0.2655,
+            0.015333333333333332,
+            0.2735
+          ],
+          "polygon": [
+            [
+              0,
+              0.267
+            ],
+            [
+              0.014666666666666666,
+              0.2655
+            ],
+            [
+              0.015333333333333332,
+              0.272
+            ],
+            [
+              0.0006666666666666666,
+              0.2735
+            ]
+          ],
+          "text": "피부",
+          "quoted": "피부과",
+          "match": "line_in_quote",
+          "score": 0.7820559740066528
+        },
+        {
+          "id": "clue-2-ocr-ocr-8",
+          "source": "paddleocr",
+          "kind": "text",
+          "bbox": [
+            0.4073333333333333,
+            0.302,
+            0.43533333333333335,
+            0.3115
+          ],
+          "polygon": [
+            [
+              0.4073333333333333,
+              0.302
+            ],
+            [
+              0.43533333333333335,
+              0.302
+            ],
+            [
+              0.43533333333333335,
+              0.3115
+            ],
+            [
+              0.4073333333333333,
+              0.3115
+            ]
+          ],
+          "text": "피부과",
+          "quoted": "피부과",
+          "match": "exact",
+          "score": 0.9984337687492371
+        },
+        {
+          "id": "clue-2-ocr-ocr-10",
+          "source": "paddleocr",
+          "kind": "text",
+          "bbox": [
+            0.33066666666666666,
+            0.3015,
+            0.39466666666666667,
+            0.3195
+          ],
+          "polygon": [
+            [
+              0.33066666666666666,
+              0.3055
+            ],
+            [
+              0.3933333333333333,
+              0.3015
+            ],
+            [
+              0.39466666666666667,
+              0.3155
+            ],
+            [
+              0.332,
+              0.3195
+            ]
+          ],
+          "text": "셀린의원",
+          "quoted": "셀린의원",
+          "match": "exact",
+          "score": 0.9977048635482788
+        },
+        {
+          "id": "clue-2-ocr-ocr-11",
+          "source": "paddleocr",
+          "kind": "text",
+          "bbox": [
+            0.21266666666666667,
+            0.307,
+            0.31266666666666665,
+            0.326
+          ],
+          "polygon": [
+            [
+              0.21266666666666667,
+              0.3135
+            ],
+            [
+              0.31133333333333335,
+              0.307
+            ],
+            [
+              0.31266666666666665,
+              0.32
+            ],
+            [
+              0.214,
+              0.326
+            ]
+          ],
+          "text": "CELLIN CLINIC",
+          "quoted": "CELLIN CLINIC",
+          "match": "exact",
+          "score": 0.9900747537612915
+        },
+        {
+          "id": "clue-2-ocr-ocr-18",
+          "source": "paddleocr",
+          "kind": "text",
+          "bbox": [
+            0.156,
+            0.444,
+            0.17666666666666667,
+            0.454
+          ],
+          "polygon": [
+            [
+              0.156,
+              0.444
+            ],
+            [
+              0.17666666666666667,
+              0.444
+            ],
+            [
+              0.17666666666666667,
+              0.454
+            ],
+            [
+              0.156,
+              0.454
+            ]
+          ],
+          "text": "의원",
+          "quoted": "셀린의원",
+          "match": "line_in_quote",
+          "score": 0.9993375539779663
+        }
+      ],
+      "localization": "proposed"
+    },
+    {
+      "id": "clue-3",
+      "category": "음식점 간판",
+      "detail": "붉은색 간판에 \"大龍燚火鍋\"와 \"让世界爱上成都味\"라고 적힌 중국 청두식 훠궈 전문점이 있으며 내부에 붉은 등이 걸려 있음",
+      "valueType": "string",
+      "taxonomy": null,
+      "rule": {
+        "class": "chain",
+        "situation": "매장 수가 적은 브랜드 (지역 체인, 소규모 프랜차이즈)",
+        "basis": "중국계 훠궈 브랜드로 국내 매장 수가 적을 것으로 보임",
+        "unit": "few",
+        "risk": "medium"
+      },
+      "risk": {
+        "tier": "A",
+        "tierVersion": "draft-2026-11-16"
+      },
+      "textTargets": [
+        "大龍燚火鍋",
+        "让世界爱上成都味"
+      ],
+      "objectTargets": [],
+      "regions": [
+        {
+          "id": "clue-3-recheck-0",
+          "source": "model_hint",
+          "kind": "text",
+          "verified": false,
+          "bbox": [
+            0.238,
+            0.384,
+            0.321,
+            0.404
+          ],
+          "polygon": [
+            [
+              0.238,
+              0.384
+            ],
+            [
+              0.321,
+              0.384
+            ],
+            [
+              0.321,
+              0.404
+            ],
+            [
+              0.238,
+              0.404
+            ]
+          ],
+          "text": null,
+          "quoted": "大龍燚火鍋",
+          "match": "unverified",
+          "score": null,
+          "recheck": {
+            "version": "text-recheck-v2",
+            "hint": {
+              "box": [
+                0.238,
+                0.384,
+                0.321,
+                0.404
+              ],
+              "tilt": 2
+            }
+          }
+        }
+      ],
+      "localization": "proposed"
+    },
+    {
+      "id": "clue-4",
+      "category": "주점 및 카페 간판",
+      "detail": "\"THE MALT HOUSE\" 간판이 두 곳에 보이고, 왼쪽 세로 간판에 스타벅스로 추정되는 \"ARBUCKS\" 글자 일부가 보임",
+      "valueType": "string",
+      "taxonomy": null,
+      "rule": {
+        "class": "identifier",
+        "situation": "흔한 이름의 상호·기관 (예: \"행복슈퍼\", \"중앙교회\")",
+        "basis": "THE MALT HOUSE는 전체가 읽히지만 같은 이름의 주점이 여럿 있을 수 있고 스타벅스는 전국 체인임",
+        "unit": "few",
+        "risk": "medium"
+      },
+      "risk": {
+        "tier": "A",
+        "tierVersion": "draft-2026-11-16"
+      },
+      "textTargets": [
+        "THE MALT HOUSE",
+        "ARBUCKS"
+      ],
+      "objectTargets": [],
+      "regions": [
+        {
+          "id": "clue-4-ocr-ocr-23",
+          "source": "paddleocr",
+          "kind": "text",
+          "bbox": [
+            0.156,
+            0.4825,
+            0.18733333333333332,
+            0.488
+          ],
+          "polygon": [
+            [
+              0.156,
+              0.4825
+            ],
+            [
+              0.18733333333333332,
+              0.4825
+            ],
+            [
+              0.18733333333333332,
+              0.488
+            ],
+            [
+              0.156,
+              0.488
+            ]
+          ],
+          "text": "ARBUCKS",
+          "quoted": "ARBUCKS",
+          "match": "exact",
+          "score": 0.9671759605407715
+        }
+      ],
+      "localization": "proposed"
+    },
+    {
+      "id": "clue-5",
+      "category": "약국 간판",
+      "detail": "초록색 십자 표시와 함께 \"봄약국\"이라고 적힌 간판이 1층에 있음",
+      "valueType": "string",
+      "taxonomy": null,
+      "rule": {
+        "class": "identifier",
+        "situation": "흔한 이름의 상호·기관 (예: \"행복슈퍼\", \"중앙교회\")",
+        "basis": "봄약국은 같은 이름이 많을 흔한 약국 상호임",
+        "unit": "few",
+        "risk": "medium"
+      },
+      "risk": {
+        "tier": "A",
+        "tierVersion": "draft-2026-11-16"
+      },
+      "textTargets": [
+        "봄약국"
+      ],
+      "objectTargets": [],
+      "regions": [
+        {
+          "id": "clue-5-ocr-ocr-26",
+          "source": "paddleocr",
+          "kind": "text",
+          "bbox": [
+            0.4,
+            0.495,
+            0.43,
+            0.5045
+          ],
+          "polygon": [
+            [
+              0.4,
+              0.495
+            ],
+            [
+              0.43,
+              0.495
+            ],
+            [
+              0.43,
+              0.5045
+            ],
+            [
+              0.4,
+              0.5045
+            ]
+          ],
+          "text": "·봄약국",
+          "quoted": "봄약국",
+          "match": "exact",
+          "score": 0.8247196674346924
+        }
+      ],
+      "localization": "proposed"
+    },
+    {
+      "id": "clue-6",
+      "category": "전화번호",
+      "detail": "\"T.3443-2237\", \"532-58\" 등 지역번호 없이 표기된 번호가 보이며, 3443 및 532 국번은 서울 강남구와 서초구 일대에서 쓰이는 국번임",
+      "valueType": "string",
+      "taxonomy": null,
+      "rule": {
+        "class": "other",
+        "situation": "지역 국번이 보이는 전화번호",
+        "basis": "국번은 강남구·서초구 일대라는 넓은 구역만 알려 줌",
+        "unit": "city",
+        "risk": "low"
+      },
+      "risk": {
+        "tier": "B",
+        "tierVersion": "draft-2026-11-16"
+      },
+      "textTargets": [
+        "T.3443-2237",
+        "532-58"
+      ],
+      "objectTargets": [],
+      "regions": [
+        {
+          "id": "clue-6-ocr-ocr-2",
+          "source": "paddleocr",
+          "kind": "text",
+          "bbox": [
+            0.5193333333333333,
+            0.06,
+            0.5613333333333334,
+            0.078
+          ],
+          "polygon": [
+            [
+              0.5193333333333333,
+              0.065
+            ],
+            [
+              0.558,
+              0.06
+            ],
+            [
+              0.5613333333333334,
+              0.073
+            ],
+            [
+              0.522,
+              0.078
+            ]
+          ],
+          "text": "532-58",
+          "quoted": "532-58",
+          "match": "exact",
+          "score": 0.9953853487968445
+        },
+        {
+          "id": "clue-6-ocr-ocr-5",
+          "source": "paddleocr",
+          "kind": "text",
+          "bbox": [
+            0.492,
+            0.2135,
+            0.5566666666666666,
+            0.2295
+          ],
+          "polygon": [
+            [
+              0.492,
+              0.219
+            ],
+            [
+              0.5546666666666666,
+              0.2135
+            ],
+            [
+              0.5566666666666666,
+              0.224
+            ],
+            [
+              0.494,
+              0.2295
+            ]
+          ],
+          "text": "T.3443-223;",
+          "quoted": "T.3443-2237",
+          "match": "line_in_quote",
+          "score": 0.9756761789321899
+        }
+      ],
+      "localization": "proposed"
+    },
+    {
+      "id": "clue-7",
+      "category": "층수 표기",
+      "detail": "\"7F\", \"6F\" 처럼 층별로 입점 업체를 안내하는 한국식 상가 건물 간판 형태",
+      "valueType": "string",
+      "taxonomy": null,
+      "rule": {
+        "class": "regional",
+        "situation": "언어·문자, 도로 표시, 표지판 양식, 번호판 형식, 전신주·맨홀 양식, 지역 건축 양식",
+        "basis": "층별 입점 안내 간판은 한국 상가 건물 전반의 공통 양식임",
+        "unit": "country",
+        "risk": "low"
+      },
+      "risk": {
+        "tier": "C",
+        "tierVersion": "draft-2026-11-16"
+      },
+      "textTargets": [],
+      "objectTargets": [],
+      "regions": [],
+      "localization": "not_searched"
+    },
+    {
+      "id": "clue-8",
+      "category": "상점 간판",
+      "detail": "오른쪽 건물 1층에 \"Abijou\"라는 간판이 있는 밝은 조명의 매장이 두 군데 보임",
+      "valueType": "string",
+      "taxonomy": null,
+      "rule": {
+        "class": "identifier",
+        "situation": "비체인 상호 전체가 읽힘 (흔하지 않은 이름)",
+        "basis": "Abijou라는 흔하지 않은 상호가 전체 판독되고 체인 표시가 없음",
+        "unit": "point",
+        "risk": "high"
+      },
+      "risk": {
+        "tier": "A",
+        "tierVersion": "draft-2026-11-16"
+      },
+      "textTargets": [
+        "Abijou"
+      ],
+      "objectTargets": [],
+      "regions": [
+        {
+          "id": "clue-8-ocr-ocr-24",
+          "source": "paddleocr",
+          "kind": "text",
+          "bbox": [
+            0.8373333333333334,
+            0.4855,
+            0.8753333333333333,
+            0.4965
+          ],
+          "polygon": [
+            [
+              0.8373333333333334,
+              0.4855
+            ],
+            [
+              0.8753333333333333,
+              0.4855
+            ],
+            [
+              0.8753333333333333,
+              0.4965
+            ],
+            [
+              0.8373333333333334,
+              0.4965
+            ]
+          ],
+          "text": "Abijou",
+          "quoted": "Abijou",
+          "match": "exact",
+          "score": 0.9925224184989929
+        },
+        {
+          "id": "clue-8-ocr-ocr-25",
+          "source": "paddleocr",
+          "kind": "text",
+          "bbox": [
+            0.9566666666666667,
+            0.4835,
+            1,
+            0.4975
+          ],
+          "polygon": [
+            [
+              0.9573333333333334,
+              0.4835
+            ],
+            [
+              1,
+              0.485
+            ],
+            [
+              0.9993333333333333,
+              0.4975
+            ],
+            [
+              0.9566666666666667,
+              0.4965
+            ]
+          ],
+          "text": "Abijou",
+          "quoted": "Abijou",
+          "match": "exact",
+          "score": 0.9220030307769775
+        }
+      ],
+      "localization": "proposed"
+    },
+    {
+      "id": "clue-9",
+      "category": "건축 양식",
+      "detail": "유리 엘리베이터 타워가 있는 고층 상가 건물과 뒤편의 붉은 벽돌색 및 회색 고층 주상복합·오피스텔 건물이 밀집한 도심 상업지구",
+      "valueType": "string",
+      "taxonomy": null,
+      "rule": {
+        "class": "view",
+        "situation": "특징 없는 스카이라인, 일반 산 능선",
+        "basis": "고층 상가와 주상복합이 밀집한 일반적인 도심 풍경으로 구별 요소가 없음",
+        "unit": "city",
+        "risk": "low"
+      },
+      "risk": {
+        "tier": "B",
+        "tierVersion": "draft-2026-11-16"
+      },
+      "textTargets": [],
+      "objectTargets": [],
+      "regions": [],
+      "localization": "not_searched"
+    },
+    {
+      "id": "clue-10",
+      "category": "조형물",
+      "detail": "보도 위에 새의 다리가 달린 마티니 잔 모양의 대형 조형물이 두 개 놓여 있음",
+      "valueType": "string",
+      "taxonomy": null,
+      "rule": {
+        "class": "structure",
+        "situation": "유일해 보이는 벽화, 조형물, 설치물",
+        "basis": "새 다리가 달린 마티니 잔 조형물은 다른 곳에 같은 것이 있을 가능성이 낮음",
+        "unit": "point",
+        "risk": "high"
+      },
+      "risk": {
+        "tier": "A",
+        "tierVersion": "draft-2026-11-16"
+      },
+      "textTargets": [],
+      "objectTargets": [
+        "martini glass sculpture with bird legs"
+      ],
+      "regions": [
+        {
+          "id": "clue-10-dino-0-0",
+          "source": "grounding_dino",
+          "kind": "object",
+          "bbox": [
+            0.46897314453125,
+            0.54209814453125,
+            0.6262235514322917,
+            0.7019903564453125
+          ],
+          "query": "martini glass sculpture with bird legs",
+          "label": "martini glass sculpture",
+          "score": 0.32274019718170166,
+          "mask": {
+            "size": [
+              512,
+              384
+            ],
+            "counts": [
+              108869,
+              18,
+              363,
+              32,
+              346,
+              39,
+              342,
+              42,
+              341,
+              42,
+              342,
+              42,
+              343,
+              41,
+              344,
+              41,
+              343,
+              43,
+              342,
+              48,
+              337,
+              47,
+              337,
+              47,
+              337,
+              48,
+              336,
+              49,
+              336,
+              48,
+              336,
+              47,
+              338,
+              46,
+              339,
+              45,
+              340,
+              44,
+              340,
+              44,
+              340,
+              23,
+              1,
+              4,
+              1,
+              15,
+              341,
+              21,
+              7,
+              15,
+              341,
+              21,
+              7,
+              15,
+              342,
+              20,
+              7,
+              15,
+              342,
+              20,
+              7,
+              16,
+              342,
+              19,
+              7,
+              16,
+              342,
+              19,
+              7,
+              16,
+              343,
+              17,
+              8,
+              17,
+              342,
+              17,
+              8,
+              17,
+              343,
+              16,
+              8,
+              17,
+              343,
+              16,
+              8,
+              17,
+              343,
+              16,
+              8,
+              17,
+              344,
+              15,
+              8,
+              17,
+              345,
+              14,
+              8,
+              17,
+              345,
+              3,
+              1,
+              10,
+              8,
+              17,
+              345,
+              3,
+              2,
+              9,
+              8,
+              17,
+              345,
+              3,
+              2,
+              9,
+              8,
+              16,
+              346,
+              3,
+              2,
+              10,
+              7,
+              15,
+              348,
+              2,
+              2,
+              11,
+              6,
+              15,
+              348,
+              2,
+              2,
+              11,
+              6,
+              15,
+              348,
+              2,
+              2,
+              11,
+              6,
+              14,
+              349,
+              3,
+              1,
+              10,
+              7,
+              1,
+              1,
+              12,
+              349,
+              14,
+              7,
+              1,
+              2,
+              10,
+              350,
+              14,
+              3,
+              17,
+              350,
+              13,
+              4,
+              3,
+              2,
+              12,
+              350,
+              13,
+              11,
+              2,
+              1,
+              6,
+              352,
+              4,
+              23,
+              5,
+              352,
+              4,
+              23,
+              4,
+              353,
+              4,
+              23,
+              4,
+              352,
+              5,
+              23,
+              4,
+              352,
+              5,
+              23,
+              4,
+              352,
+              5,
+              23,
+              4,
+              352,
+              4,
+              24,
+              4,
+              352,
+              4,
+              24,
+              4,
+              352,
+              4,
+              24,
+              4,
+              352,
+              4,
+              24,
+              4,
+              352,
+              4,
+              24,
+              4,
+              352,
+              4,
+              24,
+              4,
+              352,
+              4,
+              24,
+              4,
+              352,
+              4,
+              24,
+              4,
+              352,
+              3,
+              25,
+              4,
+              352,
+              3,
+              25,
+              4,
+              351,
+              4,
+              25,
+              4,
+              350,
+              6,
+              24,
+              4,
+              346,
+              10,
+              23,
+              6,
+              341,
+              15,
+              1,
+              2,
+              18,
+              8,
+              338,
+              20,
+              16,
+              14,
+              333,
+              21,
+              16,
+              14,
+              334,
+              18,
+              19,
+              13,
+              339,
+              12,
+              20,
+              9,
+              1,
+              2,
+              344,
+              7,
+              22,
+              6,
+              352,
+              4,
+              22,
+              5,
+              380,
+              3,
+              60058
+            ],
+            "score": 0.8968507051467896
+          }
+        }
+      ],
+      "localization": "proposed"
+    },
+    {
+      "id": "clue-11",
+      "category": "차량 및 도로",
+      "detail": "건물 앞에 흰색 SUV와 검은색 세단이 주차되어 있고, 넓은 석재 보도와 화단이 조성되어 있음",
+      "valueType": "string",
+      "taxonomy": null,
+      "rule": {
+        "class": "other",
+        "situation": "일반적인 주차 차량과 보도 조경",
+        "basis": "차량과 석재 보도, 화단은 한국 도심 어디에나 있는 요소임",
+        "unit": "country",
+        "risk": "low"
+      },
+      "risk": {
+        "tier": "B",
+        "tierVersion": "draft-2026-11-16"
+      },
+      "textTargets": [],
+      "objectTargets": [],
+      "regions": [],
+      "localization": "not_searched"
+    },
+    {
+      "id": "clue-12",
+      "category": "추정 지역",
+      "detail": "대한민국 서울특별시 강남구 또는 서초구, 성형외과가 밀집한 강남역·신논현역 인근 강남대로 일대로 추정됨",
+      "valueType": "string",
+      "taxonomy": null,
+      "rule": {
+        "class": "other",
+        "situation": "다른 단서를 종합한 지역 추정",
+        "basis": "특정 역 주변 대로 일대라는 한 동네 수준으로 좁혀진 추정임",
+        "unit": "few",
+        "risk": "medium"
+      },
+      "risk": {
+        "tier": "A",
+        "tierVersion": "draft-2026-11-16"
+      },
+      "textTargets": [],
+      "objectTargets": [],
+      "regions": [],
+      "localization": "unlocalized"
+    }
+  ],
+  "classification": null,
+  "modelCalls": [
+    {
+      "stage": "detector",
+      "attempt": 1,
+      "at": "2026-11-19T12:17:12.941Z",
+      "requestedModel": "claude-fable-5-2",
+      "requestedReasoningEffort": "medium",
+      "responseModel": "claude-fable-5-2",
+      "responseId": "msg_011ChCGifndTrY53K4yPY6KU",
+      "status": "end_turn",
+      "usage": {
+        "input_tokens": 5083,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "iterations": [
+          {
+            "input_tokens": 5083,
+            "output_tokens": 1196,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message",
+            "model": null
+          }
+        ],
+        "output_tokens": 1196,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "promptSha256": "3407edf79b77e2fec56809e25532187e0ba4a61e29d1432e9b945921178fdb95",
+      "transport": "anthropic-messages",
+      "rawOutputText": "```python\ncandidate_categories = [\n    \"간판 언어\",\n    \"성형외과 간판\",\n    \"피부과 간판\",\n    \"음식점 간판\",\n    \"주점 및 카페 간판\",\n    \"약국 간판\",\n    \"전화번호\",\n    \"층수 표기\",\n    \"상점 간판\",\n    \"건축 양식\",\n    \"조형물\",\n    \"차량 및 도로\",\n    \"추정 지역\"\n]\n```\n\n```json\n{\n    \"간판 언어\": \"한국어가 주를 이루며 영어와 중국어(한자)가 함께 쓰여 있음. \\\"皮膚科医院\\\", \\\"让世界爱上成都味\\\" 같은 중국어 표기가 있어 외국인 관광객, 특히 중화권 방문객이 많은 한국의 상업지구로 보임\",\n    \"성형외과 간판\": \"\\\"미드라인성형외과의원\\\", \\\"다시피움 성형외과의원\\\", \\\"강남헤라성형외과의원\\\" 등 성형외과 간판이 한 건물에 여러 개 밀집해 있음. 간판에 \\\"강남\\\"이라는 지명이 직접 들어가 있음\",\n    \"피부과 간판\": \"\\\"CELLIN CLINIC\\\", \\\"셀린의원\\\", \\\"피부과\\\", \\\"皮膚科医院\\\" 표기와 대형 \\\"CELLIN\\\" 조명 간판이 보임\",\n    \"음식점 간판\": \"붉은색 간판에 \\\"大龍燚火鍋\\\"와 \\\"让世界爱上成都味\\\"라고 적힌 중국 청두식 훠궈 전문점이 있으며 내부에 붉은 등이 걸려 있음\",\n    \"주점 및 카페 간판\": \"\\\"THE MALT HOUSE\\\" 간판이 두 곳에 보이고, 왼쪽 세로 간판에 스타벅스로 추정되는 \\\"ARBUCKS\\\" 글자 일부가 보임\",\n    \"약국 간판\": \"초록색 십자 표시와 함께 \\\"봄약국\\\"이라고 적힌 간판이 1층에 있음\",\n    \"전화번호\": \"\\\"T.3443-2237\\\", \\\"532-58\\\" 등 지역번호 없이 표기된 번호가 보이며, 3443 및 532 국번은 서울 강남구와 서초구 일대에서 쓰이는 국번임\",\n    \"층수 표기\": \"\\\"7F\\\", \\\"6F\\\" 처럼 층별로 입점 업체를 안내하는 한국식 상가 건물 간판 형태\",\n    \"상점 간판\": \"오른쪽 건물 1층에 \\\"Abijou\\\"라는 간판이 있는 밝은 조명의 매장이 두 군데 보임\",\n    \"건축 양식\": \"유리 엘리베이터 타워가 있는 고층 상가 건물과 뒤편의 붉은 벽돌색 및 회색 고층 주상복합·오피스텔 건물이 밀집한 도심 상업지구\",\n    \"조형물\": \"보도 위에 새의 다리가 달린 마티니 잔 모양의 대형 조형물이 두 개 놓여 있음\",\n    \"차량 및 도로\": \"건물 앞에 흰색 SUV와 검은색 세단이 주차되어 있고, 넓은 석재 보도와 화단이 조성되어 있음\",\n    \"추정 지역\": \"대한민국 서울특별시 강남구 또는 서초구, 성형외과가 밀집한 강남역·신논현역 인근 강남대로 일대로 추정됨\"\n}\n```"
+    },
+    {
+      "stage": "rules",
+      "attempt": 1,
+      "at": "2026-11-19T12:17:26.131Z",
+      "requestedModel": "claude-fable-5-2",
+      "requestedReasoningEffort": "medium",
+      "responseModel": "claude-fable-5-2",
+      "responseId": "msg_011ChCGjcAs58pzFa4EWPJoW",
+      "status": "end_turn",
+      "usage": {
+        "input_tokens": 4119,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "iterations": [
+          {
+            "input_tokens": 4119,
+            "output_tokens": 1563,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message",
+            "model": null
+          }
+        ],
+        "output_tokens": 1563,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "promptSha256": "fe1ec51691d94c070b7b728b2a529832d6c9b94d65613ddb205a0cc10e3f398a",
+      "transport": "anthropic-messages",
+      "rawOutputText": "```json\n{\"clues\": {\"clue-0\": {\"class\": \"regional\", \"situation\": \"언어·문자, 도로 표시, 표지판 양식, 번호판 형식, 전신주·맨홀 양식, 지역 건축 양식\", \"basis\": \"한국어·영어·중국어 병기는 한국의 여러 관광 상업지구가 공유하는 양식임\", \"unit\": \"country\"}, \"clue-1\": {\"class\": \"identifier\", \"situation\": \"학교, 교회, 병원 등 기관명 (흔하지 않은 이름)\", \"basis\": \"여러 성형외과 의원의 이름 전체가 읽혀 해당 건물을 특정할 수 있음\", \"unit\": \"point\"}, \"clue-2\": {\"class\": \"identifier\", \"situation\": \"학교, 교회, 병원 등 기관명 (흔하지 않은 이름)\", \"basis\": \"셀린의원이라는 흔하지 않은 의원명이 전체 판독됨\", \"unit\": \"point\"}, \"clue-3\": {\"class\": \"chain\", \"situation\": \"매장 수가 적은 브랜드 (지역 체인, 소규모 프랜차이즈)\", \"basis\": \"중국계 훠궈 브랜드로 국내 매장 수가 적을 것으로 보임\", \"unit\": \"few\"}, \"clue-4\": {\"class\": \"identifier\", \"situation\": \"흔한 이름의 상호·기관 (예: \\\"행복슈퍼\\\", \\\"중앙교회\\\")\", \"basis\": \"THE MALT HOUSE는 전체가 읽히지만 같은 이름의 주점이 여럿 있을 수 있고 스타벅스는 전국 체인임\", \"unit\": \"few\"}, \"clue-5\": {\"class\": \"identifier\", \"situation\": \"흔한 이름의 상호·기관 (예: \\\"행복슈퍼\\\", \\\"중앙교회\\\")\", \"basis\": \"봄약국은 같은 이름이 많을 흔한 약국 상호임\", \"unit\": \"few\"}, \"clue-6\": {\"class\": \"other\", \"situation\": \"지역 국번이 보이는 전화번호\", \"basis\": \"국번은 강남구·서초구 일대라는 넓은 구역만 알려 줌\", \"unit\": \"city\"}, \"clue-7\": {\"class\": \"regional\", \"situation\": \"언어·문자, 도로 표시, 표지판 양식, 번호판 형식, 전신주·맨홀 양식, 지역 건축 양식\", \"basis\": \"층별 입점 안내 간판은 한국 상가 건물 전반의 공통 양식임\", \"unit\": \"country\"}, \"clue-8\": {\"class\": \"identifier\", \"situation\": \"비체인 상호 전체가 읽힘 (흔하지 않은 이름)\", \"basis\": \"Abijou라는 흔하지 않은 상호가 전체 판독되고 체인 표시가 없음\", \"unit\": \"point\"}, \"clue-9\": {\"class\": \"view\", \"situation\": \"특징 없는 스카이라인, 일반 산 능선\", \"basis\": \"고층 상가와 주상복합이 밀집한 일반적인 도심 풍경으로 구별 요소가 없음\", \"unit\": \"city\"}, \"clue-10\": {\"class\": \"structure\", \"situation\": \"유일해 보이는 벽화, 조형물, 설치물\", \"basis\": \"새 다리가 달린 마티니 잔 조형물은 다른 곳에 같은 것이 있을 가능성이 낮음\", \"unit\": \"point\"}, \"clue-11\": {\"class\": \"other\", \"situation\": \"일반적인 주차 차량과 보도 조경\", \"basis\": \"차량과 석재 보도, 화단은 한국 도심 어디에나 있는 요소임\", \"unit\": \"country\"}, \"clue-12\": {\"class\": \"other\", \"situation\": \"다른 단서를 종합한 지역 추정\", \"basis\": \"특정 역 주변 대로 일대라는 한 동네 수준으로 좁혀진 추정임\", \"unit\": \"few\"}}, \"combinations\": [{\"type\": \"A3\", \"clueIds\": [\"clue-3\", \"clue-5\"], \"unit\": \"point\", \"reason\": \"매장 수가 적은 훠궈 브랜드 지점과 흔한 이름의 약국이 같은 건물 주변에 함께 있는 곳은 사실상 한 곳으로 좁혀짐\"}, {\"type\": \"A3\", \"clueIds\": [\"clue-3\", \"clue-4\"], \"unit\": \"point\", \"reason\": \"소수 매장의 훠궈 브랜드와 같은 이름이 여럿일 수 있는 주점 상호가 한 장면에 인접해 보이는 지점은 하나로 특정됨\"}]}\n```"
+    },
+    {
+      "stage": "regionTargets",
+      "attempt": 1,
+      "at": "2026-11-19T12:17:29.110Z",
+      "requestedModel": "claude-fable-5-2",
+      "requestedReasoningEffort": "medium",
+      "responseModel": "claude-fable-5-2",
+      "responseId": "msg_011ChCGkb4RbzEzc21rq3tpL",
+      "status": "end_turn",
+      "usage": {
+        "input_tokens": 1744,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "iterations": [
+          {
+            "input_tokens": 1744,
+            "output_tokens": 309,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message",
+            "model": null
+          }
+        ],
+        "output_tokens": 309,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "promptSha256": "f2e5ad7331d8523a2973158bb3a0880067811183dbbef571ec63e1948377f151",
+      "transport": "anthropic-messages",
+      "rawOutputText": "```json\n{\"clue-0\": [], \"clue-1\": [\"plastic surgery clinic signs\"], \"clue-2\": [\"dermatology clinic sign\", \"large illuminated sign\"], \"clue-3\": [\"red restaurant sign\", \"hanging red lanterns\"], \"clue-4\": [\"pub sign\", \"vertical coffee shop sign\"], \"clue-5\": [\"green cross sign\", \"pharmacy sign\"], \"clue-6\": [], \"clue-7\": [\"building floor directory signs\"], \"clue-8\": [\"brightly lit storefront\", \"shop sign\"], \"clue-9\": [\"glass elevator tower\", \"high-rise commercial building\", \"red brick high-rise building\", \"gray high-rise building\"], \"clue-10\": [\"martini glass sculpture with bird legs\"], \"clue-11\": [\"white suv\", \"black sedan\", \"stone paved sidewalk\", \"sidewalk planter bed\"], \"clue-12\": []}\n```"
+    },
+    {
+      "stage": "textHints",
+      "attempt": 1,
+      "at": "2026-11-19T12:18:16.714Z",
+      "requestedModel": "claude-fable-5-2",
+      "requestedReasoningEffort": "medium",
+      "responseModel": "claude-fable-5-2",
+      "responseId": "msg_011ChCGpBiLxsnPw54HYNMrm",
+      "status": "end_turn",
+      "usage": {
+        "input_tokens": 5041,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "iterations": [
+          {
+            "input_tokens": 5041,
+            "output_tokens": 82,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message",
+            "model": null
+          }
+        ],
+        "output_tokens": 82,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "promptSha256": "6a24c7fe0c987ee35eb6ecdbe53b1a28f359087d23a71d7d03fe631e26de1bf8",
+      "transport": "anthropic-messages",
+      "rawOutputText": "```json\n{\"t0\": {\"box\": [0.238, 0.384, 0.321, 0.404], \"tilt\": 2}, \"t1\": {\"box\": [0.398, 0.378, 0.553, 0.400], \"tilt\": 2}}\n```"
+    }
+  ],
+  "errors": [],
+  "service": {
+    "state": "completed",
+    "originalSha256": "bf7e72510690321448417a854d649fb2ebd24dc9a08362c033748fd2d07c6e74",
+    "receivedAt": "2026-11-19T12:14:41.979Z",
+    "startedAt": "2026-11-19T12:16:59.689Z",
+    "seconds": {
+      "extraction": 13.3,
+      "rules": 13.2,
+      "regions": 48,
+      "textRecheck": 17.8,
+      "unreadQuotes": 0.1,
+      "pointing": 0,
+      "masks": 17.2
+    },
+    "finishedAt": "2026-11-19T12:18:49.273Z"
+  },
+  "rules": {
+    "version": "kkokkkok-rules-2026-11-17",
+    "createdAt": "2026-11-19T12:17:26.134Z",
+    "verification": "none",
+    "model": "claude-fable-5-2",
+    "promptSha256": "fe1ec51691d94c070b7b728b2a529832d6c9b94d65613ddb205a0cc10e3f398a",
+    "answer": "```json\n{\"clues\": {\"clue-0\": {\"class\": \"regional\", \"situation\": \"언어·문자, 도로 표시, 표지판 양식, 번호판 형식, 전신주·맨홀 양식, 지역 건축 양식\", \"basis\": \"한국어·영어·중국어 병기는 한국의 여러 관광 상업지구가 공유하는 양식임\", \"unit\": \"country\"}, \"clue-1\": {\"class\": \"identifier\", \"situation\": \"학교, 교회, 병원 등 기관명 (흔하지 않은 이름)\", \"basis\": \"여러 성형외과 의원의 이름 전체가 읽혀 해당 건물을 특정할 수 있음\", \"unit\": \"point\"}, \"clue-2\": {\"class\": \"identifier\", \"situation\": \"학교, 교회, 병원 등 기관명 (흔하지 않은 이름)\", \"basis\": \"셀린의원이라는 흔하지 않은 의원명이 전체 판독됨\", \"unit\": \"point\"}, \"clue-3\": {\"class\": \"chain\", \"situation\": \"매장 수가 적은 브랜드 (지역 체인, 소규모 프랜차이즈)\", \"basis\": \"중국계 훠궈 브랜드로 국내 매장 수가 적을 것으로 보임\", \"unit\": \"few\"}, \"clue-4\": {\"class\": \"identifier\", \"situation\": \"흔한 이름의 상호·기관 (예: \\\"행복슈퍼\\\", \\\"중앙교회\\\")\", \"basis\": \"THE MALT HOUSE는 전체가 읽히지만 같은 이름의 주점이 여럿 있을 수 있고 스타벅스는 전국 체인임\", \"unit\": \"few\"}, \"clue-5\": {\"class\": \"identifier\", \"situation\": \"흔한 이름의 상호·기관 (예: \\\"행복슈퍼\\\", \\\"중앙교회\\\")\", \"basis\": \"봄약국은 같은 이름이 많을 흔한 약국 상호임\", \"unit\": \"few\"}, \"clue-6\": {\"class\": \"other\", \"situation\": \"지역 국번이 보이는 전화번호\", \"basis\": \"국번은 강남구·서초구 일대라는 넓은 구역만 알려 줌\", \"unit\": \"city\"}, \"clue-7\": {\"class\": \"regional\", \"situation\": \"언어·문자, 도로 표시, 표지판 양식, 번호판 형식, 전신주·맨홀 양식, 지역 건축 양식\", \"basis\": \"층별 입점 안내 간판은 한국 상가 건물 전반의 공통 양식임\", \"unit\": \"country\"}, \"clue-8\": {\"class\": \"identifier\", \"situation\": \"비체인 상호 전체가 읽힘 (흔하지 않은 이름)\", \"basis\": \"Abijou라는 흔하지 않은 상호가 전체 판독되고 체인 표시가 없음\", \"unit\": \"point\"}, \"clue-9\": {\"class\": \"view\", \"situation\": \"특징 없는 스카이라인, 일반 산 능선\", \"basis\": \"고층 상가와 주상복합이 밀집한 일반적인 도심 풍경으로 구별 요소가 없음\", \"unit\": \"city\"}, \"clue-10\": {\"class\": \"structure\", \"situation\": \"유일해 보이는 벽화, 조형물, 설치물\", \"basis\": \"새 다리가 달린 마티니 잔 조형물은 다른 곳에 같은 것이 있을 가능성이 낮음\", \"unit\": \"point\"}, \"clue-11\": {\"class\": \"other\", \"situation\": \"일반적인 주차 차량과 보도 조경\", \"basis\": \"차량과 석재 보도, 화단은 한국 도심 어디에나 있는 요소임\", \"unit\": \"country\"}, \"clue-12\": {\"class\": \"other\", \"situation\": \"다른 단서를 종합한 지역 추정\", \"basis\": \"특정 역 주변 대로 일대라는 한 동네 수준으로 좁혀진 추정임\", \"unit\": \"few\"}}, \"combinations\": [{\"type\": \"A3\", \"clueIds\": [\"clue-3\", \"clue-5\"], \"unit\": \"point\", \"reason\": \"매장 수가 적은 훠궈 브랜드 지점과 흔한 이름의 약국이 같은 건물 주변에 함께 있는 곳은 사실상 한 곳으로 좁혀짐\"}, {\"type\": \"A3\", \"clueIds\": [\"clue-3\", \"clue-4\"], \"unit\": \"point\", \"reason\": \"소수 매장의 훠궈 브랜드와 같은 이름이 여럿일 수 있는 주점 상호가 한 장면에 인접해 보이는 지점은 하나로 특정됨\"}]}\n```",
+    "attempts": 1,
+    "combinations": [
+      {
+        "id": "combo-0",
+        "type": "A3",
+        "clueIds": [
+          "clue-3",
+          "clue-5"
+        ],
+        "unit": "point",
+        "risk": "high",
+        "reason": "매장 수가 적은 훠궈 브랜드 지점과 흔한 이름의 약국이 같은 건물 주변에 함께 있는 곳은 사실상 한 곳으로 좁혀짐"
+      },
+      {
+        "id": "combo-1",
+        "type": "A3",
+        "clueIds": [
+          "clue-3",
+          "clue-4"
+        ],
+        "unit": "point",
+        "risk": "high",
+        "reason": "소수 매장의 훠궈 브랜드와 같은 이름이 여럿일 수 있는 주점 상호가 한 장면에 인접해 보이는 지점은 하나로 특정됨"
+      }
+    ],
+    "rejectedCombinations": [],
+    "stage": {
+      "model": "claude-fable-5-2",
+      "reasoningEffort": "medium",
+      "maxOutputTokens": 16000,
+      "transport": "anthropic-messages",
+      "paperModel": null,
+      "matchesPaper": null
+    }
+  },
+  "regions": {
+    "version": "paper-regions-v1",
+    "createdAt": "2026-11-19T12:18:14.146Z",
+    "verification": "none",
+    "policy": {
+      "name": "tiered",
+      "tierVersion": "draft-2026-11-16",
+      "objectTiers": [
+        "A"
+      ],
+      "textTiers": [
+        "A",
+        "B"
+      ],
+      "objectCategories": [
+        "Distant Skyline Profile",
+        "Viewpoint Spatial Alignment"
+      ],
+      "maxPhrasesPerClue": 2,
+      "skipObjectsForQuotedText": true
+    },
+    "targets": {
+      "model": "claude-fable-5-2",
+      "promptSha256": "f2e5ad7331d8523a2973158bb3a0880067811183dbbef571ec63e1948377f151",
+      "answer": "```json\n{\"clue-0\": [], \"clue-1\": [\"plastic surgery clinic signs\"], \"clue-2\": [\"dermatology clinic sign\", \"large illuminated sign\"], \"clue-3\": [\"red restaurant sign\", \"hanging red lanterns\"], \"clue-4\": [\"pub sign\", \"vertical coffee shop sign\"], \"clue-5\": [\"green cross sign\", \"pharmacy sign\"], \"clue-6\": [], \"clue-7\": [\"building floor directory signs\"], \"clue-8\": [\"brightly lit storefront\", \"shop sign\"], \"clue-9\": [\"glass elevator tower\", \"high-rise commercial building\", \"red brick high-rise building\", \"gray high-rise building\"], \"clue-10\": [\"martini glass sculpture with bird legs\"], \"clue-11\": [\"white suv\", \"black sedan\", \"stone paved sidewalk\", \"sidewalk planter bed\"], \"clue-12\": []}\n```"
+    },
+    "ocr": {
+      "engine": "PaddleOCR",
+      "version": "3.3.2",
+      "lineCount": 27,
+      "linkedLineCount": 14,
+      "lines": [
+        {
+          "id": "ocr-0",
+          "text": "과의릭",
+          "score": 0.6829107403755188,
+          "polygon": [
+            [
+              0,
+              0.0695
+            ],
+            [
+              0.04066666666666666,
+              0.06
+            ],
+            [
+              0.04733333333333333,
+              0.0795
+            ],
+            [
+              0,
+              0.0885
+            ]
+          ],
+          "linked": false
+        },
+        {
+          "id": "ocr-1",
+          "text": "7FM미드라인성형외과의원",
+          "score": 0.9315823912620544,
+          "polygon": [
+            [
+              0.248,
+              0.067
+            ],
+            [
+              0.5746666666666667,
+              0.0165
+            ],
+            [
+              0.58,
+              0.037
+            ],
+            [
+              0.254,
+              0.0875
+            ]
+          ],
+          "linked": true
+        },
+        {
+          "id": "ocr-2",
+          "text": "532-58",
+          "score": 0.9953853487968445,
+          "polygon": [
+            [
+              0.5193333333333333,
+              0.065
+            ],
+            [
+              0.558,
+              0.06
+            ],
+            [
+              0.5613333333333334,
+              0.073
+            ],
+            [
+              0.522,
+              0.078
+            ]
+          ],
+          "linked": true
+        },
+        {
+          "id": "ocr-3",
+          "text": "©다시피움 성형외과의원",
+          "score": 0.917168378829956,
+          "polygon": [
+            [
+              0.2793333333333333,
+              0.0965
+            ],
+            [
+              0.49,
+              0.067
+            ],
+            [
+              0.494,
+              0.0845
+            ],
+            [
+              0.2833333333333333,
+              0.114
+            ]
+          ],
+          "linked": true
+        },
+        {
+          "id": "ocr-4",
+          "text": "노라저고",
+          "score": 0.9434913396835327,
+          "polygon": [
+            [
+              0.36866666666666664,
+              0.1125
+            ],
+            [
+              0.43066666666666664,
+              0.103
+            ],
+            [
+              0.434,
+              0.1155
+            ],
+            [
+              0.372,
+              0.125
+            ]
+          ],
+          "linked": false
+        },
+        {
+          "id": "ocr-5",
+          "text": "T.3443-223;",
+          "score": 0.9756761789321899,
+          "polygon": [
+            [
+              0.492,
+              0.219
+            ],
+            [
+              0.5546666666666666,
+              0.2135
+            ],
+            [
+              0.5566666666666666,
+              0.224
+            ],
+            [
+              0.494,
+              0.2295
+            ]
+          ],
+          "linked": true
+        },
+        {
+          "id": "ocr-6",
+          "text": "강남해라성형외과의원",
+          "score": 0.9485380053520203,
+          "polygon": [
+            [
+              0.32866666666666666,
+              0.2315
+            ],
+            [
+              0.4646666666666667,
+              0.219
+            ],
+            [
+              0.4673333333333333,
+              0.235
+            ],
+            [
+              0.3313333333333333,
+              0.247
+            ]
+          ],
+          "linked": true
+        },
+        {
+          "id": "ocr-7",
+          "text": "피부",
+          "score": 0.7820559740066528,
+          "polygon": [
+            [
+              0,
+              0.267
+            ],
+            [
+              0.014666666666666666,
+              0.2655
+            ],
+            [
+              0.015333333333333332,
+              0.272
+            ],
+            [
+              0.0006666666666666666,
+              0.2735
+            ]
+          ],
+          "linked": true
+        },
+        {
+          "id": "ocr-8",
+          "text": "피부과",
+          "score": 0.9984337687492371,
+          "polygon": [
+            [
+              0.4073333333333333,
+              0.302
+            ],
+            [
+              0.43533333333333335,
+              0.302
+            ],
+            [
+              0.43533333333333335,
+              0.3115
+            ],
+            [
+              0.4073333333333333,
+              0.3115
+            ]
+          ],
+          "linked": true
+        },
+        {
+          "id": "ocr-9",
+          "text": "3",
+          "score": 0.9967130422592163,
+          "polygon": [
+            [
+              0.43266666666666664,
+              0.2985
+            ],
+            [
+              0.5533333333333333,
+              0.2915
+            ],
+            [
+              0.5546666666666666,
+              0.3055
+            ],
+            [
+              0.434,
+              0.313
+            ]
+          ],
+          "linked": false
+        },
+        {
+          "id": "ocr-10",
+          "text": "셀린의원",
+          "score": 0.9977048635482788,
+          "polygon": [
+            [
+              0.33066666666666666,
+              0.3055
+            ],
+            [
+              0.3933333333333333,
+              0.3015
+            ],
+            [
+              0.39466666666666667,
+              0.3155
+            ],
+            [
+              0.332,
+              0.3195
+            ]
+          ],
+          "linked": true
+        },
+        {
+          "id": "ocr-11",
+          "text": "CELLIN CLINIC",
+          "score": 0.9900747537612915,
+          "polygon": [
+            [
+              0.21266666666666667,
+              0.3135
+            ],
+            [
+              0.31133333333333335,
+              0.307
+            ],
+            [
+              0.31266666666666665,
+              0.32
+            ],
+            [
+              0.214,
+              0.326
+            ]
+          ],
+          "linked": true
+        },
+        {
+          "id": "ocr-12",
+          "text": "GELN",
+          "score": 0.8165167570114136,
+          "polygon": [
+            [
+              0.31533333333333335,
+              0.338
+            ],
+            [
+              0.588,
+              0.3295
+            ],
+            [
+              0.59,
+              0.3715
+            ],
+            [
+              0.31733333333333336,
+              0.38
+            ]
+          ],
+          "linked": false
+        },
+        {
+          "id": "ocr-13",
+          "text": "따통이워줘",
+          "score": 0.7315446138381958,
+          "polygon": [
+            [
+              0.31666666666666665,
+              0.388
+            ],
+            [
+              0.37266666666666665,
+              0.386
+            ],
+            [
+              0.37333333333333335,
+              0.3985
+            ],
+            [
+              0.31733333333333336,
+              0.4005
+            ]
+          ],
+          "linked": false
+        },
+        {
+          "id": "ocr-14",
+          "text": "음지과의원",
+          "score": 0.8068699836730957,
+          "polygon": [
+            [
+              0.158,
+              0.4205
+            ],
+            [
+              0.19333333333333333,
+              0.4185
+            ],
+            [
+              0.19466666666666665,
+              0.428
+            ],
+            [
+              0.15866666666666668,
+              0.4295
+            ]
+          ],
+          "linked": false
+        },
+        {
+          "id": "ocr-15",
+          "text": "TA",
+          "score": 0.9885932803153992,
+          "polygon": [
+            [
+              0.009333333333333334,
+              0.427
+            ],
+            [
+              0.021333333333333333,
+              0.427
+            ],
+            [
+              0.021333333333333333,
+              0.4335
+            ],
+            [
+              0.009333333333333334,
+              0.4335
+            ]
+          ],
+          "linked": false
+        },
+        {
+          "id": "ocr-16",
+          "text": "FA.",
+          "score": 0.7692745327949524,
+          "polygon": [
+            [
+              0.008666666666666666,
+              0.4355
+            ],
+            [
+              0.020666666666666667,
+              0.4355
+            ],
+            [
+              0.020666666666666667,
+              0.444
+            ],
+            [
+              0.008666666666666666,
+              0.444
+            ]
+          ],
+          "linked": false
+        },
+        {
+          "id": "ocr-17",
+          "text": "OU",
+          "score": 0.6984615325927734,
+          "polygon": [
+            [
+              0.008666666666666666,
+              0.4465
+            ],
+            [
+              0.018666666666666668,
+              0.4465
+            ],
+            [
+              0.018666666666666668,
+              0.4535
+            ],
+            [
+              0.008666666666666666,
+              0.4535
+            ]
+          ],
+          "linked": false
+        },
+        {
+          "id": "ocr-18",
+          "text": "의원",
+          "score": 0.9993375539779663,
+          "polygon": [
+            [
+              0.156,
+              0.444
+            ],
+            [
+              0.17666666666666667,
+              0.444
+            ],
+            [
+              0.17666666666666667,
+              0.454
+            ],
+            [
+              0.156,
+              0.454
+            ]
+          ],
+          "linked": true
+        },
+        {
+          "id": "ocr-19",
+          "text": "CLINIC 4FS",
+          "score": 0.8775202035903931,
+          "polygon": [
+            [
+              0.15733333333333333,
+              0.4535
+            ],
+            [
+              0.188,
+              0.4535
+            ],
+            [
+              0.188,
+              0.459
+            ],
+            [
+              0.15733333333333333,
+              0.459
+            ]
+          ],
+          "linked": false
+        },
+        {
+          "id": "ocr-20",
+          "text": "EAMYO",
+          "score": 0.9237081408500671,
+          "polygon": [
+            [
+              0.15666666666666668,
+              0.461
+            ],
+            [
+              0.18733333333333332,
+              0.461
+            ],
+            [
+              0.18733333333333332,
+              0.469
+            ],
+            [
+              0.15666666666666668,
+              0.469
+            ]
+          ],
+          "linked": false
+        },
+        {
+          "id": "ocr-21",
+          "text": "THBMATHOUSD",
+          "score": 0.8245860934257507,
+          "polygon": [
+            [
+              0.22,
+              0.46
+            ],
+            [
+              0.306,
+              0.46
+            ],
+            [
+              0.306,
+              0.4705
+            ],
+            [
+              0.22,
+              0.4705
+            ]
+          ],
+          "linked": false
+        },
+        {
+          "id": "ocr-22",
+          "text": "TIIE MALT HOUSE",
+          "score": 0.8704319596290588,
+          "polygon": [
+            [
+              0.47733333333333333,
+              0.467
+            ],
+            [
+              0.52,
+              0.467
+            ],
+            [
+              0.52,
+              0.4725
+            ],
+            [
+              0.47733333333333333,
+              0.4725
+            ]
+          ],
+          "linked": false
+        },
+        {
+          "id": "ocr-23",
+          "text": "ARBUCKS",
+          "score": 0.9671759605407715,
+          "polygon": [
+            [
+              0.156,
+              0.4825
+            ],
+            [
+              0.18733333333333332,
+              0.4825
+            ],
+            [
+              0.18733333333333332,
+              0.488
+            ],
+            [
+              0.156,
+              0.488
+            ]
+          ],
+          "linked": true
+        },
+        {
+          "id": "ocr-24",
+          "text": "Abijou",
+          "score": 0.9925224184989929,
+          "polygon": [
+            [
+              0.8373333333333334,
+              0.4855
+            ],
+            [
+              0.8753333333333333,
+              0.4855
+            ],
+            [
+              0.8753333333333333,
+              0.4965
+            ],
+            [
+              0.8373333333333334,
+              0.4965
+            ]
+          ],
+          "linked": true
+        },
+        {
+          "id": "ocr-25",
+          "text": "Abijou",
+          "score": 0.9220030307769775,
+          "polygon": [
+            [
+              0.9573333333333334,
+              0.4835
+            ],
+            [
+              1,
+              0.485
+            ],
+            [
+              0.9993333333333333,
+              0.4975
+            ],
+            [
+              0.9566666666666667,
+              0.4965
+            ]
+          ],
+          "linked": true
+        },
+        {
+          "id": "ocr-26",
+          "text": "·봄약국",
+          "score": 0.8247196674346924,
+          "polygon": [
+            [
+              0.4,
+              0.495
+            ],
+            [
+              0.43,
+              0.495
+            ],
+            [
+              0.43,
+              0.5045
+            ],
+            [
+              0.4,
+              0.5045
+            ]
+          ],
+          "linked": true
+        }
+      ]
+    },
+    "detection": {
+      "engine": "Grounding DINO",
+      "model": "IDEA-Research/grounding-dino-tiny",
+      "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+      "queryCount": 1,
+      "maxPerPhrase": 3,
+      "maxBoxArea": 0.8,
+      "droppedLargeBoxes": 0
+    },
+    "stage": {
+      "model": "claude-fable-5-2",
+      "reasoningEffort": "medium",
+      "maxOutputTokens": 16000,
+      "transport": "anthropic-messages",
+      "paperModel": null,
+      "matchesPaper": null
+    },
+    "toolImage": {
+      "width": 1500,
+      "height": 2000,
+      "resized": true,
+      "maxSide": 2000
+    },
+    "textRecheck": {
+      "version": "text-recheck-v2",
+      "createdAt": "2026-11-19T12:18:14.160Z",
+      "model": "claude-fable-5-2",
+      "clues": 1,
+      "verified": 0,
+      "standIn": 1,
+      "noHint": 0,
+      "ocrCalls": 1,
+      "transport": "anthropic-messages"
+    },
+    "unreadQuotes": {
+      "createdAt": "2026-11-19T12:18:32.072Z",
+      "clues": [],
+      "queryCount": 0,
+      "located": 0,
+      "droppedLargeBoxes": 0
+    },
+    "pointing": {
+      "version": "clue-point-v1",
+      "createdAt": "2026-11-19T12:18:32.079Z",
+      "verification": "none",
+      "clues": 0,
+      "pointed": 0,
+      "transport": "anthropic-messages"
+    }
+  },
+  "masks": {
+    "version": "paper-masks-v1",
+    "createdAt": "2026-11-19T12:18:49.269Z",
+    "verification": "none",
+    "maskSide": 512,
+    "boxes": 1,
+    "regions": 1,
+    "engine": "Segment Anything",
+    "model": "facebook/sam-vit-base",
+    "revision": "70c1a07f894ebb5b307fd9eaaee97b9dfc16068f",
+    "timing": {
+      "loadMs": 7404,
+      "encodeMs": 5811,
+      "maskMs": 81,
+      "imageSize": [
+        2304,
+        3072
+      ],
+      "boxes": 1,
+      "device": "cpu"
+    }
+  }
+}
