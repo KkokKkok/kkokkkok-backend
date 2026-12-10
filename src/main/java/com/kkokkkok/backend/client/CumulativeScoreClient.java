@@ -19,6 +19,7 @@ import org.springframework.web.client.RestClientException;
  * Optional: without {@code cumulative.base-url} the backend keeps its own provisional calculation.
  * The request carries the registered place's and the photos' coordinates and the service has no
  * authentication, so only a loopback address is accepted. The response holds no coordinates.
+ * A photo may also carry the clues an edit of it has covered ({@code edited}).
  */
 @Component
 public class CumulativeScoreClient {
@@ -55,6 +56,7 @@ public class CumulativeScoreClient {
             item.put("lat", photo.latitude());
             item.put("lon", photo.longitude());
             item.put("day", photo.day());
+            if (!photo.edited().isEmpty()) item.put("edited", photo.edited());
             return item;
         }).toList());
         try {
@@ -68,8 +70,15 @@ public class CumulativeScoreClient {
         }
     }
 
-    /** {@code id} is the analysis server's inspection id; {@code day} an ISO date. */
-    public record Photo(String id, int index, double latitude, double longitude, String day) {}
+    /**
+     * {@code id} is the analysis server's inspection id; {@code day} an ISO date. {@code edited} are the
+     * ids of that inspection's clues ({@code riskFactors[].id}) an edit of the photo has covered: the
+     * service's person-level check reads what those edits leave, and its score does not use them.
+     */
+    public record Photo(String id, int index, double latitude, double longitude, String day, List<String> edited) {
+        public Photo { edited = edited == null ? List.of() : List.copyOf(edited); }
+        public Photo(String id, int index, double latitude, double longitude, String day) { this(id, index, latitude, longitude, day, List.of()); }
+    }
 
     /** The service did not answer usably. The message never holds request data. */
     public static class Unavailable extends RuntimeException {

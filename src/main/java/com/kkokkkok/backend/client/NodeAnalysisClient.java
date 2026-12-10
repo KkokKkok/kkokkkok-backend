@@ -34,6 +34,13 @@ public class NodeAnalysisClient implements AnalysisClient {
         // The fallback is retained privately in Spring; the visual-only model must not receive place text.
         parts.add("locationRole","capture");
         parts.add("compareHistory","false");
+        // Where the photo was taken, for the analysis server's name search: it types a name read in the photo
+        // into a map and compares the results with this position there. The position goes to no model and to
+        // no map service, and the analysis server keeps it in memory only until that step has run.
+        if (input.latitude()!=null && input.longitude()!=null) {
+            parts.add("latitude",String.format(Locale.ROOT,"%.7f",input.latitude()));
+            parts.add("longitude",String.format(Locale.ROOT,"%.7f",input.longitude()));
+        }
         return call(()->client.post().uri("/api/inspections").header("Idempotency-Key",key.toString())
             .header("X-Analysis-Consent","true")
             .contentType(MediaType.MULTIPART_FORM_DATA).body(parts).retrieve().body(BODY));

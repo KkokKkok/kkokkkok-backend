@@ -88,7 +88,10 @@ class CumulativeLocalRunTest {
         // whose only cue has no place in the photo (an edit cannot cover it).
         UUID first = photo(place.getId(), 10.0001, 1, (byte) 1, cue("c1", "합성 간판", "high", true));
         UUID second = photo(place.getId(), 10.0002, 2, (byte) 2, cue("c1", "합성 간판", "high", true));
-        UUID third = photo(place.getId(), 10.003, 3, (byte) 3, cue("c1", "합성 외관", "medium", true), cue("c2", "합성 분위기", "low", false));
+        // The third photo's inspection worded its listed cue (riskFactors[].display), as the analysis server does.
+        Map<String, Object> worded = new java.util.LinkedHashMap<>(cue("c1", "합성 외관", "medium", true));
+        worded.put("display", Map.of("title", "합성 벽돌 아치형 정문", "reason", "합성 근거"));
+        UUID third = photo(place.getId(), 10.003, 3, (byte) 3, worded, cue("c2", "합성 분위기", "low", false));
         UUID fourth = photo(place.getId(), 10.006, 4, (byte) 4, cue("c1", "합성 추정", "high", false));
 
         Map<String, Object> run = service.run(owner, place.getId(), List.of(first, second, third, fourth));
@@ -109,7 +112,13 @@ class CumulativeLocalRunTest {
         assertEquals(before - after, picks.stream().mapToInt(pick -> (Integer) pick.get("scoreReduction")).sum());
         Map<String, Object> pick = picks.stream().filter(item -> third.equals(item.get("assetId"))).findFirst().orElseThrow();
         assertEquals(middle.get("groupId"), pick.get("groupId"));
-        assertEquals("합성 외관", pick.get("topCueTitle"));
+        // Named by what the cue is in the photo; the evidence keeps the shared title and carries the wording.
+        assertEquals("합성 벽돌 아치형 정문", pick.get("topCueTitle"));
+        @SuppressWarnings("unchecked") List<Map<String, Object>> evidence = (List<Map<String, Object>>) middle.get("evidence");
+        Map<String, Object> shown = evidence.stream().filter(item -> "c1".equals(item.get("cueId"))).findFirst().orElseThrow();
+        assertEquals("합성 외관", shown.get("title"));
+        assertEquals(Map.of("title", "합성 벽돌 아치형 정문"), shown.get("display"));
+        assertTrue(evidence.stream().filter(item -> "c2".equals(item.get("cueId"))).noneMatch(item -> item.containsKey("display")));
         assertEquals(2, pick.get("cueCount"));
         assertEquals("caution", pick.get("riskLevel"));
 

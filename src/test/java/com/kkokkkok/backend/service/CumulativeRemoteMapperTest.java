@@ -134,6 +134,208 @@ class CumulativeRemoteMapperTest {
         assertEquals("not_assessed", fields.get("riskLevel"));
     }
 
+    @Test void saysWhereTheAnalysisAcrossPhotosStands() {
+        // Two photos the service has not analysed together yet, one photo alone, and a group of an
+        // answer from before the service said (analysed or not is all it gave).
+        Map<String, Object> fields = CumulativeRemoteMapper.fields(answer("""
+                {"algorithmVersion":"exposure-score-v4","score":20,"grade":"low","A":0,"B":0.2,"sentences":[],"edits":[],
+                 "residual":{"steps":0,"S":20,"SCross":20,"reopened":[],"left":[]},
+                 "groups":[{"id":"P1","name":"장소 1","photoIds":["%s","%s"],"L":0.2,"k":2,"band":"500m","repeat":0,"deciding":[],"cross":[],"analysed":false,"crossStatus":"pending","crossMap":null},
+                           {"id":"P2","name":"장소 2","photoIds":["%s"],"L":0.2,"k":1,"band":"1km","repeat":0,"deciding":[],"cross":[],"analysed":false,"crossStatus":"single","crossMap":null},
+                           {"id":"G1","name":"장소 3","photoIds":[],"L":0.2,"k":1,"band":"1km","repeat":0,"deciding":[],"cross":[],"analysed":true,"crossMap":"budget"}],
+                 "excluded":{"missing":[],"notJudged":[]}}
+                """.formatted(RUN_1, RUN_2, RUN_3)), MEMBERS);
+        List<?> groups = (List<?>) fields.get("groups");
+        assertEquals(List.of("pending", "single", "done"), groups.stream().map(group -> ((Map<?, ?>) group).get("crossStatus")).toList());
+        assertFalse((Boolean) ((Map<?, ?>) groups.get(0)).get("crossAnalysed"));
+        assertNull(((Map<?, ?>) groups.get(0)).get("crossMapCheck"));
+        assertEquals("budget", ((Map<?, ?>) groups.get(2)).get("crossMapCheck"));
+        assertEquals(Map.of("done", 1, "pending", 1, "failed", 0, "unavailable", 0), fields.get("crossAnalysis"));
+        // A service that does not set the score against one photo: nothing is made up.
+        assertNull(fields.get("accumulation"));
+    }
+
+    @Test void setsTheScoreAgainstOnePhotoByItself() {
+        Map<String, Object> fields = CumulativeRemoteMapper.fields(answer("""
+                {"algorithmVersion":"exposure-score-v4","score":75,"grade":"high","A":0.5,"B":0.5,"sentences":[],"edits":[],
+                 "residual":{"steps":1,"S":22,"SCross":54,"reopened":[],"left":[]},
+                 "accumulation":{"alone":{"score":50,"grade":"caution","photoId":"%s","groupId":"P1"},"together":75,"grade":"high","added":25,"cross":0,"text":"지금",
+                                 "afterEdits":{"steps":1,"alone":{"score":13,"grade":"low","photoId":"%s","groupId":"P1"},"together":22,"grade":"low","added":9,"cross":32,"text":"편집 뒤"}},
+                 "groups":[{"id":"P1","name":"합성 가게","photoIds":["%s","%s"],"L":1,"k":2,"band":"500m","repeat":0.5,"deciding":[],"cross":[],"analysed":true,"crossStatus":"done","crossMap":"checked"}],
+                 "excluded":{"missing":[],"notJudged":[]}}
+                """.formatted(RUN_1, RUN_2, RUN_1, RUN_2)), MEMBERS);
+        Object groupId = ((Map<?, ?>) ((List<?>) fields.get("groups")).get(0)).get("groupId");
+        Map<?, ?> now = (Map<?, ?>) fields.get("accumulation");
+        assertEquals(Map.of("score", 50, "riskLevel", "caution", "assetId", ASSET_1, "groupId", groupId), now.get("alone"));
+        assertEquals(List.of(75, "high", 25, 0, "지금"), List.of(now.get("together"), now.get("riskLevel"), now.get("added"), now.get("addedReadTogether"), now.get("text")));
+        Map<?, ?> after = (Map<?, ?>) now.get("afterEdits");
+        assertEquals(ASSET_2, ((Map<?, ?>) after.get("alone")).get("assetId"));
+        assertEquals(List.of(1, 22, 9, 32, "편집 뒤"), List.of(after.get("steps"), after.get("together"), after.get("added"), after.get("addedReadTogether"), after.get("text")));
+        assertEquals(fields.get("scoreAfterEdits"), after.get("together"));
+    }
+
+    private static final String GROUP_FOR_THE_CHECK = """
+            "groups":[{"id":"P1","name":"합성 가게","photoIds":["%s","%s"],"L":0.6,"k":2,"band":"500m","repeat":0.2,"deciding":[],"cross":[],
+                       "photos":[{"id":"%s","clues":[{"clueId":"clue-1","key":"text|합성간판","label":"'합성 간판' 글자","text":"합성 간판","s":0.6,"unit":"few","combination":null},
+                                                      {"clueId":"clue-4","key":"%s|clue-4","label":"시각 단서(gate)","text":null,"s":0.2,"unit":"city","combination":null}]}]}],
+            """.formatted(RUN_1, RUN_2, RUN_1, RUN_1);
+
+    @Test void givesThePersonCheckByAssetAndCue() {
+        UUID edit = UUID.fromString("dddddddd-0000-4000-8000-000000000001");
+        List<CumulativeRemoteMapper.Member> members = List.of(
+                new CumulativeRemoteMapper.Member(ASSET_1, RUN_1, "hash-1", Map.of("clue-4", "합성 외관", "clue-1", "합성 상호", "clue-6", "합성 바닥")),
+                new CumulativeRemoteMapper.Member(ASSET_2, RUN_2, "hash-2", Map.of(), new CumulativeRemoteMapper.Covered(edit, List.of("clue-2", "clue-3"))),
+                new CumulativeRemoteMapper.Member(ASSET_3, RUN_3, "hash-3"));
+        // The answer names three records and the same writing in another photo; one is of a photo the
+        // run does not hold. "lat" stands for anything the block is not meant to carry.
+        Map<String, Object> fields = CumulativeRemoteMapper.fields(answer("""
+                {"algorithmVersion":"exposure-score-v4","score":40,"grade":"caution","A":0.2,"B":0.3,"sentences":[],"edits":[],
+                 "residual":{"steps":0,"S":40,"SCross":40,"reopened":[],"left":[]},
+                 %s
+                 "personCheck":{"state":"done","version":"person-check-v1","question":2,"questionsMax":3,"verdict":"exposed","reach":"near","asks":1,"found":1,"advice":"edit",
+                   "counts":{"photos":2,"records":7,"texts":3,"edited":1,"takenOut":2},"lat":10.5,
+                   "suggestions":[
+                     {"why":"named","rank":1,"photoId":"%s","evidenceId":"ev-1","clueIds":["clue-1"],"subject":"sign","aspect":"text","text":"합성 간판","risk":"medium","unit":"few","region":true,"action":"cover"},
+                     {"why":"named","rank":2,"photoId":"%s","evidenceId":"ev-5","clueIds":["clue-4","clue-6","clue-8"],"subject":"gate","aspect":"appearance","text":null,"risk":"low","unit":"city","region":false,"action":"remove_photo"},
+                     {"why":"named","rank":3,"photoId":"99999999-0000-4000-8000-000000000009","evidenceId":"ev-2","clueIds":["clue-1"],"subject":"sign","aspect":"text","text":"x","risk":"low","unit":"city","region":false,"action":"cover"},
+                     {"why":"same_text","rank":null,"photoId":"%s","evidenceId":"ev-2","clueIds":["clue-7"],"subject":"sign","aspect":"text","text":"합성 간판","risk":"medium","unit":"few","region":false,"action":"cover"}],
+                   "photosToRemove":["%s"],"text":"합성 확인 문장","zoneM":1000,"photoIds":["%s","%s"],"excluded":{"far":1}},
+                 "excluded":{"missing":[],"notJudged":[]}}
+                """.formatted(GROUP_FOR_THE_CHECK, RUN_1, RUN_1, RUN_2, RUN_2, RUN_1, RUN_2)), members);
+
+        Map<?, ?> check = (Map<?, ?>) fields.get("personCheck");
+        assertEquals(List.of("done", "person-check-v1", 2, 3, "exposed", "near", 1, 1, "edit", "합성 확인 문장"),
+                List.of(check.get("status"), check.get("version"), check.get("question"), check.get("questionsMax"), check.get("verdict"),
+                        check.get("reach"), check.get("asks"), check.get("found"), check.get("advice"), check.get("text")));
+        assertEquals(Map.of("photos", 2, "records", 7, "texts", 3, "edited", 1, "takenOut", 2), check.get("counts"));
+        assertEquals(List.of(ASSET_1, ASSET_2), check.get("assetIds"));
+        assertEquals(1, check.get("farPhotoCount"));
+        assertEquals(1000, check.get("zoneRadiusMeters"));
+        assertEquals(List.of(ASSET_2), check.get("assetIdsToRemove"));
+        assertEquals(List.of(Map.of("assetId", ASSET_2, "editId", edit, "cueIds", List.of("clue-2", "clue-3"))), check.get("appliedEdits"));
+
+        // A record of a photo the run does not hold is left out; the others keep their order.
+        List<?> suggestions = (List<?>) check.get("suggestions");
+        assertEquals(3, suggestions.size());
+        Map<?, ?> first = (Map<?, ?>) suggestions.get(0), second = (Map<?, ?>) suggestions.get(1), third = (Map<?, ?>) suggestions.get(2);
+        assertEquals(List.of("named", 1, ASSET_1, RUN_1, "ev-1", "sign", "text", "합성 간판", "caution", "few", true, "cover"),
+                List.of(first.get("why"), first.get("rank"), first.get("assetId"), first.get("inspectionId"), first.get("evidenceId"), first.get("subject"),
+                        first.get("aspect"), first.get("text"), first.get("riskLevel"), first.get("unit"), first.get("hasRegion"), first.get("action")));
+        // A cue is named as the run's group names it (writing by its letters), else as the inspection
+        // does, and by nothing when neither knows it.
+        assertEquals(List.of(Map.of("cueId", "clue-1", "title", "'합성 간판' 글자")), first.get("cues"));
+        List<?> cues = (List<?>) second.get("cues");
+        assertEquals(List.of(Map.of("cueId", "clue-4", "title", "합성 외관"), Map.of("cueId", "clue-6", "title", "합성 바닥")), cues.subList(0, 2));
+        assertEquals("clue-8", ((Map<?, ?>) cues.get(2)).get("cueId"));
+        assertNull(((Map<?, ?>) cues.get(2)).get("title"));
+        assertEquals(List.of("low", false, "remove_photo"), List.of(second.get("riskLevel"), second.get("hasRegion"), second.get("action")));
+        assertNull(second.get("text"));
+        assertEquals(List.of("same_text", ASSET_2), List.of(third.get("why"), third.get("assetId")));
+        assertNull(third.get("rank"));
+
+        // Nothing of the service's own ids for photos, and nothing the block is not meant to carry.
+        String json = new ObjectMapper().writeValueAsString(check);
+        assertFalse(json.contains("photoId") || json.contains("clueIds") || json.contains("\"lat\"") || json.contains("10.5"));
+    }
+
+    @Test void saysWhatACueIsInItsPhotoBesideTheNameThePhotosShare() {
+        // The inspection of the first photo worded two of its cues (riskFactors[].display.title); the
+        // second photo's inspection worded none.
+        List<CumulativeRemoteMapper.Member> members = List.of(
+                new CumulativeRemoteMapper.Member(ASSET_1, RUN_1, "hash-1", Map.of("clue-4", "합성 외관", "clue-1", "합성 상호", "clue-6", "합성 바닥"), null,
+                        Map.of("clue-1", "합성 건물 간판 \"합성 간판\"", "clue-4", "합성 벽돌 아치형 정문", "clue-9", " ")),
+                new CumulativeRemoteMapper.Member(ASSET_2, RUN_2, "hash-2"));
+        Map<String, Object> fields = CumulativeRemoteMapper.fields(answer("""
+                {"algorithmVersion":"exposure-score-v4","score":40,"grade":"caution","A":0.2,"B":0.3,"sentences":[],"edits":[],
+                 "residual":{"steps":0,"S":40,"SCross":40,"reopened":[],"left":[]},
+                 "priority":{"SBefore":40,"SAfter":20,"photos":[{"id":"%s","reduction":20,"share":20.0}]},
+                 %s
+                 "personCheck":{"state":"done","verdict":"exposed",
+                   "suggestions":[
+                     {"why":"named","rank":1,"photoId":"%s","evidenceId":"ev-5","clueIds":["clue-4","clue-6"],"subject":"gate","aspect":"appearance","text":null,"risk":"low","unit":"city","region":false,"action":"remove_photo"},
+                     {"why":"same_text","rank":null,"photoId":"%s","evidenceId":"ev-2","clueIds":["clue-7"],"subject":"sign","aspect":"text","text":"합성 간판","risk":"medium","unit":"few","region":false,"action":"cover"}],
+                   "photoIds":["%s","%s"]},
+                 "excluded":{"missing":[],"notJudged":[]}}
+                """.formatted(RUN_1, GROUP_FOR_THE_CHECK, RUN_1, RUN_2, RUN_1, RUN_2)), members);
+
+        // The title stays the name photos are counted by; the wording is put beside it.
+        Map<?, ?> group = (Map<?, ?>) ((List<?>) fields.get("groups")).get(0);
+        assertEquals(List.of(
+                Map.of("assetId", ASSET_1, "inspectionId", RUN_1, "cueId", "clue-1", "title", "'합성 간판' 글자",
+                        "display", Map.of("title", "합성 건물 간판 \"합성 간판\""), "specificity", 0.6),
+                Map.of("assetId", ASSET_1, "inspectionId", RUN_1, "cueId", "clue-4", "title", "합성 외관",
+                        "display", Map.of("title", "합성 벽돌 아치형 정문"), "specificity", 0.2)),
+                group.get("evidence"));
+        // A photo to protect first is named by what its strongest cue is in it.
+        Map<?, ?> pick = (Map<?, ?>) ((List<?>) ((Map<?, ?>) fields.get("protectionPriority")).get("photos")).get(0);
+        assertEquals("합성 건물 간판 \"합성 간판\"", pick.get("topCueTitle"));
+        // A suggested cue too; a cue without a wording has the title only.
+        List<?> suggestions = (List<?>) ((Map<?, ?>) fields.get("personCheck")).get("suggestions");
+        assertEquals(List.of(Map.of("cueId", "clue-4", "title", "합성 외관", "display", Map.of("title", "합성 벽돌 아치형 정문")),
+                Map.of("cueId", "clue-6", "title", "합성 바닥")), ((Map<?, ?>) suggestions.get(0)).get("cues"));
+        assertFalse(((Map<?, ?>) ((List<?>) ((Map<?, ?>) suggestions.get(1)).get("cues")).get(0)).containsKey("display"));
+    }
+
+    @Test void saysWhereThePersonCheckStands() {
+        String head = """
+                {"algorithmVersion":"exposure-score-v4","score":40,"grade":"caution","A":0.2,"B":0.3,"sentences":[],"edits":[],
+                 "residual":{"steps":0,"S":40,"SCross":40,"reopened":[],"left":[]},
+                 %s
+                 "excluded":{"missing":[],"notJudged":[]}""".formatted(GROUP_FOR_THE_CHECK);
+
+        // Asked for now: a later run of the same photos carries the verdict.
+        Map<?, ?> pending = (Map<?, ?>) CumulativeRemoteMapper.fields(answer(head + """
+                ,"personCheck":{"state":"pending","photoIds":["%s","%s"],"excluded":{"far":0}}}""".formatted(RUN_1, RUN_2)), MEMBERS).get("personCheck");
+        assertEquals("pending", pending.get("status"));
+        assertEquals(List.of(ASSET_1, ASSET_2), pending.get("assetIds"));
+        assertFalse(pending.containsKey("suggestions") || pending.containsKey("verdict"));
+        assertEquals(List.of(), pending.get("appliedEdits"));
+
+        Map<?, ?> safe = (Map<?, ?>) CumulativeRemoteMapper.fields(answer(head + """
+                ,"personCheck":{"state":"done","version":"person-check-v1","question":3,"questionsMax":3,"verdict":"safe","reach":"miss","asks":3,"found":0,"advice":null,
+                  "counts":{"photos":2,"records":4,"texts":1,"edited":3,"takenOut":2},"suggestions":[],"photosToRemove":[],"text":"합성 안전 문장",
+                  "photoIds":["%s","%s"],"excluded":{"far":0}}}""".formatted(RUN_1, RUN_2)), MEMBERS).get("personCheck");
+        assertEquals(List.of("done", "safe", "miss", 3, 0), List.of(safe.get("status"), safe.get("verdict"), safe.get("reach"), safe.get("asks"), safe.get("found")));
+        assertTrue(safe.containsKey("advice"));
+        assertNull(safe.get("advice"));
+
+        // Between the two: no answer inside the marking place, the answers in the ring around it.
+        Map<?, ?> narrowed = (Map<?, ?>) CumulativeRemoteMapper.fields(answer(head + """
+                ,"personCheck":{"state":"done","version":"person-check-v3","question":1,"questionsMax":3,"verdict":"narrowed","reach":"area","asks":3,"found":0,"nearby":3,"advice":"optional",
+                  "counts":{"photos":2,"records":4,"texts":1,"edited":0,"takenOut":2},
+                  "suggestions":[{"why":"named","rank":1,"photoId":"%s","evidenceId":"ev-1","clueIds":["clue-1"],"subject":"sign","aspect":"text","text":"합성 간판","risk":"low","unit":"city","region":false,"action":"cover"}],
+                  "photosToRemove":[],"text":"합성 근처 문장","zoneM":1000,"nearM":3000,
+                  "photoIds":["%s","%s"],"excluded":{"far":0}}}""".formatted(RUN_1, RUN_1, RUN_2)), MEMBERS).get("personCheck");
+        assertEquals(List.of("done", "narrowed", "area", 3, 0, 3, "optional", 1000, 3000),
+                List.of(narrowed.get("status"), narrowed.get("verdict"), narrowed.get("reach"), narrowed.get("asks"), narrowed.get("found"), narrowed.get("nearby"),
+                        narrowed.get("advice"), narrowed.get("zoneRadiusMeters"), narrowed.get("nearRadiusMeters")));
+        assertEquals(1, ((List<?>) narrowed.get("suggestions")).size());
+        assertEquals(List.of(), narrowed.get("assetIdsToRemove"));
+        assertEquals(List.of(), safe.get("suggestions"));
+        assertEquals(List.of(), safe.get("assetIdsToRemove"));
+
+        Map<?, ?> limit = (Map<?, ?>) CumulativeRemoteMapper.fields(answer(head + """
+                ,"personCheck":{"state":"limit","questions":3,"questionsMax":3,"last":{"verdict":"exposed","reach":"area"},"advice":"remove_photos",
+                  "photoIds":["%s","%s"],"excluded":{"far":0}}}""".formatted(RUN_1, RUN_2)), MEMBERS).get("personCheck");
+        assertEquals(List.of("limit", 3, 3, "remove_photos"), List.of(limit.get("status"), limit.get("questions"), limit.get("questionsMax"), limit.get("advice")));
+        assertEquals(Map.of("verdict", "exposed", "reach", "area"), limit.get("last"));
+
+        Map<?, ?> failed = (Map<?, ?>) CumulativeRemoteMapper.fields(answer(head + """
+                ,"personCheck":{"state":"failed","code":"grading_incomplete","photoIds":["%s","%s"],"excluded":{"far":0}}}""".formatted(RUN_1, RUN_2)), MEMBERS).get("personCheck");
+        assertEquals(List.of("failed", "grading_incomplete"), List.of(failed.get("status"), failed.get("code")));
+
+        Map<?, ?> nothing = (Map<?, ?>) CumulativeRemoteMapper.fields(answer(head + """
+                ,"personCheck":{"state":"nothing","counts":{"photos":2,"records":0,"edited":5,"takenOut":3},"photoIds":["%s","%s"],"excluded":{"far":0}}}""".formatted(RUN_1, RUN_2)), MEMBERS).get("personCheck");
+        assertEquals("nothing", nothing.get("status"));
+        assertEquals(Map.of("photos", 2, "records", 0, "edited", 5, "takenOut", 3), nothing.get("counts"));
+
+        // A service from before the check: off, as the service itself says when the check is not set up.
+        Map<?, ?> absent = (Map<?, ?>) CumulativeRemoteMapper.fields(answer(head + "}"), MEMBERS).get("personCheck");
+        assertEquals("off", absent.get("status"));
+        assertEquals(List.of(), absent.get("assetIds"));
+        assertEquals(0, absent.get("farPhotoCount"));
+    }
+
     /**
      * The real service, only when asked for: CUMULATIVE_LIVE_URL (its address) and CUMULATIVE_LIVE_IDS
      * (comma-separated inspection ids it has records of). Coordinates here are synthetic.

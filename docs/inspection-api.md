@@ -38,7 +38,7 @@
 ## 공통
 
 - 기본 Spring 요청에는 `X-App-Api-Key`가 필요하다. 단일 사용자 개발 환경용 공유 키이며 사용자 계정 인증이 아니다. 로컬 에뮬레이터 연동 시에만 `SPRING_PROFILES_ACTIVE=local` 프로필로 키 검사를 끌 수 있으며 서버를 loopback에 바인딩한다. 여러 사용자의 데이터는 이 구조로 격리되지 않으므로 다중 사용자 서비스 전 인증/소유권 검증을 구현한다.
-- Spring → 분석 서버: 설정된 `X-Analysis-Api-Key`와 동의 설정 `X-Analysis-Consent: true`를 전달한다. 분석 서버는 둘 다 확인해야 한다. 촬영 위치 보완 입력은 Spring의 비공개 검사 기록에만 저장하며 사진의 보이는 픽셀만 분석하는 모델에 전달하지 않는다.
+- Spring → 분석 서버: 설정된 `X-Analysis-Api-Key`와 동의 설정 `X-Analysis-Consent: true`를 전달한다. 분석 서버는 둘 다 확인해야 한다. 촬영 위치 보완 입력은 Spring의 비공개 검사 기록에만 저장하며 사진의 보이는 픽셀만 분석하는 모델에 전달하지 않는다. 사진의 촬영 좌표(EXIF GPS 또는 사용자가 지정한 좌표)가 있으면 `latitude`, `longitude`로 분석 서버에 함께 보낸다(2026-12-09 추가). 분석 서버는 이 좌표를 모델과 지도 서비스에 보내지 않고, 이름 검색 결과와의 거리 계산에만 쓰며, 기록과 로그에 남기지 않는다.
 - 응답: JSON, `Cache-Control: no-store`. 사진·주소·응답·비밀키는 로그에 남기지 않는다.
 - ID는 UUID. 분석 이미지 좌표는 `analysis-normalized`, bbox는 `[x1,y1,x2,y2]`, 각 값 0~1. GPS는 bbox null.
 
@@ -88,19 +88,55 @@ Content-Type: application/json
 `CUMULATIVE_SCORE_BASE_URL`(예: `http://127.0.0.1:3020`)을 설정하면 점수 계산을 누적 점수 서비스(`kkokkkok-multi-research-poc`의 `POST /api/cumulative`)에 맡깁니다. 설정하지 않으면 위의 임시 계산을 그대로 씁니다.
 
 - 요청에는 등록 장소와 사진의 좌표가 들어가고 서비스에는 인증이 없으므로 loopback 주소(`127.0.0.1`, `localhost`)만 받습니다. 다른 주소면 서버가 뜨지 않습니다. 서비스의 응답과 저장되는 스냅샷에는 좌표가 없습니다.
-- 서버는 사진마다 분석 서버의 검사 ID, 촬영 좌표, 촬영일(없으면 저장일)을 보냅니다. 서비스는 그 검사 ID의 단독 분석 기록에서 단서의 규칙 판정을 읽습니다. 모델이나 지도는 호출하지 않습니다.
+- 서버는 사진마다 분석 서버의 검사 ID, 촬영 좌표, 촬영일(없으면 저장일)을 보냅니다. 서비스는 그 검사 ID의 단독 분석 기록에서 단서의 규칙 판정을 읽습니다. 응답을 만드는 동안에는 모델이나 지도를 호출하지 않습니다.
+- 보호 편집을 한 사진은 그 편집이 가린 단서 ID도 함께 보냅니다(`edited`). 지금 보내는 검사에서 만든 편집 가운데 가장 최근에 완료된 것 하나를 쓰고, 모의 편집, 끝나지 않은 편집, 그 사진의 다른 검사에서 만든 편집은 쓰지 않습니다(단서 ID는 검사마다 따로 매겨집니다). 이 값은 아래 `personCheck`에만 쓰이고 점수는 바꾸지 않습니다. 앱이 보내는 요청(`placeId`, `assetIds`)은 그대로입니다.
+- 사진 간 조합은 서비스가 뒤에서 분석합니다. 처음 보는 사진 묶음(2장 이상)은 응답을 먼저 보내고 그 뒤에 분석하므로, 그 실행의 스냅샷에는 조합이 없습니다(`crossStatus: pending`). 같은 사진으로 다시 실행하면 그동안 분석된 조합이 들어갑니다. 이미 분석된 묶음은 다시 묻지 않습니다.
+  - `groups[].crossStatus`: `done`(분석됨), `pending`(분석 중이거나 곧 시작), `failed`(지난 시도가 실패, 잠시 뒤 다시 시도), `unavailable`(서비스에 모델 키가 없어 새로 분석하지 않음), `single`(사진 한 장), `off`(이 기능이 없는 서비스).
+  - `groups[].crossMapCheck`: 조합을 지도로 센 정도입니다. `checked`(모두 셈), `budget`(호출 상한에 닿아 일부를 세지 못함), `not_checked`(지도 키 없음 등), 조합이 없으면 `null`. 세지 못한 조합은 모델 판정을 유지하고, 규칙표 밖 조합은 지점 하나로 올리지 않습니다.
+  - `crossAnalysis`: 상태별 그룹 수(`done`, `pending`, `failed`, `unavailable`). `pending`이 0보다 크면 다시 실행했을 때 결과가 달라질 수 있습니다.
 - 이때 `algorithmVersion`은 `exposure-score-v4`입니다. 묶기는 "모든 사진 쌍이 100m 이내"이고, 단서의 위치 특정도는 단독 분석의 규칙 판정(지점 하나 1.0, 몇 곳 0.6, 도시·구 0.2)과 사진 한 장 안의 조합을 씁니다.
-- 기존 필드(`score`, `riskLevel`, `repeatComponent`, `combinationComponent`, `groups[]`, `excluded[]`)는 이름과 뜻이 같습니다. 그룹에는 `unit`, `unitLabel`, `crossAnalysed`, `crossCombinations`가 더해지고, 실행 결과에는 다음이 더해집니다.
-  - `groups[].evidence`: 임시 계산과 같이 사진마다 단서 하나씩입니다(`assetId`, `inspectionId`, `cueId`, `title`, `specificity`). `cueId`는 그 사진 검사의 `riskFactors[].id`입니다.
+- 기존 필드(`score`, `riskLevel`, `repeatComponent`, `combinationComponent`, `groups[]`, `excluded[]`)는 이름과 뜻이 같습니다. 그룹에는 `unit`, `unitLabel`, `crossAnalysed`, `crossStatus`, `crossMapCheck`, `crossCombinations`가 더해지고, 실행 결과에는 다음이 더해집니다.
+  - `groups[].evidence`: 임시 계산과 같이 사진마다 단서 하나씩입니다(`assetId`, `inspectionId`, `cueId`, `title`, `display`, `specificity`). `cueId`는 그 사진 검사의 `riskFactors[].id`입니다.
     - 위치를 좁히지 못하는 단서(국가·광역 단위)는 넣지 않습니다. 그래서 `evidence`에 `assetId`가 없는 사진은 단서가 없는 사진입니다.
-    - `title`: 글자 단서는 읽힌 글자(`'○○' 글자`)이고, 같은 글자가 여러 사진에서 읽히면 같은 제목입니다. 그 밖의 단서는 사진 검사의 `riskFactors[].title`입니다.
+    - `title`: 글자 단서는 읽힌 글자(`'○○' 글자`)이고, 같은 글자가 여러 사진에서 읽히면 같은 제목입니다. 그 밖의 단서는 사진 검사의 `riskFactors[].title`입니다. 여러 사진이 같은 단서를 보이는지는 이 제목으로 셉니다(같은 종류의 단서는 사진이 달라도 제목이 같습니다).
+    - `display`(2026-12-08 추가): `{"title": …}`. 그 단서가 그 사진에서 무엇인지를 적은 명사형 문구로, 사진 검사의 `riskFactors[].display.title`을 그대로 옮긴 것입니다(예: `건물 옥상 간판 "예시 상호"`). 사진마다 다른 문구이므로 사진 수를 셀 때는 쓰지 않고, 단서 하나를 사용자에게 보여 줄 때 `title` 대신 씁니다. 검사가 문구를 만들지 않은 단서(낮음 단서, 문구 단계가 꺼졌거나 실패한 검사, 2026-12-08 이전 검사)에는 이 필드가 없습니다. 임시 계산과 `exposure-score-v4` 모두 같습니다.
     - `specificity`: 그 사진 안에서 이 단서가 닿는 가장 좁은 값입니다. 단서 혼자의 값이거나, 사진 한 장 안의 조합에 든 단서는 그 조합의 값입니다(이때 `combination`에 조합 유형). 사진 간 조합은 넣지 않습니다.
     - 값이 큰 단서가 앞에 옵니다. 그룹의 `specificity`는 `evidence`의 최댓값과 같습니다.
   - `reasons`: 점수의 근거 문장
   - `edits`: 점수가 가장 많이 내려가는 순서의 보호 편집 단계(지울 단서, 단계 뒤 점수, `targets`)
   - `scoreAfterEdits`, `scoreAfterEditsReadTogether`: 한 장씩 편집한 뒤의 점수와, 그 뒤 사진을 함께 봤을 때의 점수
-  - `crossWarnings`: 한 장씩 편집해도 사진을 함께 보면 다시 좁혀지는 그룹. 누적 구역 분석이 이미 된 사진 묶음에서만 나옵니다.
+  - `crossWarnings`: 한 장씩 편집해도 사진을 함께 보면 다시 좁혀지는 그룹. 사진 간 조합이 분석된 묶음(`crossStatus: done`)에서만 나옵니다.
+  - `accumulation`: 점수를 "사진 한 장만 있을 때"와 견준 값입니다. 서비스가 주지 않거나 점수를 계산하지 않았으면 `null`입니다.
+    - `alone`: 가장 많이 드러나는 사진 한 장만 올렸다고 볼 때의 점수(`score`, `riskLevel`)와 그 사진(`assetId`, `groupId`). 한 장은 한 곳을 한 번 본 것이라 50점을 넘지 않습니다.
+    - `together`: 사진을 모두 모은 점수입니다. 실행의 `score`와 같습니다.
+    - `added`: `together − alone.score`. 사진이 여러 장이라서(장소가 여러 곳, 같은 곳 반복) 더해진 점수입니다.
+    - `addedReadTogether`: 같은 장소의 사진을 함께 읽으면(사진 간 조합) 그 위에 더해지는 점수입니다. 분석되지 않은 묶음은 0으로 셉니다.
+    - `afterEdits`: 단서를 한 장씩 지운 뒤의 같은 값과 적용한 단계 수(`steps`). 여기의 `together`는 `scoreAfterEdits`, `together + addedReadTogether`는 `scoreAfterEditsReadTogether`와 같습니다.
+    - `text`: 위 값을 한 문장으로 적은 것. 점수가 0이면 `null`입니다.
+    - 예: `{"alone":{"score":50,"riskLevel":"caution","assetId":"aaaaaaaa-0000-4000-8000-000000000001","groupId":"cccccccc-0000-4000-8000-000000000001"},"together":75,"riskLevel":"high","added":25,"addedReadTogether":0,"text":"가장 많이 드러나는 사진 한 장만 보면 50점인데, 사진을 모아 보면 75점이에요.","afterEdits":{"alone":{"score":13,"riskLevel":"low","assetId":"aaaaaaaa-0000-4000-8000-000000000002","groupId":"cccccccc-0000-4000-8000-000000000001"},"together":22,"riskLevel":"low","added":9,"addedReadTogether":32,"text":"단서를 한 장씩 지운 뒤에는 가장 많이 드러나는 사진 한 장만 보면 13점인데, 사진을 모아 보면 22점이에요. 같은 장소의 사진을 함께 읽으면 54점으로 다시 올라가요.","steps":1}}`
   - `photoOrder`: 문장 속 "사진 1·2"의 번호에 해당하는 `assetId` 순서
+  - `personCheck`: 마킹 장소 확인입니다(2026-12-08 추가, 같은 날 반경을 3km에서 1km로 바꿈. 12-09 중간 판정 `narrowed` 추가). 마킹 장소는 사용자가 지정한 장소(집·학교·직장)이고, 지정한 지점에서 `zoneRadiusMeters`(기본 1,000m) 안의 구역으로 봅니다. 그 구역 안에서 찍은 사진을 두고, 혼자서 높음인 단서를 모두 가리고 위의 편집(`edited`)까지 반영한 뒤 남는 단서를 모아 읽으면 마킹 장소가 드러나는지를 서비스가 확인한 결과입니다. 필드 이름 `personCheck`는 그대로 둡니다. 사진 간 조합처럼 서비스가 뒤에서 확인하므로 처음 실행의 스냅샷은 `status: pending`이고, 같은 사진으로 다시 실행하면 결과가 들어갑니다. 한 번 확인한 상태는 다시 묻지 않습니다.
+    - `status`: `done`(확인함), `pending`(확인 중이거나 곧 시작), `failed`(지난 시도가 실패. `code`에 이유가 있고, 잠시 뒤 다시 실행하면 다시 시도), `unavailable`(서비스에 모델 키가 없어 새로 확인하지 않음), `single`(마킹 장소 안의 사진이 2장 미만), `nothing`(읽을 기록이 남지 않음), `too_large`(기록이 너무 많아 묻지 않음), `limit`(이 사진들로 물을 수 있는 횟수를 다 씀), `off`(이 기능이 없는 서비스).
+    - `done`일 때의 값
+      - `verdict`: `exposed`(드러남), `narrowed`(근처까지 좁혀짐), `safe`(찾지 못함). 답이 마킹 장소 안(지정한 지점에서 `zoneRadiusMeters` 안)에 들면 `exposed`입니다. 처음 답이 마킹 장소 밖이면 같은 질문을 더 묻습니다(`asks`가 물은 횟수, `found`가 그중 답이 마킹 장소 안에 든 횟수, `nearby`가 마킹 장소 밖이지만 `nearRadiusMeters`(기본 3,000m) 안에 든 횟수). 한 번이라도 안에 들면 `exposed`, 안에 든 답은 없고 `nearRadiusMeters` 안에 든 답이 있으면 `narrowed`, 모든 답이 그 밖이면 `safe`입니다. `narrowed`는 마킹 장소를 찾지는 못했지만 그 동네까지는 좁혔다는 뜻입니다.
+      - `reach`: 판정을 정한 답이 지정한 지점에서 얼마나 가까운지입니다. `exposed`이면 `place`(500m 안)나 `near`(1km 안), `narrowed`이면 `area`(3km 안), `safe`이면 `miss`입니다(서비스가 반경을 다르게 설정하면 달라질 수 있습니다). 거리 자체는 주지 않습니다.
+      - `question`, `questionsMax`: 이 사진들로 몇 번째 확인인지와 상한(기본 3)입니다. 편집으로 남는 기록이 달라질 때마다 한 번으로 셉니다.
+      - `advice`: `edit`(아래 `suggestions`부터 가리기), `remove_photos`(가리는 것으로는 부족하거나 가릴 수 없어 `assetIdsToRemove`의 사진을 빼기), `unclear`(드러났지만 짚을 기록이 없음), `optional`(`narrowed`일 때: `suggestions`를 가리면 더 안전하지만 꼭은 아님. 사진을 빼라고 하지 않으므로 `assetIdsToRemove`는 비어 있음). `safe`이거나, `narrowed`인데 짚을 기록이 없으면 `null`입니다.
+      - `counts`: `photos`(읽은 사진), `records`(남아서 읽은 기록), `texts`(그중 글자 기록), `edited`(편집으로 가려져 빠진 기록), `takenOut`(혼자서 높음이라 뺀 단서).
+      - `text`: 결과를 한 문장으로 적은 것.
+    - `suggestions`: 먼저 손댈 기록입니다(`exposed`와 `narrowed`일 때). `why`가 `named`이면 답이 근거로 꼽은 기록이고(`rank` 순, 기본 5개까지), `same_text`이면 그 기록과 같은 글자가 다른 사진에도 있는 것입니다(`rank`는 `null`).
+      - `assetId`, `inspectionId`, `evidenceId`(그 검사 안에서의 기록 ID)
+      - `cues`: 그 기록이 나온 단서입니다. `cueId`는 그 사진 검사의 `riskFactors[].id`이고, `title`은 `groups[].evidence`가 그 단서를 부르는 이름입니다. 거기 없는 단서는 검사의 `riskFactors[].title`, 그것도 없으면 `null`입니다. 검사에 그 단서의 명사형 문구가 있으면 `display`(`{"title": …}`)가 함께 오고, 없으면 이 필드가 없습니다.
+      - `subject`, `aspect`: 무엇의 무엇에 대한 기록인지(분석 서버의 고정 목록 값). `text`: 글자·로고 기록이면 읽힌 글자, 아니면 `null`.
+      - `riskLevel`(`caution` 또는 `low`: 혼자서 높음인 단서는 이미 빠져 있습니다), `unit`(`few`, `city`, `country`)
+      - `action`: `cover`(글자·로고라 가릴 수 있음) 또는 `remove_photo`(사물의 생김새나 장면 전체처럼 가릴 수 없어 사진을 빼거나 잘라야 함).
+      - `hasRegion`: 그 단서들 모두에 검사의 영역(bbox)이 있는지입니다. 낮음·주의 단서는 영역이 없는 것이 많습니다. `false`인 단서는 `POST /api/edits`가 `ANALYSIS_CUE_GEOMETRY_UNAVAILABLE`로 받지 않습니다.
+    - `assetIdsToRemove`: `advice`가 `remove_photos`일 때 빼기를 권하는 사진. 그 밖에는 빈 배열입니다.
+    - `limit`일 때: `questions`, `questionsMax`, `last`(마지막 확인의 `verdict`와 `reach`), `advice`(마지막 확인이 드러남이면 `remove_photos`).
+    - `nothing`, `too_large`일 때: `counts`.
+    - 상태와 무관하게: `zoneRadiusMeters`(마킹 장소의 반경), `nearRadiusMeters`(그 둘레, `narrowed`의 바깥 경계), `assetIds`(확인에 들어간 사진: 마킹 장소 안이고 규칙 판정이 있는 사진), `farPhotoCount`(마킹 장소 밖이라 빠진 사진 수), `appliedEdits`(가린 단서를 보낸 편집: `assetId`, `editId`, `cueIds`).
+    - 좌표, 모델의 답, 그 답이 가리킨 주소와 장소 이름은 들어 있지 않습니다.
+    - 예: `{"status":"done","version":"person-check-v3","zoneRadiusMeters":1000,"nearRadiusMeters":3000,"question":2,"questionsMax":3,"verdict":"exposed","reach":"near","asks":1,"found":1,"nearby":0,"advice":"edit","text":"높음 단서를 모두 가려도, 남은 단서를 모아 읽으면 마킹 장소가 드러나요(지정한 곳에서 1km 안). 아래 단서부터 가려 보세요.","counts":{"photos":2,"records":7,"texts":3,"edited":1,"takenOut":2},"suggestions":[{"why":"named","rank":1,"assetId":"aaaaaaaa-0000-4000-8000-000000000001","inspectionId":"bbbbbbbb-0000-4000-8000-000000000001","evidenceId":"ev-1","cues":[{"cueId":"clue-1","title":"'합성 간판' 글자"}],"subject":"sign","aspect":"text","text":"합성 간판","riskLevel":"caution","unit":"few","hasRegion":true,"action":"cover"}],"assetIdsToRemove":[],"assetIds":["aaaaaaaa-0000-4000-8000-000000000001","aaaaaaaa-0000-4000-8000-000000000002"],"farPhotoCount":0,"appliedEdits":[{"assetId":"aaaaaaaa-0000-4000-8000-000000000002","editId":"dddddddd-0000-4000-8000-000000000001","cueIds":["clue-2","clue-3"]}]}`
 - 서비스에 검사 기록이 없는 사진과 규칙 판정이 없는 사진은 `excluded`에 사유와 함께 들어갑니다.
 - 서비스가 응답하지 않거나 응답 형식이 다르면 임시 계산으로 넘어갑니다. 어느 쪽 결과인지는 `algorithmVersion`으로 구분합니다.
 
@@ -126,7 +162,7 @@ Content-Type: application/json
   - 고르는 방법: 단서를 지울 수 있는 사진 중 후보를 10장까지 뽑고, 3장 이하의 모든 조합 중 점수가 가장 많이 내려가는 조합을 고릅니다. 같으면 장수가 적은 쪽입니다. 후보는 "혼자 편집했을 때의 감점"과 "그룹 전체를 편집했을 때의 감점 ÷ 그룹 사진 수" 중 큰 값 순서입니다. 같은 단서가 여러 장에 보이는 그룹은 한 장만 고쳐서는 점수가 내려가지 않기 때문입니다.
   - 사진별 감점은 고른 사진들의 Shapley 값(편집 순서를 모두 따졌을 때의 평균 기여)으로 나누고, 반올림한 점수의 감점과 합이 맞도록 정수로 배분합니다. 그래서 `scoreReduction`은 "이 사진만 고쳤을 때의 감점"이 아니라 "함께 고쳤을 때 이 사진의 몫"입니다.
   - `scoreReductionExact`는 정수로 배분하기 전의 몫(소수 둘째 자리)입니다. 드러난 장소가 많아 점수가 100 근처에 붙어 있으면 사진 한 장의 몫이 1점보다 작아 `scoreReduction`이 0으로 나올 수 있습니다.
-  - `topCueTitle`, `cueCount`, `riskLevel`은 그 사진의 `evidence`에서 가장 강한 단서의 제목, 단서 수, 그 단서의 등급입니다.
+  - `topCueTitle`, `cueCount`, `riskLevel`은 그 사진의 `evidence`에서 가장 강한 단서의 이름, 단서 수, 그 단서의 등급입니다. 이름은 그 단서의 `display.title`이고, 없으면 `title`입니다(2026-12-08부터).
 - `groups[].map`: 그룹의 위치입니다. **로그인 모드에서 인증된 소유자에게만** 넣습니다(장소의 `latitude`·`longitude`와 같은 기준). 그 밖의 모드에서는 이 필드가 없습니다.
 
 ```json
@@ -172,6 +208,8 @@ HTTP 200. 상태는 queued/processing/completed/failed. Spring은 ID·상태를 
   "repeatedExposure":{"status":"unavailable","message":"게시 이력 없음","matchedImageIds":[],"samePlaceConfirmed":false}
 }
 ```
+
+`riskFactors[].raised`(분석 서버가 채움)는 규칙표의 판정보다 등급이 올라간 단서에만 있습니다. `{from, by}`이고 `from`은 올리기 전 등급, `by`는 이유입니다. `by: name_search`(2026-12-09 추가)는 사진에서 읽힌 이름을 지도에서 검색했더니 맨 위 결과가 그 사진의 촬영 위치에서 1km 안인 경우입니다. 이때 `modelRisk`는 `high`이고 `unit`은 규칙표의 판정 그대로이며, `description`과 `display.reason` 끝에 올린 이유가 괄호로 붙습니다. 지도에는 이름 글자만 보냅니다. 촬영 좌표가 없는 사진과 검색 키가 없는 분석 서버에서는 검색하지 않고 규칙표의 등급 그대로입니다.
 
 `riskFactors[].display`(2026-12-08 추가, 분석 서버가 채움)는 앱의 단서 카드에 띄우는 명사형 문구입니다. `title`은 단서가 무엇인지(대상 + 사진에 적힌 글자), `reason`은 위치를 좁히는 이유 한 줄입니다. 앱이 목록에 띄우는 주의·높음 단서에만 있고, 낮음 단서이거나 문구를 만들지 못한 단서는 `null`입니다. 필드가 없는 응답도 있습니다(이전 기록, `stub`, 분석 서버의 `ANALYSIS_DISPLAY=false`). 앱은 이 값이 있으면 `title`·`description`·`modelReason` 대신 보여 주고, 없거나 `null`이면 예전처럼 그 세 값을 보여 줍니다. `title`·`description`·`modelReason`은 그대로 실려 오며 값도 바뀌지 않았습니다. 보호 편집 프롬프트와 누적 분석의 단서 이름은 계속 `title`·`description`을 읽습니다.
 

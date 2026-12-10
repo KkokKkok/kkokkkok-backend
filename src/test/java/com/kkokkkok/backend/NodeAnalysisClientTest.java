@@ -43,10 +43,15 @@ class NodeAnalysisClientTest {
             assertFalse(request.get().contains("name=\"address\""));
             assertFalse(request.get().contains("서울 합성 위치"));
             assertTrue(request.get().contains("compareHistory")); assertFalse(request.get().contains("private.jpg"));
+            // No position known: none is sent.
+            assertFalse(request.get().contains("name=\"latitude\"")); assertFalse(request.get().contains("name=\"longitude\""));
             var gpsInput = new com.kkokkkok.backend.domain.InspectionSubmission(assetId,
                     new byte[]{(byte)255,(byte)216,(byte)255,0},"image/jpeg",37.5,126.9,null,null,"synthetic-gps-fingerprint");
             client.create(gpsInput,UUID.randomUUID());
             assertFalse(request.get().contains("name=\"address\""));
+            // The photo's own position goes along as plain decimals, for the name search.
+            assertTrue(request.get().contains("name=\"latitude\"")); assertTrue(request.get().contains("37.5000000"));
+            assertTrue(request.get().contains("name=\"longitude\"")); assertTrue(request.get().contains("126.9000000"));
             var converted = new InspectionConverter().fromNode(client.get(id),id);
             assertEquals("completed",converted.status());
             var riskSummary = (java.util.Map<?,?>)converted.details().get("riskSummary");

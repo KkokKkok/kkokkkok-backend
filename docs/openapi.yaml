@@ -553,6 +553,8 @@ paths:
         서버에 누적 점수 서비스(CUMULATIVE_SCORE_BASE_URL, loopback 전용)가 설정되어 있고 응답하면 그 서비스가 계산합니다.
         이때 algorithmVersion은 exposure-score-v4이고, 모든 사진 쌍이 100m 이내인 사진을 묶으며, reasons·edits·crossWarnings
         등이 추가됩니다. 서비스가 응답하지 않으면 임시 계산으로 넘어가고 algorithmVersion으로 구분합니다.
+        보호 편집을 한 사진은 그 편집이 가린 단서도 서비스에 보내며(요청 형식은 그대로), 서비스가 사진을 모아 읽어
+        마킹 장소(사용자가 지정한 장소에서 1km 안의 구역)가 드러나는지 확인한 결과가 personCheck로 옵니다.
       parameters:
         - $ref: '#/components/parameters/InstallationId'
       requestBody:
@@ -1087,7 +1089,9 @@ components:
         groups:
           type: array
           description: >-
-            그룹마다 evidence[]에 사진별 단서가 하나씩 들어갑니다(assetId, inspectionId, cueId, title, specificity).
+            그룹마다 evidence[]에 사진별 단서가 하나씩 들어갑니다(assetId, inspectionId, cueId, title, display, specificity).
+            title은 같은 종류의 단서면 사진이 달라도 같은 이름이고, display.title은 그 단서가 그 사진에서 무엇인지를 적은
+            명사형 문구입니다(사진 검사의 riskFactors[].display.title. 문구가 없는 단서에는 display가 없음).
             두 계산 모두 같은 형식이며, exposure-score-v4에서는 위치를 좁히는 단서만 들어가고 사진 한 장 안의 조합으로
             값이 올라간 단서에 combination(조합 유형)이 붙습니다.
             riskLevel은 그룹의 등급(high, caution, low, not_assessed)입니다.
@@ -1113,7 +1117,7 @@ components:
                   groupId: { type: string, format: uuid }
                   scoreReduction: { type: integer }
                   scoreReductionExact: { type: number, description: 정수로 배분하기 전의 몫 }
-                  topCueTitle: { type: [string, 'null'] }
+                  topCueTitle: { type: [string, 'null'], description: 'evidence에서 가장 강한 단서의 display.title, 없으면 title' }
                   cueCount: { type: integer }
                   riskLevel: { type: string, enum: [high, caution, low, not_assessed] }
         excluded: { type: array, items: { type: object, additionalProperties: true } }
@@ -1151,7 +1155,7 @@ components:
         scoreAfterEditsReadTogether: { type: [integer, 'null'], description: exposure-score-v4만. 그 뒤 사진을 함께 봤을 때의 점수 }
         crossWarnings:
           type: array
-          description: exposure-score-v4만. 한 장씩 편집해도 사진을 함께 보면 다시 좁혀지는 그룹. 이미 누적 구역 분석이 된 사진 묶음에서만 나옵니다.
+          description: exposure-score-v4만. 한 장씩 편집해도 사진을 함께 보면 다시 좁혀지는 그룹. 사진 간 조합이 분석된 묶음(groups[].crossStatus가 done)에서만 나옵니다.
           items:
             type: object
             properties:
@@ -1161,6 +1165,149 @@ components:
               unitReadTogether: { type: string }
               combinations: { type: array, items: { type: object, additionalProperties: true } }
               text: { type: string }
+        accumulation:
+          type: [object, 'null']
+          description: >-
+            exposure-score-v4만. 점수를 "가장 많이 드러나는 사진 한 장만 있을 때"와 견준 값. together는 실행의 score와 같고,
+            added는 together − alone.score(사진이 여러 장이라 더해진 점수), addedReadTogether는 같은 장소의 사진을 함께
+            읽으면 그 위에 더해지는 점수입니다. afterEdits는 단서를 한 장씩 지운 뒤의 같은 값이며, 그 together는
+            scoreAfterEdits와 같습니다. 서비스가 주지 않거나 점수를 계산하지 않았으면 null.
+          properties:
+            alone: { $ref: '#/components/schemas/CumulativeAlonePhoto' }
+            together: { type: integer }
+            riskLevel: { type: string, enum: [low, caution, high] }
+            added: { type: integer }
+            addedReadTogether: { type: integer }
+            text: { type: [string, 'null'] }
+            afterEdits:
+              type: object
+              properties:
+                steps: { type: integer, description: 적용한 편집 단계 수 }
+                alone: { $ref: '#/components/schemas/CumulativeAlonePhoto' }
+                together: { type: integer }
+                riskLevel: { type: string, enum: [low, caution, high] }
+                added: { type: integer }
+                addedReadTogether: { type: integer }
+                text: { type: [string, 'null'] }
+        crossAnalysis:
+          type: object
+          description: >-
+            exposure-score-v4만. 사진 간 조합 분석의 상태별 그룹 수. 서비스는 처음 보는 사진 묶음을 응답 뒤에 분석하므로,
+            pending이 0보다 크면 같은 사진으로 다시 실행했을 때 조합과 경고가 더해질 수 있습니다. 그룹마다의 상태는
+            groups[].crossStatus(done, pending, failed, unavailable, single, off)와 groups[].crossMapCheck(checked, budget,
+            not_checked, null)에 있습니다.
+          properties:
+            done: { type: integer }
+            pending: { type: integer }
+            failed: { type: integer }
+            unavailable: { type: integer }
+        personCheck: { $ref: '#/components/schemas/CumulativePersonCheck' }
+    CumulativePersonCheck:
+      type: object
+      description: >-
+        exposure-score-v4만. 마킹 장소 확인: 마킹 장소(사용자가 지정한 장소에서 zoneRadiusMeters 안의 구역, 기본 1km) 안의 사진을 두고, 혼자서 높음인 단서를 모두 가리고 사진의
+        최근 보호 편집이 가린 단서까지 뺀 뒤 남는 단서를 모아 읽으면 마킹 장소가 드러나는지를 누적 점수 서비스가 확인한 결과.
+        서비스가 응답 뒤에 확인하므로 처음 실행은 status가 pending이고, 같은 사진으로 다시 실행하면 결과가 들어갑니다.
+        좌표, 모델의 답, 그 답이 가리킨 주소와 장소 이름은 들어 있지 않습니다. verdict부터 text까지는 status가 done일 때,
+        questions와 last는 limit일 때, code는 failed일 때 있습니다.
+      required: [status, assetIds, farPhotoCount, appliedEdits]
+      properties:
+        status:
+          type: string
+          enum: [done, pending, failed, unavailable, single, nothing, too_large, limit, 'off']
+          description: >-
+            done 확인함, pending 확인 중이거나 곧 시작, failed 지난 시도가 실패(잠시 뒤 다시 실행하면 다시 시도),
+            unavailable 서비스에 모델 키가 없음, single 마킹 장소 안의 사진이 2장 미만, nothing 읽을 기록이 남지 않음,
+            too_large 기록이 너무 많음, limit 물을 수 있는 횟수를 다 씀, off 이 기능이 없는 서비스.
+        version: { type: string, example: person-check-v3 }
+        zoneRadiusMeters: { type: integer, example: 1000, description: 마킹 장소의 반경. 이 안의 사진을 함께 읽고 답이 이 안에 들면 찾은 것으로 봅니다 }
+        nearRadiusMeters: { type: integer, example: 3000, description: 마킹 장소의 둘레. 답이 마킹 장소 밖이고 이 안이면 근처까지 좁혀진 것으로 봅니다 }
+        verdict: { type: string, enum: [exposed, narrowed, safe], description: 'exposed 답이 마킹 장소 안에 듦. narrowed 안에 든 답은 없고 nearRadiusMeters 안에 든 답이 있음(근처까지 좁혀짐). safe 같은 질문을 여러 번 물어 모든 답이 그 밖' }
+        reach: { type: string, enum: [place, near, area, miss], description: '판정을 정한 답의 구간. exposed이면 place(500m 안)나 near(1km 안), narrowed이면 area(3km 안), safe이면 miss' }
+        question: { type: integer, description: 이 사진들로 몇 번째 확인인지 }
+        questions: { type: integer, description: limit일 때. 지금까지 확인한 횟수 }
+        questionsMax: { type: integer, example: 3 }
+        asks: { type: integer, description: 이번 확인에서 물은 횟수 }
+        found: { type: integer, description: 그중 답이 마킹 장소 안에 든 횟수 }
+        nearby: { type: integer, description: 그중 답이 마킹 장소 밖이고 nearRadiusMeters 안에 든 횟수 }
+        advice:
+          type: [string, 'null']
+          enum: [edit, remove_photos, unclear, optional, null]
+          description: 'edit 아래 suggestions부터 가리기, remove_photos 사진을 빼기, unclear 드러났지만 짚을 기록이 없음, optional narrowed일 때 suggestions를 가리면 더 안전(꼭은 아님), safe이면 null'
+        code: { type: string, description: failed일 때의 이유 }
+        text: { type: string, description: 결과를 한 문장으로 적은 것 }
+        counts:
+          type: object
+          description: done, nothing, too_large일 때
+          properties:
+            photos: { type: integer, description: 읽은 사진 }
+            records: { type: integer, description: 남아서 읽은 기록 }
+            texts: { type: integer, description: 그중 글자 기록 }
+            edited: { type: integer, description: 편집으로 가려져 빠진 기록 }
+            takenOut: { type: integer, description: 혼자서 높음이라 뺀 단서 }
+        last:
+          type: object
+          description: limit일 때. 마지막 확인의 결과
+          properties:
+            verdict: { type: string, enum: [exposed, narrowed, safe] }
+            reach: { type: string, enum: [place, near, area, miss] }
+        suggestions:
+          type: array
+          description: done일 때. 먼저 손댈 기록. 답이 근거로 꼽은 기록(named, rank 순)과 같은 글자가 다른 사진에 있는 것(same_text).
+          items:
+            type: object
+            properties:
+              why: { type: string, enum: [named, same_text] }
+              rank: { type: [integer, 'null'] }
+              assetId: { type: string, format: uuid }
+              inspectionId: { type: string, format: uuid }
+              evidenceId: { type: string, description: 그 검사 안에서의 기록 ID }
+              cues:
+                type: array
+                description: 그 기록이 나온 단서. cueId는 그 사진 검사의 riskFactors[].id
+                items:
+                  type: object
+                  properties:
+                    cueId: { type: string }
+                    title: { type: [string, 'null'], description: 'groups[].evidence가 부르는 이름, 없으면 검사의 제목' }
+                    display:
+                      type: object
+                      description: 검사가 만든 명사형 문구. 없는 단서에는 이 필드가 없음
+                      properties:
+                        title: { type: string }
+              subject: { type: string }
+              aspect: { type: string }
+              text: { type: [string, 'null'], description: 글자·로고 기록이면 읽힌 글자 }
+              riskLevel: { type: string, enum: [caution, low] }
+              unit: { type: string, enum: [few, city, country] }
+              hasRegion: { type: boolean, description: 그 단서들 모두에 검사의 영역(bbox)이 있는지 }
+              action: { type: string, enum: [cover, remove_photo], description: 'cover 가릴 수 있음, remove_photo 가릴 수 없어 사진을 빼거나 잘라야 함' }
+        assetIdsToRemove:
+          type: array
+          description: done일 때. advice가 remove_photos이면 빼기를 권하는 사진
+          items: { type: string, format: uuid }
+        assetIds:
+          type: array
+          description: 확인에 들어간 사진(마킹 장소 안이고 규칙 판정이 있는 사진)
+          items: { type: string, format: uuid }
+        farPhotoCount: { type: integer, description: 마킹 장소 밖이라 빠진 사진 수 }
+        appliedEdits:
+          type: array
+          description: 가린 단서를 서비스에 보낸 보호 편집. 사진마다 지금 보내는 검사에서 만든 가장 최근의 완료된 편집(모의 편집 제외) 하나.
+          items:
+            type: object
+            properties:
+              assetId: { type: string, format: uuid }
+              editId: { type: string, format: uuid }
+              cueIds: { type: array, items: { type: string } }
+    CumulativeAlonePhoto:
+      type: object
+      description: 가장 많이 드러나는 사진 한 장만 올렸다고 볼 때의 점수와 그 사진. 한 장은 한 곳을 한 번 본 것이라 50점을 넘지 않습니다.
+      properties:
+        score: { type: integer }
+        riskLevel: { type: string, enum: [low, caution, high] }
+        assetId: { type: [string, 'null'], format: uuid }
+        groupId: { type: [string, 'null'], format: uuid }
     InspectionRequest:
       type: object
       description: 저장된 사진 자산 한 개를 분석합니다. 사진 태그는 이 요청에 포함하지 않습니다. EXIF GPS가 없을 때 locationFallback으로 촬영 위치를 보완할 수 있습니다.
