@@ -1218,6 +1218,40 @@ components:
             pending: { type: integer }
             failed: { type: integer }
             unavailable: { type: integer }
+        sameSpot:
+          type: [object, 'null']
+          description: >-
+            같은 자리에서 찍은 사진. 점수 서비스가 GPS로 radiusMeters 안인 사진 쌍을 사진끼리 대조해 찾습니다(언어 모델을
+            쓰지 않음). 점수는 바뀌지 않습니다. 서비스가 이 확인을 하지 않으면 null입니다. 그룹마다의 모음은
+            groups[].sameSpotSets(assetId 목록의 목록)에도 있습니다. status가 partial이면 서비스가 시간 상한에 걸려
+            pairsLeft개 쌍을 남긴 것이고, 다시 실행하면 나머지가 더해집니다.
+          properties:
+            status: { type: string, enum: [done, partial, unavailable, failed] }
+            method: { type: [string, 'null'] }
+            radiusMeters: { type: integer }
+            pairsWithin: { type: integer, description: 거리 안에 든 사진 쌍 수 }
+            pairsChecked: { type: integer }
+            pairsLeft: { type: integer }
+            photoCount: { type: integer, description: 모음에 든 사진 수 }
+            text: { type: [string, 'null'] }
+            sets:
+              type: array
+              description: 같은 자리로 이어진 사진 모음. groupId는 사진이 모두 한 그룹에 들 때만 있습니다.
+              items:
+                type: object
+                properties:
+                  assetIds: { type: array, items: { type: string, format: uuid } }
+                  groupId: { type: [string, 'null'], format: uuid }
+            pairs:
+              type: array
+              description: 기준을 넘은 쌍 하나하나. score는 두 사진에서 같은 점으로 맞은 수입니다.
+              items:
+                type: object
+                properties:
+                  assetIds: { type: array, items: { type: string, format: uuid } }
+                  groupId: { type: [string, 'null'], format: uuid }
+                  distanceMeters: { type: integer }
+                  score: { type: integer }
     CumulativeAlonePhoto:
       type: object
       description: 가장 많이 드러나는 사진 한 장만 올렸다고 볼 때의 점수와 그 사진. 한 장은 한 곳을 한 번 본 것이라 50점을 넘지 않습니다.
