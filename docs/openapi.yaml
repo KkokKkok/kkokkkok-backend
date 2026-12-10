@@ -1151,6 +1151,17 @@ components:
                 items: { type: object, additionalProperties: true }
         scoreAfterEdits: { type: [integer, 'null'], description: exposure-score-v4만. 사진 한 장씩 보고 편집한 뒤의 점수 }
         scoreAfterEditsReadTogether: { type: [integer, 'null'], description: exposure-score-v4만. 그 뒤 사진을 함께 봤을 때의 점수 }
+        notes:
+          type: array
+          description: >-
+            exposure-score-v4만. 점수의 이유 밖에서 서비스가 알아낸 것을 한 문단으로 적은 문장. combination(사진 간 조합)과
+            places(사진에 보이는 장소 종류를 전부 겹친 것) 가운데 지도에서 센 곳 수가 가장 적은 것 하나, 그리고 pending(사진 간 분석 진행 중).
+            같은 문장이 reasons의 끝에도 붙습니다.
+          items:
+            type: object
+            properties:
+              kind: { type: string, enum: [combination, places, pending] }
+              text: { type: string }
         crossWarnings:
           type: array
           description: exposure-score-v4만. 한 장씩 편집해도 사진을 함께 보면 다시 좁혀지는 그룹. 사진 간 조합이 분석된 묶음(groups[].crossStatus가 done)에서만 나옵니다.
